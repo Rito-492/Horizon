@@ -39,9 +39,10 @@ of the user-facing transcript.
 This fork uses `.github/workflows/deploy-docs.yml` for scheduled generation,
 manual runs, and Pages deployment. Keep the upstream
 `.github/workflows/daily-summary.yml.disabled` template disabled to avoid
-duplicate runs. The `digest-history` branch holds the archived Markdown.
+duplicate runs. The `digest-history` branch holds the archived Markdown and versioned JSON.
 
-- Keep secret names aligned with `data/config.github.json` and leave unrelated jobs intact.
+- Check `AI_PROVIDER`, `AI_MODEL`, `AI_BASE_URL` and `AI_API_KEY_ENV` overrides
+  before relying on `data/config.github.json`. Keep keys in Actions Secrets.
 - On a new fork, enable repository Actions first, then check the workflow state
   for `disabled_fork`. Verify a qualifying push as well as a manual run.
 - Use the default branch for scheduled events and keep `workflow_dispatch` for a
@@ -50,8 +51,8 @@ duplicate runs. The `digest-history` branch holds the archived Markdown.
   field, GitHub uses UTC. For example, `0 0 * * *` means 08:00 Asia/Shanghai.
   Check current GitHub syntax if using its timezone field. Scheduled execution
   can be delayed; describe the configured trigger separately from actual arrival.
-- Restore both `docs/_posts` and `data/summaries` before generation. Archive
-  only the resulting Markdown in `digest-history`.
+- Restore `docs/_posts`, `data/summaries` and `data/digests` before generation.
+  Keep the public JSON contract in `docs/astro-integration.md` in sync.
 - Verify a dispatched run's logs and output, then the requested Pages URL or
   notification. A locally written workflow is not yet an active scheduled job.
 

@@ -1081,7 +1081,9 @@ The [Horizon Daily Pages workflow](https://github.com/Rito-492/Horizon/actions/w
 
 The workflow runs at 23:00 UTC daily (07:00 in Shanghai). Add `DEEPSEEK_API_KEY` as a repository Actions secret to enable generation, then wait for the next scheduled run or choose **Run workflow** on `main`. The optional `LWN_KEY` secret enables the LWN subscriber feed. With no model key or on a documentation push, the workflow publishes existing content without generating a new digest.
 
-The CLI uses `data/config.github.json` as its base configuration. The public `digest-history` branch stores only the Markdown files from `data/summaries/` and `docs/_posts/`. The workflow restores both directories before generation and publishes only the built site. Email, WeChat and webhook delivery are disabled.
+The CLI uses `data/config.github.json` as its base configuration. The public `digest-history` branch stores the Markdown from `data/summaries/` and `docs/_posts/` plus [versioned JSON for Astro](astro-integration) from `data/digests/`. The workflow restores all three directories before generation. It dates editions in `Asia/Shanghai` via `HORIZON_TIMEZONE` while retaining the rolling 24-hour collection window. Without that setting, local runs use UTC. Email, WeChat and webhook delivery are disabled.
+
+For a manual model override, set `AI_PROVIDER` and `AI_MODEL` together in Actions Variables or a local `.env`. Include `AI_BASE_URL` for a custom API and `AI_API_KEY_ENV` for the name of the matching secret (defaults to `AI_API_KEY`). For example, Xiaomi MiMo uses the `openai` protocol, a model such as `mimo-v2.6-flash`, `https://api.xiaomimimo.com/v1` and the secret name `MIMO_API_KEY`. Keep the value in Actions Secrets or your local environment. Removing all four overrides restores the JSON settings. A manual run makes a small JSON request before starting the batch.
 
 ## MCP Server
 
