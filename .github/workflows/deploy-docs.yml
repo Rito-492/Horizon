@@ -19,6 +19,11 @@ jobs:
     permissions:
       contents: write
       pages: read
+    env:
+      AI_PROVIDER: ${{ vars.AI_PROVIDER }}
+      AI_MODEL: ${{ vars.AI_MODEL }}
+      AI_BASE_URL: ${{ vars.AI_BASE_URL }}
+      AI_API_KEY_ENV: ${{ vars.AI_API_KEY_ENV }}
     steps:
       - uses: actions/checkout@v6
 
@@ -32,6 +37,9 @@ jobs:
             mkdir -p docs/_posts data/summaries
             cp -r "$history/posts/." docs/_posts/
             cp -r "$history/summaries/." data/summaries/
+            if [[ -d "$history/digests" ]]; then
+              cp -r "$history/digests" data/
+            fi
           else
             git worktree add --orphan -b digest-history "$history"
           fi
@@ -43,26 +51,41 @@ jobs:
         with:
           version: '0.11.26'
       - name: Validate Horizon configuration
+        id: config
         run: |
           uv sync --locked
           uv run --no-sync python skills/horizon/scripts/horizon_ops.py validate_config \
-            --params '{"config_path":"data/config.github.json","check_env":false}'
+            --params '{"config_path":"data/config.github.json","check_env":false}' \
+            | tee "$RUNNER_TEMP/validation.json"
+          key_name=$(jq -er '.data.ai.api_key_env' "$RUNNER_TEMP/validation.json")
+          if [[ ! "$key_name" =~ ^[A-Z][A-Z0-9_]*_API_KEY$ ]]; then
+            echo "::error::Use an uppercase *_API_KEY secret name."
+            exit 1
+          fi
+          echo "key_name=$key_name" >> "$GITHUB_OUTPUT"
 
       - name: Generate daily summaries
         if: github.event_name != 'push'
         env:
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          KEY_NAME: ${{ steps.config.outputs.key_name }}
+          MODEL_KEY: ${{ secrets[steps.config.outputs.key_name] }}
           LWN_KEY: ${{ secrets.LWN_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
+          HORIZON_TIMEZONE: Asia/Shanghai
         run: |
-          if [[ -z "$DEEPSEEK_API_KEY" ]]; then
-            echo "::notice::DEEPSEEK_API_KEY is missing. Publishing the site without a new digest."
+          if [[ -z "$MODEL_KEY" ]]; then
+            echo "::notice::$KEY_NAME is missing. Publishing the site without a new digest."
             exit 0
           fi
+          export "$KEY_NAME=$MODEL_KEY"
+          unset MODEL_KEY
           cp data/config.github.json data/config.json
           if [[ -z "$LWN_KEY" ]]; then
             jq '(.sources.rss[] | select(.name == "LWN.net")).enabled = false' \
               data/config.github.json > data/config.json
+          fi
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            uv run --no-sync python scripts/check_model.py data/config.json
           fi
           uv run --no-sync horizon --hours 24
 
@@ -87,14 +110,15 @@ jobs:
           path: ./_site
 
       - name: Save digest history
-        if: github.event_name != 'push' && hashFiles('docs/_posts/*.md') != ''
+        if: github.event_name != 'push' && hashFiles('data/digests/index.json') != ''
         run: |
           history="$RUNNER_TEMP/history"
-          mkdir -p "$history/posts" "$history/summaries"
+          mkdir -p "$history/posts" "$history/summaries" "$history/digests"
           cp docs/_posts/*.md "$history/posts/"
           cp data/summaries/horizon-*.md "$history/summaries/"
+          cp -r data/digests/. "$history/digests/"
           cd "$history"
-          git add posts summaries
+          git add posts summaries digests
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' \
                 -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \

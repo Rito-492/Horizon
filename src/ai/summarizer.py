@@ -186,20 +186,24 @@ class DailySummarizer:
         Returns:
             str: Markdown formatted summary
         """
-        labels = get_labels(language)
+        return self.render_summary(self.build_view(items, language), date, total_fetched, language)
 
-        if not items:
+    def render_summary(
+        self, view: DailySummaryView, date: str, total_fetched: int, language: str,
+    ) -> str:
+        """Render a view that can also be exported as a structured digest."""
+        labels = get_labels(language)
+        if not view.item_count:
             return self._generate_empty_summary(date, total_fetched, labels)
 
         header = (
             f"# {labels['header']} - {date}\n\n"
-            f"> {labels['selected_items'].format(total=total_fetched, selected=len(items))}\n\n"
+            f"> {labels['selected_items'].format(total=total_fetched, selected=view.item_count)}\n\n"
             "---\n\n"
         )
 
         toc_sections = []
         body_sections = []
-        view = self.build_view(items, language)
         for group in view.groups:
             profile_name = _escape_markdown(group.name)
             if language == "zh":

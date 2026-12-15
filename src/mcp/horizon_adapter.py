@@ -11,7 +11,7 @@ from typing import Any
 from dotenv import load_dotenv
 
 from ..models import Config, ContentItem, SOURCE_REGISTRY
-from ..storage.manager import StorageManager, _expand_env_vars
+from ..storage.manager import ConfigError, StorageManager, load_runtime_config
 from .errors import HorizonMcpError
 
 
@@ -87,14 +87,11 @@ def load_config(config_path: Path) -> Config:
     """Load Horizon config using native pydantic model."""
 
     try:
-        payload = _expand_env_vars(
-            json.loads(config_path.read_text(encoding="utf-8"))
-        )
-        return Config.model_validate(payload)
+        return load_runtime_config(json.loads(config_path.read_text(encoding="utf-8")))
     except Exception as exc:
         raise HorizonMcpError(
             code="HZ_CONFIG_INVALID",
-            message="Failed to parse config file.",
+            message=str(exc) if isinstance(exc, ConfigError) else "Failed to parse config file.",
             details={"config_path": str(config_path), "error": str(exc)},
         ) from exc
 

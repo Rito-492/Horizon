@@ -33,6 +33,7 @@ from .horizon_adapter import (
 )
 from .run_store import RunStore
 from ..services.webhook import WebhookNotifier
+from ..storage.digests import digest_date, save_digest
 
 
 _REDACTED = "<redacted>"
@@ -571,23 +572,20 @@ class HorizonPipelineService:
         )
 
         total_fetched = self._total_fetched(run_id, fallback=len(items))
-        date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        date_str = digest_date()
 
         summarizer = DailySummarizer(
             profile_names=self._profiles(ctx).names,
             profile_order=ctx.config.digest.profile_order,
         )
-        summary = await summarizer.generate_summary(
-            items,
-            date_str,
-            total_fetched,
-            language=language,
-        )
+        view = summarizer.build_view(items, language)
+        summary = summarizer.render_summary(view, date_str, total_fetched, language)
 
         run_summary_path = self.run_store.save_summary(run_id, language, summary)
         published_path = None
         if save_to_horizon_data:
             storage = make_storage(ctx.config_path)
+            save_digest(storage.data_dir, date_str, language, total_fetched, view)
             published_path = storage.save_daily_summary(date_str, summary, language=language)
 
         summary_meta = {

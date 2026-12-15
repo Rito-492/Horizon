@@ -7,7 +7,7 @@ import shutil
 from pathlib import Path
 from typing import Any
 
-from pydantic import ValidationError
+from pydantic import HttpUrl, ValidationError
 
 from .._file_utils import _atomic_write_text
 from ..models import Config
@@ -60,6 +60,34 @@ class ConfigError(ValueError):
     pass
 
 
+def load_runtime_config(data: Any) -> Config:
+    """Resolve the same model selection for the CLI and the skill, without saving it."""
+    data = _expand_env_vars(data)
+    provider = os.getenv("AI_PROVIDER", "").strip()
+    model = os.getenv("AI_MODEL", "").strip()
+    endpoint = os.getenv("AI_BASE_URL", "").strip()
+    key_name = os.getenv("AI_API_KEY_ENV", "").strip()
+    if any((provider, model, endpoint, key_name)):
+        if not provider or not model:
+            raise ConfigError("Set AI_PROVIDER and AI_MODEL together to override the JSON model.")
+        if key_name and not re.fullmatch(r"[A-Z][A-Z0-9_]*_API_KEY", key_name):
+            raise ConfigError("AI_API_KEY_ENV must name an uppercase *_API_KEY variable.")
+        if endpoint:
+            try:
+                url = HttpUrl(endpoint)
+            except ValidationError:
+                raise ConfigError("AI_BASE_URL must be an HTTP(S) base URL.") from None
+            if url.username or url.password or url.query or url.fragment:
+                raise ConfigError("AI_BASE_URL must be an HTTP(S) base URL without credentials or query.")
+        # Never inherit another provider's URL, credentials or fallback chain.
+        if isinstance(data, dict) and isinstance(data.get("ai"), dict):
+            data["ai"].update(
+                provider=provider, model=model, base_url=endpoint or None,
+                api_key_env=key_name or "AI_API_KEY", provider_chain=None,
+            )
+    return Config.model_validate(data)
+
+
 class StorageManager:
     """Manages file-based storage for configuration and state."""
 
@@ -86,13 +114,8 @@ class StorageManager:
                 f"Invalid JSON in configuration file: {self.config_path}\n" f"Error: {e}"
             ) from e
 
-        # Expand ${VAR} references in every string value before pydantic
-        # validation. Keeps credentials / private endpoints / tenant IDs
-        # out of the JSON file so it is safe to commit to a public repo.
-        data = _expand_env_vars(data)
-
         try:
-            return Config.model_validate(data)
+            return load_runtime_config(data)
         except ValidationError as e:
             raise ConfigError(
                 f"Configuration validation failed for {self.config_path}\n"

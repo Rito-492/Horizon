@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-15",
+  "language": "en",
+  "total": 3,
+  "selected": 1,
+  "items": [
+    {
+      "id": "a007a76cb30f9113717d3d02",
+      "anchor": "item-tech-blog-1",
+      "profile": "tech-blog",
+      "group": "Tech Blogs",
+      "title": "Example article",
+      "score": 8.5,
+      "category": "engineering",
+      "tags": [
+        "RSS"
+      ],
+      "source_type": "rss",
+      "source": "Example Blog",
+      "published_at": "2026-12-14T12:30:00+00:00",
+      "url": "https://example.com/article?x=1&y=2",
+      "discussion_url": "https://example.com/discussion",
+      "summary": "A sample digest.",
+      "sections": [
+        {
+          "title": "Context",
+          "content": "For local preview only."
+        }
+      ],
+      "references": [
+        {
+          "title": "Example",
+          "url": "https://example.com/ref"
+        }
+      ]
+    }
+  ]
+}

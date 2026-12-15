@@ -1,4 +1,5 @@
 import asyncio
+import json
 from datetime import datetime, timezone
 from io import StringIO
 import re
@@ -80,6 +81,12 @@ def test_partial_enrichment_excludes_failures_from_digest_and_delivery(pipeline,
 
     summary_path, = orchestrator.storage.summaries_dir.glob("*.md")
     summary = summary_path.read_text(encoding="utf-8")
+    digest_path, = (tmp_path / "data/digests").glob("*/*/*.json")
+    digest = json.loads(digest_path.read_text(encoding="utf-8"))
+    assert (digest["total"], digest["selected"]) == (2, 1)
+    entry, = digest["items"]
+    assert entry["title"] == "中文标题" and entry["summary"] == "中文摘要。"
+    assert entry["title"] in summary and entry["summary"] in summary
     post_path, = (tmp_path / "docs" / "_posts").glob("*.md")
     for text in (summary, post_path.read_text(encoding="utf-8")):
         assert "从 2 条内容中筛选出 1 条重要资讯" in text
@@ -106,6 +113,7 @@ def test_all_enrichment_failures_abort_publication(pipeline, tmp_path, monkeypat
         asyncio.run(orchestrator.run())
 
     assert not list(orchestrator.storage.summaries_dir.glob("*.md"))
+    assert not (tmp_path / "data/digests").exists()
     assert not (tmp_path / "docs" / "_posts").exists()
     for notifier in (orchestrator.webhook_notifier, orchestrator.wechat_notifier):
         notifier.send_daily_summary.assert_not_awaited()

@@ -15,6 +15,7 @@ from rich.console import Console
 from .console_icons import get_icons
 from .models import Config, ContentItem
 from .storage.manager import StorageManager, safe_output_path
+from .storage.digests import digest_date, save_digest
 from .services.email import EmailManager
 from .services.webhook import WebhookNotifier
 from .services.wechat import WeChatNotifier
@@ -338,7 +339,7 @@ class HorizonOrchestrator:
                 )
 
             # 7. Generate and save daily summaries for each configured language
-            today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+            today = digest_date()
             for lang in self.config.ai.languages:
                 language_items = [
                     item for item in important_items
@@ -348,7 +349,9 @@ class HorizonOrchestrator:
                     profile_names=self.profiles.names,
                     profile_order=self.config.digest.profile_order,
                 )
-                summary = await summarizer.generate_summary(language_items, today, len(all_items), language=lang)
+                view = summarizer.build_view(language_items, lang)
+                summary = summarizer.render_summary(view, today, len(all_items), lang)
+                save_digest(self.storage.data_dir, today, lang, len(all_items), view)
 
                 # Save to data/summaries/
                 summary_path = self.storage.save_daily_summary(today, summary, language=lang)
