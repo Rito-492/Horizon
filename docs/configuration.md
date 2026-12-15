@@ -1077,9 +1077,11 @@ docker compose run --rm --entrypoint uv horizon run horizon-wechat test --lang z
 
 ## Static Site
 
-Horizon writes generated summaries to `data/summaries/` (or `<data-dir>/summaries/` when `--data-dir` is set) and copies publishable Markdown into `docs/` for the GitHub Pages site. The repository includes a disabled daily workflow template at [`.github/workflows/daily-summary.yml.disabled`](../.github/workflows/daily-summary.yml.disabled). Configure it for your deployment and rename it to `daily-summary.yml` to enable scheduled generation.
+The [Horizon Daily Pages workflow](https://github.com/Rito-492/Horizon/actions/workflows/deploy-docs.yml) builds this site with Jekyll and deploys it directly to GitHub Pages. In the repository settings, select **GitHub Actions** as the Pages source.
 
-To use GitHub Pages, enable Pages for the repository and run the scheduled workflow or trigger it manually. The generated site is built from the `docs/` directory.
+The workflow runs at 23:00 UTC daily (07:00 in Shanghai). Add `DEEPSEEK_API_KEY` as a repository Actions secret to enable generation, then wait for the next scheduled run or choose **Run workflow** on `main`. The optional `LWN_KEY` secret enables the LWN subscriber feed. With no model key or on a documentation push, the workflow publishes existing content without generating a new digest.
+
+The CLI uses `data/config.github.json` as its base configuration. The public `digest-history` branch stores only the Markdown files from `data/summaries/` and `docs/_posts/`. The workflow restores both directories before generation and publishes only the built site. Email, WeChat and webhook delivery are disabled.
 
 ## MCP Server
 

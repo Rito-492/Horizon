@@ -1,22 +1,70 @@
-name: Deploy Docs
+name: Horizon Daily Pages
 
 on:
+  schedule:
+    - cron: '0 23 * * *' # 07:00 Asia/Shanghai
+  workflow_dispatch:
   push:
     branches: [main]
-    paths: ['docs/**', 'skills/horizon/**', 'LICENSE', '.github/workflows/deploy-docs.yml']
-  workflow_dispatch:
+    paths: ['docs/**', 'skills/horizon/**', 'LICENSE', 'data/config.github.json', '.github/workflows/deploy-docs.yml']
+
+concurrency:
+  group: horizon-pages
+  cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    env:
-      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
-
+      pages: read
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v6
+      - uses: actions/checkout@v6
+
+      - name: Restore published posts and digest history
+        run: |
+          history="$RUNNER_TEMP/history"
+          ref=$(git ls-remote --heads origin refs/heads/digest-history)
+          if [[ -n "$ref" ]]; then
+            git fetch --depth=1 origin refs/heads/digest-history
+            git worktree add --detach "$history" FETCH_HEAD
+            mkdir -p docs/_posts data/summaries
+            cp -r "$history/posts/." docs/_posts/
+            cp -r "$history/summaries/." data/summaries/
+          else
+            git worktree add --orphan -b digest-history "$history"
+          fi
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: '0.11.26'
+      - name: Validate Horizon configuration
+        run: |
+          uv sync --locked
+          uv run --no-sync python skills/horizon/scripts/horizon_ops.py validate_config \
+            --params '{"config_path":"data/config.github.json","check_env":false}'
+
+      - name: Generate daily summaries
+        if: github.event_name != 'push'
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          LWN_KEY: ${{ secrets.LWN_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          if [[ -z "$DEEPSEEK_API_KEY" ]]; then
+            echo "::notice::DEEPSEEK_API_KEY is missing. Publishing the site without a new digest."
+            exit 0
+          fi
+          cp data/config.github.json data/config.json
+          if [[ -z "$LWN_KEY" ]]; then
+            jq '(.sources.rss[] | select(.name == "LWN.net")).enabled = false' \
+              data/config.github.json > data/config.json
+          fi
+          uv run --no-sync horizon --hours 24
 
       - name: Package Horizon skill
         run: |
@@ -24,11 +72,41 @@ jobs:
           git archive --format=zip --prefix=horizon/ --add-file=LICENSE \
             --output=docs/downloads/horizon-skill.zip HEAD:skills/horizon
 
-      - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/jekyll-build-pages@v1
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./docs
-          keep_files: true
-          publish_branch: gh-pages
-          enable_jekyll: true
+          source: ./docs
+          destination: ./_site
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./_site
+
+      - name: Save digest history
+        if: github.event_name != 'push' && hashFiles('docs/_posts/*.md') != ''
+        run: |
+          history="$RUNNER_TEMP/history"
+          mkdir -p "$history/posts" "$history/summaries"
+          cp docs/_posts/*.md "$history/posts/"
+          cp data/summaries/horizon-*.md "$history/summaries/"
+          cd "$history"
+          git add posts summaries
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' \
+                -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+                commit -m "Archive Horizon daily summaries"
+            git push origin HEAD:refs/heads/digest-history
+          fi
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

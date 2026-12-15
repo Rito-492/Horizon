@@ -12,7 +12,7 @@
 [![License](https://img.shields.io/badge/license-MIT-green.svg?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](LICENSE)
 [![Tool uv](https://img.shields.io/badge/Tool-uv-4B275F?style=for-the-badge&logo=uv&logoColor=white)](https://github.com/astral-sh/uv)
 [![Website](https://img.shields.io/badge/Website-Horizon-263238?style=for-the-badge&logo=homepage&logoColor=white)](https://www.horizon1123.top/)
-[![Daily](https://img.shields.io/github/actions/workflow/status/Thysrael/Horizon/deploy-docs.yml?branch=main&label=Daily&style=for-the-badge&logo=date-fns&logoColor=white)](https://thysrael.github.io/Horizon/)
+[![Daily](https://img.shields.io/github/actions/workflow/status/Rito-492/Horizon/deploy-docs.yml?branch=main&label=Daily&style=for-the-badge&logo=date-fns&logoColor=white)](https://rito-492.github.io/Horizon/)
 [![Commit](https://img.shields.io/github/commit-activity/m/Thysrael/Horizon?label=Commit&style=for-the-badge&logo=github&logoColor=white)](https://github.com/Thysrael/Horizon/commits/main)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Thysrael/Horizon/pulls)
 ![Sources Welcome](https://img.shields.io/badge/sources-welcome-f97316?style=for-the-badge&logo=rss&logoColor=white)
@@ -28,7 +28,7 @@
 
 📡 构建你专属的 AI 新闻雷达，生成中英双语日报。 | Your own AI-powered news radar.
 
-[📖 在线演示](https://thysrael.github.io/Horizon/) · [📋 配置指南](https://thysrael.github.io/Horizon/configuration) · [💬 QQ 群](#交流群) · [English](README.md) · [日本語](README_ja.md)
+[📖 在线演示](https://rito-492.github.io/Horizon/) · [📋 配置指南](https://rito-492.github.io/Horizon/configuration) · [💬 QQ 群](#交流群) · [English](README.md) · [日本語](README_ja.md)
 
 </div>
 
@@ -131,7 +131,7 @@ Horizon 是一个业余时间维护的开源项目。如果你愿意支持这个
 npx skills add Thysrael/Horizon --skill horizon -g
 ```
 
-[安装与使用](docs/agent-skill.md) · [下载 Skill ZIP](https://thysrael.github.io/Horizon/downloads/horizon-skill.zip)
+[安装与使用](docs/agent-skill.md) · [下载 Skill ZIP](https://rito-492.github.io/Horizon/downloads/horizon-skill.zip)
 
 安装命令需要 Node.js 22.20+。装好 Skill 后，可以直接说“帮我安装并配置 Horizon”，也可按下方步骤手动安装。
 
@@ -294,7 +294,7 @@ docker compose run --rm horizon [OPTIONS]
 
 ### 4. 自动化（可选）
 
-可使用 **GitHub Actions** 定时运行 Horizon。[每日工作流模板](.github/workflows/daily-summary.yml.disabled) 当前处于禁用状态；根据你的部署配置后，将文件重命名为 `daily-summary.yml` 即可启用。
+[每日构建工作流](.github/workflows/deploy-docs.yml) 在北京时间每天 07:00 触发。将 `DEEPSEEK_API_KEY` 添加到仓库的 Actions Secrets 后即可生成中英文日报。也可以在 Actions 中手动运行 **Horizon Daily Pages**。
 
 ## 支持的信息源
 
