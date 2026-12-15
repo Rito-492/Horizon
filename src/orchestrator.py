@@ -36,7 +36,7 @@ from .ai.analyzer import ContentAnalyzer
 from .ai.summarizer import DailySummarizer
 from .ai.enricher import ContentEnricher, EnrichmentBatchResult
 from .ai.tokens import get_usage_snapshot
-from .processing import ProfileRegistry
+from .processing import ProfileRegistry, editions
 from .processing.content import COMMENTS_MARKER, split_content
 from .processing.tools import ToolRegistry
 
@@ -300,6 +300,8 @@ class HorizonOrchestrator:
                 self.console.print("[yellow]No new content found. Exiting.[/yellow]")
                 return
 
+            edition = editions.Edition.current() if self.config.digest.twice_daily else None
+
             # 3. Merge cross-source duplicates (same URL from different sources)
             merged_items = self.merge_cross_source_duplicates(all_items)
             if len(merged_items) < len(all_items):
@@ -310,16 +312,27 @@ class HorizonOrchestrator:
                 )
 
             # 4. Analyze with AI
+            if edition:
+                merged_items = editions.candidates(
+                    merged_items, self.config.sources.rss,
+                    edition.previous_urls(self.storage.data_dir / "digests"), _deduplication_url_key,
+                )
+                self.console.print(f"   {len(merged_items)} candidates after edition filters")
+                if not merged_items:
+                    return
             analyzed_items = await self.analyze_items(merged_items)
             self.console.print(
                 f"{self.icons['ai']} Analyzed {len(analyzed_items)} items with AI\n"
             )
 
+            if edition:
+                analyzed_items = editions.prioritize(analyzed_items)
+
             # 5. Filter, deduplicate, and balance the digest
-            filtering_result = await self.select_digest_items(
-                analyzed_items,
-            )
+            filtering_result = await self.select_digest_items(analyzed_items)
             important_items = filtering_result.items
+            if edition:
+                important_items = editions.assign_reading(important_items, edition.slot)
 
             # Show per-sub-source selection breakdown
             selected_counts: Dict[str, int] = defaultdict(int)
@@ -339,7 +352,8 @@ class HorizonOrchestrator:
                 )
 
             # 7. Generate and save daily summaries for each configured language
-            today = digest_date()
+            today = edition.day if edition else digest_date()
+            suffix = f"-{edition.slot}" if edition else ""
             for lang in self.config.ai.languages:
                 language_items = [
                     item for item in important_items
@@ -350,11 +364,13 @@ class HorizonOrchestrator:
                     profile_order=self.config.digest.profile_order,
                 )
                 view = summarizer.build_view(language_items, lang)
-                summary = summarizer.render_summary(view, today, len(all_items), lang)
-                save_digest(self.storage.data_dir, today, lang, len(all_items), view)
+                label = f" {edition.label(lang)}" if edition else ""
+                summary = summarizer.render_summary(view, today + label, len(all_items), lang)
+                save_digest(self.storage.data_dir, today, lang, len(all_items), view,
+                            edition=edition.slot if edition else "")
 
                 # Save to data/summaries/
-                summary_path = self.storage.save_daily_summary(today, summary, language=lang)
+                summary_path = self.storage.save_daily_summary(today + suffix, summary, language=lang)
                 self.console.print(
                     f"{self.icons['save']} Saved {lang.upper()} summary to: {summary_path}\n"
                 )
@@ -363,18 +379,23 @@ class HorizonOrchestrator:
                 try:
                     from pathlib import Path
 
-                    post_filename = f"{today}-summary-{lang}.md"
+                    post_filename = f"{today}-summary{suffix}-{lang}.md"
                     posts_dir = Path("docs/_posts")
                     posts_dir.mkdir(parents=True, exist_ok=True)
 
                     dest_path = safe_output_path(posts_dir, post_filename)
 
                     # Add Jekyll front matter
+                    stamp = today
+                    if edition:
+                        hour = "07" if edition.slot == "am" else "19"
+                        stamp += f" {hour}:00:00 +0800"
                     front_matter = (
                         "---\n"
                         "layout: default\n"
-                        f"title: \"Horizon Summary: {today} ({lang.upper()})\"\n"
-                        f"date: {today}\n"
+                        f"title: \"Horizon Summary: {today}{label} ({lang.upper()})\"\n"
+                        f"date: {stamp}\n"
+                        f'edition_label: "{label}"\n'
                         f"lang: {lang}\n"
                         "---\n\n"
                     )
@@ -395,6 +416,8 @@ class HorizonOrchestrator:
                         f"to GitHub Pages: {dest_path}\n"
                     )
                 except Exception as e:
+                    if edition:
+                        raise
                     self.console.print(
                         f"[yellow]{self.icons['warning']} Failed to copy "
                         f"{lang.upper()} summary to docs/: {e}[/yellow]\n"
@@ -769,8 +792,16 @@ class HorizonOrchestrator:
         # Build a set of indices to drop (all non-primary duplicates)
         drop_indices: set[int] = set()
         for members in clusters.values():
-            # Highest analysis score wins; ties keep the earlier (higher-ranked) item
-            primary_idx = min(members, key=lambda idx: (-score_of(idx), idx))
+            # Prefer the original announcement when an edition also has coverage.
+            def priority(idx):
+                item = items[idx]
+                official = item.metadata.get("edition_policy") and (
+                    item.metadata.get("feed_name") in {"OpenAI News", "Arch Linux News"}
+                    or (item.url.host == "github.com" and "/releases/" in item.url.path)
+                )
+                return (not official, -score_of(idx), idx)
+
+            primary_idx = min(members, key=priority)
             primary = items[primary_idx]
             for dup_idx in members:
                 if dup_idx == primary_idx:
@@ -831,7 +862,9 @@ class HorizonOrchestrator:
             )
 
         deduped_items = threshold_items
-        if topic_dedup and deduped_items:
+        if topic_dedup and deduped_items and deduped_items[0].metadata.get("edition_policy"):
+            deduped_items = await self.merge_topic_duplicates(deduped_items, log=log)
+        elif topic_dedup and deduped_items:
             profile_groups: Dict[str, List[ContentItem]] = defaultdict(list)
             for item in deduped_items:
                 profile_id = (
@@ -971,6 +1004,9 @@ class HorizonOrchestrator:
             ),
             reverse=True,
         )
+
+        if sorted_items and sorted_items[0].metadata.get("edition_policy"):
+            sorted_items = editions.rank(sorted_items)
 
         category_to_group: Dict[str, str] = {}
         duplicate_categories: List[str] = []

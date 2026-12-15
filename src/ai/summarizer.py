@@ -8,6 +8,7 @@ from urllib.parse import quote, urlsplit
 
 from .localization import LABELS, get_labels, normalize_language  # noqa: F401  (LABELS re-exported)
 from ..models import ContentItem
+from ..processing.editions import READING, SECTIONS
 
 
 _CJK = r"[\u4e00-\u9fff\u3400-\u4dbf]"
@@ -107,11 +108,15 @@ class DailySummarizer:
         language: str,
     ) -> DailySummaryView:
         grouped_items: Dict[str, List[ContentItem]] = {}
+        edition = bool(items and items[0].metadata.get("edition_policy"))
         for item in items:
-            grouped_items.setdefault(self._profile_id(item), []).append(item)
+            key = item.metadata["section"] if edition else self._profile_id(item)
+            grouped_items.setdefault(key, []).append(item)
 
         ordered_groups = list(grouped_items.items())
-        if self.profile_order:
+        if edition:
+            ordered_groups.sort(key=lambda pair: list(SECTIONS).index(pair[0]))
+        elif self.profile_order:
             order = {
                 profile_id: index
                 for index, profile_id in enumerate(self.profile_order)
@@ -154,7 +159,8 @@ class DailySummarizer:
                 SummaryGroupView(
                     profile_id=profile_id,
                     name=normalize_language(
-                        self.profile_name(profile_id, language), language
+                        SECTIONS[profile_id][language != "zh"] if edition
+                        else self.profile_name(profile_id, language), language
                     ),
                     items=view_items,
                 )
@@ -213,8 +219,10 @@ class DailySummarizer:
                 title = _escape_markdown(view_item.title)
                 if language == "zh":
                     title = _pangu(title)
+                tier = READING.get(view_item.item.metadata.get("reading"))
+                badge = f"【{tier[language != 'zh']}】" if tier else ""
                 toc_entries.append(
-                    f"{view_item.index}. [{title}](#{view_item.anchor_id}) "
+                    f"{view_item.index}. {badge}[{title}](#{view_item.anchor_id}) "
                     f"\u2b50\ufe0f {view_item.score}/10"
                 )
             toc_sections.append("\n".join(toc_entries))

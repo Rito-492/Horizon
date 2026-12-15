@@ -17,7 +17,7 @@ from .manager import safe_output_path
 
 
 SCHEMA_VERSION = 1
-_FILENAME = re.compile(r"(\d{4}-\d{2}-\d{2})\.([A-Za-z]{2,8}(?:[-_][a-zA-Z0-9]{1,8})*)\.json")
+_FILENAME = re.compile(r"(\d{4}-\d{2}-\d{2})(?:-(am|pm))?\.([A-Za-z]{2,8}(?:[-_][a-zA-Z0-9]{1,8})*)\.json")
 
 
 def digest_date() -> str:
@@ -41,6 +41,8 @@ def _news(entry: SummaryItemView, profile: str, group: str, language: str) -> di
     analysis = item.processing.analysis if item.processing else None
     artifact = item.processing.artifacts.get(language) if item.processing else None
     meta = item.metadata
+    if meta.get("edition_policy") and item.processing:
+        profile = item.processing.classification.profile
 
     def localized(text: str) -> str:
         return normalize_language(text, language)
@@ -57,6 +59,8 @@ def _news(entry: SummaryItemView, profile: str, group: str, language: str) -> di
     discussion = _link(meta.get("discussion_url"))
     return {
         "id": sha256(f"{profile}\0{item.id}\0{item.url}".encode()).hexdigest()[:24],
+        **({key: meta[key] for key in ("section", "reading") if key in meta}
+           if meta.get("edition_policy") else {}),
         "anchor": entry.anchor_id,
         "profile": profile,
         "group": group,
@@ -83,9 +87,13 @@ def _news(entry: SummaryItemView, profile: str, group: str, language: str) -> di
 
 def save_digest(
     data_dir: Path, day: str, language: str, total: int, view: DailySummaryView,
+    *, edition: str = "",
 ) -> Path:
     """Write one edition, then rebuild a small, deterministic index from filenames."""
-    filename = f"{day}.{language}.json"
+    if edition not in {"", "am", "pm"}:
+        raise ValueError("Invalid digest edition")
+    suffix = f"-{edition}" if edition else ""
+    filename = f"{day}{suffix}.{language}.json"
     if not _FILENAME.fullmatch(filename):
         raise ValueError("Invalid digest date or language")
     published = date.fromisoformat(day)
@@ -96,6 +104,7 @@ def save_digest(
     digest = {
         "schema_version": SCHEMA_VERSION,
         "date": day,
+        **({"edition": edition} if edition else {}),
         "language": language,
         "total": total,
         "selected": view.item_count,
@@ -111,9 +120,11 @@ def save_digest(
         match = _FILENAME.fullmatch(file.name)
         if match and file.is_file():
             entries.append({
-                "date": match[1], "language": match[2],
+                "date": match[1], "language": match[3],
+                **({"edition": match[2]} if match[2] else {}),
                 "path": file.relative_to(root).as_posix(),
             })
+    entries.sort(key=lambda e: (e["date"], e.get("edition", ""), e["language"]), reverse=True)
     index = {"schema_version": SCHEMA_VERSION, "entries": entries}
     _atomic_write_text(root / "index.json", json.dumps(index, indent=2) + "\n")
     return path

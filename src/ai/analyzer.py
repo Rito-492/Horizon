@@ -18,6 +18,7 @@ from .errors import AIProviderUnavailableError
 from ..models import ContentAnalysis, ContentItem
 from ..processing.content import select_content, split_content
 from ..processing.profiles import ProfileRegistry
+from ..processing.editions import POLICY
 
 
 class ContentAnalyzer:
@@ -143,16 +144,23 @@ class ContentAnalyzer:
         # Generate user prompt
         user_prompt = analysis_user_prompt(item, content_section, discussion_section)
 
+        system = analysis_system_prompt(profile)
+        if item.metadata.get("edition_policy"):
+            system += POLICY
+            user_prompt += f"\nFeed: {item.metadata.get('feed_name', '')}"
+
         # Get AI completion
         response = await self.client.complete(
-            system=analysis_system_prompt(profile),
+            system=system,
             user=user_prompt,
         )
 
         result, failure = self._validate_analysis_response(response)
+        if item.metadata.get("edition_policy") and result and not (result.section and result.reading):
+            result, failure = None, "section and reading are required"
         if result is None:
             repair_response = await self.client.complete(
-                system=analysis_system_prompt(profile),
+                system=system,
                 user=(
                     user_prompt
                     + "\n\nYour previous response did not satisfy the output contract "

@@ -31,6 +31,7 @@ from .prompting.enrichment import (
 )
 from .utils import gather_ai_tasks, parse_json_response
 from ..models import ArtifactSource, ContentArtifact, ContentBlock, ContentItem
+from ..processing.editions import reading_profile
 from ..processing.profiles import LoadedProfile, ProfileBlock, ProfileRegistry
 from ..processing.tools import ToolRegistry, ToolResult
 
@@ -223,6 +224,7 @@ class ContentEnricher:
         if not item.processing or not item.processing.analysis:
             raise ValueError("Item must be analyzed before enrichment")
         profile = self.profiles.get(item.processing.classification.profile)
+        profile = reading_profile(profile, item.metadata.get("reading", ""))
         for language in self.languages:
             item.processing.artifacts.pop(language, None)
         tool_results = await self._plan_and_execute_tools(item, profile)

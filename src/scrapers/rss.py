@@ -196,6 +196,8 @@ class RSSScraper(BaseScraper):
         for ordinal, entry in enumerate(feed.entries, start=1):
             try:
                 published_at = self._parse_date(entry)
+                if not published_at and source.use_feed_date:
+                    published_at = self._parse_date(feed.feed)
                 if not published_at or published_at < since:
                     continue
 

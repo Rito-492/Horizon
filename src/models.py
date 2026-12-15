@@ -67,6 +67,8 @@ class ContentAnalysis(BaseModel):
     reason: str
     summary: str
     tags: List[str] = Field(default_factory=list)
+    section: Optional[Literal["ai", "software", "blog", "domestic", "world", "drop"]] = None
+    reading: Optional[Literal["deep", "focus", "brief"]] = None
 
 
 class ArtifactSource(BaseModel):
@@ -330,6 +332,8 @@ class RSSSourceConfig(BaseModel):
     enabled: bool = True
     category: Optional[str] = None
     content_extractor: Optional[str] = None
+    candidate_limit: Optional[int] = Field(default=None, gt=0)
+    use_feed_date: bool = False
     profile: ProfileRoute = None
 
 
@@ -631,6 +635,7 @@ class DigestConfig(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     max_items: Optional[int] = Field(default=None, gt=0)
+    twice_daily: bool = False
     category_groups: Dict[str, CategoryGroupConfig] = Field(default_factory=dict)
     group_by: Literal["category", "profile"] = "category"
     default_group: str = "other"

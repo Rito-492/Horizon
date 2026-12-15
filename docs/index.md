@@ -11,6 +11,8 @@ title: Home
 
 ## 文档
 
+- [我的订阅源与维护指南](subscriptions)
+
 - [配置指南](configuration) — AI 提供商、信息源、过滤规则与环境变量替换
 - [信息源采集器](scrapers) — Horizon 如何从 GitHub、Hacker News、RSS、Reddit 采集内容
 - [评分系统](scoring) — 基于 AI 的内容分析与 0-10 评分体系
@@ -21,7 +23,7 @@ title: Home
   {% assign zh_posts = site.posts | where: "lang", "zh" %}
   {% for post in zh_posts limit:20 %}
     <li>
-      <a href="{{ post.url | relative_url }}">{{ post.date | date: "%Y-%m-%d" }}</a>
+      <a href="{{ post.url | relative_url }}">{{ post.date | date: "%Y-%m-%d" }}{{ post.edition_label }}</a>
     </li>
   {% else %}
     <li><em>暂无内容</em></li>
@@ -46,7 +48,7 @@ Welcome to [Horizon](https://github.com/Rito-492/Horizon), an AI-driven informat
   {% assign en_posts = site.posts | where: "lang", "en" %}
   {% for post in en_posts limit:20 %}
     <li>
-      <a href="{{ post.url | relative_url }}">{{ post.date | date: "%Y-%m-%d" }}</a>
+      <a href="{{ post.url | relative_url }}">{{ post.date | date: "%Y-%m-%d" }}{{ post.edition_label }}</a>
     </li>
   {% else %}
     <li><em>No posts yet</em></li>

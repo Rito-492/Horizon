@@ -294,7 +294,7 @@ docker compose run --rm horizon [OPTIONS]
 
 ### 4. 自动化（可选）
 
-[每日构建工作流](.github/workflows/deploy-docs.yml) 在北京时间每天 07:00 触发。将 `DEEPSEEK_API_KEY` 添加到仓库的 Actions Secrets 后即可生成中英文日报。也可以在 Actions 中手动运行 **Horizon Daily Pages**。
+[每日构建工作流](.github/workflows/deploy-docs.yml) 在北京时间每天 07:00 和 19:00 触发，早晚各最多 15 条。[查看订阅清单](https://rito-492.github.io/Horizon/subscriptions) 或阅读[维护指南](docs/manage-sources.md)。将 `DEEPSEEK_API_KEY` 添加到仓库的 Actions Secrets 后即可生成中英文日报。也可以在 Actions 中手动运行 **Horizon Daily Pages**。
 
 #### 在本项目中切换模型
 
