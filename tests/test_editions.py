@@ -63,11 +63,20 @@ def test_domestic_first(n):
 
 def test_limits():
     counts = Counter()
-    for slot in ("am", "pm"):
-        selected = editions.assign_reading(editions.prioritize([item(i) for i in range(25)]), slot)
-        assert len(selected) == 15
+    digest = config().digest
+    assert digest.max_items is None
+    for slot, expected in (("am", 30), ("pm", 20)):
+        selected = editions.assign_reading(
+            editions.prioritize([item(i) for i in range(60)]), slot, digest.edition_limits
+        )
+        assert len(selected) == expected
         counts.update(i.metadata["reading"] for i in selected)
-    assert counts == {"deep": 5, "focus": 10, "brief": 15}
+    assert counts == {"deep": 8, "focus": 17, "brief": 25}
+
+
+def test_briefs_do_not_expand_to_fill_other_tiers():
+    items = editions.prioritize([item(i, reading="brief") for i in range(40)])
+    assert len(editions.assign_reading(items, "pm", config().digest.edition_limits)) == 10
 
 
 def test_bilingual_runs_keep_both_editions(tmp_path, monkeypatch):

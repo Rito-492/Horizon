@@ -5,6 +5,11 @@ on:
     - cron: '0 23 * * *' # 07:00 Asia/Shanghai
     - cron: '0 11 * * *' # 19:00 Asia/Shanghai
   workflow_dispatch:
+    inputs:
+      replace_history:
+        description: Replace ALL published digests with this new bilingual edition
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ['docs/**', 'profiles/**', 'skills/horizon/**', 'LICENSE', 'data/config.github.json', '.github/workflows/deploy-docs.yml']
@@ -35,6 +40,10 @@ jobs:
           if [[ -n "$ref" ]]; then
             git fetch --depth=1 origin refs/heads/digest-history
             git worktree add --detach "$history" FETCH_HEAD
+            if [[ "${{ inputs.replace_history }}" == "true" ]]; then
+              echo "Generating from scratch without prior articles."
+              exit 0
+            fi
             mkdir -p docs/_posts data/summaries
             cp -r "$history/posts/." docs/_posts/
             cp -r "$history/summaries/." data/summaries/
@@ -89,6 +98,19 @@ jobs:
           fi
           uv run --no-sync horizon
 
+      - name: Validate replacement before publishing
+        if: inputs.replace_history
+        run: |
+          jq -e '(.entries | length) == 2 and
+            ([.entries[].language] | sort) == ["en","zh"] and
+            ([.entries[] | [.date,.edition]] | unique | length) == 1' data/digests/index.json
+          jq -se 'length == 2 and all(.[]; .selected > 0 and .selected == (.items | length))
+            and ([.[] | [.items[].id] | sort] | unique | length) == 1' data/digests/*/*/*.json
+          for lang in zh en; do
+            test -s docs/_posts/*-summary-*-"$lang".md
+            test -s data/summaries/horizon-*-*-"$lang".md
+          done
+
       - name: Package Horizon skill
         run: |
           mkdir -p docs/downloads
@@ -114,6 +136,9 @@ jobs:
         if: github.event_name != 'push' && hashFiles('data/digests/index.json') != ''
         run: |
           history="$RUNNER_TEMP/history"
+          if [[ "${{ inputs.replace_history }}" == "true" ]]; then
+            git -C "$history" rm -r --ignore-unmatch -- posts summaries digests
+          fi
           mkdir -p "$history/posts" "$history/summaries" "$history/digests"
           cp docs/_posts/*.md "$history/posts/"
           cp data/summaries/horizon-*.md "$history/summaries/"

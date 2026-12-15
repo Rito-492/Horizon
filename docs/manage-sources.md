@@ -93,4 +93,4 @@ git push origin main
 3. [早晚报规则](https://github.com/Rito-492/Horizon/blob/main/src/processing/editions.py) 排除今天其他版次和昨天已刊登的链接、明显促销和游戏标题，限制高频源候选数。Arch 官方仅保留明确提及手动干预的公告。
 4. [评分策略](https://github.com/Rito-492/Horizon/tree/main/profiles) 下的 `match.md` 负责选择策略，`analysis.md` 负责质量评分，`enrichment.md` 负责深读写作，`profile.json` 规定结构和可用工具。已有类型添加订阅只要修改 JSON。要调整录取分数，改 `processing.profile_settings` 中对应的 `threshold`。
 5. [主流程](https://github.com/Rito-492/Horizon/blob/main/src/orchestrator.py) 在当期合格文章中进行 AI 事件去重，按分数和配额选稿。跨期按链接去重，不同链接的同一事件仍可能再次出现。每期社会新闻最多 3 条，至少有 2 条合格国内报道才加入最多 1 条国际报道。
-6. `digest.max_items` 为单期上限 15。深读、重点、快讯早报最多 3、5、7 条，晚报最多 2、5、8 条。只允许缩短阅读层级，不为凑数扩写。要提高总量还需同步修改 `assign_reading`。双语共享选稿，归档中的 `am` 和 `pm` 分别代表早报和晚报。定时触发和手动运行才调用模型，发布渠道仅为 GitHub Pages。
+6. 在 `data/config.github.json` 的 `digest.edition_limits` 修改各期的 `deep`、`focus`、`brief`。三者之和就是当期上限。早报最多 5、10、15 条，晚报最多 3、7、10 条，全天合计最多 50 条。只允许缩短阅读层级，不为凑数扩写。保留 `digest.max_items: null`，避免在分级前额外截断。双语共享选稿，归档中的 `am` 和 `pm` 分别代表早报和晚报。定时触发和手动运行才调用模型，发布渠道仅为 GitHub Pages。

@@ -332,7 +332,9 @@ class HorizonOrchestrator:
             filtering_result = await self.select_digest_items(analyzed_items)
             important_items = filtering_result.items
             if edition:
-                important_items = editions.assign_reading(important_items, edition.slot)
+                important_items = editions.assign_reading(
+                    important_items, edition.slot, self.config.digest.edition_limits
+                )
 
             # Show per-sub-source selection breakdown
             selected_counts: Dict[str, int] = defaultdict(int)

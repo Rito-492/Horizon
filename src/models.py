@@ -629,6 +629,21 @@ class CollectionConfig(BaseModel):
         return value
 
 
+class ReadingLimits(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    deep: int = Field(ge=0)
+    focus: int = Field(ge=0)
+    brief: int = Field(ge=0)
+
+
+class EditionLimits(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    am: ReadingLimits = Field(default_factory=lambda: ReadingLimits(deep=3, focus=5, brief=7))
+    pm: ReadingLimits = Field(default_factory=lambda: ReadingLimits(deep=2, focus=5, brief=8))
+
+
 class DigestConfig(BaseModel):
     """Controls grouping and limits in the final digest."""
 
@@ -636,6 +651,7 @@ class DigestConfig(BaseModel):
 
     max_items: Optional[int] = Field(default=None, gt=0)
     twice_daily: bool = False
+    edition_limits: EditionLimits = Field(default_factory=EditionLimits)
     category_groups: Dict[str, CategoryGroupConfig] = Field(default_factory=dict)
     group_by: Literal["category", "profile"] = "category"
     default_group: str = "other"

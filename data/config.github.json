@@ -256,7 +256,11 @@
     "time_window_hours": 24
   },
   "digest": {
-    "max_items": 15,
+    "max_items": null,
+    "edition_limits": {
+      "am": {"deep": 5, "focus": 10, "brief": 15},
+      "pm": {"deep": 3, "focus": 7, "brief": 10}
+    },
     "profile_order": [
       "tech-news",
       "tech-blog",

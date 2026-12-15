@@ -9,7 +9,7 @@ from pathlib import Path
 import re
 from zoneinfo import ZoneInfo
 
-from ..models import ContentItem
+from ..models import ContentItem, EditionLimits
 from .profiles import LoadedProfile, ProfileBlock
 
 SECTIONS = {
@@ -153,8 +153,8 @@ def rank(items):
     return result
 
 
-def assign_reading(items, slot):
-    remaining = Counter(deep=3 if slot == "am" else 2, focus=5, brief=7 if slot == "am" else 8)
+def assign_reading(items: list[ContentItem], slot: str, limits: EditionLimits) -> list[ContentItem]:
+    remaining = Counter((limits.am if slot == "am" else limits.pm).model_dump())
     result = []
     levels = tuple(READING)
     domestic = 0
