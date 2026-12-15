@@ -20,7 +20,7 @@ from .storage.identity import url_key as _deduplication_url_key
 from .services.email import EmailManager
 from .services.webhook import WebhookNotifier
 from .services.wechat import WeChatNotifier
-from .scrapers.base import BaseScraper
+from .scrapers.base import URL_IS_FALLBACK_KEY, BaseScraper
 from .scrapers.github import GitHubScraper
 from .scrapers.hackernews import HackerNewsScraper
 from .scrapers.rss import RSSScraper
@@ -656,7 +656,12 @@ class HorizonOrchestrator:
         """
         # Group by normalized URL
         url_groups: Dict[tuple[object, ...], List[ContentItem]] = {}
-        for item in items:
+        for position, item in enumerate(items):
+            if item.metadata.get(URL_IS_FALLBACK_KEY):
+                # The URL is a stand-in (e.g. the feed URL of a link-less RSS
+                # entry), so equal URLs do not mean equal content.
+                url_groups[("fallback-url", position)] = [item]
+                continue
             if isinstance(item.profile, list):
                 requested_profile: object = tuple(
                     profile_id.strip() for profile_id in item.profile
