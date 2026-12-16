@@ -87,7 +87,7 @@ def _news(entry: SummaryItemView, profile: str, group: str, language: str) -> di
 
 def save_digest(
     data_dir: Path, day: str, language: str, total: int, view: DailySummaryView,
-    *, edition: str = "",
+    *, edition: str = "", run: dict | None = None,
 ) -> Path:
     """Write one edition, then rebuild a small, deterministic index from filenames."""
     if edition not in {"", "am", "pm"}:
@@ -106,6 +106,7 @@ def save_digest(
         "date": day,
         **({"edition": edition} if edition else {}),
         "language": language,
+        **({"run": run} if run is not None else {}),
         "total": total,
         "selected": view.item_count,
         "items": [

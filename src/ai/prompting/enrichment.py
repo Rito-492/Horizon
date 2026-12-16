@@ -117,6 +117,7 @@ def artifact_prompt(
         + (" optional" if block.optional else " required")
         for block in blocks
     )
+    example_id = blocks[0].id if len(blocks) == 1 else "<configured block ID>"
     return f"""{profile.enrichment_prompt}
 
 # Target language
@@ -137,7 +138,7 @@ Return valid JSON only:
   "title": "<localized artifact title>",
   "blocks": [
     {{
-      "id": "<configured block ID>",
+      "id": "{example_id}",
       "title": "<short localized heading>",
       "content": "<content>",
       "source_refs": []

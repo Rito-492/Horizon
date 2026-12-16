@@ -12,6 +12,7 @@ title: Home
 ## 文档
 
 - [我的订阅源与维护指南](subscriptions)
+- [静态数据 API 与博客接入](public-api)
 
 - [配置指南](configuration) — AI 提供商、信息源、过滤规则与环境变量替换
 - [信息源采集器](scrapers) — Horizon 如何从 GitHub、Hacker News、RSS、Reddit 采集内容

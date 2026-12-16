@@ -1,14 +1,13 @@
 """Main orchestrator coordinating the entire workflow."""
 
 import asyncio
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from functools import cached_property
 from pathlib import Path
 import re
 from typing import Dict, List, Literal, Optional
-from urllib.parse import unquote_plus, urlsplit
 import httpx
 from rich.console import Console
 
@@ -16,6 +15,7 @@ from .console_icons import get_icons
 from .models import Config, ContentItem
 from .storage.manager import StorageManager, safe_output_path
 from .storage.digests import digest_date, save_digest
+from .storage.identity import url_key as _deduplication_url_key
 from .services.email import EmailManager
 from .services.webhook import WebhookNotifier
 from .services.wechat import WeChatNotifier
@@ -58,50 +58,6 @@ def _escape_jekyll_liquid(content: str) -> str:
         content,
     )
     return "{% raw %}\n" + escaped + "\n{% endraw %}\n"
-
-
-_TRACKING_QUERY_PARAMETERS = {
-    "_ga",
-    "dclid",
-    "fbclid",
-    "gclid",
-    "igshid",
-    "li_fat_id",
-    "mc_cid",
-    "mc_eid",
-    "msclkid",
-    "ttclid",
-    "twclid",
-    "vero_id",
-}
-
-
-def _deduplication_url_key(url: str) -> tuple[str, str, str, str, Optional[int], str, str]:
-    """Return a conservative URL identity key for cross-source deduplication."""
-    parsed = urlsplit(url)
-    scheme = parsed.scheme.lower()
-    host = (parsed.hostname or "").lower()
-    port = parsed.port
-    if (scheme, port) in {("http", 80), ("https", 443)}:
-        port = None
-
-    path = parsed.path.rstrip("/") or "/"
-    query_parts = []
-    for part in parsed.query.split("&") if parsed.query else []:
-        name = unquote_plus(part.partition("=")[0]).lower()
-        if name.startswith("utm_") or name in _TRACKING_QUERY_PARAMETERS:
-            continue
-        query_parts.append(part)
-
-    return (
-        scheme,
-        parsed.username or "",
-        parsed.password or "",
-        host,
-        port,
-        path,
-        "&".join(query_parts),
-    )
 
 
 @dataclass
@@ -326,6 +282,10 @@ class HorizonOrchestrator:
             )
 
             if edition:
+                analysis_failures = sum(
+                    not i.processing or not i.processing.analysis or i.processing.analysis.score is None
+                    for i in analyzed_items
+                )
                 analyzed_items = editions.prioritize(analyzed_items)
 
             # 5. Filter, deduplicate, and balance the digest
@@ -368,8 +328,33 @@ class HorizonOrchestrator:
                 view = summarizer.build_view(language_items, lang)
                 label = f" {edition.label(lang)}" if edition else ""
                 summary = summarizer.render_summary(view, today + label, len(all_items), lang)
-                save_digest(self.storage.data_dir, today, lang, len(all_items), view,
-                            edition=edition.slot if edition else "")
+                run = None
+                if edition:
+                    # Only aggregate counts and fixed scraper names go to the public archive.
+                    run = {
+                        "generated_at": datetime.now(timezone.utc).isoformat(),
+                        "candidates": len(merged_items),
+                        "analysis_failures": analysis_failures,
+                        "by_section": dict(Counter(i.metadata["section"] for i in analyzed_items)),
+                        "passed_by_section": dict(Counter(
+                            i.metadata["section"] for i in analyzed_items if self.passes_profile_filter(i)
+                        )),
+                        "attempted_by_section": dict(Counter(
+                            i.metadata["section"] for i in important_items
+                        )),
+                        "passed": filtering_result.threshold_count,
+                        "deduplicated": filtering_result.topic_dedup_count,
+                        "attempted": len(important_items),
+                        "failed": len(important_items) - len(language_items),
+                        "collectors": [
+                            {"name": o.source_name, "status": o.status, "fetched": len(o.items)}
+                            for o in (self.last_fetch_report.outcomes if self.last_fetch_report else [])
+                        ],
+                    }
+                save_digest(
+                    self.storage.data_dir, today, lang, len(all_items), view,
+                    edition=edition.slot if edition else "", run=run,
+                )
 
                 # Save to data/summaries/
                 summary_path = self.storage.save_daily_summary(today + suffix, summary, language=lang)

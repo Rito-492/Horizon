@@ -64,6 +64,27 @@ class GeneratedArtifact(BaseModel):
         return self
 
 
+def _summary_shape(value: object, language: str) -> object:
+    """Recover unambiguous single-summary JSON without altering generated text."""
+    if not isinstance(value, dict):
+        return value
+    heading = "摘要" if language == "zh" else "Summary"
+    if set(value) == {"title", "summary"} and isinstance(value["summary"], str):
+        return {"title": value["title"], "blocks": [
+            {"id": "summary", "title": heading, "content": value["summary"]}
+        ]}
+    if set(value) == {"title", "block"}:
+        value = {"title": value["title"], "blocks": [value["block"]]}
+    blocks = value.get("blocks")
+    if isinstance(blocks, list) and len(blocks) == 1 and isinstance(blocks[0], dict):
+        block = blocks[0].copy()
+        block.setdefault("id", "summary")
+        if block["id"] == "summary" and not block.get("title"):
+            block["title"] = heading
+        return {**value, "blocks": [block]}
+    return value
+
+
 class GeneratedBlock(BaseModel):
     title: str = ""
     block: Optional[ContentBlock] = None
@@ -159,6 +180,7 @@ class ContentEnricher:
         user: str,
         error_message: str,
         validator: Optional[Callable[[ModelT], None]] = None,
+        normalize: Optional[Callable[[object], object]] = None,
     ) -> ModelT:
         validation_error: Optional[Exception] = None
         for attempt in range(2):
@@ -168,7 +190,9 @@ class ContentEnricher:
                 "temperature": 0,
             }
             response = await self._complete(**request)
-            parsed = parse_json_response(response)
+            parsed = parse_json_response(response) if isinstance(response, str) else None
+            if normalize:
+                parsed = normalize(parsed)
             try:
                 result = model.model_validate(parsed)
                 if validator:
@@ -347,6 +371,8 @@ class ContentEnricher:
             allowed_base_ids = {block.id for block in base_blocks}
 
             def validate_required_blocks(generated: GeneratedArtifact) -> None:
+                if any(block.source_refs for block in generated.blocks):
+                    raise ValueError("Blocks without tool results require empty source_refs")
                 generated_ids = [block.id for block in generated.blocks]
                 unknown = set(generated_ids) - allowed_base_ids
                 if unknown:
@@ -370,6 +396,9 @@ class ContentEnricher:
                 ),
                 error_message="Invalid enrichment artifact",
                 validator=validate_required_blocks,
+                normalize=(lambda obj: _summary_shape(obj, language))
+                if len(configured_blocks) == 1 and required_base_ids == {"summary"}
+                else None,
             )
             title = generated.title.strip()
             allowed_ids = {block.id for block in base_blocks}

@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       force:
-        description: Regenerate the current edition even if both digests exist
+        description: Regenerate the current edition even if the Chinese digest exists
         type: boolean
         default: false
       replace_history:
@@ -20,7 +20,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ['docs/**', 'profiles/**', 'skills/horizon/**', 'LICENSE', 'data/config.github.json', '.github/workflows/deploy-docs.yml']
+    paths: ['docs/**', 'src/storage/public_api.py', 'src/storage/identity.py', 'profiles/**', 'skills/horizon/**', 'LICENSE', 'data/config.github.json', '.github/workflows/deploy-docs.yml']
 
 concurrency:
   group: horizon-pages
@@ -144,10 +144,14 @@ jobs:
         with:
           source: ./docs
           destination: ./_site
+      - name: Validate the archive and build the read-only JSON API
+        if: steps.guard.outputs.skip != 'true'
+        run: uv run --no-sync python -m src.storage.public_api data/digests _site/api/v1
       - name: Check the homepage and feeds before deployment
         if: steps.guard.outputs.skip != 'true'
         run: |
           test -s _site/index.html
+          test -s _site/api/v1/manifest.json
           test -s _site/subscriptions.html
           test -s _site/feed-zh.xml
       - uses: actions/upload-pages-artifact@v5

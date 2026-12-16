@@ -115,7 +115,14 @@ def test_chinese_runs_keep_both_editions(tmp_path, monkeypatch):
         monkeypatch.setattr(editions.Edition, "current", lambda: editions.Edition("2026-12-15", slot))
         asyncio.run(runner.run())
 
+    from src.storage.public_api import build
     root = tmp_path / "data/digests"
+    out = tmp_path / "api"
+    build(root, out)
+    run = json.loads((out / "latest.json").read_text())["run"]
+    assert run["attempted"] == run["candidates"] == 1
+    assert run["failed"] == 0
+    assert run["by_section"] == {"ai": 1}
     entries = json.loads((root / "index.json").read_text())["entries"]
     assert [e["edition"] for e in entries] == ["pm", "am"]
     assert {e["language"] for e in entries} == {"zh"}

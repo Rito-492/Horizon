@@ -624,3 +624,33 @@ def test_history_search_reuses_one_call_for_both_languages(tmp_path, monkeypatch
         assert artifact.sources[0].url == "https://example.com/preview"
         assert artifact.sources[0].title.startswith("2026-04-01")
         assert artifact.blocks[-1].source_refs == ["tool-1-1"]
+
+
+@pytest.mark.parametrize("payload", [
+    {"title": "标题", "summary": "原文摘要"},
+    {"title": "标题", "block": {"content": "原文摘要"}},
+    {"title": "标题", "blocks": [{"id": "summary", "content": "原文摘要", "title": ""}]},
+])
+def test_preserve_text_in_single_summary_responses(payload):
+    item = make_item()
+    item.metadata["reading"] = "brief"
+    client = SimpleNamespace(complete=AsyncMock(return_value=json.dumps(payload)))
+    enricher = ContentEnricher(client, PROFILES, ["zh"], tools=FakeTools())
+    asyncio.run(enricher._enrich_item(item))
+    assert client.complete.await_count == 1
+    block, = item.processing.artifacts["zh"].blocks
+    assert block.primary and block.id == "summary" and block.content == "原文摘要"
+
+
+def test_invalid_refs_and_missing_text_are_never_invented():
+    item = make_item()
+    item.metadata["reading"] = "focus"
+    client = SimpleNamespace(complete=AsyncMock(side_effect=[
+        json.dumps({"title": "标题", "block": {"content": "内容", "source_refs": ["made-up"]}}),
+        json.dumps({"title": "标题", "summary": ""}),
+    ]))
+    enricher = ContentEnricher(client, PROFILES, ["zh"], tools=FakeTools())
+    with pytest.raises(ValueError, match="Invalid enrichment artifact"):
+        asyncio.run(enricher._enrich_item(item))
+    assert client.complete.await_count == 2
+    assert not item.processing.artifacts

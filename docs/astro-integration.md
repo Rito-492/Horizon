@@ -2,6 +2,12 @@
 
 目标仓库是 [Rito-492/Rito-492.github.io](https://github.com/Rito-492/Rito-492.github.io)。Horizon 负责采集、模型调用和归档，博客只在构建时读取公开 JSON。当前保留原有 Jekyll 页面和订阅，博客改造由博客仓库单独完成。
 
+## 当前接口
+
+博客已经接入中文 `digest-history/digests`。继续保留 Git 检出和原有路径。新增的 [只读 API](public-api) 提供独立文章、搜索分片、分类和版本校验，构建时使用同一份归档导出。不要将两个来源不同版本的数据拼接在一起。
+
+博客的 `src/lib/horizon/schema.ts` 目前未声明 `reading`，Zod 解析时会丢弃它。以后在博客中做分级展示时，在条目 schema 里保留 `reading: z.enum(['deep', 'focus', 'brief']).optional()`。旧归档保持原有 `id`，新增的 `article_id`、`edition_id` 和 `revision` 位于 API 的版次文件内。跨版收藏使用 `article_id`，当前版次内跳转可继续使用原来的 `id`。
+
 ## 先获取数据
 
 | 用途 | 仓库 | 分支 | 目录 |
