@@ -299,7 +299,7 @@ docker compose run --rm horizon [OPTIONS]
 
 ### 4. 自動化（オプション）
 
-[日次ワークフロー](.github/workflows/deploy-docs.yml)は毎日 23:00 UTC に実行されます。リポジトリの Actions Secrets に `DEEPSEEK_API_KEY` を追加すると、日次ダイジェストが生成されます。Actions から **Horizon Daily Pages** を手動で実行することもできます。
+[日次ワークフロー](.github/workflows/deploy-docs.yml)は毎日 22:36 UTC と 10:36 UTC に実行されます。リポジトリの Actions Secrets に `DEEPSEEK_API_KEY` を追加すると、日次ダイジェストが生成されます。Actions から **Horizon Daily Pages** を手動で実行することもできます。
 
 ## サポートされている情報源
 

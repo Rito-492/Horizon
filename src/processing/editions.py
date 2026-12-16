@@ -56,7 +56,7 @@ class Edition:
     @classmethod
     def current(cls):
         now = datetime.now(ZoneInfo("Asia/Shanghai"))
-        slot = os.getenv("HORIZON_EDITION") or ("am" if now.hour < 19 else "pm")
+        slot = os.getenv("HORIZON_EDITION") or ("am" if (now.hour, now.minute) < (18, 36) else "pm")
         if slot not in {"am", "pm"}:
             raise ValueError("Expected am or pm for HORIZON_EDITION")
         return cls(now.date().isoformat(), slot)

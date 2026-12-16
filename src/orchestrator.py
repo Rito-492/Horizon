@@ -390,8 +390,8 @@ class HorizonOrchestrator:
                     # Add Jekyll front matter
                     stamp = today
                     if edition:
-                        hour = "07" if edition.slot == "am" else "19"
-                        stamp += f" {hour}:00:00 +0800"
+                        time_label = "06:36" if edition.slot == "am" else "18:36"
+                        stamp += f" {time_label}:00 +0800"
                     front_matter = (
                         "---\n"
                         "layout: default\n"

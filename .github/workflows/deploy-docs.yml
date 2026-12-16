@@ -2,8 +2,8 @@ name: Horizon Daily Pages
 
 on:
   schedule:
-    - cron: '0 23 * * *' # 07:00 Asia/Shanghai
-    - cron: '0 11 * * *' # 19:00 Asia/Shanghai
+    - cron: '36 22 * * *' # 06:36 Asia/Shanghai
+    - cron: '36 10 * * *' # 18:36 Asia/Shanghai
   workflow_dispatch:
     inputs:
       replace_history:
@@ -82,7 +82,7 @@ jobs:
         env:
           KEY_NAME: ${{ steps.config.outputs.key_name }}
           MODEL_KEY: ${{ secrets[steps.config.outputs.key_name] }}
-          HORIZON_EDITION: ${{ github.event.schedule == '0 23 * * *' && 'am' || github.event.schedule == '0 11 * * *' && 'pm' || '' }}
+          HORIZON_EDITION: ${{ github.event.schedule == '36 22 * * *' && 'am' || github.event.schedule == '36 10 * * *' && 'pm' || '' }}
           GITHUB_TOKEN: ${{ github.token }}
           HORIZON_TIMEZONE: Asia/Shanghai
         run: |

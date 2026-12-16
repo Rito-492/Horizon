@@ -304,7 +304,7 @@ docker compose run --rm horizon [OPTIONS]
 
 ### 4. Automate (Optional)
 
-The [daily Pages workflow](.github/workflows/deploy-docs.yml) runs at 23:00 UTC. Add `DEEPSEEK_API_KEY` to the repository’s Actions secrets to generate daily digests. You can also run **Horizon Daily Pages** manually.
+The [daily Pages workflow](.github/workflows/deploy-docs.yml) is scheduled for 22:36 and 10:36 UTC (06:36 and 18:36 in Shanghai). Add `DEEPSEEK_API_KEY` to the repository’s Actions secrets to generate daily digests. You can also run **Horizon Daily Pages** manually.
 
 ## Supported Sources
 

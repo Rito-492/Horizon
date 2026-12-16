@@ -2,7 +2,7 @@ import asyncio
 from collections import Counter
 import json
 from pathlib import Path
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, patch
 
 import pytest
 
@@ -79,6 +79,17 @@ def test_briefs_do_not_expand_to_fill_other_tiers():
     assert len(editions.assign_reading(items, "pm", config().digest.edition_limits)) == 10
 
 
+@pytest.mark.parametrize("minute, expected", [(35, "am"), (36, "pm")])
+def test_manual_edition_boundary(monkeypatch, minute, expected):
+    now = editions.datetime(2026, 12, 16, 18, minute)
+    monkeypatch.delenv("HORIZON_EDITION", raising=False)
+    with patch.object(editions, "datetime") as clock:
+        clock.now.return_value = now
+        assert editions.Edition.current().slot == expected
+        monkeypatch.setenv("HORIZON_EDITION", "am")
+        assert editions.Edition.current().slot == "am"
+
+
 def test_bilingual_runs_keep_both_editions(tmp_path, monkeypatch):
     c = config()
     c.ai.throttle_sec = 0
@@ -116,6 +127,8 @@ def test_bilingual_runs_keep_both_editions(tmp_path, monkeypatch):
         assert article["profile"] == "tech-news"
         assert article["reading"] == "brief" and article["section"] == "ai"
         post = tmp_path / f"docs/_posts/2026-12-15-summary-{entry['edition']}-{entry['language']}.md"
+        timestamp = "06:36" if entry["edition"] == "am" else "18:36"
+        assert f"date: 2026-12-15 {timestamp}:00 +0800" in post.read_text()
         assert article["group"] in post.read_text()
         assert ("早报" if entry["edition"] == "am" else "晚报") in post.read_text() or entry["language"] == "en"
 
