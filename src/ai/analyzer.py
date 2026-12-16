@@ -155,9 +155,8 @@ class ContentAnalyzer:
             user=user_prompt,
         )
 
-        result, failure = self._validate_analysis_response(response)
-        if item.metadata.get("edition_policy") and result and not (result.section and result.reading):
-            result, failure = None, "section and reading are required"
+        edition = bool(item.metadata.get("edition_policy"))
+        result, failure = self._validate_analysis_response(response, edition=edition)
         if result is None:
             repair_response = await self.client.complete(
                 system=system,
@@ -168,7 +167,7 @@ class ContentAnalyzer:
                 ),
                 temperature=0,
             )
-            result, failure = self._validate_analysis_response(repair_response)
+            result, failure = self._validate_analysis_response(repair_response, edition=edition)
 
         if result is None:
             logger.warning(
@@ -191,6 +190,8 @@ class ContentAnalyzer:
     def _validate_analysis_response(
         cls,
         response: str,
+        *,
+        edition: bool = False,
     ) -> tuple[Optional[ContentAnalysis], str]:
         parsed = cls._parse_json_response(response)
         if not isinstance(parsed, dict):
@@ -203,4 +204,6 @@ class ContentAnalyzer:
             return None, f"invalid field {location or '<root>'}: {first_error['type']}"
         if result.score is None:
             return None, "score is required by the analysis contract"
+        if edition and not (result.section and result.reading):
+            return None, "section and reading are required"
         return result, ""

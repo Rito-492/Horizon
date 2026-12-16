@@ -60,6 +60,9 @@ class ClassificationResult(BaseModel):
     reason: Optional[str] = None
 
 
+EditionSection = Literal["ai", "software", "consumer", "blog", "life", "domestic", "world"]
+
+
 class ContentAnalysis(BaseModel):
     """Profile-driven first-pass analysis."""
 
@@ -67,7 +70,7 @@ class ContentAnalysis(BaseModel):
     reason: str
     summary: str
     tags: List[str] = Field(default_factory=list)
-    section: Optional[Literal["ai", "software", "blog", "domestic", "world", "drop"]] = None
+    section: Optional[Union[EditionSection, Literal["drop"]]] = None
     reading: Optional[Literal["deep", "focus", "brief"]] = None
 
 
@@ -332,6 +335,7 @@ class RSSSourceConfig(BaseModel):
     enabled: bool = True
     category: Optional[str] = None
     content_extractor: Optional[str] = None
+    feed_format: Literal["rss", "gov_policy", "china_weather", "thepaper"] = "rss"
     candidate_limit: Optional[int] = Field(default=None, gt=0)
     use_feed_date: bool = False
     profile: ProfileRoute = None
@@ -637,9 +641,19 @@ class ReadingLimits(BaseModel):
     brief: int = Field(ge=0)
 
 
+class SelectionLimits(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    sections: Dict[EditionSection, Annotated[int, Field(ge=0, strict=True)]]
+    sources: Dict[str, Annotated[int, Field(ge=0, strict=True)]] = Field(default_factory=dict)
+    per_blog: int = Field(ge=1, strict=True)
+
+
 class EditionLimits(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
+    thresholds: Dict[EditionSection, Annotated[float, Field(ge=0, le=10)]] = Field(default_factory=dict)
+    selection: Dict[Literal["am", "pm"], SelectionLimits] = Field(default_factory=dict)
     am: ReadingLimits = Field(default_factory=lambda: ReadingLimits(deep=3, focus=5, brief=7))
     pm: ReadingLimits = Field(default_factory=lambda: ReadingLimits(deep=2, focus=5, brief=8))
 

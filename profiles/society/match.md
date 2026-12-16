@@ -1,1 +1,1 @@
-Public affairs, policy, education, employment, public services, consumer rights, social issues, major disasters and international events affecting people's lives. Prefer tech-news for software and product launches.
+Public affairs, policy, education, employment, public services, consumer rights, transport disruptions, weather alerts, daily services, digital safety for consumers, social issues, major disasters and international events affecting people's lives. Prefer tech-news for software and product launches.

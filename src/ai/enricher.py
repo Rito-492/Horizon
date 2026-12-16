@@ -387,6 +387,20 @@ class ContentEnricher:
                         "missing required blocks: " + ", ".join(sorted(missing))
                     )
 
+                if language == "zh":
+                    level = item.metadata.get("reading")
+                    limit = {"brief": 80, "focus": 180, "deep": 400}.get(level)
+                    if limit:
+                        # A deep blog has several base sections and no primary summary.
+                        summary = next((b.content for b in generated.blocks if b.id == "summary"), None)
+                        text = summary or "".join(b.content for b in generated.blocks)
+                        if len(text.strip()) > limit:
+                            raise ValueError(
+                                f"Chinese {level} is {len(text.strip())} characters. "
+                                f"Rewrite in at most {limit} characters including punctuation. "
+                                "Keep the core fact, attribution and necessary qualifications."
+                            )
+
             generated = await self._complete_model(
                 GeneratedArtifact,
                 system=artifact_prompt(profile, language, base_blocks),

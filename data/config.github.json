@@ -197,6 +197,51 @@
         "candidate_limit": 8
       },
       {
+        "name": "少数派",
+        "url": "https://sspai.com/feed",
+        "enabled": true,
+        "category": "digital-life",
+        "content_extractor": "trafilatura",
+        "profile": ["tech-news", "society"],
+        "candidate_limit": 6
+      },
+      {
+        "name": "中国天气网",
+        "url": "https://news.weather.com.cn/",
+        "feed_format": "china_weather",
+        "enabled": true,
+        "category": "weather",
+        "profile": "society",
+        "candidate_limit": 5
+      },
+      {
+        "name": "中国政府网 · 最新政策",
+        "url": "https://www.gov.cn/zhengce/zuixin/ZUIXINZHENGCE.json",
+        "feed_format": "gov_policy",
+        "enabled": true,
+        "category": "public-service",
+        "profile": "society",
+        "candidate_limit": 6
+      },
+      {
+        "name": "澎湃新闻 · 澎湃质量观",
+        "url": "https://www.thepaper.cn/list_25464",
+        "feed_format": "thepaper",
+        "enabled": true,
+        "category": "consumer-rights",
+        "profile": "society",
+        "candidate_limit": 6
+      },
+      {
+        "name": "澎湃新闻 · 中国政库",
+        "url": "https://www.thepaper.cn/list_25462",
+        "feed_format": "thepaper",
+        "enabled": true,
+        "category": "domestic",
+        "profile": "society",
+        "candidate_limit": 8
+      },
+      {
         "name": "BBC World",
         "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
         "enabled": true,
@@ -257,22 +302,31 @@
   "digest": {
     "max_items": null,
     "edition_limits": {
-      "am": {"deep": 5, "focus": 10, "brief": 15},
-      "pm": {"deep": 3, "focus": 7, "brief": 10}
+      "am": {"deep": 3, "focus": 7, "brief": 20},
+      "pm": {"deep": 2, "focus": 5, "brief": 13},
+      "thresholds": {
+        "ai": 7, "software": 6.5, "consumer": 6, "blog": 7.5,
+        "life": 6, "domestic": 6.5, "world": 6.5
+      },
+      "selection": {
+        "am": {
+          "sections": {"ai": 7, "software": 5, "consumer": 5, "blog": 3, "life": 5, "domestic": 3, "world": 2},
+          "sources": {"hackernews": 5, "IT之家": 4, "中国天气网": 1},
+          "per_blog": 2
+        },
+        "pm": {
+          "sections": {"ai": 4, "software": 3, "consumer": 4, "blog": 2, "life": 3, "domestic": 3, "world": 1},
+          "sources": {"hackernews": 4, "IT之家": 4, "中国天气网": 1},
+          "per_blog": 1
+        }
+      }
     },
     "profile_order": [
       "tech-news",
       "tech-blog",
       "society"
     ],
-    "category_groups": {
-      "society": {
-        "limit": 3,
-        "categories": [
-          "society"
-        ]
-      }
-    },
+    "category_groups": {},
     "default_group": "other",
     "default_group_limit": null,
     "twice_daily": true,

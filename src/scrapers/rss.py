@@ -15,6 +15,7 @@ import httpx
 import feedparser
 
 from .base import BaseScraper, FetchResult
+from .publisher_feeds import publisher_entries
 from ..extractors import ExtractorRegistry
 from ..models import ContentItem, SourceType, RSSSourceConfig
 
@@ -186,18 +187,25 @@ class RSSScraper(BaseScraper):
             )
             await asyncio.sleep(delay)
         response.raise_for_status()
-        feed = feedparser.parse(response.content, response_headers=dict(response.headers))
-        if feed.bozo and not feed.entries and not isinstance(
-            feed.bozo_exception, feedparser.NonXMLContentType
-        ):
-            raise ValueError("Invalid RSS/Atom feed")
+        feed_info = {}
+        if source.feed_format == "rss":
+            feed = feedparser.parse(response.content, response_headers=dict(response.headers))
+            if feed.bozo and not feed.entries and not isinstance(
+                feed.bozo_exception, feedparser.NonXMLContentType
+            ):
+                raise ValueError("Invalid RSS/Atom feed")
+
+            entries = feed.entries
+            feed_info = feed.feed
+        else:
+            entries = await publisher_entries(source, response, since, self.client, result.failures)
 
         feed_id = _feed_id(str(source.url), safe_feed_url)
-        for ordinal, entry in enumerate(feed.entries, start=1):
+        for ordinal, entry in enumerate(entries, start=1):
             try:
                 published_at = self._parse_date(entry)
                 if not published_at and source.use_feed_date:
-                    published_at = self._parse_date(feed.feed)
+                    published_at = self._parse_date(feed_info)
                 if not published_at or published_at < since:
                     continue
 

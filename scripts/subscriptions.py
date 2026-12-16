@@ -17,7 +17,7 @@ from src.scrapers.rss import RSSScraper
 
 def rows(sources):
     for feed in sources.rss:
-        yield "RSS", feed.name, feed, True
+        yield "RSS" if feed.feed_format == "rss" else "官网栏目", feed.name, feed, True
     for repo in sources.github:
         yield "GitHub", repo.username or f"{repo.owner}/{repo.repo}", repo, True
     yield "Hacker News", "Top stories", sources.hackernews, True

@@ -5,9 +5,10 @@ from pathlib import Path
 from unittest.mock import AsyncMock, patch
 
 import pytest
+from pydantic import HttpUrl
 
 from scripts.subscriptions import directory
-from src.models import Config, ContentItem
+from src.models import Config, ContentItem, SourceType
 from src.orchestrator import HorizonOrchestrator, _deduplication_url_key
 from src.processing import editions
 from src.storage.manager import StorageManager
@@ -20,7 +21,7 @@ def config():
 
 
 def item(n, title="Article", section="ai", reading="deep", **meta):
-    profile = "society" if section in ("world", "domestic") else "tech-news"
+    profile = "society" if section in ("world", "domestic", "life") else "tech-news"
     return ContentItem.model_validate({
         "id": str(n), "title": title, "source_type": "rss",
         "published_at": "2026-12-15T01:00:00Z", "url": f"https://example.com/{n}",
@@ -66,17 +67,28 @@ def test_limits():
     digest = config().digest
     assert digest.max_items is None
     for slot, expected in (("am", 30), ("pm", 20)):
-        selected = editions.assign_reading(
-            editions.prioritize([item(i) for i in range(60)]), slot, digest.edition_limits
-        )
+        policy = digest.edition_limits.selection[slot]
+        batch = []
+        for section in policy.sections:
+            for i in range(12):
+                article = item(f"{section}-{i}", section=section)
+                article.url = HttpUrl(f"https://author{i}.example.com/{article.id}")
+                batch.append(article)
+        selected = editions.assign_reading(editions.prioritize(batch), slot, digest.edition_limits)
         assert len(selected) == expected
+        assert Counter(i.metadata["section"] for i in selected) == policy.sections
         counts.update(i.metadata["reading"] for i in selected)
-    assert counts == {"deep": 8, "focus": 17, "brief": 25}
+    assert counts == {"deep": 5, "focus": 12, "brief": 33}
 
 
 def test_briefs_do_not_expand_to_fill_other_tiers():
-    items = editions.prioritize([item(i, reading="brief") for i in range(40)])
-    assert len(editions.assign_reading(items, "pm", config().digest.edition_limits)) == 10
+    items = editions.prioritize([item(f"{s}-{i}", section=s, reading="brief")
+                                 for s in ("ai", "software", "consumer", "life", "domestic")
+                                 for i in range(10)])
+    selected = editions.assign_reading(items, "pm", config().digest.edition_limits)
+    assert len(selected) == 13
+    assert all(i.metadata["reading"] == "brief" for i in selected)
+    assert {"life", "domestic"} <= {i.metadata["section"] for i in selected}
 
 
 @pytest.mark.parametrize("minute, expected", [(35, "am"), (36, "pm")])
@@ -101,6 +113,8 @@ def test_chinese_runs_keep_both_editions(tmp_path, monkeypatch):
     runner.fetch_all_sources = AsyncMock(side_effect=[[first], [first, second], [first, second]])
 
     async def complete(**kwargs):
+        if "deduplication assistant" in kwargs["system"]:
+            return json.dumps({"duplicates": [], "published_matches": []})
         if "content curator" in kwargs["system"]:
             assert '"reading"' in kwargs["system"]
             return json.dumps({"section": "ai", "reading": "brief", "summary": "news",
@@ -164,3 +178,55 @@ def test_trending_uses_channel_date_only_when_enabled():
             assert not (await scraper.fetch(since)).items
 
     asyncio.run(check())
+
+
+def test_source_caps_and_manual_arch_priority():
+    batch = [item(i) for i in range(8)]
+    for article in batch:
+        article.source_type = SourceType.HACKERNEWS
+    batch.extend(item(i, section="consumer", feed_name="IT之家") for i in range(8, 15))
+    batch.extend(item(i, section="life", feed_name="中国天气网") for i in range(15, 20))
+    batch.extend(item(i, section="blog") for i in range(20, 25))
+    batch.append(item(25, category="arch"))
+    selected = editions.assign_reading(editions.prioritize(batch), "am", config().digest.edition_limits)
+    assert selected[0].metadata["section"] == "arch"
+    assert Counter(i.metadata["section"] for i in selected) == {
+        "arch": 1, "ai": 5, "consumer": 4, "life": 1, "blog": 2,
+    }
+
+
+@pytest.mark.parametrize("n,expected", [(0, 0), (1, 0), (2, 1), (3, 2)])
+def test_world_stays_secondary_in_morning(n, expected):
+    batch = [item(f"world-{i}", section="world") for i in range(5)]
+    batch.extend(item(i, section="domestic") for i in range(n))
+    selected = editions.assign_reading(editions.prioritize(batch), "am", config().digest.edition_limits)
+    assert sum(i.metadata["section"] == "world" for i in selected) == expected
+
+
+def test_thresholds_are_per_section_only_in_editions(tmp_path):
+    runner = HorizonOrchestrator(config(), StorageManager(str(tmp_path)))
+    for name, threshold in config().digest.edition_limits.thresholds.items():
+        article, = editions.prioritize([item(1, section=name, edition_policy=True)])
+        article.processing.analysis.score = threshold
+        assert runner.passes_profile_filter(article)
+        article.processing.analysis.score -= 0.5
+        assert not runner.passes_profile_filter(article)
+        assert runner.passes_profile_filter(article, threshold=5)
+    article = item(1, section="life")
+    article.processing.analysis.score = 6
+    assert not runner.passes_profile_filter(article)
+
+
+def test_cross_edition_dedup_requires_a_valid_pair_and_protects_arch(tmp_path):
+    runner = HorizonOrchestrator(config(), StorageManager(str(tmp_path)))
+    runner.ai_client = AsyncMock()
+    runner.ai_client.complete.return_value = json.dumps({
+        "duplicates": [[0, 1]],
+        "published_matches": [[0, "P0"], [2, "P9"], [True, "P0"], [3, "P0"], [2, {}]],
+    })
+    batch = editions.prioritize([item(0), item(1), item(2), item(3, category="arch")])
+    result = asyncio.run(runner.merge_topic_duplicates(batch, previous_titles=("昨天的公告",)))
+    assert [i.id for i in result] == ["2", "3"]
+    assert "昨天的公告" in runner.ai_client.complete.call_args.kwargs["user"]
+    runner.ai_client.complete.return_value = json.dumps({"published_matches": [[0, "P0"]]})
+    assert not asyncio.run(runner.merge_topic_duplicates(batch[:1], previous_titles=("昨天的公告",)))

@@ -8,6 +8,8 @@
 
 博客的 `src/lib/horizon/schema.ts` 目前未声明 `reading`，Zod 解析时会丢弃它。以后在博客中做分级展示时，在条目 schema 里保留 `reading: z.enum(['deep', 'focus', 'brief']).optional()`。旧归档保持原有 `id`，新增的 `article_id`、`edition_id` 和 `revision` 位于 API 的版次文件内。跨版收藏使用 `article_id`，当前版次内跳转可继续使用原来的 `id`。
 
+新增栏目 `consumer`（消费科技）和 `life`（生活与服务）。按 `section` 分组并直接显示 `group`，生成目录时允许新栏目。每期可能有栏目缺席。早晚报最多分别有 20、13 条 `brief`，适合默认以标题和一句话摘要展示。
+
 ## 先获取数据
 
 | 用途 | 仓库 | 分支 | 目录 |
@@ -55,7 +57,7 @@ type Digest = {
     id: string // 从处理策略、来源条目 ID 和 URL 生成
     anchor: string // 当前版面的跳转锚点，排序变化后可能改变
     profile: string // tech-news、tech-blog、society 等
-    section?: "ai" | "software" | "blog" | "arch" | "domestic" | "world"
+    section?: "ai" | "software" | "consumer" | "blog" | "arch" | "life" | "domestic" | "world"
     reading?: "deep" | "focus" | "brief"
     group: string // 已本地化的分组标题
     title: string

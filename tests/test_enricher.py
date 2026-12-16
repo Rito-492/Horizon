@@ -654,3 +654,17 @@ def test_invalid_refs_and_missing_text_are_never_invented():
         asyncio.run(enricher._enrich_item(item))
     assert client.complete.await_count == 2
     assert not item.processing.artifacts
+
+
+@pytest.mark.parametrize("level,limit", [("brief", 80), ("focus", 180)])
+def test_chinese_summary_length_repair_preserves_complete_facts(level, limit):
+    item = make_item()
+    item.metadata["reading"] = level
+    corrected = "文" * (limit - 1) + "。"
+    client = SimpleNamespace(complete=AsyncMock(side_effect=[
+        json.dumps({"title": "标题", "summary": "字" * (limit + 1)}),
+        json.dumps({"title": "标题", "summary": corrected}),
+    ]))
+    asyncio.run(ContentEnricher(client, PROFILES, ["zh"], tools=FakeTools())._enrich_item(item))
+    assert f"at most {limit}" in client.complete.call_args.kwargs["user"]
+    assert item.processing.artifacts["zh"].blocks[0].content == corrected

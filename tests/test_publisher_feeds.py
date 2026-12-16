@@ -1,0 +1,74 @@
+import asyncio
+from datetime import datetime, timezone
+import json
+
+import httpx
+import pytest
+
+from src.models import RSSSourceConfig
+from src.scrapers.rss import RSSScraper
+
+SINCE = datetime(2025, 1, 1, 16, tzinfo=timezone.utc)
+GOV = "https://www.gov.cn/zhengce/content/202501/content_100.htm"
+
+
+async def fetch(monkeypatch, kind, index, details):
+    async def safe_request(client, method, url, **kwargs):
+        return await client.get(url)
+
+    def reply(request):
+        if request.url.host == "example.org":
+            return httpx.Response(200, text=index)
+        return httpx.Response(200, text=details[str(request.url)])
+
+    monkeypatch.setattr("src.scrapers.publisher_feeds.safe_request", safe_request)
+    feed = RSSSourceConfig(name="官网", url="https://example.org/", feed_format=kind,
+                           category="domestic", profile="society")
+    async with httpx.AsyncClient(transport=httpx.MockTransport(reply)) as client:
+        return await RSSScraper([feed], client).fetch(SINCE)
+
+
+def test_gov_uses_publication_minute_and_only_official_paths(monkeypatch):
+    index = json.dumps([dict(URL=url, TITLE="政策", DOCRELPUBTIME="2025-01-02")
+                        for url in (GOV, "https://example.net/article", GOV.replace("100", "101"))])
+    article = ('<meta name="firstpublishedtime" content="2025-01-02-00:00:00">'
+               '<div class="trs_editor_view"><p>原文</p></div>')
+    result = asyncio.run(fetch(monkeypatch, "gov_policy", index, {
+        GOV: article, GOV.replace("100", "101"): article.replace("02-00:00:00", "01-23:59:59"),
+    }))
+    entry, = result.items
+    assert entry.published_at == SINCE and entry.content == "原文" and not result.failures
+
+
+def test_weather_keeps_valid_article_after_missing_date(monkeypatch):
+    url = "https://news.weather.com.cn/2025/01/123.shtml"
+    index = ('<div class="toutiaoright"><div class="newcard">'
+             '<a href="http://news.weather.com.cn/2025/01/124.shtml">缺少时间</a>'
+             '<a href="http://news.weather.com.cn/2025/01/123.shtml">雨雪</a></div></div>')
+    result = asyncio.run(fetch(monkeypatch, "china_weather", index, {
+        url.replace("123", "124"): "bad",
+        url: '<div class="articleTimeSizeleft"><span>2025-01-02 08:35:12</span></div>'
+             '<div class="articleBody"><p>出行</p></div>',
+    }))
+    entry, = result.items
+    assert str(entry.url) == url and entry.metadata["feed_name"] == "官网"
+    assert result.status == "partial_failure" and entry.title == "雨雪"
+
+
+def test_paper_skips_old_stories_and_uses_article_metadata(monkeypatch):
+    data = {"list": [dict(contId="10", pubTimeLong=0, name="旧"),
+                     dict(contId="11", pubTimeLong=1735776000000, name="新")]}
+    index = '<script id="__NEXT_DATA__">' + json.dumps({"props": {"pageProps": {"data": data}}}) + "</script>"
+    result = asyncio.run(fetch(monkeypatch, "thepaper", index, {
+        "https://www.thepaper.cn/newsDetail_forward_11":
+            '<meta property="article:published_time" content="2025-01-02T00:00:00.000Z">'
+            '<div class="cententWrap__hash"><p>报道</p></div>',
+    }))
+    entry, = result.items
+    assert entry.title == "新" and entry.content == "报道" and not result.failures
+
+
+@pytest.mark.parametrize("kind", ["thepaper", "gov_policy", "china_weather"])
+def test_invalid_publisher_list_surfaces_failure(monkeypatch, kind):
+    result = asyncio.run(fetch(monkeypatch, kind, "<html>Unavailable</html>", {}))
+    assert result.status == "failure"

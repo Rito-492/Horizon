@@ -39,6 +39,19 @@
 - GitHub Trending 的条目没有单独日期，使用 `"use_feed_date": true` 允许回退到整张榜单的发布时间。普通文章不要开启，以免旧文反复出现。
 - HelloGitHub 当前订阅月刊。新华社通过 Google News 限定新华网 `news.cn/politics/` 栏目获取，链接可能经中转，涵盖新华网转载内容。BBC World 提供国际补充。
 
+### 官网栏目
+
+少数派使用 [官方 RSS](https://sspai.com/feed) 并尝试提取正文。其他三个网站各有专用解析器，也放在 `sources.rss`。这些入口只适用于对应网站，新增普通 RSS 时请省略 `feed_format`。
+
+| 入口 | feed_format | 取材范围 |
+| --- | --- | --- |
+| [中国天气网](https://news.weather.com.cn/) | china_weather | 国内天气与出行影响，优先有明确时间和地区的预警，最多入选 1 条 |
+| [中国政府网](https://www.gov.cn/zhengce/zuixin/) | gov_policy | 最新政策，使用列表 JSON 和原文首次发布时间 |
+| [澎湃质量观](https://www.thepaper.cn/list_25464) | thepaper | 消费维权、质量与监管 |
+| [中国政库](https://www.thepaper.cn/list_25462) | thepaper | 国内政策与公共事务 |
+
+官网栏目从原文获取发布时间与正文，按最近 24 小时过滤。网站改版可能导致解析失败。用下面的检查命令区分本期无稿与请求、解析错误。
+
 ### GitHub
 
 放入 `sources.github`。第一种只跟踪 Releases，第二种跟踪用户公开活动。
@@ -63,7 +76,7 @@ Hacker News 在 `sources.hackernews` 调整 `fetch_top_stories` 和 `min_score`�
 
 ## 本地检查与提交
 
-在仓库根目录运行。前两条分别列出清单和校验配置，第三条联网抓取 RSS，显示时间窗口内的条数，不下载文章正文。这些命令都不会调用模型。0 条可能是近期没有更新，也可能是订阅过期或日期无法解析。
+在仓库根目录运行。前两条分别列出清单和校验配置，第三条联网抓取 RSS 和官网栏目，显示时间窗口内的条数。官网栏目会读取原文，普通 RSS 检查跳过可选的正文提取。这些命令都不会调用模型。0 条可能是近期没有更新，也可能是订阅过期或日期无法解析。
 
 ```bash
 uv run --locked python scripts/subscriptions.py
@@ -94,6 +107,32 @@ git push origin main
    - 手动运行默认也会去重。需要重做当期时勾选 `force`，保持 `replace_history` 关闭。后者会替换整个历史。博客另行检查发布状态，无需给 Horizon 配置博客的写权限。
 2. [采集器](https://github.com/Rito-492/Horizon/tree/main/src/scrapers) 读取各来源近 24 小时内可见的文章。两次采集有重叠，订阅源自身只保留最近几十条时，较早的内容可能已被挤出。
 3. [早晚报规则](https://github.com/Rito-492/Horizon/blob/main/src/processing/editions.py) 排除今天其他版次和昨天已刊登的链接、明显促销和游戏标题，限制高频源候选数。Arch 官方仅保留明确提及手动干预的公告。
-4. [评分策略](https://github.com/Rito-492/Horizon/tree/main/profiles) 下的 `match.md` 负责选择策略，`analysis.md` 负责质量评分，`enrichment.md` 负责深读写作，`profile.json` 规定结构和可用工具。已有类型添加订阅只要修改 JSON。要调整录取分数，改 `processing.profile_settings` 中对应的 `threshold`。
-5. [主流程](https://github.com/Rito-492/Horizon/blob/main/src/orchestrator.py) 在当期合格文章中进行 AI 事件去重，按分数和配额选稿。跨期按链接去重，不同链接的同一事件仍可能再次出现。每期社会新闻最多 3 条，至少有 2 条合格国内报道才加入最多 1 条国际报道。
-6. 在 `data/config.github.json` 的 `digest.edition_limits` 修改各期的 `deep`、`focus`、`brief`。三者之和就是当期上限。早报最多 5、10、15 条，晚报最多 3、7、10 条，全天合计最多 50 条。只允许缩短阅读层级，不为凑数扩写。保留 `digest.max_items: null`，避免在分级前额外截断。只生成中文简报，归档中的 `am` 和 `pm` 分别代表早报和晚报。定时触发和手动运行才调用模型，发布渠道仅为 GitHub Pages。
+4. [评分策略](https://github.com/Rito-492/Horizon/tree/main/profiles) 下的 `match.md` 负责选择策略，`analysis.md` 负责质量评分，`enrichment.md` 负责深读写作，`profile.json` 规定结构和可用工具。已有类型添加订阅只要修改 JSON。早晚报优先使用 `digest.edition_limits.thresholds` 中的栏目分数。没有设置时才回退到 `processing.profile_settings` 里的 `threshold`。
+5. [主流程](https://github.com/Rito-492/Horizon/blob/main/src/orchestrator.py) 对合格文章做事件去重。模型也会比对今天其他版次和昨天的标题，跳过同一事件的重复报道，保留新进展、不同地区或时段的预警。判断不确定或事件去重失败时仍可能有重复。
+6. [选稿规则](https://github.com/Rito-492/Horizon/blob/main/src/processing/editions.py) 控制栏目、来源和阅读层级。只输出中文，定时生成和手动补报使用模型，发布渠道仅为 GitHub Pages。
+
+## 调整早晚报
+
+在 `data/config.github.json` 下修改 `digest.edition_limits`。早报用 `am`，晚报用 `pm`。下表都是上限，合格稿不足时留空。
+
+| 栏目 | 配置键 | 最低分 | 早报 | 晚报 |
+| --- | --- | ---: | ---: | ---: |
+| AI 与技术前沿 | ai | 7 | 7 | 4 |
+| 编程与开源 | software | 6.5 | 5 | 3 |
+| 消费科技 | consumer | 6 | 5 | 4 |
+| 技术博客与思考 | blog | 7.5 | 3 | 2 |
+| 生活与服务 | life | 6 | 5 | 3 |
+| 国内社会 | domestic | 6.5 | 3 | 3 |
+| 国际动态 | world | 6.5 | 2 | 1 |
+
+- `selection.am.sections` 和 `selection.pm.sections` 设置各栏目上限。缺少的栏目按 0 处理。国内社会入选 2 条后才选第 1 条国际报道，达到 3 条后早报才可选第 2 条。Arch 手动干预公告优先，占用当期总名额。
+- `selection.am.sources` 和 `selection.pm.sources` 设置来源上限，RSS 使用准确的订阅名称，其他来源用采集器类型。Hacker News 早晚各最多 5、4 条，IT之家每期最多 4 条。`per_blog` 按博客域名限制，早晚各最多 2、1 条。同一栏目内优先高分，多栏目按配额轮流选取。
+- `am` 和 `pm` 下的 `deep`、`focus`、`brief` 三项之和决定当期总上限。建议保留 `digest.max_items` 为 `null`，避免提前截断。层级满额后只能缩短文章，不会为填满名额而扩写简讯。
+
+| 阅读层级 | 早报 | 晚报 | 中文摘要目标 |
+| --- | ---: | ---: | --- |
+| 深读 deep | 3 | 2 | 200–400 字，背景等补充段落另计 |
+| 重点 focus | 7 | 5 | 100–180 字 |
+| 简讯 brief | 20 | 13 | 40–80 字 |
+
+证据不足时允许更短。摘要超上限会使用原有的一次纠错机会，仍不合格就跳过该条，避免截断句子。可从 [最新一期](api/v1/latest.json) 的 `run` 对比各栏目分类、过线与尝试生成的数量，最终刊登以 `items` 为准。旧归档可能没有这些统计。
