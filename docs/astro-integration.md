@@ -42,11 +42,11 @@ type Digest = {
   schema_version: 1
   date: string // YYYY-MM-DD，北京时间
   edition?: "am" | "pm"
-  language: string // 新简报仅 zh，历史归档可能包含 en
+  language: "zh"
   total: number // 去重前采集的条目数
   selected: number // 本语言实际发布条目数，等于 items.length
   items: Array<{
-    id: string // 从处理策略、来源条目 ID 和 URL 生成，中英文共用
+    id: string // 从处理策略、来源条目 ID 和 URL 生成
     anchor: string // 当前版面的跳转锚点，排序变化后可能改变
     profile: string // tech-news、tech-blog、society 等
     section?: "ai" | "software" | "blog" | "arch" | "domestic" | "world"
@@ -70,7 +70,7 @@ type Digest = {
 
 - `items` 已按 Markdown 的分组和顺序排列。用 `section ?? profile` 分组、`group` 显示标题，保留源顺序。缺少分数时不显示徽章。
 - `summary` 是主摘要，其余分析段落按顺序保存在 `sections`。内容来自外部资讯和模型，按文本插值渲染，避免 `set:html`。链接仅允许 HTTP(S)，空链接显示纯文本。
-- `selected: 0` 是有效的空日报。没有采集到数据、没有密钥或执行失败时可能没有新文件，此时显示最新可用日期。栏目仅展示中文，保留历史英文链接。
+- `selected: 0` 是有效的空日报。没有采集到数据、没有密钥或执行失败时可能没有新文件，此时显示最新可用日期。栏目仅展示中文。
 - 只读取索引中相对路径与日期、版次、语言匹配的文件。检查版本、文件内容和数量。归档下载或校验失败时，优先使用最近一次通过校验的缓存。没有可用缓存时停止新部署，保留上次成功的 Pages 内容。
 - 本地生成使用 `uv run horizon --config data/config.github.json --hours 24`，会产生真实 API 用量。时区默认为 UTC，可在 `.env` 中设置 `HORIZON_TIMEZONE=Asia/Shanghai` 与工作流保持一致。技能的分阶段调用需要 `save_to_horizon_data: true` 才写入归档。
 
@@ -80,4 +80,4 @@ type Digest = {
 2. 导航栏增加 Horizon。规划 `/horizon/`、`/horizon/archive/`、`/horizon/YYYY-MM-DD/` 和独立的资讯 RSS。新归档使用 `/horizon/YYYY-MM-DD/am/` 和 `/horizon/YYYY-MM-DD/pm/`，仅展示中文简报。
 3. 复用主题、三栏布局、目录、移动端筛选和阅读进度。优先实现日期导航、新闻卡片、分组、评分、来源与标签筛选、参考资料和原文跳转。
 4. 用样例和真实归档分别验证，覆盖空日报、重复构建、缺少语言、暗色、窄屏和深链接。检查原有博客页面与订阅没有混入日报。
-5. 先并行验证个人博客与 [原站](https://rito-492.github.io/Horizon/)。确认小写 `/horizon/` 路径和旧项目站点大写 `/Horizon/` 的实际解析，核对旧文章、`feed.xml`、`feed-zh.xml` 与 `feed-en.xml` 后再安排迁移。订阅兼容需保留有效 XML，不能仅靠 HTML 跳转。
+5. 先并行验证个人博客与 [原站](https://rito-492.github.io/Horizon/)。确认小写 `/horizon/` 路径和旧项目站点大写 `/Horizon/` 的实际解析，核对旧文章、`feed.xml` 与 `feed-zh.xml` 后再安排迁移。订阅兼容需保留有效 XML，不能仅靠 HTML 跳转。

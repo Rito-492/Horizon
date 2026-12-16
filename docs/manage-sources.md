@@ -90,10 +90,10 @@ git push origin main
 
 1. [工作流](https://github.com/Rito-492/Horizon/blob/main/.github/workflows/deploy-docs.yml) 在北京时间 06:36 和 18:36 计划启动。实际时间受运行队列影响。它恢复归档，把配置复制为临时的 `data/config.json`，再运行 Horizon。日常维护只改 `data/config.github.json`。
    - 北京时间 07:06、19:06 各安排一次补发。07:36、19:36 只检查，仍缺报则工作流失败。定时任务可能延迟或漏跑。过了当前版次窗口就跳过，避免跨日或跨版次误发。
-   - 同一并发组内先恢复最新的 `digest-history`，再按日期、版次和语言检查索引、JSON 路径、数量与条目 ID。中文归档完整（含有效的空日报）就跳过。仅缺英文不会重跑，缺少中文才生成当期，归档损坏则报错，先检查 Actions 日志。
+   - 同一并发组内先恢复最新的 `digest-history`，再按日期、版次和语言检查索引、JSON 路径、数量与条目 ID。中文归档完整（含有效的空日报）就跳过。缺少中文才生成当期，归档损坏则报错，先检查 Actions 日志。
    - 手动运行默认也会去重。需要重做当期时勾选 `force`，保持 `replace_history` 关闭。后者会替换整个历史。博客另行检查发布状态，无需给 Horizon 配置博客的写权限。
 2. [采集器](https://github.com/Rito-492/Horizon/tree/main/src/scrapers) 读取各来源近 24 小时内可见的文章。两次采集有重叠，订阅源自身只保留最近几十条时，较早的内容可能已被挤出。
 3. [早晚报规则](https://github.com/Rito-492/Horizon/blob/main/src/processing/editions.py) 排除今天其他版次和昨天已刊登的链接、明显促销和游戏标题，限制高频源候选数。Arch 官方仅保留明确提及手动干预的公告。
 4. [评分策略](https://github.com/Rito-492/Horizon/tree/main/profiles) 下的 `match.md` 负责选择策略，`analysis.md` 负责质量评分，`enrichment.md` 负责深读写作，`profile.json` 规定结构和可用工具。已有类型添加订阅只要修改 JSON。要调整录取分数，改 `processing.profile_settings` 中对应的 `threshold`。
 5. [主流程](https://github.com/Rito-492/Horizon/blob/main/src/orchestrator.py) 在当期合格文章中进行 AI 事件去重，按分数和配额选稿。跨期按链接去重，不同链接的同一事件仍可能再次出现。每期社会新闻最多 3 条，至少有 2 条合格国内报道才加入最多 1 条国际报道。
-6. 在 `data/config.github.json` 的 `digest.edition_limits` 修改各期的 `deep`、`focus`、`brief`。三者之和就是当期上限。早报最多 5、10、15 条，晚报最多 3、7、10 条，全天合计最多 50 条。只允许缩短阅读层级，不为凑数扩写。保留 `digest.max_items: null`，避免在分级前额外截断。只生成中文简报，保留历史英文归档，归档中的 `am` 和 `pm` 分别代表早报和晚报。定时触发和手动运行才调用模型，发布渠道仅为 GitHub Pages。
+6. 在 `data/config.github.json` 的 `digest.edition_limits` 修改各期的 `deep`、`focus`、`brief`。三者之和就是当期上限。早报最多 5、10、15 条，晚报最多 3、7、10 条，全天合计最多 50 条。只允许缩短阅读层级，不为凑数扩写。保留 `digest.max_items: null`，避免在分级前额外截断。只生成中文简报，归档中的 `am` 和 `pm` 分别代表早报和晚报。定时触发和手动运行才调用模型，发布渠道仅为 GitHub Pages。

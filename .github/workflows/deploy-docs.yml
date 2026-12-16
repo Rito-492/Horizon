@@ -150,7 +150,6 @@ jobs:
           test -s _site/index.html
           test -s _site/subscriptions.html
           test -s _site/feed-zh.xml
-          test -s _site/feed-en.xml
       - uses: actions/upload-pages-artifact@v5
         if: steps.guard.outputs.skip != 'true'
         with:
