@@ -137,6 +137,9 @@ jobs:
           git archive --format=zip --prefix=horizon/ --add-file=LICENSE \
             --output=docs/downloads/horizon-skill.zip HEAD:skills/horizon
 
+      - name: Validate the archive and build the read-only JSON API
+        if: steps.guard.outputs.skip != 'true'
+        run: uv run --no-sync python -m src.storage.public_api data/digests docs/api/v1
       - uses: actions/configure-pages@v6
         if: steps.guard.outputs.skip != 'true'
       - uses: actions/jekyll-build-pages@v1
@@ -144,14 +147,12 @@ jobs:
         with:
           source: ./docs
           destination: ./_site
-      - name: Validate the archive and build the read-only JSON API
-        if: steps.guard.outputs.skip != 'true'
-        run: uv run --no-sync python -m src.storage.public_api data/digests _site/api/v1
       - name: Check the homepage and feeds before deployment
         if: steps.guard.outputs.skip != 'true'
         run: |
           test -s _site/index.html
           test -s _site/api/v1/manifest.json
+          diff -qr docs/api/v1 _site/api/v1
           test -s _site/subscriptions.html
           test -s _site/feed-zh.xml
       - uses: actions/upload-pages-artifact@v5
