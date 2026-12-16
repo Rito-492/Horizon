@@ -2,6 +2,18 @@
   "schema_version": 1,
   "entries": [
     {
+      "date": "2026-12-16",
+      "language": "zh",
+      "edition": "am",
+      "path": "2026/12/2026-12-16-am.zh.json"
+    },
+    {
+      "date": "2026-12-16",
+      "language": "en",
+      "edition": "am",
+      "path": "2026/12/2026-12-16-am.en.json"
+    },
+    {
       "date": "2026-12-15",
       "language": "zh",
       "edition": "pm",
