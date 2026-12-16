@@ -88,7 +88,7 @@ git push origin main
 
 ## 从配置到发布
 
-1. [工作流](https://github.com/Rito-492/Horizon/blob/main/.github/workflows/deploy-docs.yml) 在北京时间 07:00 和 19:00 计划启动。实际时间受运行队列影响。它恢复归档，把配置复制为临时的 `data/config.json`，再运行 Horizon。日常维护只改 `data/config.github.json`。
+1. [工作流](https://github.com/Rito-492/Horizon/blob/main/.github/workflows/deploy-docs.yml) 在北京时间 06:36 和 18:36 计划启动。实际时间受运行队列影响。它恢复归档，把配置复制为临时的 `data/config.json`，再运行 Horizon。日常维护只改 `data/config.github.json`。
 2. [采集器](https://github.com/Rito-492/Horizon/tree/main/src/scrapers) 读取各来源近 24 小时内可见的文章。两次采集有重叠，订阅源自身只保留最近几十条时，较早的内容可能已被挤出。
 3. [早晚报规则](https://github.com/Rito-492/Horizon/blob/main/src/processing/editions.py) 排除今天其他版次和昨天已刊登的链接、明显促销和游戏标题，限制高频源候选数。Arch 官方仅保留明确提及手动干预的公告。
 4. [评分策略](https://github.com/Rito-492/Horizon/tree/main/profiles) 下的 `match.md` 负责选择策略，`analysis.md` 负责质量评分，`enrichment.md` 负责深读写作，`profile.json` 规定结构和可用工具。已有类型添加订阅只要修改 JSON。要调整录取分数，改 `processing.profile_settings` 中对应的 `threshold`。

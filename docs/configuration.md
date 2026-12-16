@@ -1079,7 +1079,7 @@ docker compose run --rm --entrypoint uv horizon run horizon-wechat test --lang z
 
 The [Horizon Daily Pages workflow](https://github.com/Rito-492/Horizon/actions/workflows/deploy-docs.yml) builds this site with Jekyll and deploys it directly to GitHub Pages. In the repository settings, select **GitHub Actions** as the Pages source.
 
-The workflow runs at 23:00 UTC daily (07:00 in Shanghai). Add `DEEPSEEK_API_KEY` as a repository Actions secret to enable generation, then wait for the next scheduled run or choose **Run workflow** on `main`. The optional `LWN_KEY` secret enables the LWN subscriber feed. With no model key or on a documentation push, the workflow publishes existing content without generating a new digest.
+The workflow is scheduled for 22:36 and 10:36 UTC daily (06:36 and 18:36 in Shanghai). Add `DEEPSEEK_API_KEY` as a repository Actions secret to enable generation, then wait for the next scheduled run or choose **Run workflow** on `main`. The optional `LWN_KEY` secret enables the LWN subscriber feed. With no model key or on a documentation push, the workflow publishes existing content without generating a new digest.
 
 The CLI uses `data/config.github.json` as its base configuration. The public `digest-history` branch stores the Markdown from `data/summaries/` and `docs/_posts/` plus [versioned JSON for Astro](astro-integration) from `data/digests/`. The workflow restores all three directories before generation. It dates editions in `Asia/Shanghai` via `HORIZON_TIMEZONE` while retaining the rolling 24-hour collection window. Without that setting, local runs use UTC. Email, WeChat and webhook delivery are disabled.
 
