@@ -294,7 +294,7 @@ docker compose run --rm horizon [OPTIONS]
 
 ### 4. 自动化（可选）
 
-[每日构建工作流](.github/workflows/deploy-docs.yml) 在北京时间每天 06:36 和 18:36 触发，早报最多 30 条，晚报最多 20 条。[查看订阅清单](https://rito-492.github.io/Horizon/subscriptions) 或阅读[维护指南](docs/manage-sources.md)。将 `DEEPSEEK_API_KEY` 添加到仓库的 Actions Secrets 后即可生成中英文日报。也可以在 Actions 中手动运行 **Horizon Daily Pages**。
+[每日构建工作流](.github/workflows/deploy-docs.yml) 在北京时间每天 06:36 和 18:36 触发，早报最多 30 条，晚报最多 20 条。[查看订阅清单](https://rito-492.github.io/Horizon/subscriptions) 或阅读[维护指南](docs/manage-sources.md)。将 `DEEPSEEK_API_KEY` 添加到仓库的 Actions Secrets 后即可生成中文日报。也可以在 Actions 中手动运行 **Horizon Daily Pages**。
 
 #### 在本项目中切换模型
 
@@ -307,7 +307,7 @@ docker compose run --rm horizon [OPTIONS]
 | `AI_BASE_URL` | `https://api.xiaomimimo.com/v1` | 兼容接口请填完整基础地址，留空会使用对应客户端默认地址 |
 | `AI_API_KEY_ENV` | `MIMO_API_KEY` | Secret 名称，使用大写且以 `_API_KEY` 结尾。未指定时使用 `AI_API_KEY` |
 
-本例中，密钥值仅放入名为 `MIMO_API_KEY` 的 Secret。自定义配置必须同时填写 `AI_PROVIDER` 和 `AI_MODEL`，会清空 JSON 中的备用链。删除以上四项变量即可恢复原有 DeepSeek 配置。手动运行会先发送一个小型 JSON 请求，成功后再生成日报。缺少所选密钥时普通构建只发布已有站点。手动运行默认保留历史。仅在需要从头生成时勾选 `replace_history`，这会跳过历史去重，并在新一期双语数据通过检查后替换当前归档。旧提交仍保留在 Git 历史中。
+本例中，密钥值仅放入名为 `MIMO_API_KEY` 的 Secret。自定义配置必须同时填写 `AI_PROVIDER` 和 `AI_MODEL`，会清空 JSON 中的备用链。删除以上四项变量即可恢复原有 DeepSeek 配置。手动运行会先发送一个小型 JSON 请求，成功后再生成日报。缺少所选密钥时生成任务会报错。手动运行默认保留历史并跳过已归档的中文简报，可勾选 `force` 重做当期。仅在需要从头生成时勾选 `replace_history`，这会跳过历史去重，并在新一期中文数据通过检查后替换当前归档。旧提交仍保留在 Git 历史中。
 
 本地可按 `.env.example` 的注释设置相同变量，然后运行以下命令。第一条只校验配置，第二条会调用模型。
 

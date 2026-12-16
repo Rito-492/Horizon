@@ -34,7 +34,7 @@ def test_no_inherited_endpoint_or_secret(storage, monkeypatch):
     config = storage.load_config()
     assert config.ai.api_key_env == "AI_API_KEY"
     assert config.ai.base_url is None
-    assert config.ai.languages == ["zh", "en"]
+    assert config.ai.languages == ["zh"]
 
 
 @pytest.mark.parametrize("settings", [

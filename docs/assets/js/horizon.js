@@ -91,27 +91,11 @@
       }
     }
 
-    // Article page: redirect to the other language version
-    function switchArticleLang(lang) {
-      var path = window.location.pathname;
-      var target = null;
-      if (lang === 'en' && /-zh(?:\.html)?$/.test(path.replace(/\/$/, ''))) {
-        target = path.replace(/-zh(\.html)?$/, '-en$1').replace(/-zh\/$/, '-en/');
-      } else if (lang === 'zh' && /-en(?:\.html)?$/.test(path.replace(/\/$/, ''))) {
-        target = path.replace(/-en(\.html)?$/, '-zh$1').replace(/-en\/$/, '-zh/');
-      }
-      if (target) window.location.href = target;
-    }
-
     function setLang(lang) {
       currentLang = lang;
       updateButtons(lang);
       try { localStorage.setItem('horizon-lang', lang); } catch (e) { /* noop */ }
-      if (zhSection && enSection) {
-        showSection(lang);
-      } else {
-        switchArticleLang(lang);
-      }
+      showSection(lang);
     }
 
     btnEn.addEventListener('click', function () { setLang('en'); });
@@ -127,6 +111,8 @@
   document.addEventListener('DOMContentLoaded', function () {
     processScoreBadges();
     markSemanticElements();
-    setupLanguageToggle();
+    if (document.getElementById('lang-zh') && document.getElementById('lang-en')) {
+      setupLanguageToggle();
+    }
   });
 })();

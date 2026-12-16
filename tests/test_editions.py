@@ -90,7 +90,7 @@ def test_manual_edition_boundary(monkeypatch, minute, expected):
         assert editions.Edition.current().slot == "am"
 
 
-def test_bilingual_runs_keep_both_editions(tmp_path, monkeypatch):
+def test_chinese_runs_keep_both_editions(tmp_path, monkeypatch):
     c = config()
     c.ai.throttle_sec = 0
     c.processing.profiles_dir = str(ROOT / "profiles")
@@ -117,8 +117,9 @@ def test_bilingual_runs_keep_both_editions(tmp_path, monkeypatch):
 
     root = tmp_path / "data/digests"
     entries = json.loads((root / "index.json").read_text())["entries"]
-    assert [e["edition"] for e in entries] == ["pm", "pm", "am", "am"]
-    assert len(list((tmp_path / "data/summaries").glob("*.md"))) == 4
+    assert [e["edition"] for e in entries] == ["pm", "am"]
+    assert {e["language"] for e in entries} == {"zh"}
+    assert len(list((tmp_path / "data/summaries").glob("*.md"))) == 2
     for entry in entries:
         payload = json.loads((root / entry["path"]).read_text())
         assert payload["selected"] == 1
@@ -130,7 +131,7 @@ def test_bilingual_runs_keep_both_editions(tmp_path, monkeypatch):
         timestamp = "06:36" if entry["edition"] == "am" else "18:36"
         assert f"date: 2026-12-15 {timestamp}:00 +0800" in post.read_text()
         assert article["group"] in post.read_text()
-        assert ("早报" if entry["edition"] == "am" else "晚报") in post.read_text() or entry["language"] == "en"
+        assert ("早报" if entry["edition"] == "am" else "晚报") in post.read_text()
 
 
 def test_trending_uses_channel_date_only_when_enabled():

@@ -11,7 +11,7 @@
 
 [线上索引](https://raw.githubusercontent.com/Rito-492/Horizon/digest-history/digests/index.json) 和 [样例索引](https://github.com/Rito-492/Horizon/blob/main/examples/digests/index.json) 使用相同结构。演示数据只供开发，禁止作为线上资讯兜底。Horizon 本地运行后也可以从 `data/digests/` 读取。
 
-博客的 `.github/workflows/deploy.yml` 已有独立博客内容拉取步骤。在 `npm run build` 之前增加一次公开仓库检出，保留现有博客内容步骤和每四小时一次的定时构建（北京时间 06:50、10:50、14:50、18:50、22:50 和次日 02:50）。下面是建议片段，目录名可随博客实现调整。
+博客的 `.github/workflows/deploy.yml` 已有独立博客内容拉取步骤。在 `npm run build` 之前增加一次公开仓库检出，保留现有博客内容步骤和每四小时一次的定时构建（北京时间 06:50、10:50、14:50、18:50、22:50 和次日 02:50）。博客还在北京时间 07:21、07:51、19:21、19:51 检查中文归档和线上页面。仅在目标版次已归档且页面落后时补构建，此时不允许用旧缓存替代当期数据。下面是建议片段，目录名可随博客实现调整。
 
 ```yaml
 - name: Checkout Horizon archive
@@ -42,7 +42,7 @@ type Digest = {
   schema_version: 1
   date: string // YYYY-MM-DD，北京时间
   edition?: "am" | "pm"
-  language: string // 默认 zh、en
+  language: string // 新简报仅 zh，历史归档可能包含 en
   total: number // 去重前采集的条目数
   selected: number // 本语言实际发布条目数，等于 items.length
   items: Array<{
@@ -70,14 +70,14 @@ type Digest = {
 
 - `items` 已按 Markdown 的分组和顺序排列。用 `section ?? profile` 分组、`group` 显示标题，保留源顺序。缺少分数时不显示徽章。
 - `summary` 是主摘要，其余分析段落按顺序保存在 `sections`。内容来自外部资讯和模型，按文本插值渲染，避免 `set:html`。链接仅允许 HTTP(S)，空链接显示纯文本。
-- `selected: 0` 是有效的空日报。没有采集到数据、没有密钥或执行失败时可能没有新文件，此时显示最新可用日期。语言缺失时禁用该语言入口，避免按数组位置关联中英文。
+- `selected: 0` 是有效的空日报。没有采集到数据、没有密钥或执行失败时可能没有新文件，此时显示最新可用日期。栏目仅展示中文，保留历史英文链接。
 - 只读取索引中相对路径与日期、版次、语言匹配的文件。检查版本、文件内容和数量。归档下载或校验失败时，优先使用最近一次通过校验的缓存。没有可用缓存时停止新部署，保留上次成功的 Pages 内容。
 - 本地生成使用 `uv run horizon --config data/config.github.json --hours 24`，会产生真实 API 用量。时区默认为 UTC，可在 `.env` 中设置 `HORIZON_TIMEZONE=Asia/Shanghai` 与工作流保持一致。技能的分阶段调用需要 `save_to_horizon_data: true` 才写入归档。
 
 ## 博客会话的工作范围
 
 1. 阅读博客的 `AGENTS.md` 并检查工作区已有修改。沿用 Astro、原生 CSS 和现有布局，保留个人文章、评论与 RSS 的原有行为。
-2. 导航栏增加 Horizon。规划 `/horizon/`、`/horizon/archive/`、`/horizon/YYYY-MM-DD/` 和独立的资讯 RSS。新归档使用 `/horizon/YYYY-MM-DD/am/` 和 `/horizon/YYYY-MM-DD/pm/`，中英文切换保留日期和版次。
+2. 导航栏增加 Horizon。规划 `/horizon/`、`/horizon/archive/`、`/horizon/YYYY-MM-DD/` 和独立的资讯 RSS。新归档使用 `/horizon/YYYY-MM-DD/am/` 和 `/horizon/YYYY-MM-DD/pm/`，仅展示中文简报。
 3. 复用主题、三栏布局、目录、移动端筛选和阅读进度。优先实现日期导航、新闻卡片、分组、评分、来源与标签筛选、参考资料和原文跳转。
 4. 用样例和真实归档分别验证，覆盖空日报、重复构建、缺少语言、暗色、窄屏和深链接。检查原有博客页面与订阅没有混入日报。
 5. 先并行验证个人博客与 [原站](https://rito-492.github.io/Horizon/)。确认小写 `/horizon/` 路径和旧项目站点大写 `/Horizon/` 的实际解析，核对旧文章、`feed.xml`、`feed-zh.xml` 与 `feed-en.xml` 后再安排迁移。订阅兼容需保留有效 XML，不能仅靠 HTML 跳转。
