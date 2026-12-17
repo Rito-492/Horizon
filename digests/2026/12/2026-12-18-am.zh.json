@@ -1,0 +1,480 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-18",
+  "edition": "am",
+  "language": "zh",
+  "run": {
+    "generated_at": "2026-12-17T22:43:23.878186+00:00",
+    "candidates": 111,
+    "analysis_failures": 1,
+    "by_section": {
+      "consumer": 16,
+      "ai": 6,
+      "software": 17,
+      "blog": 3,
+      "domestic": 15,
+      "life": 7,
+      "world": 7
+    },
+    "passed_by_section": {
+      "consumer": 4,
+      "ai": 2,
+      "software": 7,
+      "domestic": 5,
+      "life": 6,
+      "world": 4
+    },
+    "attempted_by_section": {
+      "ai": 2,
+      "software": 5,
+      "domestic": 3,
+      "life": 2,
+      "consumer": 2,
+      "world": 2
+    },
+    "passed": 28,
+    "deduplicated": 24,
+    "attempted": 16,
+    "failed": 1,
+    "collectors": [
+      {
+        "name": "GitHub",
+        "status": "empty",
+        "fetched": 0
+      },
+      {
+        "name": "Hacker News",
+        "status": "success",
+        "fetched": 13
+      },
+      {
+        "name": "RSS Feeds",
+        "status": "success",
+        "fetched": 253
+      },
+      {
+        "name": "Reddit",
+        "status": "failure",
+        "fetched": 0
+      },
+      {
+        "name": "Telegram",
+        "status": "success",
+        "fetched": 21
+      }
+    ]
+  },
+  "total": 287,
+  "selected": 15,
+  "items": [
+    {
+      "id": "635b35fda656017999aedf60",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-1",
+      "profile": "tech-news",
+      "group": "AI 与技术前沿",
+      "title": "Mistral 5 Nano与Flash发布",
+      "score": 8.0,
+      "category": null,
+      "tags": [
+        "AI models",
+        "Mistral",
+        "benchmarks",
+        "open models",
+        "efficiency"
+      ],
+      "source_type": "hackernews",
+      "source": "terramex",
+      "published_at": "2026-12-17T18:33:57+00:00",
+      "url": "https://mistral.ai/news/mistral-5/",
+      "discussion_url": "https://news.ycombinator.com/item?id=50940325",
+      "summary": "Mistral于2026年12月17日发布Mistral 5 Nano与Flash两款模型。Hacker News用户称其较前代在效率与基准上提升显著，Flash在其数据分析测试中获41/43分；另有用户认为参数效率进步明显但距帕累托前沿仍有差距。官方规格未提供，以上均为社区观点。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "90d64e229414f06f9bc8b22e",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-2",
+      "profile": "tech-news",
+      "group": "AI 与技术前沿",
+      "title": "Claude 猜想计划",
+      "score": 7.5,
+      "category": null,
+      "tags": [
+        "ai-science",
+        "hypothesis-generation",
+        "anthropic",
+        "biology",
+        "research-funding"
+      ],
+      "source_type": "hackernews",
+      "source": "acossta",
+      "published_at": "2026-12-17T17:05:34+00:00",
+      "url": "https://www.anthropic.com/conjectures",
+      "discussion_url": "https://news.ycombinator.com/item?id=50938868",
+      "summary": "Anthropic 于2026年12月17日发布 Claude Conjectures 项目，拟资助研究者对 Claude 生成的科学猜想开展实验验证，方向涉及生物学。社区讨论聚焦激励设计与湿实验成本，有评论称每项含12万美元现金和10万美元 Claude 额度。目前仅为项目公告，尚无已发表的验证结果。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "ba3cc62ff9f147b9ee31cbf3",
+      "section": "software",
+      "reading": "deep",
+      "anchor": "item-software-1",
+      "profile": "tech-news",
+      "group": "编程与开源",
+      "title": "1Password 浏览器自动填充被指泄露姓名、邮箱与部分卡号",
+      "score": 7.5,
+      "category": null,
+      "tags": [
+        "security",
+        "password-manager",
+        "browser-extensions",
+        "privacy",
+        "vulnerability"
+      ],
+      "source_type": "hackernews",
+      "source": "mkmk",
+      "published_at": "2026-12-17T17:43:42+00:00",
+      "url": "https://www.terra.security/blog/1leak-1password-autofill-leak",
+      "discussion_url": "https://news.ycombinator.com/item?id=50939439",
+      "summary": "安全研究博客 Terra Security 于 2026 年 17 日发文称，1Password 的浏览器自动填充功能可能向网页泄露用户姓名、邮箱和部分卡号，并附带了可运行的演示页面。研究者认为问题根源在于浏览器扩展的安全模型——密码管理器被注入不可信的网页沙箱——而非单纯的厂商实现缺陷，这一观点也得到有过密码管理器开发经验的评论者呼应。需要注意的是，现有材料显示演示页面的检测“仅在 Chromium 浏览器（Chrome、Edge、Brave）中运行”，因此是否影响 Firefox 等其他浏览器、以及实际可利用的完整范围，目前尚不明确，以上均为研究方主张而非厂商确认。",
+      "sections": [
+        {
+          "title": "背景",
+          "content": "密码管理器的自动填充依赖域名匹配，匹配成功后才会把密码或卡号等数据填入网页表单，这是其基本安全模型。此前研究已发现自动填充本身存在隐私风险：有实证研究指出，除 Safari 外的浏览器内置密码管理器会把密码填入隐藏字段，且 37.7% 的自动填充场景因用户交互不足而构成更高的隐私威胁（tool-1-3）。浏览器扩展方式则把密码管理器代码直接注入网页所在的运行环境，与原生自动填充相比，这一差异正是本次 1Password 泄漏事件所涉及的前提（tool-1-1）。"
+        },
+        {
+          "title": "受影响范围待确认，扩展用户需自查",
+          "content": "在 Chrome、Edge 或 Brave 中使用 1Password 浏览器扩展的用户，其姓名、邮箱和部分卡号存在被网页读取的可能，应关注 1Password 后续发布的受影响版本与缓解说明；在范围澄清前，可参考评论建议改用操作系统原生自动填充（如 macOS/iOS 的 Passwords 或 Windows 凭据）作为替代，以减少密码管理器直接暴露在网页沙箱中的攻击面。"
+        },
+        {
+          "title": "评论聚焦扩展模式而非单一厂商",
+          "content": "评论者 [stmw] 凭借密码管理器与自动填充开发经验认为，这更像是浏览器安全模型的缺陷而非 1Password 特有问题；[2snarky4karma] 则主张放弃浏览器扩展、改用原生自动填充，称把密码管理器注入不可信沙箱本身就是隐患。另有评论者 [bracketfocus] 指出文章未说明是否影响所有浏览器，这一疑问与演示页仅支持 Chromium 的限制相呼应（以上均为个人观点，非已证实结论）。"
+        }
+      ],
+      "references": [
+        {
+          "title": "How Password Managers Generate, Autofill , and Protect Strong...",
+          "url": "https://www.itechguides.com/how-password-managers-generate-autofill-and-protect-strong-passwords/"
+        },
+        {
+          "title": "(PDF) Leaky Autofill : An Empirical Study on the Privacy Threat of...",
+          "url": "https://www.researchgate.net/publication/385420522_Leaky_Autofill_An_Empirical_Study_on_the_Privacy_Threat_of_Password_Managers'_Autofill_Functionality"
+        }
+      ]
+    },
+    {
+      "id": "566c2c06b7355283acf50b6a",
+      "section": "software",
+      "reading": "brief",
+      "anchor": "item-software-2",
+      "profile": "tech-news",
+      "group": "编程与开源",
+      "title": "CVE-2026-128988：PHP旧式字符集转义绕过",
+      "score": 7.5,
+      "category": null,
+      "tags": [
+        "php",
+        "security",
+        "command-injection",
+        "cve",
+        "shell-escaping"
+      ],
+      "source_type": "hackernews",
+      "source": "petecooper",
+      "published_at": "2026-12-17T14:22:02+00:00",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp",
+      "discussion_url": "https://news.ycombinator.com/item?id=50936130",
+      "summary": "PHP披露CVE-2026-128988：shell转义在旧式非UTF-8字符集下被绕过，可能导致命令注入；修复覆盖受支持的PHP分支。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "61906846cb10fb30638603f3",
+      "section": "software",
+      "reading": "focus",
+      "anchor": "item-software-3",
+      "profile": "tech-news",
+      "group": "编程与开源",
+      "title": "解密爱泼斯坦碎纸文件",
+      "score": 7.0,
+      "category": null,
+      "tags": [
+        "document-reconstruction",
+        "computer-vision",
+        "image-processing",
+        "open-source-tools",
+        "forensics"
+      ],
+      "source_type": "hackernews",
+      "source": "dvrp",
+      "published_at": "2026-12-17T04:44:07+00:00",
+      "url": "https://thijs.net/posts/epstein-files-unshredded",
+      "discussion_url": "https://news.ycombinator.com/item?id=50930817",
+      "summary": "据作者所述，FBI在爱泼斯坦死后两天在其私人岛屿发现碎纸文件，司法部公开了这些碎片照片共109页。作者Thijs编写程序对照片进行自动拼接复原，项目由Jmail开发者之一发布，相关工具为开源项目。社区对其技术应用表示关注，但也有人质疑部分照片说明及模糊处理。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "7e4fb4e4f942878a13c24bf0",
+      "section": "software",
+      "reading": "focus",
+      "anchor": "item-software-4",
+      "profile": "tech-news",
+      "group": "编程与开源",
+      "title": "HeyGen 开源 HyperFrames 视频编辑器",
+      "score": 7.0,
+      "category": "github-trending",
+      "tags": [
+        "open-source",
+        "ai-video",
+        "developer-tools",
+        "github-trending"
+      ],
+      "source_type": "rss",
+      "source": "GitHub Trending - Daily",
+      "published_at": "2026-12-17T06:49:11+00:00",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "discussion_url": null,
+      "summary": "HeyGen 开源视频编辑器 HyperFrames（Apache 2.0，Node.js ≥22.19），以 HTML/CSS/JS 渲染为 MP4，可用 CLI、Claude Code、Codex、Cursor 或浏览器/桌面 Studio。README 称 Pro 25 美元/月；截至 2026-12-17 未附基准，效果待验证。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "3bd878d9290286610aca692e",
+      "section": "consumer",
+      "reading": "brief",
+      "anchor": "item-consumer-1",
+      "profile": "tech-news",
+      "group": "消费科技",
+      "title": "AMD Radeon vBIOS 漏洞：部分系列不修复",
+      "score": 6.5,
+      "category": null,
+      "tags": [
+        "security",
+        "hardware",
+        "amd",
+        "firmware",
+        "gpu"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-17T15:02:37+00:00",
+      "url": "https://news.qq.com/rain/a/20261216A07S9B00",
+      "discussion_url": null,
+      "summary": "AMD 12月8日披露Radeon vBIOS漏洞，RX 5000/6000因硬件限制不修复，RX 7000已有固件；漏洞主要需本地访问。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "61eb3569621fd69a61221e9e",
+      "section": "consumer",
+      "reading": "brief",
+      "anchor": "item-consumer-2",
+      "profile": "tech-news",
+      "group": "消费科技",
+      "title": "苹果自助维修计划扩展至印度",
+      "score": 6.0,
+      "category": "apple",
+      "tags": [
+        "apple",
+        "self-service-repair",
+        "right-to-repair",
+        "india"
+      ],
+      "source_type": "rss",
+      "source": "MacRumors",
+      "published_at": "2026-12-17T12:30:05+00:00",
+      "url": "https://www.macrumors.com/2026/12/17/apple-expands-self-service-repair-to-india/",
+      "discussion_url": null,
+      "summary": "苹果经Servify在印度推出自助维修计划，覆盖部分iPhone、iPad、Mac和Studio Display，用户可购买原厂零件与工具自行维修。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "0d90d854ef1f3364a6c2c10b",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-1",
+      "profile": "tech-news",
+      "group": "生活与服务",
+      "title": "苹果收紧中国大陆 Apple 账户换区规则",
+      "score": 6.5,
+      "category": null,
+      "tags": [
+        "apple",
+        "账户政策",
+        "中国区",
+        "消费者权益"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-17T13:47:37+00:00",
+      "url": "https://support.apple.com/zh-cn/118283",
+      "discussion_url": null,
+      "summary": "苹果支持页面：中国大陆账户换区须绑定+86手机号并验证，换区后90天不可再改；2027年1月21日起迁出回迁也设90天限制，家人共享组织者变更同步全体成员。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "7b5ccbe1e59294a84d3455ec",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-2",
+      "profile": "society",
+      "group": "生活与服务",
+      "title": "新一轮雨雪冰冻来袭 中东部气温持续偏低",
+      "score": 6.5,
+      "category": "weather",
+      "tags": [
+        "天气预警",
+        "雨雪冰冻",
+        "暴雪",
+        "交通出行",
+        "低温"
+      ],
+      "source_type": "rss",
+      "source": "中国天气网",
+      "published_at": "2026-12-17T08:00:16+08:00",
+      "url": "https://news.weather.com.cn/2026/12/4898526.shtml",
+      "discussion_url": null,
+      "summary": "中国天气网：12月17至19日黄河以南迎新一轮雨雪冰冻，河南安徽湖北湖南等地有暴雪或大暴雪，中东部气温持续偏低。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "d4bfe7cb8550658c984695d2",
+      "section": "domestic",
+      "reading": "brief",
+      "anchor": "item-domestic-1",
+      "profile": "society",
+      "group": "国内社会",
+      "title": "国务院食安办挂牌督办哈尔滨濒死猪肉案",
+      "score": 7.0,
+      "category": null,
+      "tags": [
+        "食品安全",
+        "挂牌督办",
+        "哈尔滨",
+        "市场监管",
+        "公众健康"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-17T13:15:44+00:00",
+      "url": "https://www.news.cn/20261217/b792232ce63d400ba627eb0f8686429f/c.html",
+      "discussion_url": null,
+      "summary": "市场监管总局12月17日晚通报，国务院食安办对哈尔滨屠宰销售濒死猪肉事件挂牌督办，责成黑龙江彻查严惩；农业农村部与市场监管总局已派工作组赴当地。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "56e3122fa780ca94b06a47dc",
+      "section": "domestic",
+      "reading": "brief",
+      "anchor": "item-domestic-2",
+      "profile": "society",
+      "group": "国内社会",
+      "title": "博主伪造百万元捐款截图、实际仅捐0.1元",
+      "score": 6.5,
+      "category": "domestic",
+      "tags": [
+        "捐款造假",
+        "网络诚信",
+        "地震",
+        "法律责任",
+        "慈善"
+      ],
+      "source_type": "rss",
+      "source": "中国新闻网 · 社会",
+      "published_at": "2026-12-17T14:44:01+00:00",
+      "url": "https://www.chinanews.com.cn/sh/2026/12-17/10750722.shtml",
+      "discussion_url": null,
+      "summary": "近日甘肃会宁发生5.8级地震后，一名博主在社交平台发布截图称已向甘肃省红十字会捐款100万元，经核实其实际仅捐0.1元，引发对网络诚信及法律责任认定的讨论。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "de33be5bb7655f7f3e6e6ff0",
+      "section": "domestic",
+      "reading": "brief",
+      "anchor": "item-domestic-3",
+      "profile": "society",
+      "group": "国内社会",
+      "title": "南方五省区123条输电线路覆冰",
+      "score": 6.5,
+      "category": "domestic",
+      "tags": [
+        "寒潮",
+        "输电线路覆冰",
+        "南方电网",
+        "天气",
+        "电力安全"
+      ],
+      "source_type": "rss",
+      "source": "中国新闻网 · 社会",
+      "published_at": "2026-12-17T13:04:53+00:00",
+      "url": "https://www.chinanews.com.cn/sh/2026/12-17/10750655.shtml",
+      "discussion_url": null,
+      "summary": "据中新社2026年12月17日报道，受寒潮持续影响，截至当日7时，广东、广西、云南、贵州、海南五省区共有123条输电线路出现覆冰。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "3142689e4e839e91e25d3961",
+      "section": "world",
+      "reading": "focus",
+      "anchor": "item-world-1",
+      "profile": "society",
+      "group": "国际动态",
+      "title": "欧盟因成瘾性设计对 TikTok 罚款 19.1 亿欧元，TikTok 将上诉",
+      "score": 6.5,
+      "category": null,
+      "tags": [
+        "欧盟",
+        "TikTok",
+        "数字服务法案",
+        "平台监管",
+        "未成年人保护",
+        "罚款"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-17T14:32:37+00:00",
+      "url": "https://digital-strategy.ec.europa.eu/en/news/commission-fines-tiktok-eur191-billion-breaching-digital-services-act?hl=zh-CN",
+      "discussion_url": null,
+      "summary": "据来源称，12月17日欧盟委员会依《数字服务法案》对 TikTok 处以19.1亿欧元罚款，认定其无限滚动、自动播放等成瘾性设计危害用户尤其是未成年人，要求2027年5月底前提交整改计划。TikTok 称决定出于政治原因，将向欧盟法院上诉。具体认定细节以官方来源为准。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "9474ed504b2d1fe9054972a2",
+      "section": "world",
+      "reading": "brief",
+      "anchor": "item-world-2",
+      "profile": "society",
+      "group": "国际动态",
+      "title": "美国国会推翻特朗普否决，爱泼斯坦档案法案生效",
+      "score": 6.5,
+      "category": "world",
+      "tags": [
+        "US Congress",
+        "veto override",
+        "Epstein files",
+        "legislation"
+      ],
+      "source_type": "rss",
+      "source": "BBC World",
+      "published_at": "2026-12-17T22:21:37+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/cqj9mmre7v1mo?at_medium=RSS&at_campaign=rss",
+      "discussion_url": null,
+      "summary": "美国国会推翻特朗普对爱泼斯坦相关档案法案的否决，使法案成为法律；特朗普此前称该法案危及受害者隐私，并使官员面临法律诉讼风险。",
+      "sections": [],
+      "references": []
+    }
+  ]
+}
