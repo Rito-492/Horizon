@@ -101,8 +101,8 @@ git push origin main
 
 ## 从配置到发布
 
-1. [工作流](https://github.com/Rito-492/Horizon/blob/main/.github/workflows/deploy-docs.yml) 在北京时间 06:36 和 18:36 计划启动。实际时间受运行队列影响。它恢复归档，把配置复制为临时的 `data/config.json`，再运行 Horizon。日常维护只改 `data/config.github.json`。
-   - 北京时间 07:06、19:06 各安排一次补发。07:36、19:36 只检查，仍缺报则工作流失败。定时任务可能延迟或漏跑。过了当前版次窗口就跳过，避免跨日或跨版次误发。
+1. [工作流](https://github.com/Rito-492/Horizon/blob/main/.github/workflows/deploy-docs.yml) 由 VPS 在北京时间 06:36 和 18:36 触发。实际时间受运行队列影响。它恢复归档，把配置复制为临时的 `data/config.json`，再运行 Horizon。日常维护只改 `data/config.github.json`。
+   - VPS 在每期开始后的两小时内检查归档，缺报且没有任务在运行时补发，两次生成请求至少间隔 30 分钟。
    - 同一并发组内先恢复最新的 `digest-history`，再按日期、版次和语言检查索引、JSON 路径、数量与条目 ID。中文归档完整（含有效的空日报）就跳过。缺少中文才生成当期，归档损坏则报错，先检查 Actions 日志。
    - 手动运行默认也会去重。需要重做当期时勾选 `force`，保持 `replace_history` 关闭。后者会替换整个历史。博客另行检查发布状态，无需给 Horizon 配置博客的写权限。
 2. [采集器](https://github.com/Rito-492/Horizon/tree/main/src/scrapers) 读取各来源近 24 小时内可见的文章。两次采集有重叠，订阅源自身只保留最近几十条时，较早的内容可能已被挤出。

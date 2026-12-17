@@ -19,7 +19,7 @@
 
 [线上索引](https://raw.githubusercontent.com/Rito-492/Horizon/digest-history/digests/index.json) 和 [样例索引](https://github.com/Rito-492/Horizon/blob/main/examples/digests/index.json) 使用相同结构。演示数据只供开发，禁止作为线上资讯兜底。Horizon 本地运行后也可以从 `data/digests/` 读取。
 
-博客的 `.github/workflows/deploy.yml` 已有独立博客内容拉取步骤。在 `npm run build` 之前增加一次公开仓库检出，保留现有博客内容步骤和每四小时一次的定时构建（北京时间 06:50、10:50、14:50、18:50、22:50 和次日 02:50）。博客还在北京时间 07:21、07:51、19:21、19:51 检查中文归档和线上页面。仅在目标版次已归档且页面落后时补构建，此时不允许用旧缓存替代当期数据。下面是建议片段，目录名可随博客实现调整。
+博客的 `.github/workflows/deploy.yml` 已有独立博客内容拉取步骤。在 `npm run build` 之前增加一次公开仓库检出，保留现有博客内容步骤。VPS 在北京时间 02:50、10:50、14:50、22:50 触发常规构建，早晚报归档后另行触发线上版次检查。仅在目标版次已归档且页面落后时补构建，此时不允许用旧缓存替代当期数据。下面是建议片段，目录名可随博客实现调整。
 
 ```yaml
 - name: Checkout Horizon archive

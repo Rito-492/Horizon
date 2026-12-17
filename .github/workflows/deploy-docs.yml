@@ -1,13 +1,6 @@
 name: Horizon Daily Pages
 
 on:
-  schedule:
-    - cron: '36 22 * * *' # 06:36 Asia/Shanghai
-    - cron: '36 10 * * *' # 18:36 Asia/Shanghai
-    - cron: '6 23 * * *'  # 07:06 retry
-    - cron: '6 11 * * *'  # 19:06 retry
-    - cron: '36 23 * * *' # 07:36 audit only
-    - cron: '36 11 * * *' # 19:36 audit only
   workflow_dispatch:
     inputs:
       force:
