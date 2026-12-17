@@ -1,0 +1,490 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-17",
+  "edition": "pm",
+  "language": "zh",
+  "run": {
+    "generated_at": "2026-12-17T10:46:14.945126+00:00",
+    "candidates": 115,
+    "analysis_failures": 0,
+    "by_section": {
+      "software": 13,
+      "blog": 6,
+      "ai": 9,
+      "consumer": 15,
+      "world": 6,
+      "domestic": 15,
+      "life": 11
+    },
+    "passed_by_section": {
+      "software": 3,
+      "ai": 5,
+      "consumer": 4,
+      "blog": 1,
+      "world": 2,
+      "domestic": 3,
+      "life": 8
+    },
+    "attempted_by_section": {
+      "life": 3,
+      "software": 2,
+      "ai": 4,
+      "blog": 1,
+      "domestic": 3,
+      "consumer": 2,
+      "world": 1
+    },
+    "passed": 26,
+    "deduplicated": 26,
+    "attempted": 16,
+    "failed": 1,
+    "collectors": [
+      {
+        "name": "GitHub",
+        "status": "empty",
+        "fetched": 0
+      },
+      {
+        "name": "Hacker News",
+        "status": "success",
+        "fetched": 19
+      },
+      {
+        "name": "RSS Feeds",
+        "status": "success",
+        "fetched": 261
+      },
+      {
+        "name": "Reddit",
+        "status": "failure",
+        "fetched": 0
+      },
+      {
+        "name": "Telegram",
+        "status": "success",
+        "fetched": 21
+      }
+    ]
+  },
+  "total": 301,
+  "selected": 15,
+  "items": [
+    {
+      "id": "da9dbc7569fe7505c3317cd8",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-1",
+      "profile": "tech-news",
+      "group": "AI 与技术前沿",
+      "title": "Google发布Gemini Live 1与Gemini Live Duplex 1",
+      "score": 7.5,
+      "category": null,
+      "tags": [
+        "gemini",
+        "google",
+        "voice-ai",
+        "full-duplex-speech",
+        "real-time-ai"
+      ],
+      "source_type": "hackernews",
+      "source": "acossta",
+      "published_at": "2026-12-16T20:07:25+00:00",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+      "discussion_url": "https://news.ycombinator.com/item?id=50925298",
+      "summary": "Google发布实时全双工语音模型Gemini Live 1与Gemini Live Duplex 1，可在AI Studio体验。Hacker News有用户称测试数分钟后音频滞后、文字转写超前；另有人复现外放时模型听到自身声音。讨论亦提及账户锁号顾虑。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "d0ee1f3490d35b2e5e01c134",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-2",
+      "profile": "tech-news",
+      "group": "AI 与技术前沿",
+      "title": "Meta 发布 Muse Video 2，报道列称其居多项视频榜单首位",
+      "score": 7.5,
+      "category": "tech-flash",
+      "tags": [
+        "video generation",
+        "Meta",
+        "AI models",
+        "benchmarks",
+        "text-to-video"
+      ],
+      "source_type": "rss",
+      "source": "IT之家",
+      "published_at": "2026-12-17T07:37:41+00:00",
+      "url": "https://www.ithome.com/1/043/500.htm",
+      "discussion_url": null,
+      "summary": "据IT之家12月17日报道，Meta于当地时间16日发布Muse Video 2和Muse Image 2。前者可生成4至30秒的720p视频并同步生成音频，报道列称其在Arena三项视频榜居首、Artificial Analysis六项中获五项、Intelligence文生视频榜居首。相关榜单表现尚待独立验证。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "72510363572cf8aa11e363ef",
+      "section": "ai",
+      "reading": "brief",
+      "anchor": "item-ai-3",
+      "profile": "tech-news",
+      "group": "AI 与技术前沿",
+      "title": "腾讯混元发布混元图像3.5，面向专业视觉设计",
+      "score": 7.0,
+      "category": null,
+      "tags": [
+        "text-to-image",
+        "image-editing",
+        "generative-ai",
+        "Tencent-Hunyuan"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-17T08:59:41+00:00",
+      "url": "https://mp.weixin.qq.com/s/-QoneSVOidO5HAzHU0A8yg",
+      "discussion_url": null,
+      "summary": "腾讯混元发布混元图像3.5，支持文生图、2K分辨率及多轮编辑，已上线元宝与腾讯云API，2K图0.20元/张；官方称内部盲测提升超30%，未经独立验证。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "5466fd154d5d26db80d6d157",
+      "section": "software",
+      "reading": "focus",
+      "anchor": "item-software-1",
+      "profile": "tech-news",
+      "group": "编程与开源",
+      "title": "Linux内核DirtyWrap提权漏洞影响v4.20起内核",
+      "score": 8.0,
+      "category": null,
+      "tags": [
+        "linux-kernel",
+        "privilege-escalation",
+        "security-vulnerability",
+        "docker-escape",
+        "ktls"
+      ],
+      "source_type": "hackernews",
+      "source": "MarcScott",
+      "published_at": "2026-12-17T00:04:32+00:00",
+      "url": "https://seclists.org/oss-sec/2026/q4/1214",
+      "discussion_url": "https://news.ycombinator.com/item?id=50928210",
+      "summary": "据披露，Linux内核DirtyWrap提权漏洞影响v4.20及之后多数内核，含可用PoC；披露者称可在Ubuntu 22.04/24.04上从默认Docker容器逃逸至主机root，有评论者对其原理存疑。截至2026-12-17尚无补丁，Android通常未启用kTLS，BSD情况未明。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "4229039237788a5c660307a7",
+      "section": "software",
+      "reading": "brief",
+      "anchor": "item-software-2",
+      "profile": "tech-news",
+      "group": "编程与开源",
+      "title": "PgBouncer 1.26.2 修复 10 个 CVE",
+      "score": 8.0,
+      "category": null,
+      "tags": [
+        "pgbouncer",
+        "security",
+        "cve",
+        "postgresql",
+        "open-source"
+      ],
+      "source_type": "hackernews",
+      "source": "wondersky",
+      "published_at": "2026-12-17T01:12:08+00:00",
+      "url": "https://www.pgbouncer.org/changelog.html#pgbouncer-126x",
+      "discussion_url": "https://news.ycombinator.com/item?id=50928992",
+      "summary": "据2026年12月17日Hacker News帖，PgBouncer 1.26.2修复10个CVE，含md5密码认证绕过问题，评论者称该问题已存在约13年。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "225c00badcae2a48630685ab",
+      "section": "consumer",
+      "reading": "brief",
+      "anchor": "item-consumer-1",
+      "profile": "tech-news",
+      "group": "消费科技",
+      "title": "绿联 ZFS 存储模式开启公测招募，仅限 DXP 机型",
+      "score": 6.5,
+      "category": "tech-flash",
+      "tags": [
+        "NAS",
+        "ZFS",
+        "UGOS",
+        "存储",
+        "公测"
+      ],
+      "source_type": "rss",
+      "source": "IT之家",
+      "published_at": "2026-12-17T09:32:52+00:00",
+      "url": "https://www.ithome.com/1/043/597.htm",
+      "discussion_url": null,
+      "summary": "绿联宣布UGOS存储管理器ZFS模式公测招募，2026年12月31日截止、18日起推送，仅支持DXP机型，需1-2块闲置硬盘，覆盖建池、快照及升级兼容测试。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "57534abf1126c60162a0c661",
+      "section": "consumer",
+      "reading": "brief",
+      "anchor": "item-consumer-2",
+      "profile": "tech-news",
+      "group": "消费科技",
+      "title": "赛力斯 AIROB 首款消费级四足机器人 Brio 首秀",
+      "score": 6.0,
+      "category": "tech-flash",
+      "tags": [
+        "四足机器人",
+        "具身智能",
+        "消费级硬件",
+        "豆包模型",
+        "产品发布"
+      ],
+      "source_type": "rss",
+      "source": "IT之家",
+      "published_at": "2026-12-17T08:27:02+00:00",
+      "url": "https://www.ithome.com/1/043/534.htm",
+      "discussion_url": null,
+      "summary": "据IT之家报道，赛力斯AIROB在2026火山引擎大会发布首款消费级四足机器人Brio，搭载豆包模型、采用轮足设计，目前仅亮相，未公布价格、上市时间与配置。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "373cc01c963dd089ae96f24e",
+      "section": "blog",
+      "reading": "deep",
+      "anchor": "item-blog-1",
+      "profile": "tech-news",
+      "group": "技术博客与思考",
+      "title": "用 pymobiledevice3 逆向 iOS「系统数据」存储",
+      "score": 7.5,
+      "category": null,
+      "tags": [
+        "ios",
+        "storage",
+        "apfs",
+        "filesystem",
+        "reverse-engineering"
+      ],
+      "source_type": "hackernews",
+      "source": "skimberk1",
+      "published_at": "2026-12-16T16:00:10+00:00",
+      "url": "https://sebastian.io/blog/tracking-ios-storage-system-data",
+      "discussion_url": "https://news.ycombinator.com/item?id=50921498",
+      "summary": "博客作者 skimberk1 通过 pymobiledevice3 和 iOS 反馈（Feedback）App 生成的文件系统元数据报告，逆向分析了 iOS 设置中不透明的「系统数据」（System Data）究竟统计了哪些内容，为长期困扰用户的存储占用谜题提供了具体方法论。该文在 Hacker News 获得 222 分、72 条评论，读者跟帖复现并补充了 APFS 快照行为的解释：APFS 大量采用写时复制（copy-on-write），快照之间可去重，因此「空闲空间」和「删除」变得模糊——文件在引用它的所有快照消失前并不真正释放。需要说明的是，这是个人技术调查而非 Apple 官方披露，文中方法也存在可用性限制，例如有读者反馈反馈 App 生成报告后只显示文件名和大小、缺少分享按钮。",
+      "sections": [
+        {
+          "title": "背景",
+          "content": "iOS 的「设置 > 通用 > iPhone 储存空间」只把占用归入「系统数据」这一笼统分类，不列出具体文件，用户长期难以查明其构成。本次分析所用的 pymobiledevice3 是一个纯 Python 实现、可在 Windows、Linux 和 macOS 上与 iPhone/iPad 交互的工具，提供文件系统访问与诊断数据读取等命令，这正是作者提取逐文件大小、还原「系统数据」明细所依赖的途径。"
+        },
+        {
+          "title": "对存储受限用户的实际影响",
+          "content": "长期受「系统数据」膨胀困扰的用户可尝试用 pymobiledevice3 拉取文件系统元数据报告（有读者验证可通过 `pymobiledevice3 crash pull` 获取），以定位实际占用来源，而非反复全盘抹掉并恢复——有评论称抹掉重装只能短暂缓解，之后占用会重新涨回。同时，因 APFS 快照会延迟空间释放，删除文件或卸载应用未必立即反映为可用空间增加。"
+        },
+        {
+          "title": "读者讨论：复现方法与 APFS 快照解释",
+          "content": "prattmic 称赞文章解决了对 System Data 缺乏透明度的长期困扰，但报告称备用方法不可用——反馈 App 只显示归档文件名和大小、无分享按钮，不过他验证了用 `pymobiledevice3 crash pull` 仍可取到报告。TazeTSchnitzel 补充了技术背景，指出 APFS 的写时复制与快照机制让「空闲空间」和「删除」变得复杂：文件须等所有引用它的快照消失才真正删除，另有后台清理进程；另有读者（pgib、theryan）反映 128GB 机型上 System Data 与 iOS 长期占用高达约 64GB，属于个人报告而非独立测量。"
+        }
+      ],
+      "references": [
+        {
+          "title": "Detailed View of iOS Storage, including System Data",
+          "url": "https://sebastian.io/blog/tracking-ios-storage-system-data"
+        },
+        {
+          "title": "What's using all my System Data on iOS? - daily.dev",
+          "url": "https://daily.dev/posts/what-s-using-all-my-system-data-on-ios--xdpdrp03t"
+        },
+        {
+          "title": "GitHub - doronz88/pymobiledevice3: Pure python3 ... pymobiledevice3 · PyPI File System and Data Access | doronz88/pymobiledevice3 | DeepWiki File System and Data Commands | doronz88/pymobiledevice3 ... System & device - pymobiledevice3",
+          "url": "https://github.com/doronz88/pymobiledevice3"
+        }
+      ]
+    },
+    {
+      "id": "a981a000bea47904254a4835",
+      "section": "life",
+      "reading": "focus",
+      "anchor": "item-life-1",
+      "profile": "society",
+      "group": "生活与服务",
+      "title": "涉“幽灵外卖”，快手平台被罚没4.17亿元",
+      "score": 8.5,
+      "category": null,
+      "tags": [
+        "食品安全",
+        "幽灵外卖",
+        "快手",
+        "市场监管",
+        "外卖平台",
+        "消费者权益"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-17T10:30:13+00:00",
+      "url": "https://content-static.cctvnews.cctv.com/snow-book/index.html?item_id=3951529932942218615",
+      "discussion_url": null,
+      "summary": "据央视新闻转述市场监管总局通报，快手平台因未依法审查3740家入网餐饮店铺资质，被罚没4.17亿元，责令暂停新增网络餐饮外卖店铺业务3个月；平台法定代表人和食品安全总监因未履行食品安全管理职责，合计被罚327.29万元，涉案店铺已全部下架。总局称将进一步开展网络餐饮食品安全专项治理，从严打击“幽灵外卖”。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "7292e58ac553063c21847f94",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-2",
+      "profile": "society",
+      "group": "生活与服务",
+      "title": "17家平台金融营销整改情况通报，8家被指不到位",
+      "score": 7.0,
+      "category": "consumer-rights",
+      "tags": [
+        "金融监管",
+        "消费者权益",
+        "互联网平台",
+        "信贷营销",
+        "行业自律"
+      ],
+      "source_type": "rss",
+      "source": "澎湃新闻 · 澎湃质量观",
+      "published_at": "2026-12-17T09:20:01+00:00",
+      "url": "https://www.thepaper.cn/newsDetail_forward_34722388",
+      "discussion_url": null,
+      "summary": "中国互联网金融协会12月16日通报，17家平台开展金融产品营销专项整改，快手、抖音商城、拼多多等8家被指整改不到位，须在15个工作日内完成整改并报送报告。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "2c0f18bfe797192ee8d87aeb",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-3",
+      "profile": "society",
+      "group": "生活与服务",
+      "title": "言短意长｜高铁电子发票180天开票时限的三层规则出处与旅客诉讼",
+      "score": 7.0,
+      "category": "domestic",
+      "tags": [
+        "消费者权益",
+        "铁路",
+        "电子发票",
+        "12306"
+      ],
+      "source_type": "rss",
+      "source": "澎湃新闻 · 中国政库",
+      "published_at": "2026-12-17T08:18:21+00:00",
+      "url": "https://www.thepaper.cn/newsDetail_forward_34721519",
+      "discussion_url": null,
+      "summary": "报道称12306电子发票180天开票时限不见于2024年9月29日公告正文，而由同日解读及铁路旅客运输规程层层追加，南京旅客超期无法开票已诉至法院。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "bafe84e85390648a5b6ba0f1",
+      "section": "domestic",
+      "reading": "focus",
+      "anchor": "item-domestic-1",
+      "profile": "society",
+      "group": "国内社会",
+      "title": "全球碳计划预测2026年中国碳排放或现2016年以来首次下降",
+      "score": 6.5,
+      "category": null,
+      "tags": [
+        "碳排放",
+        "气候变化",
+        "能源",
+        "中国",
+        "预测",
+        "煤炭",
+        "可再生能源"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-17T08:26:41+00:00",
+      "url": "https://www.reuters.com/sustainability/cop/chinas-carbon-emissions-set-first-fall-decade-early-peak-looks-likelier-2026-12-17/",
+      "discussion_url": null,
+      "summary": "全球碳计划预测，2026年中国化石二氧化碳排放将降0.9%至123亿吨，可能为2016年以来首次年度下降；石油、水泥、天然气排放预计分别降4.6%、6.2%、0.9%，煤炭仍微增0.3%。专家调查最普遍预计2028年达峰，但经济刺激与煤化工扩张仍可能令排放回升。此为预测而非既成事实，对煤电、油气需求预期有参考意义。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "938537238fb2e5d287ec6a1e",
+      "section": "domestic",
+      "reading": "brief",
+      "anchor": "item-domestic-2",
+      "profile": "society",
+      "group": "国内社会",
+      "title": "上海警方披露两起“回流药”跨省贩售案",
+      "score": 6.5,
+      "category": "domestic",
+      "tags": [
+        "医保基金",
+        "回流药",
+        "警方",
+        "药品安全",
+        "上海"
+      ],
+      "source_type": "rss",
+      "source": "中国新闻网 · 社会",
+      "published_at": "2026-12-17T08:42:17+00:00",
+      "url": "https://www.chinanews.com.cn/sh/2026/12-17/10750386.shtml",
+      "discussion_url": null,
+      "summary": "2026年12月17日报道，上海警方披露两起医保“回流药”跨省贩售案：药品以三折收购、五折转售，部分网上药店实际存发货点为简陋出租屋。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "d4119ca1f9ee32eada3ec320",
+      "section": "domestic",
+      "reading": "brief",
+      "anchor": "item-domestic-3",
+      "profile": "society",
+      "group": "国内社会",
+      "title": "国家移民管理局推出6项措施支持海南自贸港，新增20国免签入境",
+      "score": 6.5,
+      "category": "domestic",
+      "tags": [
+        "海南自贸港",
+        "出入境管理",
+        "免签政策",
+        "口岸通关",
+        "公共政策"
+      ],
+      "source_type": "rss",
+      "source": "澎湃新闻 · 中国政库",
+      "published_at": "2026-12-17T07:01:33+00:00",
+      "url": "https://www.thepaper.cn/newsDetail_forward_34721540",
+      "discussion_url": null,
+      "summary": "国家移民管理局宣布2026年12月18日起在海南实施4项、2027年2月1日起实施2项出入境便利措施，含新增20国免签入境、快捷通关、就医停留等。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "13bc45dd603175813a0d6288",
+      "section": "world",
+      "reading": "brief",
+      "anchor": "item-world-1",
+      "profile": "society",
+      "group": "国际动态",
+      "title": "美参议院通过网联汽车法案 尚待签署",
+      "score": 7.0,
+      "category": null,
+      "tags": [
+        "中美关系",
+        "汽车出口",
+        "立法",
+        "网联汽车",
+        "贸易限制"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-17T07:50:39+00:00",
+      "url": "https://m.thepaper.cn/newsDetail_forward_34721527?hl=zh-CN",
+      "discussion_url": null,
+      "summary": "美参议院12月16日通过修正版《2026年网联汽车安全法案》，拟限制中企整车输美至2042年，尚待众议院表决及总统签署；外交部敦促美方停止将经贸问题政治化。",
+      "sections": [],
+      "references": []
+    }
+  ]
+}
