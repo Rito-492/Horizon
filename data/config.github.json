@@ -224,15 +224,6 @@
         "candidate_limit": 6
       },
       {
-        "name": "澎湃新闻 · 澎湃质量观",
-        "url": "https://www.thepaper.cn/list_25464",
-        "feed_format": "thepaper",
-        "enabled": true,
-        "category": "consumer-rights",
-        "profile": "society",
-        "candidate_limit": 6
-      },
-      {
         "name": "澎湃新闻 · 中国政库",
         "url": "https://www.thepaper.cn/list_25462",
         "feed_format": "thepaper",

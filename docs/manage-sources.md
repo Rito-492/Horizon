@@ -47,7 +47,6 @@
 | --- | --- | --- |
 | [中国天气网](https://news.weather.com.cn/) | china_weather | 国内天气与出行影响，优先有明确时间和地区的预警，最多入选 1 条 |
 | [中国政府网](https://www.gov.cn/zhengce/zuixin/) | gov_policy | 最新政策，使用列表 JSON 和原文首次发布时间 |
-| [澎湃质量观](https://www.thepaper.cn/list_25464) | thepaper | 消费维权、质量与监管 |
 | [中国政库](https://www.thepaper.cn/list_25462) | thepaper | 国内政策与公共事务 |
 
 官网栏目从原文获取发布时间与正文，按最近 24 小时过滤。网站改版可能导致解析失败。用下面的检查命令区分本期无稿与请求、解析错误。
@@ -117,15 +116,15 @@ git push origin main
 
 | 栏目 | 配置键 | 最低分 | 早报 | 晚报 |
 | --- | --- | ---: | ---: | ---: |
-| AI 与技术前沿 | ai | 7 | 7 | 4 |
-| 编程与开源 | software | 6.5 | 5 | 3 |
-| 消费科技 | consumer | 6 | 5 | 4 |
-| 技术博客与思考 | blog | 7.5 | 3 | 2 |
-| 生活与服务 | life | 6 | 5 | 3 |
-| 国内社会 | domestic | 6.5 | 3 | 3 |
-| 国际动态 | world | 6.5 | 2 | 1 |
+| AI Frontiers | ai | 7 | 7 | 4 |
+| Code & Open Source | software | 6.5 | 5 | 3 |
+| Consumer Tech | consumer | 6 | 5 | 4 |
+| Tech Blogs | blog | 7.5 | 3 | 2 |
+| Everyday Life | life | 6 | 5 | 3 |
+| China | domestic | 6.5 | 3 | 3 |
+| World | world | 6.5 | 2 | 1 |
 
-- `selection.am.sections` 和 `selection.pm.sections` 设置各栏目上限。缺少的栏目按 0 处理。国内社会入选 2 条后才选第 1 条国际报道，达到 3 条后早报才可选第 2 条。Arch 手动干预公告优先，占用当期总名额。
+- `selection.am.sections` 和 `selection.pm.sections` 设置各栏目上限。缺少的栏目按 0 处理。China 栏目入选 2 条后才选第 1 条国际报道，达到 3 条后早报才可选第 2 条。Arch Alerts（手动干预公告）优先，占用当期总名额。
 - `selection.am.sources` 和 `selection.pm.sources` 设置来源上限，RSS 使用准确的订阅名称，其他来源用采集器类型。Hacker News 早晚各最多 5、4 条，IT之家每期最多 4 条。`per_blog` 按博客域名限制，早晚各最多 2、1 条。同一栏目内优先高分，多栏目按配额轮流选取。
 - `am` 和 `pm` 下的 `deep`、`focus`、`brief` 三项之和决定当期总上限。建议保留 `digest.max_items` 为 `null`，避免提前截断。层级满额后只能缩短文章，不会为填满名额而扩写简讯。
 
@@ -134,5 +133,7 @@ git push origin main
 | 深读 deep | 3 | 2 | 200–400 字，背景等补充段落另计 |
 | 重点 focus | 7 | 5 | 100–180 字 |
 | 简讯 brief | 20 | 13 | 40–80 字 |
+
+简讯每条最多 1 个标签，重点和深读每条最多 2 个。同一期忽略大小写合并同名标签，优先保留能筛选出多条内容的主题。
 
 证据不足时允许更短。摘要超上限会使用原有的一次纠错机会，仍不合格就跳过该条，避免截断句子。可从 [最新一期](api/v1/latest.json) 的 `run` 对比各栏目分类、过线与尝试生成的数量，最终刊登以 `items` 为准。旧归档可能没有这些统计。

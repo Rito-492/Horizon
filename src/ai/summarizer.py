@@ -159,7 +159,7 @@ class DailySummarizer:
                 SummaryGroupView(
                     profile_id=profile_id,
                     name=normalize_language(
-                        SECTIONS[profile_id][language != "zh"] if edition
+                        SECTIONS[profile_id] if edition
                         else self.profile_name(profile_id, language), language
                     ),
                     items=view_items,

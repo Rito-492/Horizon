@@ -37,6 +37,8 @@ def item(n, title="Article", section="ai", reading="deep", **meta):
 def test_source_policy():
     c = config()
     assert "finance-news" not in directory(c)
+    assert "澎湃质量观" not in directory(c)
+    assert "澎湃新闻 · 中国政库" in directory(c)
     assert "HelloGitHub" in directory(c) and "BBC World" in directory(c)
     batch = [item(1, "领券立减"), item(2, "游戏更新"), item(3, "Linux", category="arch"),
              item(4, "Manual intervention required", category="arch"),
@@ -117,7 +119,9 @@ def test_chinese_runs_keep_both_editions(tmp_path, monkeypatch):
             return json.dumps({"duplicates": [], "published_matches": []})
         if "content curator" in kwargs["system"]:
             assert '"reading"' in kwargs["system"]
+            assert "one reusable topic tag" in kwargs["system"]
             return json.dumps({"section": "ai", "reading": "brief", "summary": "news",
+                               "tags": ["Mistral", "AI", "AI", "models"],
                                "reason": "original", "score": 8})
         assert "one sentence" in kwargs["system"]
         return json.dumps({"title": "News", "blocks": [
@@ -137,6 +141,7 @@ def test_chinese_runs_keep_both_editions(tmp_path, monkeypatch):
     assert run["attempted"] == run["candidates"] == 1
     assert run["failed"] == 0
     assert run["by_section"] == {"ai": 1}
+    assert json.loads((out / "tags.json").read_text()) == {"Mistral": 2}
     entries = json.loads((root / "index.json").read_text())["entries"]
     assert [e["edition"] for e in entries] == ["pm", "am"]
     assert {e["language"] for e in entries} == {"zh"}
@@ -151,7 +156,10 @@ def test_chinese_runs_keep_both_editions(tmp_path, monkeypatch):
         post = tmp_path / f"docs/_posts/2026-12-15-summary-{entry['edition']}-{entry['language']}.md"
         timestamp = "06:36" if entry["edition"] == "am" else "18:36"
         assert f"date: 2026-12-15 {timestamp}:00 +0800" in post.read_text()
-        assert article["group"] in post.read_text()
+        assert article["group"] == "AI Frontiers"
+        assert article["tags"] == ["Mistral"]
+        assert "## AI Frontiers" in post.read_text()
+        assert "**标签**: `#Mistral`\n" in post.read_text()
         assert ("早报" if entry["edition"] == "am" else "晚报") in post.read_text()
 
 
@@ -230,3 +238,23 @@ def test_cross_edition_dedup_requires_a_valid_pair_and_protects_arch(tmp_path):
     assert "昨天的公告" in runner.ai_client.complete.call_args.kwargs["user"]
     runner.ai_client.complete.return_value = json.dumps({"published_matches": [[0, "P0"]]})
     assert not asyncio.run(runner.merge_topic_duplicates(batch[:1], previous_titles=("昨天的公告",)))
+
+
+def test_edition_tags_share_spelling_and_prefer_reusable_topics():
+    assert editions.compact_tags([
+        ("focus", ["   #Apple  ", "apple", " ", "iOS", "Test"]),
+        ("brief", ["Private relay", "IOS"]),
+        ("deep", ["#Apple", "AI   models", "#", "test-case"]),
+        ("brief", []),
+    ]) == [["Apple", "iOS"], ["iOS"], ["Apple", "AI models"], []]
+
+
+def test_tag_limit_uses_final_reading_tier():
+    limits = config().digest.edition_limits
+    limits.pm.deep = limits.pm.focus = 0
+    article = item("shortened", reading="deep")
+    article.processing.analysis.tags = ["Python", "Tooling"]
+    result, = editions.assign_reading(editions.prioritize([article]), "pm", limits)
+    assert result.metadata["reading"] == "brief"
+    assert result.processing.analysis.tags == ["Python"]
+    assert all(label.isascii() for label in editions.SECTIONS.values())
