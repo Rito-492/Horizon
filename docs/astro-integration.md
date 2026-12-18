@@ -6,7 +6,7 @@
 
 博客已经接入中文 `digest-history/digests`。继续保留 Git 检出和原有路径。新增的 [只读 API](public-api) 提供独立文章、搜索分片、分类和版本校验，构建时使用同一份归档导出。不要将两个来源不同版本的数据拼接在一起。
 
-博客的 `src/lib/horizon/schema.ts` 已保留 `reading`。简讯最多 1 个标签，重点和深读各最多 2 个，允许无标签。旧归档保持原有 `id`，新增的 `article_id`、`edition_id` 和 `revision` 位于 API 的版次文件内。跨版收藏使用 `article_id`，当前版次内跳转可继续使用原来的 `id`。
+博客的 `src/lib/horizon/schema.ts` 已保留 `reading`。简讯最多 2 个标签，重点和深读各最多 3 个，允许无标签。旧归档保持原有 `id`，新增的 `article_id`、`edition_id` 和 `revision` 位于 API 的版次文件内。跨版收藏使用 `article_id`，当前版次内跳转可继续使用原来的 `id`。
 
 栏目使用英文显示名，标题和正文仍为中文。按稳定的 `section` 分组并直接显示 `group`（如 Consumer Tech 和 Everyday Life），生成目录时允许新栏目。每期可能有栏目缺席。早晚报最多分别有 20、13 条 `brief`，适合默认以标题和一句话摘要展示。
 

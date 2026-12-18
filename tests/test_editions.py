@@ -119,7 +119,7 @@ def test_chinese_runs_keep_both_editions(tmp_path, monkeypatch):
             return json.dumps({"duplicates": [], "published_matches": []})
         if "content curator" in kwargs["system"]:
             assert '"reading"' in kwargs["system"]
-            assert "one reusable topic tag" in kwargs["system"]
+            assert "at most 2 reusable topic tags" in kwargs["system"]
             return json.dumps({"section": "ai", "reading": "brief", "summary": "news",
                                "tags": ["Mistral", "AI", "AI", "models"],
                                "reason": "original", "score": 8})
@@ -141,7 +141,7 @@ def test_chinese_runs_keep_both_editions(tmp_path, monkeypatch):
     assert run["attempted"] == run["candidates"] == 1
     assert run["failed"] == 0
     assert run["by_section"] == {"ai": 1}
-    assert json.loads((out / "tags.json").read_text()) == {"Mistral": 2}
+    assert json.loads((out / "tags.json").read_text()) == {"Mistral": 2, "AI": 2}
     entries = json.loads((root / "index.json").read_text())["entries"]
     assert [e["edition"] for e in entries] == ["pm", "am"]
     assert {e["language"] for e in entries} == {"zh"}
@@ -157,9 +157,9 @@ def test_chinese_runs_keep_both_editions(tmp_path, monkeypatch):
         timestamp = "06:36" if entry["edition"] == "am" else "18:36"
         assert f"date: 2026-12-15 {timestamp}:00 +0800" in post.read_text()
         assert article["group"] == "AI Frontiers"
-        assert article["tags"] == ["Mistral"]
+        assert article["tags"] == ["Mistral", "AI"]
         assert "## AI Frontiers" in post.read_text()
-        assert "**标签**: `#Mistral`\n" in post.read_text()
+        assert "**标签**: `#Mistral`, `#AI`\n" in post.read_text()
         assert ("早报" if entry["edition"] == "am" else "晚报") in post.read_text()
 
 
@@ -243,20 +243,23 @@ def test_cross_edition_dedup_requires_a_valid_pair_and_protects_arch(tmp_path):
 def test_edition_tags_share_spelling_and_prefer_reusable_topics():
     assert editions.compact_tags([
         ("focus", ["   #Apple  ", "apple", " ", "iOS", "Test"]),
-        ("brief", ["Private relay", "IOS"]),
-        ("deep", ["#Apple", "AI   models", "#", "test-case"]),
+        ("brief", ["Private relay", "IOS", "Relay"]),
+        ("deep", ["#Apple", "AI   models", "#", "test-case", "extra"]),
         ("brief", []),
-    ]) == [["Apple", "iOS"], ["iOS"], ["Apple", "AI models"], []]
+    ]) == [
+        ["Apple", "iOS", "Test"], ["iOS", "Private relay"],
+        ["Apple", "AI models", "test-case"], [],
+    ]
 
 
 def test_tag_limit_uses_final_reading_tier():
     limits = config().digest.edition_limits
     limits.pm.deep = limits.pm.focus = 0
     article = item("shortened", reading="deep")
-    article.processing.analysis.tags = ["Python", "Tooling"]
+    article.processing.analysis.tags = ["Python", "Tooling", "CLI"]
     result, = editions.assign_reading(editions.prioritize([article]), "pm", limits)
     assert result.metadata["reading"] == "brief"
-    assert result.processing.analysis.tags == ["Python"]
+    assert result.processing.analysis.tags == ["Python", "Tooling"]
     assert all(label.isascii() for label in editions.SECTIONS.values())
 
 
