@@ -13,6 +13,7 @@ from ..models import ContentItem, EditionLimits, SelectionLimits
 from ..scrapers.base import URL_IS_FALLBACK_KEY
 from ..storage.identity import linkless_id
 from .profiles import LoadedProfile, ProfileBlock
+from .subscriptions import ISSUES, issue_id, priority, required
 
 SECTIONS = {
     "arch": "Arch Alerts",
@@ -103,29 +104,48 @@ class Edition:
 
 def candidates(items, feeds, published, url_key, *, published_ids=()):
     """Filter before scoring. Sample busy feeds across the available time range."""
+    published = list(published)
     seen = {url_key(url) for url in published}
+    past_issues = {issue_id(url) for url in published} - {None}
+    current = set()
     seen_ids = set(published_ids)
     limits = {feed.name: feed.candidate_limit for feed in feeds if feed.candidate_limit}
     grouped = {}
-    for item in items:
-        category = item.metadata.get("category")
+    for item in sorted(items, key=required, reverse=True):
+        meta = item.metadata
+        category = meta.get("category")
+        if meta.get("decision"):
+            continue
         if category == "arch":
             if not _MANUAL.search(item.title + " " + (item.content or "")):
+                meta["decision"] = "初筛：无需手动干预"
                 continue
-        elif _NOISE.search(item.title):
+        elif not required(item) and _NOISE.search(item.title):
+            meta["decision"] = "初筛：标题命中噪声规则"
             continue
         if category == "weekly" and "科技爱好者周刊" not in item.title:
+            meta["decision"] = "初筛：非周刊文章"
             continue
-        if item.metadata.get(URL_IS_FALLBACK_KEY):
+        if meta.get(URL_IS_FALLBACK_KEY):
             key = linkless_id(item.id)
-            if key in seen_ids:
-                continue
-            seen_ids.add(key)
+            published_before = key in seen_ids
         else:
             key = url_key(str(item.url))
-            if key in seen:
+            published_before = key in seen
+        if required(item):
+            identity = issue_id(str(item.url))
+            published_before |= identity in past_issues
+            if identity in current:
+                meta["decision"] = "去重：本期已有同一刊期"
                 continue
-            seen.add(key)
+            current.add(identity)
+        if published_before:
+            meta["decision"] = "去重：已刊登"
+            continue
+        if key in current:
+            meta["decision"] = "去重：本期已有相同链接或条目"
+            continue
+        current.add(key)
         item.metadata["edition_policy"] = True
         grouped.setdefault(item.metadata.get("feed_name"), []).append(item)
     result = []
@@ -133,7 +153,11 @@ def candidates(items, feeds, published, url_key, *, published_ids=()):
         limit = limits.get(name)
         if limit and len(batch) > limit:
             batch.sort(key=lambda i: i.published_at, reverse=True)
-            batch = [batch[i * len(batch) // limit] for i in range(limit)]
+            selected = {i * len(batch) // limit for i in range(limit)}
+            for i, item in enumerate(batch):
+                if i not in selected:
+                    item.metadata["decision"] = "初筛：来源候选上限"
+            batch = [batch[i] for i in sorted(selected)]
         result.extend(batch)
     return result
 
@@ -143,18 +167,27 @@ def prioritize(items: list[ContentItem]) -> list[ContentItem]:
     accepted = []
     for item in items:
         if not item.processing or not item.processing.analysis:
+            item.metadata["decision"] = "评分失败"
             continue
         analysis = item.processing.analysis
         section = analysis.section
         if item.metadata.get("category") == "arch":
             section = "arch"
             analysis.score = 10
+        elif required(item):
+            section = ISSUES[item.metadata["priority"]][0]
+        elif analysis.score is None:
+            item.metadata["decision"] = "评分失败"
+            continue
         elif section not in SECTIONS:
+            item.metadata["decision"] = "分类：模型排除" if section == "drop" else "分类：无有效栏目"
             continue
         elif item.processing.classification.profile == "society":
             if section not in {"world", "domestic", "life"}:
+                item.metadata["decision"] = "分类：与社会新闻规则不符"
                 continue
         elif section in {"world", "domestic"}:
+            item.metadata["decision"] = "分类：与技术来源规则不符"
             continue
         item.metadata["section"] = section
         accepted.append(item)
@@ -195,31 +228,34 @@ def _balanced_order(items: list[ContentItem], policy: SelectionLimits) -> tuple[
     def reserve_source(item: ContentItem) -> bool:
         source = item.metadata.get("feed_name") or item.source_type.value
         if source in policy.sources and sources[source] >= policy.sources[source]:
+            item.metadata["decision"] = "配额：单一来源已满"
             return False
         # Count the same blog even if linked via a different aggregator.
         blog = (item.url.host or "").removeprefix("www.")
         is_blog = item.metadata["section"] == "blog" or item.processing.classification.profile == "tech-blog"
         if is_blog and blogs[blog] >= policy.per_blog:
+            item.metadata["decision"] = "配额：博客域名已满"
             return False
         sources[source] += 1
         if is_blog:
             blogs[blog] += 1
         return True
 
-    for item in sorted(items, key=lambda i: i.processing.analysis.score, reverse=True):
+    for item in sorted(items, key=lambda i: (priority(i), i.processing.analysis.score or 0), reverse=True):
         section = item.metadata["section"]
         if section == "arch":
             ordered.append((-1, item))
             continue
         quota = policy.sections.get(section, 0)
         if sections[section] >= quota:
+            item.metadata["decision"] = "配额：栏目已满"
             if quota and policy.extra_briefs.get(section):
                 overflow.append(item)
             continue
         if not reserve_source(item):
             continue
         # Prioritize the least-filled fraction of each section.
-        ordered.append((sections[section] / quota, item))
+        ordered.append((-0.5 if required(item) else sections[section] / quota, item))
         sections[section] += 1
 
     # Reserve sources for regular selections before considering extra briefs.
@@ -229,6 +265,7 @@ def _balanced_order(items: list[ContentItem], policy: SelectionLimits) -> tuple[
         section = item.metadata["section"]
         if remaining[section] and reserve_source(item):
             remaining[section] -= 1
+            item.metadata["decision"] = "配额：无简讯补位"
             reserves.append(item)
 
     return [item for _, item in sorted(ordered, key=lambda pair: pair[0])], reserves
@@ -275,12 +312,15 @@ def assign_reading(items: list[ContentItem], slot: str, limits: EditionLimits) -
         target = item.processing.analysis.reading or "brief"
         if item.metadata["section"] == "arch":
             target = "focus"
+        elif required(item):
+            target = ISSUES[item.metadata["priority"]][1]
         for level in levels[levels.index(target):]:
             if remaining[level]:
                 remaining[level] -= 1
                 item.metadata["reading"] = level
                 result.append(item)
                 return True
+        item.metadata["decision"] = "配额：可用阅读层级已满"
         return False
 
     for item in items:
@@ -293,6 +333,8 @@ def assign_reading(items: list[ContentItem], slot: str, limits: EditionLimits) -
             if assign(waiting.pop(0)):
                 world += 1
 
+    for item in waiting:
+        item.metadata["decision"] = "配额：国际新闻须以国内新闻为主"
     for item in reserves[:remaining["brief"]]:
         item.metadata["reading"] = "brief"
         result.append(item)
@@ -300,6 +342,7 @@ def assign_reading(items: list[ContentItem], slot: str, limits: EditionLimits) -
     # Apply after any downgrade, before Markdown and JSON share the same items.
     tags = compact_tags([(i.metadata["reading"], i.processing.analysis.tags) for i in result])
     for item, labels in zip(result, tags):
+        item.metadata.pop("decision", None)
         item.processing.analysis.tags = labels
     return result
 

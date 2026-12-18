@@ -316,3 +316,134 @@ def test_extra_briefs_respect_regular_source_slots_and_score():
     selected = editions.assign_reading(editions.prioritize(batch), "pm", limits)
     assert [i.id for i in selected] == ["0", "6", "1", "2", "5"]
     assert selected[-1].metadata["reading"] == "brief"
+
+
+def periodical(monthly=False):
+    if monthly:
+        story = item("month", "HelloGitHub 第 128 期", feed_name="HelloGitHub 月刊")
+        story.url = HttpUrl("https://hellogithub.com/periodical/volume/128")
+    else:
+        story = item("week", "科技爱好者周刊（第 424 期）：Awesome 仓库不再 awesome",
+                     feed_name="科技爱好者周刊", category="weekly")
+        story.url = HttpUrl("http://www.ruanyifeng.com/blog/2026/12/weekly-issue-424.html")
+        story.profile = "tech-blog"
+    story.content = "<p>本期分享了开源项目、技术文章和开发工具。</p>"
+    return story
+
+
+def test_periodical_authenticity_and_history():
+    from src.processing.subscriptions import mark_subscriptions, required
+
+    feeds = config().sources.rss
+    weekly = periodical()
+    monthly = periodical(True)
+    empty = periodical()
+    empty.content = "<p> &nbsp; </p>"
+    unrelated = periodical()
+    unrelated.title = "一篇普通博文"
+    wrong = periodical(True)
+    wrong.title = "HelloGitHub 第 127 期"
+    fake = periodical()
+    fake.url = HttpUrl("https://example.com/blog/2026/12/weekly-issue-424.html")
+    batch = [weekly, monthly, empty, unrelated, wrong, fake]
+    mark_subscriptions(batch, feeds)
+    assert [required(i) for i in batch] == [True, True, False, False, False, False]
+    past = [str(weekly.url).replace("http:", "https:"), str(monthly.url) + "?utm_source=news"]
+    assert not editions.candidates([weekly, monthly, empty, unrelated], feeds, past, _deduplication_url_key)
+    assert "缺少正文" in empty.metadata["decision"]
+    assert "已刊登" in weekly.metadata["decision"]
+    assert "非周刊" in unrelated.metadata["decision"]
+
+
+def test_preferred_still_needs_score_and_counts_toward_quota(tmp_path):
+    from src.processing.subscriptions import mark_subscriptions
+
+    cfg = config()
+    runner = HorizonOrchestrator(cfg, StorageManager(str(tmp_path)))
+    preferred = item("preferred", feed_name="Last Week in AI", edition_policy=True)
+    preferred.processing.analysis.score = 6
+    batch = [item(i) for i in range(8)] + [preferred]
+    mark_subscriptions(batch, cfg.sources.rss)
+    editions.prioritize(batch)
+    assert not runner.passes_profile_filter(preferred)
+    preferred.processing.analysis.score = 6.5
+    assert runner.passes_profile_filter(preferred)
+    selected = editions.assign_reading(batch, "pm", cfg.digest.edition_limits)
+    assert len(selected) == 4 and selected[0] is preferred
+    assert "栏目已满" in batch[-2].metadata["decision"]
+
+
+def test_required_periodicals_survive_drop_dedup_and_summary_failure(tmp_path, monkeypatch):
+    from src.storage.public_api import build
+
+    cfg = config()
+    cfg.ai.throttle_sec = 0
+    cfg.processing.profiles_dir = str(ROOT / "profiles")
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(tmp_path / "stats"))
+    monkeypatch.setattr(editions.Edition, "current", lambda: editions.Edition("2026-12-18", "pm"))
+    runner = HorizonOrchestrator(cfg, StorageManager(str(tmp_path / "data")))
+    weekly, monthly = periodical(), periodical(True)
+    repost = item("copy", "Repost")
+    repost.url = monthly.url
+    repost.content = "Longer content" * 20
+    batch = [repost, weekly, monthly, item("low", "Low priority"), item("noise", "游戏更新")]
+    runner.fetch_all_sources = AsyncMock(return_value=batch)
+
+    async def complete(system, user, **kwargs):
+        if "content curator" in system:
+            low = "Low priority" in user
+            return json.dumps(dict(score=5 if low else 0, section="blog" if low else "drop",
+                                   reading="brief", reason="sensitive model output", summary="test"))
+        if "deduplication assistant" in system:
+            return json.dumps({"duplicates": [[0, 1]]})
+        return "invalid"
+
+    runner.ai_client = AsyncMock()
+    runner.ai_client.complete = complete
+    asyncio.run(runner.run())
+    build(tmp_path / "data/digests", tmp_path / "api")
+    digest = json.loads((tmp_path / "api/latest.json").read_text())
+    assert digest["selected"] == 2
+    assert {(i["title"], i["section"], i["reading"], i["score"]) for i in digest["items"]} == {
+        (weekly.title, "blog", "deep", 0), (monthly.title, "software", "focus", 0),
+    }
+    assert all(i["url"] and "请点击标题" in i["summary"] for i in digest["items"])
+    stats = (tmp_path / "stats").read_text()
+    assert weekly.title in stats and "保留原刊链接" in stats
+    assert "Low priority | blog | 5.0 | 评分：未达 7.5 分" in stats
+    assert "初筛：标题命中噪声规则" in stats and "合并同链接来源" in stats
+    assert "sensitive model output" not in stats
+    assert "decision" not in str(digest) and "Low priority" not in str(digest)
+
+
+def test_issue_slots_precede_higher_scores_and_do_not_expand_budget():
+    from src.processing.subscriptions import mark_subscriptions
+
+    cfg = config()
+    weekly, monthly = periodical(), periodical(True)
+    batch = [item(f"{section}-{i}", section=section) for section in ("blog", "software", "ai")
+             for i in range(10)]
+    for i, story in enumerate(batch):
+        story.url = HttpUrl(f"https://author{i}.example.com/{i}")
+    for story in (weekly, monthly):
+        story.processing.analysis.score = 2
+        story.processing.analysis.reading = "brief"
+        batch.append(story)
+    mark_subscriptions(batch, cfg.sources.rss)
+    selected = editions.assign_reading(editions.prioritize(batch), "pm", cfg.digest.edition_limits)
+    assert weekly in selected and weekly.metadata["reading"] == "deep"
+    assert monthly in selected and monthly.metadata["reading"] == "focus"
+    assert Counter(i.metadata["section"] for i in selected) == {"blog": 2, "software": 4, "ai": 4}
+    assert Counter(i.metadata["reading"] for i in selected) == {"deep": 2, "focus": 5, "brief": 3}
+
+
+def test_selection_summary_escapes_untrusted_titles_and_excludes_body():
+    from src.run_metrics import _selection_rows
+
+    story = item("bad", "<b>headline</b> |\n[x](https://example.com/?token=secret)")
+    story.content = "private body"
+    story.metadata["decision"] = "评分失败"
+    text = "\n".join(_selection_rows([story]))
+    assert "headline" in text and "评分失败" in text
+    assert all(value not in text for value in ("private body", "<b>", "secret", "[x]"))

@@ -115,6 +115,7 @@
       },
       {
         "name": "Last Week in AI",
+        "edition_priority": "preferred",
         "url": "https://lastweekin.ai/feed",
         "enabled": true,
         "category": "ai",
@@ -129,6 +130,7 @@
       },
       {
         "name": "科技爱好者周刊",
+        "edition_priority": "weekly",
         "url": "https://www.ruanyifeng.com/blog/atom.xml",
         "enabled": true,
         "category": "weekly",
@@ -143,6 +145,7 @@
       },
       {
         "name": "HelloGitHub 月刊",
+        "edition_priority": "monthly",
         "url": "https://hellogithub.com/rss.xml",
         "enabled": true,
         "category": "open-source",

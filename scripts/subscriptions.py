@@ -30,14 +30,17 @@ def rows(sources):
 
 
 def directory(config):
-    lines = ["| 类型 | 名称 | 状态 | 评分策略 | 分类标签 | 每期候选上限 |",
-             "| --- | --- | --- | --- | --- | --- |"]
+    lines = ["| 类型 | 名称 | 状态 | 评分策略 | 分类标签 | 每期候选上限 | 选稿优先级 |",
+             "| --- | --- | --- | --- | --- | --- | --- |"]
     for kind, name, source, active in rows(config.sources):
         profile = source.profile or "auto"
         status = "启用" if active and source.enabled else "停用"
         limit = getattr(source, "candidate_limit", None) or getattr(source, "fetch_limit", None)
+        priority = {"weekly": "周刊必选", "monthly": "月刊必选", "preferred": "过线优先"}.get(
+            getattr(source, "edition_priority", None), "手动干预优先" if source.category == "arch" else "常规"
+        )
         cells = [kind, name, status, ", ".join(profile) if isinstance(profile, list) else profile,
-                 source.category or "—", str(limit or "—")]
+                 source.category or "—", str(limit or "—"), priority]
         lines.append("| " + " | ".join(escape(cell).replace("|", "&#124;").replace("\n", " ")
                                        for cell in cells) + " |")
     return "\n".join(lines)

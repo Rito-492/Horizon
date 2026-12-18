@@ -26,7 +26,7 @@ from .ai.enricher import ContentEnricher, EnrichmentBatchResult
 from .ai.tokens import get_usage_snapshot
 from .ai.score_cache import ScoreCache
 from .run_metrics import RunMetrics
-from .processing import ProfileRegistry, editions
+from .processing import ProfileRegistry, editions, subscriptions
 from .processing.content import COMMENTS_MARKER, split_content
 from .processing.tools import ToolRegistry
 
@@ -242,7 +242,13 @@ class HorizonOrchestrator:
             edition = editions.Edition.current() if self.config.digest.twice_daily else None
 
             # 3. Merge cross-source duplicates (same URL from different sources)
-            merged_items = self.merge_cross_source_duplicates(all_items)
+            if edition:
+                subscriptions.mark_subscriptions(all_items, self.config.sources.rss)
+            merged_items = self.merge_cross_source_duplicates(
+                all_items, merged_out=metrics.selection if edition else None,
+            )
+            if edition:
+                metrics.selection.extend(merged_items)
             if len(merged_items) < len(all_items):
                 self.console.print(
                     f"{self.icons['merge']} Merged "
@@ -309,7 +315,16 @@ class HorizonOrchestrator:
             # 6. Search related stories + enrich with background knowledge (2nd AI pass)
             with metrics.stage("摘要与扩展"):
                 enrichment_result = await self.enrich_items(important_items)
-            if enrichment_result.status == "failure":
+            if edition:
+                for item in important_items:
+                    if not item.processing.artifacts:
+                        item.metadata["decision"] = "摘要：生成或校验失败"
+                    else:
+                        item.metadata["decision"] = "入选：" + item.metadata["reading"]
+                subscriptions.finalize_issues(important_items, self.config.ai.languages)
+            if enrichment_result.status == "failure" and not (
+                edition and any(subscriptions.required(item) for item in important_items)
+            ):
                 raise RuntimeError(
                     f"Enrichment failed for all {len(important_items)} selected items: "
                     + ", ".join(enrichment_result.failed_ids)
@@ -644,7 +659,9 @@ class HorizonOrchestrator:
             return meta["domain"]
         return item.author or "unknown"
 
-    def merge_cross_source_duplicates(self, items: List[ContentItem]) -> List[ContentItem]:
+    def merge_cross_source_duplicates(
+        self, items: List[ContentItem], *, merged_out: List[ContentItem] | None = None,
+    ) -> List[ContentItem]:
         """Merge items that point to the same URL from different sources.
 
         This is a stable stage helper for integrations such as MCP.
@@ -682,7 +699,7 @@ class HorizonOrchestrator:
                 continue
 
             # Pick the item with the richest content as primary
-            primary = max(group_copies, key=lambda x: len(x.content or ""))
+            primary = max(group_copies, key=lambda x: (subscriptions.priority(x), len(x.content or "")))
 
             # Merge metadata and source info from other items
             all_sources = []
@@ -691,10 +708,15 @@ class HorizonOrchestrator:
                     all_sources.append(item.source_type.value)
                 # Merge metadata (engagement, discussion, etc.)
                 for mk, mv in item.metadata.items():
+                    if mk in {"decision", "priority"}:
+                        continue
                     if mk not in primary.metadata or not primary.metadata[mk]:
                         primary.metadata[mk] = mv
 
                 # Append content (e.g., comments from another source)
+                if item is not primary and merged_out is not None:
+                    item.metadata["decision"] = "去重：合并同链接来源"
+                    merged_out.append(item)
                 if item is not primary and item.content:
                     if primary.content and item.content not in primary.content:
                         primary.content = (primary.content or "") + f"\n\n--- From {item.source_type.value} ---\n" + item.content
@@ -776,7 +798,7 @@ class HorizonOrchestrator:
                 if (isinstance(pair, list) and len(pair) == 2
                         and type(pair[0]) is int and 0 <= pair[0] < len(items)
                         and isinstance(pair[1], str) and pair[1] in published
-                        and items[pair[0]].metadata.get("section") != "arch"):
+                        and not subscriptions.protected(items[pair[0]])):
                     repeated.add(pair[0])
         if not duplicate_groups and not repeated:
             return items
@@ -818,7 +840,7 @@ class HorizonOrchestrator:
         drop_indices: set[int] = repeated.copy()
         for members in clusters.values():
             if repeated.intersection(members) and not any(
-                items[i].metadata.get("section") == "arch" for i in members
+                subscriptions.protected(items[i]) for i in members
             ):
                 drop_indices.update(members)
                 continue
@@ -829,12 +851,13 @@ class HorizonOrchestrator:
                     item.metadata.get("feed_name") in {"OpenAI News", "Arch Linux News"}
                     or (item.url.host == "github.com" and "/releases/" in item.url.path)
                 )
-                return (not official, -score_of(idx), idx)
+                return (not subscriptions.protected(item), not official,
+                        -subscriptions.priority(item), -score_of(idx), idx)
 
             primary_idx = min(members, key=priority)
             primary = items[primary_idx]
             for dup_idx in members:
-                if dup_idx == primary_idx:
+                if dup_idx == primary_idx or subscriptions.protected(items[dup_idx]):
                     continue
                 dup = items[dup_idx]
                 # Merge the duplicate's source text before the primary's community
@@ -860,6 +883,11 @@ class HorizonOrchestrator:
                     )
                 drop_indices.add(dup_idx)
 
+        for idx in drop_indices:
+            if items[idx].metadata.get("edition_policy"):
+                items[idx].metadata["decision"] = (
+                    "去重：此前已报道" if idx in repeated else "去重：同一事件"
+                )
         return [item for i, item in enumerate(items) if i not in drop_indices]
 
     async def filter_items(
@@ -877,6 +905,9 @@ class HorizonOrchestrator:
         for item in items:
             if self.passes_profile_filter(item, threshold):
                 threshold_items.append(item)
+            elif item.metadata.get("edition_policy"):
+                minimum = self._score_threshold(item, threshold)
+                item.metadata["decision"] = f"评分：未达 {minimum:g} 分" if minimum is not None else "评分失败"
         threshold_items.sort(
             key=lambda item: (
                 item.processing.analysis.score
@@ -968,11 +999,12 @@ class HorizonOrchestrator:
         await self._expand_twitter_discussion(candidates)
 
         # Targeted re-analysis can lower a score, so reapply profile filters.
-        eligible = [
-            item
-            for item in candidates
-            if self.passes_profile_filter(item, threshold)
-        ]
+        eligible = []
+        for item in candidates:
+            if self.passes_profile_filter(item, threshold):
+                eligible.append(item)
+            elif item.metadata.get("edition_policy"):
+                item.metadata["decision"] = "评分：补充讨论后未过线"
         eligible.sort(
             key=lambda item: (
                 item.processing.analysis.score
@@ -1000,6 +1032,13 @@ class HorizonOrchestrator:
     ) -> bool:
         if not item.processing or not item.processing.analysis:
             return False
+        if item.metadata.get("edition_policy") and subscriptions.required(item):
+            return True
+        minimum = self._score_threshold(item, threshold)
+        score = item.processing.analysis.score
+        return minimum is None or (score is not None and score >= minimum)
+
+    def _score_threshold(self, item: ContentItem, threshold: Optional[float]) -> Optional[float]:
         profile_id = item.processing.classification.profile
         settings = self.config.processing.profile_settings.get(profile_id)
         effective_threshold = threshold
@@ -1008,10 +1047,7 @@ class HorizonOrchestrator:
             effective_threshold = self.config.digest.edition_limits.thresholds.get(section)
         if effective_threshold is None and settings is not None:
             effective_threshold = settings.threshold
-        if effective_threshold is None:
-            return True
-        score = item.processing.analysis.score
-        return score is not None and score >= effective_threshold
+        return effective_threshold
 
     def apply_balanced_digest(
         self,
