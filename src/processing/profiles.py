@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING, Literal, Optional
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 if TYPE_CHECKING:
-    from ..models import DigestConfig
+    from ..models import Config, DigestConfig
 
 BUILTIN_PROFILES_DIR = Path(__file__).resolve().parents[1] / "_builtin_profiles"
 
@@ -133,6 +133,19 @@ class ProfileRegistry:
             return self._profiles[profile_id]
         except KeyError as exc:
             raise ValueError(f"Unknown processing profile: {profile_id}") from exc
+
+    def validate_config_references(self, config: "Config") -> None:
+        """Apply the same non-mutating profile checks to preflight and generation."""
+        self.validate_source_references(config.sources.model_dump(mode="json"))
+        for profile_id in config.processing.profile_settings:
+            self.get(profile_id)
+        unknown = set(config.digest.profile_order) - self.ids
+        if unknown:
+            raise ValueError(
+                "digest.profile_order contains unknown profiles "
+                f"({', '.join(sorted(unknown))})"
+            )
+        self.validate_digest_references(config.digest)
 
     def validate_source_references(self, value: object) -> None:
         """Reject unknown explicit profile IDs anywhere in source config."""

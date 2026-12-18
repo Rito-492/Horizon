@@ -83,7 +83,7 @@ def test_all_success_empty_has_normal_success_report(monkeypatch) -> None:
         sources=make_sources(github=[object()]), extractors={}
     )
     monkeypatch.setattr(
-        "src.orchestrator.GitHubScraper",
+        "src.scrapers.github.GitHubScraper",
         lambda config, client: StubScraper(),
     )
 
@@ -120,11 +120,11 @@ def test_partial_failure_keeps_items_and_source_names(monkeypatch) -> None:
         extractors={},
     )
     monkeypatch.setattr(
-        "src.orchestrator.GitHubScraper",
+        "src.scrapers.github.GitHubScraper",
         lambda config, client: StubScraper([kept]),
     )
     monkeypatch.setattr(
-        "src.orchestrator.HackerNewsScraper",
+        "src.scrapers.hackernews.HackerNewsScraper",
         lambda config, client: StubScraper(error=ValueError("unavailable")),
     )
 

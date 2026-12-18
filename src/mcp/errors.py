@@ -1,18 +1,9 @@
-"""Error definitions for Horizon MCP service."""
+"""Compatibility imports for clients using the original MCP module."""
 
-from __future__ import annotations
+from ..pipeline.errors import (
+    PipelineError as HorizonMcpError,
+)
 
-from dataclasses import dataclass
-from typing import Any
-
-
-@dataclass
-class HorizonMcpError(Exception):
-    """Structured exception with stable error code."""
-
-    code: str
-    message: str
-    details: Any = None
-
-    def __str__(self) -> str:  # pragma: no cover - trivial
-        return f"{self.code}: {self.message}"
+__all__ = [
+    "HorizonMcpError",
+]

@@ -13,7 +13,7 @@ from rich.console import Console
 from .._cli import add_log_level_argument
 from ..logging_config import configure_logging
 from .errors import HorizonMcpError
-from .service import HorizonPipelineService
+from ..pipeline.service import HorizonPipelineService
 
 
 console = Console(stderr=True)

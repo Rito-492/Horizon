@@ -2,7 +2,15 @@
 
 Horizon includes a built-in MCP server that exposes the native Horizon pipeline as staged tools and read-only resources.
 
-The MCP layer does not reimplement Horizon business logic. It reuses the existing fetch, score, filter, enrich, and summarize modules from the main codebase.
+The MCP server and the Horizon skill share [HorizonPipelineService](../pipeline/service.py).
+The [configuration service](../pipeline/configuration.py) validates settings and profile
+references without loading collectors, AI clients, or delivery integrations.
+[HorizonOrchestrator](../orchestrator.py) runs the collection and processing stages.
+
+Keep protocol-specific tools and resources in `src/mcp/server.py`. The original
+`src.mcp.service`, `src.mcp.horizon_adapter`, `src.mcp.errors`, and `src.mcp.run_store`
+imports remain available for existing clients. Run directories and secret lookup
+paths are unchanged.
 
 ## Tools
 

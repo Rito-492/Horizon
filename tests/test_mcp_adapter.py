@@ -31,7 +31,7 @@ def test_workspace_supplies_data_and_environment_without_loading_code(tmp_path, 
     (tmp_path / "src/models.py").write_text("raise RuntimeError('workspace code must not load')")
     (tmp_path / ".env").write_text("HORIZON_TEST_BASE=https://example.com/v1\n")
     monkeypatch.delenv("HORIZON_TEST_BASE", raising=False)
-    monkeypatch.setattr("src.mcp.horizon_adapter._load_mcp_secrets", lambda *args, **kwargs: None)
+    monkeypatch.setattr("src.pipeline.workspace._load_mcp_secrets", lambda *args, **kwargs: None)
     (tmp_path / "config.json").write_text(json.dumps({
         "ai": {"provider": "openai", "model": "test", "api_key_env": "UNUSED_KEY",
                "base_url": "${HORIZON_TEST_BASE}"},

@@ -30,7 +30,9 @@ def find_checkout(explicit: str | None) -> Path:
         else [Path.cwd(), *Path.cwd().parents, *Path(__file__).resolve().parents]
     )
     for candidate in candidates:
-        if (candidate / "pyproject.toml").is_file() and (candidate / "src/mcp/service.py").is_file():
+        if (candidate / "pyproject.toml").is_file() and any(
+            (candidate / path).is_file() for path in ("src/pipeline/service.py", "src/mcp/service.py")
+        ):
             return candidate.resolve()
     raise FileNotFoundError("Set --horizon-path or HORIZON_PATH to a Horizon checkout.")
 
@@ -43,7 +45,10 @@ def repo_path(repo: Path, value: str) -> Path:
 async def call_service(args: argparse.Namespace, repo: Path) -> Any:
     # The script remains usable when installed outside the Horizon checkout.
     sys.path.insert(0, str(repo))
-    from src.mcp.service import HorizonPipelineService
+    if (repo / "src/pipeline/service.py").is_file():
+        from src.pipeline.service import HorizonPipelineService
+    else:  # A standalone skill may still be pointed at an older checkout.
+        from src.mcp.service import HorizonPipelineService
 
     runs_root = repo_path(repo, args.runs_root or "data/mcp-runs")
     service = HorizonPipelineService(runs_root=runs_root)

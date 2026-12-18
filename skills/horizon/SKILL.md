@@ -18,7 +18,7 @@ results, and responds in the user's language.
    relative to **the skill**; `docs/`, `src/`, `profiles/`, and `data/` below are
    relative to **the checkout**. An installed skill may live elsewhere.
 2. Locate the Horizon checkout from the user's path, `HORIZON_PATH`, or the
-   current workspace. It contains `pyproject.toml` and `src/mcp/service.py`.
+   current workspace. It contains `pyproject.toml` and `src/pipeline/service.py`.
    For installation or onboarding requests, follow **First-time installation**
    below if the checkout or its runtime is missing.
 3. Inspect the active config and repository instructions. For edits, inspect
@@ -167,7 +167,7 @@ tests; use the existing model, registry, and public stage interfaces.
 | Profile | `profiles/<id>/{profile.json,match.md,analysis.md,enrichment.md}` | `test_profiles.py`, `test_prompting.py` |
 | Source | `src/models.py` source types/config/registry; `src/scrapers/`; `src/orchestrator.py` fetching | Source tests, `test_category_wiring.py`, `test_fetch_reporting.py`, `test_mcp_adapter.py` |
 | Extractor | Config union in `src/models.py`; `src/extractors/` registry and implementation | `test_extractors_*.py`, `test_rss.py` |
-| Pipeline | Public stage methods in `src/orchestrator.py`; `src/mcp/service.py` | Affected stage tests and `test_mcp_service_smoke.py` |
+| Pipeline | Public stage methods in `src/orchestrator.py`; `src/pipeline/service.py` | Affected stage tests and `test_mcp_service_smoke.py` |
 | Rendering/delivery | `src/ai/summarizer.py`; `src/services/` | Summarizer and relevant delivery tests |
 
 Run checks appropriate to the behavior changed using the repository's dev extra.

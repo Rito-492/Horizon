@@ -192,7 +192,7 @@ def test_fetch_items_uses_public_orchestrator_api(tmp_path: Path, monkeypatch) -
             [],
         ),
     )
-    monkeypatch.setattr("src.mcp.service.make_storage", lambda config_path: object())
+    monkeypatch.setattr("src.pipeline.service.make_storage", lambda config_path: object())
 
     class FakeOrchestrator:
         last_fetch_report = None
@@ -209,7 +209,7 @@ def test_fetch_items_uses_public_orchestrator_api(tmp_path: Path, monkeypatch) -
         return FakeOrchestrator()
 
     monkeypatch.setattr(
-        "src.mcp.service.HorizonOrchestrator",
+        "src.orchestrator.HorizonOrchestrator",
         build_orchestrator,
     )
 
@@ -260,7 +260,7 @@ def test_fetch_items_includes_fetch_report_in_response_and_metadata(
             [],
         ),
     )
-    monkeypatch.setattr("src.mcp.service.make_storage", lambda config_path: object())
+    monkeypatch.setattr("src.pipeline.service.make_storage", lambda config_path: object())
 
     class FakeOrchestrator:
         last_fetch_report = FetchReport(
@@ -277,7 +277,7 @@ def test_fetch_items_includes_fetch_report_in_response_and_metadata(
             return items
 
     monkeypatch.setattr(
-        "src.mcp.service.HorizonOrchestrator",
+        "src.orchestrator.HorizonOrchestrator",
         lambda config, storage, console, profiles: FakeOrchestrator(),
     )
 
@@ -306,7 +306,7 @@ def test_filter_items_uses_public_filtering_pipeline_api(tmp_path: Path, monkeyp
             ),
         ),
     )
-    monkeypatch.setattr("src.mcp.service.make_storage", lambda config_path: object())
+    monkeypatch.setattr("src.pipeline.service.make_storage", lambda config_path: object())
 
     class FakeOrchestrator:
         async def select_digest_items(self, items, **kwargs):  # type: ignore[no-untyped-def]
@@ -322,7 +322,7 @@ def test_filter_items_uses_public_filtering_pipeline_api(tmp_path: Path, monkeyp
             )
 
     monkeypatch.setattr(
-        "src.mcp.service.HorizonOrchestrator",
+        "src.orchestrator.HorizonOrchestrator",
         lambda config, storage, console, profiles: FakeOrchestrator(),
     )
 
@@ -353,7 +353,7 @@ def test_filter_items_applies_balanced_digest(tmp_path: Path, monkeypatch) -> No
             ),
         ),
     )
-    monkeypatch.setattr("src.mcp.service.make_storage", lambda config_path: object())
+    monkeypatch.setattr("src.pipeline.service.make_storage", lambda config_path: object())
 
     class FakeOrchestrator:
         async def select_digest_items(self, items, **kwargs):  # type: ignore[no-untyped-def]
@@ -373,7 +373,7 @@ def test_filter_items_applies_balanced_digest(tmp_path: Path, monkeypatch) -> No
             )
 
     monkeypatch.setattr(
-        "src.mcp.service.HorizonOrchestrator",
+        "src.orchestrator.HorizonOrchestrator",
         lambda config, storage, console, profiles: FakeOrchestrator(),
     )
 
@@ -437,9 +437,9 @@ def test_filter_items_matches_native_filtering_pipeline(tmp_path: Path, monkeypa
             ),
         ),
     )
-    monkeypatch.setattr("src.mcp.service.make_storage", lambda config_path: object())
+    monkeypatch.setattr("src.pipeline.service.make_storage", lambda config_path: object())
     monkeypatch.setattr(
-        "src.mcp.service.HorizonOrchestrator",
+        "src.orchestrator.HorizonOrchestrator",
         lambda loaded_config, storage, console, profiles: make_filtering_orchestrator(),
     )
 
@@ -477,7 +477,7 @@ def test_generate_summary_persists_informative_empty_summary(
             )
 
     monkeypatch.setattr(service, "_profiles", lambda ctx: PROFILES)
-    monkeypatch.setattr("src.mcp.service.DailySummarizer", RecordingSummarizer)
+    monkeypatch.setattr("src.ai.summarizer.DailySummarizer", RecordingSummarizer)
     service.run_store.create_run("run-empty")
     service.run_store.save_items("run-empty", "raw", [])
     service.run_store.save_items("run-empty", "filtered", [])
@@ -712,7 +712,7 @@ def test_send_webhook_reports_delivery_failure_truthfully(
                 detail="platform rejected payload",
             )
 
-    monkeypatch.setattr("src.mcp.service.WebhookNotifier", FakeNotifier)
+    monkeypatch.setattr("src.services.webhook.WebhookNotifier", FakeNotifier)
 
     result = asyncio.run(service.send_webhook(date="2026-04-24", summary="digest"))
 

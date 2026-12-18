@@ -3,7 +3,8 @@
 ## Interface and paths
 
 Run `scripts/horizon_ops.py` with Horizon's project Python. Operation names and
-JSON parameters come directly from `src/mcp/service.py`; use `--describe` to read
+JSON parameters come from `src/pipeline/service.py` and
+`src/pipeline/configuration.py`. Use `--describe` to read
 the installed revision's signature. No separate parameter schema is maintained.
 
 Examples below run from the checkout:

@@ -17,18 +17,7 @@ from .models import Config, ContentItem
 from .storage.manager import StorageManager, safe_output_path
 from .storage.digests import digest_date, save_digest
 from .storage.identity import url_key as _deduplication_url_key
-from .services.email import EmailManager
-from .services.webhook import WebhookNotifier
 from .scrapers.base import URL_IS_FALLBACK_KEY, BaseScraper
-from .scrapers.github import GitHubScraper
-from .scrapers.hackernews import HackerNewsScraper
-from .scrapers.rss import RSSScraper
-from .scrapers.reddit import RedditScraper
-from .scrapers.telegram import TelegramScraper
-from .scrapers.twitter import TwitterScraper
-from .scrapers.twitter_playwright import TwitterPlaywrightScraper
-from .scrapers.gdelt import GDELTScraper
-from .scrapers.google_news import GoogleNewsScraper
 from .ai.client import AIClient, create_ai_client
 from .ai.errors import AIProviderUnavailableError
 from .ai.analyzer import ContentAnalyzer
@@ -176,31 +165,25 @@ class HorizonOrchestrator:
         self.profiles = profiles or ProfileRegistry.load(
             Path(config.processing.profiles_dir), config.processing.default_profile
         )
-        self.profiles.validate_source_references(
-            config.sources.model_dump(mode="json")
-        )
-        for profile_id in config.processing.profile_settings:
-            self.profiles.get(profile_id)
+        self.profiles.validate_config_references(config)
         if config.digest.profile_order:
             configured_profiles = set(config.digest.profile_order)
-            unknown_profiles = configured_profiles - self.profiles.ids
-            if unknown_profiles:
-                raise ValueError(
-                    "digest.profile_order contains unknown profiles "
-                    f"({', '.join(sorted(unknown_profiles))})"
-                )
             config.digest.profile_order.extend(
                 profile.id
                 for profile in self.profiles.profiles
                 if profile.id not in configured_profiles
             )
-        self.profiles.validate_digest_references(config.digest)
-        self.email_manager = EmailManager(config.email, console=self.console) if config.email else None
-        self.webhook_notifier = (
-            WebhookNotifier(config.webhook, console=self.console, icons=self.icons)
-            if config.webhook and config.webhook.enabled
-            else None
-        )
+
+        self.email_manager = None
+        if config.email:
+            from .services.email import EmailManager
+
+            self.email_manager = EmailManager(config.email, console=self.console)
+        self.webhook_notifier = None
+        if config.webhook and config.webhook.enabled:
+            from .services.webhook import WebhookNotifier
+
+            self.webhook_notifier = WebhookNotifier(config.webhook, console=self.console, icons=self.icons)
         self.last_fetch_report: Optional[FetchReport] = None
 
     @cached_property
@@ -486,17 +469,23 @@ class HorizonOrchestrator:
 
             # GitHub sources
             if self.config.sources.github:
+                from .scrapers.github import GitHubScraper
+
                 github_scraper = GitHubScraper(self.config.sources.github, client)
                 tasks.append(self._fetch_with_progress("GitHub", github_scraper, since))
 
             # Hacker News
             if self.config.sources.hackernews.enabled:
+                from .scrapers.hackernews import HackerNewsScraper
+
                 hn_scraper = HackerNewsScraper(self.config.sources.hackernews, client)
                 tasks.append(self._fetch_with_progress("Hacker News", hn_scraper, since))
 
             # RSS feeds
             if self.config.sources.rss:
                 from .extractors import ExtractorRegistry
+                from .scrapers.rss import RSSScraper
+
                 rss_scraper = RSSScraper(
                     self.config.sources.rss,
                     client,
@@ -506,11 +495,15 @@ class HorizonOrchestrator:
 
             # Reddit
             if self.config.sources.reddit.enabled:
+                from .scrapers.reddit import RedditScraper
+
                 reddit_scraper = RedditScraper(self.config.sources.reddit, client)
                 tasks.append(self._fetch_with_progress("Reddit", reddit_scraper, since))
 
             # Telegram
             if self.config.sources.telegram.enabled:
+                from .scrapers.telegram import TelegramScraper
+
                 telegram_scraper = TelegramScraper(self.config.sources.telegram, client)
                 tasks.append(self._fetch_with_progress("Telegram", telegram_scraper, since))
 
@@ -518,8 +511,12 @@ class HorizonOrchestrator:
             if self.config.sources.twitter and self.config.sources.twitter.enabled:
                 tw_cfg = self.config.sources.twitter
                 if tw_cfg.mode == "playwright":
+                    from .scrapers.twitter_playwright import TwitterPlaywrightScraper
+
                     twitter_scraper = TwitterPlaywrightScraper(tw_cfg)
                 else:
+                    from .scrapers.twitter import TwitterScraper
+
                     twitter_scraper = TwitterScraper(tw_cfg, client)
                 tasks.append(self._fetch_with_progress("Twitter", twitter_scraper, since))
 
@@ -534,11 +531,15 @@ class HorizonOrchestrator:
 
             # GDELT 2.0 DOC API (key-less global news)
             if self.config.sources.gdelt and self.config.sources.gdelt.enabled:
+                from .scrapers.gdelt import GDELTScraper
+
                 gdelt_scraper = GDELTScraper(self.config.sources.gdelt, client)
                 tasks.append(self._fetch_with_progress("GDELT", gdelt_scraper, since))
 
             # Google News RSS (key-less news search)
             if self.config.sources.google_news and self.config.sources.google_news.enabled:
+                from .scrapers.google_news import GoogleNewsScraper
+
                 gn_scraper = GoogleNewsScraper(self.config.sources.google_news, client)
                 tasks.append(self._fetch_with_progress("Google News", gn_scraper, since))
 
@@ -1149,6 +1150,8 @@ class HorizonOrchestrator:
                     "   [yellow]Reply expansion not yet supported in Playwright mode.[/yellow]"
                 )
                 return
+            from .scrapers.twitter import TwitterScraper
+
             scraper = TwitterScraper(tw_cfg, client)
             expanded = []
             for item in twitter_items:
