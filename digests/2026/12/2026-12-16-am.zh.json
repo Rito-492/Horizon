@@ -18,7 +18,8 @@
       "category": null,
       "tags": [
         "openpilot",
-        "autonomous-driving"
+        "autonomous-driving",
+        "open-weights"
       ],
       "source_type": "hackernews",
       "source": "aghuang",
@@ -41,7 +42,8 @@
       "category": "llm-inference",
       "tags": [
         "disaggregated-inference",
-        "vllm"
+        "vllm",
+        "speculative-decoding"
       ],
       "source_type": "rss",
       "source": "vLLM Blog",
@@ -77,7 +79,8 @@
       "category": null,
       "tags": [
         "developer-tools",
-        "security"
+        "security",
+        "ai-assisted-development"
       ],
       "source_type": "hackernews",
       "source": "ex-aws-dude",
@@ -99,7 +102,8 @@
       "score": 7.0,
       "category": null,
       "tags": [
-        "英伟达"
+        "英伟达",
+        "AI芯片"
       ],
       "source_type": "telegram",
       "source": "zaihuapd",
@@ -122,7 +126,8 @@
       "category": null,
       "tags": [
         "ai-browser",
-        "local-processing"
+        "local-processing",
+        "codex-cli"
       ],
       "source_type": "telegram",
       "source": "zaihuapd",
@@ -145,7 +150,8 @@
       "category": "ai-tools",
       "tags": [
         "open-source",
-        "ai-agents"
+        "ai-agents",
+        "sandboxed-execution"
       ],
       "source_type": "rss",
       "source": "Simon Willison",
@@ -167,7 +173,8 @@
       "score": 7.0,
       "category": "github-trending",
       "tags": [
-        "open-source"
+        "open-source",
+        "agentic-framework"
       ],
       "source_type": "rss",
       "source": "GitHub Trending - Daily",
@@ -189,7 +196,8 @@
       "score": 7.0,
       "category": "tech-flash",
       "tags": [
-        "AI security"
+        "AI security",
+        "coding agents"
       ],
       "source_type": "rss",
       "source": "IT之家",
@@ -211,7 +219,8 @@
       "score": 7.0,
       "category": "tech-flash",
       "tags": [
-        "ai"
+        "ai",
+        "music-generation"
       ],
       "source_type": "rss",
       "source": "IT之家",
@@ -234,7 +243,8 @@
       "category": "ai",
       "tags": [
         "security",
-        "nginx"
+        "nginx",
+        "http2"
       ],
       "source_type": "rss",
       "source": "OpenAI News",
@@ -257,7 +267,8 @@
       "category": null,
       "tags": [
         "golang",
-        "llm-assistance"
+        "llm-assistance",
+        "open-source-governance"
       ],
       "source_type": "hackernews",
       "source": "technics256",
@@ -280,7 +291,8 @@
       "category": null,
       "tags": [
         "ruby",
-        "zig"
+        "zig",
+        "programming-languages"
       ],
       "source_type": "hackernews",
       "source": "ksec",
@@ -303,7 +315,8 @@
       "category": null,
       "tags": [
         "developer-tools",
-        "golang"
+        "golang",
+        "ai-sdk"
       ],
       "source_type": "hackernews",
       "source": "jo3_l",
@@ -347,7 +360,8 @@
       "score": 7.0,
       "category": "github-trending",
       "tags": [
-        "developer-tools"
+        "developer-tools",
+        "open-source"
       ],
       "source_type": "rss",
       "source": "GitHub Trending - Daily",
@@ -369,7 +383,8 @@
       "score": 7.0,
       "category": "apple",
       "tags": [
-        "apple"
+        "apple",
+        "ai-search"
       ],
       "source_type": "rss",
       "source": "MacRumors",
@@ -391,7 +406,8 @@
       "score": 7.0,
       "category": "domestic",
       "tags": [
-        "weather"
+        "weather",
+        "freezing rain"
       ],
       "source_type": "rss",
       "source": "中国新闻网 · 社会",
@@ -413,7 +429,8 @@
       "score": 7.0,
       "category": "domestic",
       "tags": [
-        "航空安全"
+        "航空安全",
+        "充电宝"
       ],
       "source_type": "rss",
       "source": "中国新闻网 · 社会",
@@ -435,7 +452,8 @@
       "score": 7.0,
       "category": "world",
       "tags": [
-        "dr congo"
+        "dr congo",
+        "belgium"
       ],
       "source_type": "rss",
       "source": "BBC World",

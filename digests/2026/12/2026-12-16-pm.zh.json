@@ -78,7 +78,8 @@
       "category": null,
       "tags": [
         "ios",
-        "zero-day"
+        "zero-day",
+        "security"
       ],
       "source_type": "hackernews",
       "source": "edent",
@@ -100,7 +101,8 @@
       "score": 8.0,
       "category": null,
       "tags": [
-        "gemini"
+        "gemini",
+        "decision-models"
       ],
       "source_type": "hackernews",
       "source": "ravenical",
@@ -122,7 +124,8 @@
       "score": 7.5,
       "category": null,
       "tags": [
-        "ai-security"
+        "ai-security",
+        "technical-debt"
       ],
       "source_type": "hackernews",
       "source": "notfried",
@@ -145,7 +148,8 @@
       "category": "github-trending",
       "tags": [
         "ide",
-        "dotnet"
+        "dotnet",
+        "developer-tools"
       ],
       "source_type": "rss",
       "source": "GitHub Trending - Daily",
@@ -168,7 +172,8 @@
       "category": null,
       "tags": [
         "benchmarking",
-        "TV firmware"
+        "TV firmware",
+        "testing integrity"
       ],
       "source_type": "hackernews",
       "source": "zdw",
@@ -190,7 +195,8 @@
       "score": 7.0,
       "category": "apple",
       "tags": [
-        "macOS"
+        "macOS",
+        "security-patch"
       ],
       "source_type": "rss",
       "source": "MacRumors",
@@ -212,7 +218,8 @@
       "score": 6.0,
       "category": null,
       "tags": [
-        "gemini"
+        "gemini",
+        "computer-use"
       ],
       "source_type": "telegram",
       "source": "zaihuapd",
@@ -234,7 +241,8 @@
       "score": 6.0,
       "category": "tech-flash",
       "tags": [
-        "automotive manufacturing"
+        "automotive manufacturing",
+        "Geely"
       ],
       "source_type": "rss",
       "source": "IT之家",
@@ -257,7 +265,8 @@
       "category": "consumer-rights",
       "tags": [
         "食品安全",
-        "行政处罚"
+        "行政处罚",
+        "法院案例"
       ],
       "source_type": "rss",
       "source": "澎湃新闻 · 澎湃质量观",
@@ -279,7 +288,8 @@
       "score": 6.5,
       "category": "domestic",
       "tags": [
-        "healthcare"
+        "healthcare",
+        "public-services"
       ],
       "source_type": "rss",
       "source": "中国新闻网 · 社会",
@@ -301,7 +311,8 @@
       "score": 6.5,
       "category": "domestic",
       "tags": [
-        "app"
+        "app",
+        "fraud"
       ],
       "source_type": "rss",
       "source": "新华社 · 新华网（Google News）",
@@ -324,7 +335,8 @@
       "category": "domestic",
       "tags": [
         "消费权益",
-        "退货规则"
+        "退货规则",
+        "师德教育"
       ],
       "source_type": "rss",
       "source": "澎湃新闻 · 中国政库",

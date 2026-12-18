@@ -52,7 +52,7 @@ lang: zh
 
 hackernews · aghuang · 12月15日 19:14 · [社区讨论](https://news.ycombinator.com/item?id=50909348)
 
-**标签**: `#openpilot`, `#autonomous-driving`
+**标签**: `#openpilot`, `#autonomous-driving`, `#open-weights`
 
 ---
 
@@ -67,7 +67,7 @@ rss · vLLM Blog · 12月16日 00:00
 
 **「启示」** 作者的核心结论是：按阶段差异化并行、把集合通信消除与 HBM 容量回收协同设计、并用主机内存和调度替代重算与排队，是多节点 DI 提升 tokens/$ 与交互性的三个系统性来源。由于这些取舍（主机 DRAM 对重算、EP8 对 TP8、DCP1 对 DCP8）都给出了理由，其方法论可迁移到该硬件栈之外。
 
-**标签**: `#disaggregated-inference`, `#vllm`
+**标签**: `#disaggregated-inference`, `#vllm`, `#speculative-decoding`
 
 ---
 
@@ -78,7 +78,7 @@ rss · vLLM Blog · 12月16日 00:00
 
 hackernews · ex-aws-dude · 12月15日 18:02
 
-**标签**: `#developer-tools`, `#security`
+**标签**: `#developer-tools`, `#security`, `#ai-assisted-development`
 
 ---
 
@@ -89,7 +89,7 @@ hackernews · ex-aws-dude · 12月15日 18:02
 
 telegram · zaihuapd · 12月15日 06:31
 
-**标签**: `#英伟达`
+**标签**: `#英伟达`, `#AI芯片`
 
 ---
 
@@ -100,7 +100,7 @@ telegram · zaihuapd · 12月15日 06:31
 
 telegram · zaihuapd · 12月15日 07:02
 
-**标签**: `#ai-browser`, `#local-processing`
+**标签**: `#ai-browser`, `#local-processing`, `#codex-cli`
 
 ---
 
@@ -111,7 +111,7 @@ Simon Willison 在本文中演示了新插件 datasette-agent-sandbox-sprites，
 
 rss · Simon Willison · 12月15日 23:54
 
-**标签**: `#open-source`, `#ai-agents`
+**标签**: `#open-source`, `#ai-agents`, `#sandboxed-execution`
 
 ---
 
@@ -122,7 +122,7 @@ obra/superpowers 是一个开源项目，提供一套可组合的技能（skills
 
 rss · GitHub Trending - Daily · 12月15日 19:58
 
-**标签**: `#open-source`
+**标签**: `#open-source`, `#agentic-framework`
 
 ---
 
@@ -137,7 +137,7 @@ Hoffman 认为，这是 AI 软件开发实践（尤其是智能体编程工具�
 
 rss · IT之家 · 12月15日 23:37
 
-**标签**: `#AI security`
+**标签**: `#AI security`, `#coding agents`
 
 ---
 
@@ -148,7 +148,7 @@ rss · IT之家 · 12月15日 23:37
 
 rss · IT之家 · 12月15日 22:48
 
-**标签**: `#ai`
+**标签**: `#ai`, `#music-generation`
 
 ---
 
@@ -161,7 +161,7 @@ OpenAI 报道使用 GPT-6 Cyber 结合&quot;动态怪异机器编程&quot;（dyn
 
 rss · OpenAI News · 12月15日 18:00
 
-**标签**: `#security`, `#nginx`
+**标签**: `#security`, `#nginx`, `#http2`
 
 ---
 
@@ -172,7 +172,7 @@ Go 项目官方博客宣布，贡献者在请求维护者审查代码或错误�
 
 hackernews · technics256 · 12月15日 14:53 · [社区讨论](https://news.ycombinator.com/item?id=50905666)
 
-**标签**: `#golang`, `#llm-assistance`
+**标签**: `#golang`, `#llm-assistance`, `#open-source-governance`
 
 ---
 
@@ -183,7 +183,7 @@ Aaron Patterson（tenderlove）发布了 ZRuby，一个用 Zig 编写的实验�
 
 hackernews · ksec · 12月15日 15:31 · [社区讨论](https://news.ycombinator.com/item?id=50906148)
 
-**标签**: `#ruby`, `#zig`
+**标签**: `#ruby`, `#zig`, `#programming-languages`
 
 ---
 
@@ -208,7 +208,7 @@ hackernews · jo3\_l · 12月15日 16:19 · [社区讨论](https://news.ycombina
 </ul>
 </details>
 
-**标签**: `#developer-tools`, `#golang`
+**标签**: `#developer-tools`, `#golang`, `#ai-sdk`
 
 ---
 
@@ -219,7 +219,7 @@ mksglu/context-mode 是一个免费、本地运行的开源插件（ELv2 许可�
 
 rss · GitHub Trending - Daily · 12月15日 19:58
 
-**标签**: `#developer-tools`
+**标签**: `#developer-tools`, `#open-source`
 
 ---
 
@@ -240,7 +240,7 @@ MacRumors 在 iOS 27.4 测试版代码中发现了尚未发布的 &quot;Ask Musi
 
 rss · MacRumors · 12月15日 19:13
 
-**标签**: `#apple`
+**标签**: `#apple`, `#ai-search`
 
 ---
 
@@ -253,7 +253,7 @@ rss · MacRumors · 12月15日 19:13
 
 rss · 中国新闻网 · 社会 · 12月16日 01:12
 
-**标签**: `#weather`
+**标签**: `#weather`, `#freezing rain`
 
 ---
 
@@ -264,7 +264,7 @@ rss · 中国新闻网 · 社会 · 12月16日 01:12
 
 rss · 中国新闻网 · 社会 · 12月15日 23:16
 
-**标签**: `#航空安全`
+**标签**: `#航空安全`, `#充电宝`
 
 ---
 
@@ -277,7 +277,7 @@ rss · 中国新闻网 · 社会 · 12月15日 23:16
 
 rss · BBC World · 12月15日 16:49
 
-**标签**: `#dr congo`
+**标签**: `#dr congo`, `#belgium`
 
 ---
 {% endraw %}

@@ -49,7 +49,7 @@ Hacker News 上围绕 Simon Willison 对 GPT-6.3 Astra 的评测（原帖正文�
 
 hackernews · bigwheels · 12月15日 00:41 · [社区讨论](https://news.ycombinator.com/item?id=50899404)
 
-**标签**: `#generative models`, `#3D modeling`
+**标签**: `#generative models`, `#3D modeling`, `#video generation`
 
 ---
 
@@ -72,7 +72,7 @@ hackernews · goatley · 12月15日 11:35 · [社区讨论](https://news.ycombin
 </ul>
 </details>
 
-**标签**: `#ai-assisted-development`, `#software-engineering`
+**标签**: `#ai-assisted-development`, `#software-engineering`, `#feedback-loops`
 
 ---
 
@@ -83,7 +83,7 @@ hackernews · goatley · 12月15日 11:35 · [社区讨论](https://news.ycombin
 
 hackernews · MrLokans · 12月14日 19:14 · [社区讨论](https://news.ycombinator.com/item?id=50895210)
 
-**标签**: `#sandboxing`, `#ai-security`
+**标签**: `#sandboxing`, `#ai-security`, `#secrets-management`
 
 ---
 
@@ -94,7 +94,7 @@ hackernews · MrLokans · 12月14日 19:14 · [社区讨论](https://news.ycombi
 
 telegram · zaihuapd · 12月15日 01:20
 
-**标签**: `#ai-training`
+**标签**: `#ai-training`, `#copyright-law`
 
 ---
 
@@ -105,7 +105,7 @@ OpenAI 宣布在 ChatGPT Mac 应用中推出新功能 Skydive，用户可边说�
 
 hackernews · OpenAI News · 12月14日 19:02 · [社区讨论](https://news.ycombinator.com/item?id=50895017)
 
-**标签**: `#developer-tools`
+**标签**: `#developer-tools`, `#human-computer-interaction`
 
 ---
 
@@ -132,7 +132,7 @@ hackernews · steveklabnik · 12月14日 19:25 · [社区讨论](https://news.yc
 </ul>
 </details>
 
-**标签**: `#code review`, `#AI-assisted development`
+**标签**: `#code review`, `#AI-assisted development`, `#software engineering practices`
 
 ---
 
@@ -156,7 +156,7 @@ hackernews · mikhael · 12月14日 18:15 · [社区讨论](https://news.ycombin
 </ul>
 </details>
 
-**标签**: `#developer-tools`, `#privacy`
+**标签**: `#developer-tools`, `#privacy`, `#product-management`
 
 ---
 
@@ -167,7 +167,7 @@ hackernews · mikhael · 12月14日 18:15 · [社区讨论](https://news.ycombin
 
 hackernews · ohy · 12月14日 18:00 · [社区讨论](https://news.ycombinator.com/item?id=50893962)
 
-**标签**: `#performance`, `#reverse-engineering`
+**标签**: `#performance`, `#reverse-engineering`, `#profiling`
 
 ---
 
@@ -178,7 +178,7 @@ hackernews · ohy · 12月14日 18:00 · [社区讨论](https://news.ycombinator
 
 telegram · zaihuapd · 12月15日 02:52
 
-**标签**: `#ios`
+**标签**: `#ios`, `#apple`
 
 ---
 
@@ -189,7 +189,7 @@ telegram · zaihuapd · 12月15日 02:52
 
 telegram · zaihuapd · 12月15日 13:39
 
-**标签**: `#ios`
+**标签**: `#ios`, `#privacy`
 
 ---
 
@@ -200,7 +200,7 @@ Simon Willison 在 Datasette Advent 第 14 天预览了他刚落地但尚未发�
 
 rss · Simon Willison · 12月14日 23:52
 
-**标签**: `#datasette`
+**标签**: `#datasette`, `#data-cleaning`
 
 ---
 
@@ -211,7 +211,7 @@ Simon Willison 引用了 Sarah Drasner 的观点：AI 吸收了许多此前阻�
 
 rss · Simon Willison · 12月14日 23:01
 
-**标签**: `#sandboxing`
+**标签**: `#sandboxing`, `#webassembly`
 
 ---
 
@@ -222,7 +222,7 @@ rss · Simon Willison · 12月14日 23:01
 
 rss · MacRumors · 12月14日 23:33
 
-**标签**: `#ios`
+**标签**: `#ios`, `#developer-tools`
 
 ---
 
@@ -235,7 +235,7 @@ rss · MacRumors · 12月14日 23:33
 
 hackernews · tech234a · 12月14日 18:28 · [社区讨论](https://news.ycombinator.com/item?id=50894458)
 
-**标签**: `#arm`
+**标签**: `#arm`, `#documentation`
 
 ---
 
@@ -254,7 +254,7 @@ hackernews · tech234a · 12月14日 18:28 · [社区讨论](https://news.ycombi
 
 telegram · zaihuapd · 12月15日 11:21
 
-**标签**: `#shenzhen`, `#e-bike`
+**标签**: `#shenzhen`, `#e-bike`, `#regulation`
 
 ---
 
@@ -265,7 +265,7 @@ telegram · zaihuapd · 12月15日 11:21
 
 rss · 中国新闻网 · 社会 · 12月15日 11:19
 
-**标签**: `#港口`
+**标签**: `#港口`, `#铁路物流`
 
 ---
 
@@ -278,7 +278,7 @@ rss · 中国新闻网 · 社会 · 12月15日 11:19
 
 rss · BBC World · 12月15日 15:28
 
-**标签**: `#russia`
+**标签**: `#russia`, `#ukraine`
 
 ---
 {% endraw %}

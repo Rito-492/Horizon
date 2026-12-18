@@ -81,7 +81,8 @@
       "category": null,
       "tags": [
         "gemini",
-        "google"
+        "google",
+        "voice-ai"
       ],
       "source_type": "hackernews",
       "source": "acossta",
@@ -104,7 +105,8 @@
       "category": "tech-flash",
       "tags": [
         "video generation",
-        "Meta"
+        "Meta",
+        "AI models"
       ],
       "source_type": "rss",
       "source": "IT之家",
@@ -126,7 +128,8 @@
       "score": 7.0,
       "category": null,
       "tags": [
-        "text-to-image"
+        "text-to-image",
+        "image-editing"
       ],
       "source_type": "telegram",
       "source": "zaihuapd",
@@ -149,7 +152,8 @@
       "category": null,
       "tags": [
         "linux-kernel",
-        "privilege-escalation"
+        "privilege-escalation",
+        "security-vulnerability"
       ],
       "source_type": "hackernews",
       "source": "MarcScott",
@@ -171,7 +175,8 @@
       "score": 8.0,
       "category": null,
       "tags": [
-        "pgbouncer"
+        "pgbouncer",
+        "security"
       ],
       "source_type": "hackernews",
       "source": "wondersky",
@@ -193,7 +198,8 @@
       "score": 6.5,
       "category": "tech-flash",
       "tags": [
-        "NAS"
+        "NAS",
+        "ZFS"
       ],
       "source_type": "rss",
       "source": "IT之家",
@@ -215,7 +221,8 @@
       "score": 6.0,
       "category": "tech-flash",
       "tags": [
-        "四足机器人"
+        "四足机器人",
+        "具身智能"
       ],
       "source_type": "rss",
       "source": "IT之家",
@@ -238,7 +245,8 @@
       "category": null,
       "tags": [
         "ios",
-        "storage"
+        "storage",
+        "apfs"
       ],
       "source_type": "hackernews",
       "source": "skimberk1",
@@ -287,7 +295,8 @@
       "category": null,
       "tags": [
         "消费者权益",
-        "食品安全"
+        "食品安全",
+        "幽灵外卖"
       ],
       "source_type": "telegram",
       "source": "zaihuapd",
@@ -309,7 +318,8 @@
       "score": 7.0,
       "category": "consumer-rights",
       "tags": [
-        "消费者权益"
+        "消费者权益",
+        "金融监管"
       ],
       "source_type": "rss",
       "source": "澎湃新闻 · 澎湃质量观",
@@ -331,7 +341,8 @@
       "score": 7.0,
       "category": "domestic",
       "tags": [
-        "消费者权益"
+        "消费者权益",
+        "铁路"
       ],
       "source_type": "rss",
       "source": "澎湃新闻 · 中国政库",
@@ -354,7 +365,8 @@
       "category": null,
       "tags": [
         "碳排放",
-        "气候变化"
+        "气候变化",
+        "能源"
       ],
       "source_type": "telegram",
       "source": "zaihuapd",
@@ -376,7 +388,8 @@
       "score": 6.5,
       "category": "domestic",
       "tags": [
-        "医保基金"
+        "医保基金",
+        "回流药"
       ],
       "source_type": "rss",
       "source": "中国新闻网 · 社会",
@@ -398,7 +411,8 @@
       "score": 6.5,
       "category": "domestic",
       "tags": [
-        "海南自贸港"
+        "海南自贸港",
+        "出入境管理"
       ],
       "source_type": "rss",
       "source": "澎湃新闻 · 中国政库",
@@ -420,7 +434,8 @@
       "score": 7.0,
       "category": null,
       "tags": [
-        "中美关系"
+        "中美关系",
+        "汽车出口"
       ],
       "source_type": "telegram",
       "source": "zaihuapd",

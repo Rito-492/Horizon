@@ -44,7 +44,7 @@ Google 发布实时全双工语音模型 Gemini Live 1 与 Gemini Live Duplex 1�
 
 hackernews · acossta · 12月16日 20:07 · [社区讨论](https://news.ycombinator.com/item?id=50925298)
 
-**标签**: `#gemini`, `#google`
+**标签**: `#gemini`, `#google`, `#voice-ai`
 
 ---
 
@@ -55,7 +55,7 @@ hackernews · acossta · 12月16日 20:07 · [社区讨论](https://news.ycombin
 
 rss · IT之家 · 12月17日 07:37
 
-**标签**: `#video generation`, `#Meta`
+**标签**: `#video generation`, `#Meta`, `#AI models`
 
 ---
 
@@ -66,7 +66,7 @@ rss · IT之家 · 12月17日 07:37
 
 telegram · zaihuapd · 12月17日 08:59
 
-**标签**: `#text-to-image`
+**标签**: `#text-to-image`, `#image-editing`
 
 ---
 
@@ -79,7 +79,7 @@ telegram · zaihuapd · 12月17日 08:59
 
 hackernews · MarcScott · 12月17日 00:04 · [社区讨论](https://news.ycombinator.com/item?id=50928210)
 
-**标签**: `#linux-kernel`, `#privilege-escalation`
+**标签**: `#linux-kernel`, `#privilege-escalation`, `#security-vulnerability`
 
 ---
 
@@ -90,7 +90,7 @@ hackernews · MarcScott · 12月17日 00:04 · [社区讨论](https://news.ycomb
 
 hackernews · wondersky · 12月17日 01:12 · [社区讨论](https://news.ycombinator.com/item?id=50928992)
 
-**标签**: `#pgbouncer`
+**标签**: `#pgbouncer`, `#security`
 
 ---
 
@@ -103,7 +103,7 @@ hackernews · wondersky · 12月17日 01:12 · [社区讨论](https://news.ycomb
 
 rss · IT之家 · 12月17日 09:32
 
-**标签**: `#NAS`
+**标签**: `#NAS`, `#ZFS`
 
 ---
 
@@ -114,7 +114,7 @@ rss · IT之家 · 12月17日 09:32
 
 rss · IT之家 · 12月17日 08:27
 
-**标签**: `#四足机器人`
+**标签**: `#四足机器人`, `#具身智能`
 
 ---
 
@@ -142,7 +142,7 @@ hackernews · skimberk1 · 12月16日 16:00 · [社区讨论](https://news.ycomb
 </ul>
 </details>
 
-**标签**: `#ios`, `#storage`
+**标签**: `#ios`, `#storage`, `#apfs`
 
 ---
 
@@ -155,7 +155,7 @@ hackernews · skimberk1 · 12月16日 16:00 · [社区讨论](https://news.ycomb
 
 telegram · zaihuapd · 12月17日 10:30
 
-**标签**: `#消费者权益`, `#食品安全`
+**标签**: `#消费者权益`, `#食品安全`, `#幽灵外卖`
 
 ---
 
@@ -166,7 +166,7 @@ telegram · zaihuapd · 12月17日 10:30
 
 rss · 澎湃新闻 · 澎湃质量观 · 12月17日 09:20
 
-**标签**: `#消费者权益`
+**标签**: `#消费者权益`, `#金融监管`
 
 ---
 
@@ -177,7 +177,7 @@ rss · 澎湃新闻 · 澎湃质量观 · 12月17日 09:20
 
 rss · 澎湃新闻 · 中国政库 · 12月17日 08:18
 
-**标签**: `#消费者权益`
+**标签**: `#消费者权益`, `#铁路`
 
 ---
 
@@ -190,7 +190,7 @@ rss · 澎湃新闻 · 中国政库 · 12月17日 08:18
 
 telegram · zaihuapd · 12月17日 08:26
 
-**标签**: `#碳排放`, `#气候变化`
+**标签**: `#碳排放`, `#气候变化`, `#能源`
 
 ---
 
@@ -201,7 +201,7 @@ telegram · zaihuapd · 12月17日 08:26
 
 rss · 中国新闻网 · 社会 · 12月17日 08:42
 
-**标签**: `#医保基金`
+**标签**: `#医保基金`, `#回流药`
 
 ---
 
@@ -212,7 +212,7 @@ rss · 中国新闻网 · 社会 · 12月17日 08:42
 
 rss · 澎湃新闻 · 中国政库 · 12月17日 07:01
 
-**标签**: `#海南自贸港`
+**标签**: `#海南自贸港`, `#出入境管理`
 
 ---
 
@@ -225,7 +225,7 @@ rss · 澎湃新闻 · 中国政库 · 12月17日 07:01
 
 telegram · zaihuapd · 12月17日 07:50
 
-**标签**: `#中美关系`
+**标签**: `#中美关系`, `#汽车出口`
 
 ---
 

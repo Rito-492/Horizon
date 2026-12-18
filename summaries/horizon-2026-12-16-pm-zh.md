@@ -37,7 +37,7 @@
 
 hackernews · edent · 12月15日 16:03 · [社区讨论](https://news.ycombinator.com/item?id=50906571)
 
-**标签**: `#ios`, `#zero-day`
+**标签**: `#ios`, `#zero-day`, `#security`
 
 ---
 
@@ -48,7 +48,7 @@ Google 宣布 Gemini 决策模型；HN 评论者称其拉丁语解析、钱币�
 
 hackernews · ravenical · 12月15日 22:07 · [社区讨论](https://news.ycombinator.com/item?id=50911482)
 
-**标签**: `#gemini`
+**标签**: `#gemini`, `#decision-models`
 
 ---
 
@@ -59,7 +59,7 @@ hackernews · ravenical · 12月15日 22:07 · [社区讨论](https://news.ycomb
 
 hackernews · notfried · 12月16日 03:26 · [社区讨论](https://news.ycombinator.com/item?id=50914441)
 
-**标签**: `#ai-security`
+**标签**: `#ai-security`, `#technical-debt`
 
 ---
 
@@ -72,7 +72,7 @@ GitHub Trending 2026 年 12 月 16 日收录的开源 IDE。据项目自述，�
 
 rss · GitHub Trending - Daily · 12月16日 12:04
 
-**标签**: `#ide`, `#dotnet`
+**标签**: `#ide`, `#dotnet`, `#developer-tools`
 
 ---
 
@@ -85,7 +85,7 @@ rss · GitHub Trending - Daily · 12月16日 12:04
 
 hackernews · zdw · 12月16日 00:26 · [社区讨论](https://news.ycombinator.com/item?id=50912948)
 
-**标签**: `#benchmarking`, `#TV firmware`
+**标签**: `#benchmarking`, `#TV firmware`, `#testing integrity`
 
 ---
 
@@ -96,7 +96,7 @@ Apple 于 12 月 14 日发布 macOS Tahoe 26.7.4 与 Sequoia 15.8.4，分别修�
 
 rss · MacRumors · 12月16日 12:08
 
-**标签**: `#macOS`
+**标签**: `#macOS`, `#security-patch`
 
 ---
 
@@ -107,7 +107,7 @@ Google 宣布为免费 Gemini 账户开放 Mac 端后台 Computer Use 等更新�
 
 telegram · zaihuapd · 12月16日 05:43
 
-**标签**: `#gemini`
+**标签**: `#gemini`, `#computer-use`
 
 ---
 
@@ -118,7 +118,7 @@ telegram · zaihuapd · 12月16日 05:43
 
 rss · IT之家 · 12月16日 12:20
 
-**标签**: `#automotive manufacturing`
+**标签**: `#automotive manufacturing`, `#Geely`
 
 ---
 
@@ -131,7 +131,7 @@ rss · IT之家 · 12月16日 12:20
 
 rss · 澎湃新闻 · 澎湃质量观 · 12月16日 08:31
 
-**标签**: `#食品安全`, `#行政处罚`
+**标签**: `#食品安全`, `#行政处罚`, `#法院案例`
 
 ---
 
@@ -142,7 +142,7 @@ rss · 澎湃新闻 · 澎湃质量观 · 12月16日 08:31
 
 rss · 中国新闻网 · 社会 · 12月16日 11:44
 
-**标签**: `#healthcare`
+**标签**: `#healthcare`, `#public-services`
 
 ---
 
@@ -153,7 +153,7 @@ rss · 中国新闻网 · 社会 · 12月16日 11:44
 
 rss · 新华社 · 新华网（Google News） · 12月16日 10:13
 
-**标签**: `#app`
+**标签**: `#app`, `#fraud`
 
 ---
 
@@ -166,7 +166,7 @@ rss · 新华社 · 新华网（Google News） · 12月16日 10:13
 
 rss · 澎湃新闻 · 中国政库 · 12月16日 06:41
 
-**标签**: `#消费权益`, `#退货规则`
+**标签**: `#消费权益`, `#退货规则`, `#师德教育`
 
 ---
 

@@ -18,7 +18,8 @@
       "category": null,
       "tags": [
         "generative models",
-        "3D modeling"
+        "3D modeling",
+        "video generation"
       ],
       "source_type": "hackernews",
       "source": "bigwheels",
@@ -41,7 +42,8 @@
       "category": null,
       "tags": [
         "ai-assisted-development",
-        "software-engineering"
+        "software-engineering",
+        "feedback-loops"
       ],
       "source_type": "hackernews",
       "source": "goatley",
@@ -82,7 +84,8 @@
       "category": null,
       "tags": [
         "sandboxing",
-        "ai-security"
+        "ai-security",
+        "secrets-management"
       ],
       "source_type": "hackernews",
       "source": "MrLokans",
@@ -104,7 +107,8 @@
       "score": 7.0,
       "category": null,
       "tags": [
-        "ai-training"
+        "ai-training",
+        "copyright-law"
       ],
       "source_type": "telegram",
       "source": "zaihuapd",
@@ -126,7 +130,8 @@
       "score": 7.0,
       "category": "ai",
       "tags": [
-        "developer-tools"
+        "developer-tools",
+        "human-computer-interaction"
       ],
       "source_type": "hackernews",
       "source": "OpenAI News",
@@ -149,7 +154,8 @@
       "category": null,
       "tags": [
         "code review",
-        "AI-assisted development"
+        "AI-assisted development",
+        "software engineering practices"
       ],
       "source_type": "hackernews",
       "source": "steveklabnik",
@@ -194,7 +200,8 @@
       "category": null,
       "tags": [
         "developer-tools",
-        "privacy"
+        "privacy",
+        "product-management"
       ],
       "source_type": "hackernews",
       "source": "mikhael",
@@ -239,7 +246,8 @@
       "category": null,
       "tags": [
         "performance",
-        "reverse-engineering"
+        "reverse-engineering",
+        "profiling"
       ],
       "source_type": "hackernews",
       "source": "ohy",
@@ -261,7 +269,8 @@
       "score": 7.0,
       "category": null,
       "tags": [
-        "ios"
+        "ios",
+        "apple"
       ],
       "source_type": "telegram",
       "source": "zaihuapd",
@@ -283,7 +292,8 @@
       "score": 7.0,
       "category": null,
       "tags": [
-        "ios"
+        "ios",
+        "privacy"
       ],
       "source_type": "telegram",
       "source": "zaihuapd",
@@ -305,7 +315,8 @@
       "score": 7.0,
       "category": "ai-tools",
       "tags": [
-        "datasette"
+        "datasette",
+        "data-cleaning"
       ],
       "source_type": "rss",
       "source": "Simon Willison",
@@ -327,7 +338,8 @@
       "score": 7.0,
       "category": "ai-tools",
       "tags": [
-        "sandboxing"
+        "sandboxing",
+        "webassembly"
       ],
       "source_type": "rss",
       "source": "Simon Willison",
@@ -349,7 +361,8 @@
       "score": 7.0,
       "category": "apple",
       "tags": [
-        "ios"
+        "ios",
+        "developer-tools"
       ],
       "source_type": "rss",
       "source": "MacRumors",
@@ -371,7 +384,8 @@
       "score": 7.0,
       "category": null,
       "tags": [
-        "arm"
+        "arm",
+        "documentation"
       ],
       "source_type": "hackernews",
       "source": "tech234a",
@@ -394,7 +408,8 @@
       "category": null,
       "tags": [
         "shenzhen",
-        "e-bike"
+        "e-bike",
+        "regulation"
       ],
       "source_type": "telegram",
       "source": "zaihuapd",
@@ -416,7 +431,8 @@
       "score": 7.0,
       "category": "domestic",
       "tags": [
-        "港口"
+        "港口",
+        "铁路物流"
       ],
       "source_type": "rss",
       "source": "中国新闻网 · 社会",
@@ -438,7 +454,8 @@
       "score": 7.0,
       "category": "world",
       "tags": [
-        "russia"
+        "russia",
+        "ukraine"
       ],
       "source_type": "rss",
       "source": "BBC World",

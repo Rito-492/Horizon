@@ -79,7 +79,8 @@
       "category": null,
       "tags": [
         "AI models",
-        "Mistral"
+        "Mistral",
+        "benchmarks"
       ],
       "source_type": "hackernews",
       "source": "terramex",
@@ -102,7 +103,8 @@
       "category": null,
       "tags": [
         "ai-science",
-        "hypothesis-generation"
+        "hypothesis-generation",
+        "anthropic"
       ],
       "source_type": "hackernews",
       "source": "acossta",
@@ -125,7 +127,8 @@
       "category": null,
       "tags": [
         "security",
-        "password-manager"
+        "password-manager",
+        "browser-extensions"
       ],
       "source_type": "hackernews",
       "source": "mkmk",
@@ -169,7 +172,8 @@
       "score": 7.5,
       "category": null,
       "tags": [
-        "security"
+        "security",
+        "php"
       ],
       "source_type": "hackernews",
       "source": "petecooper",
@@ -192,7 +196,8 @@
       "category": null,
       "tags": [
         "document-reconstruction",
-        "computer-vision"
+        "computer-vision",
+        "image-processing"
       ],
       "source_type": "hackernews",
       "source": "dvrp",
@@ -215,7 +220,8 @@
       "category": "github-trending",
       "tags": [
         "open-source",
-        "ai-video"
+        "ai-video",
+        "developer-tools"
       ],
       "source_type": "rss",
       "source": "GitHub Trending - Daily",
@@ -237,7 +243,8 @@
       "score": 6.5,
       "category": null,
       "tags": [
-        "security"
+        "security",
+        "hardware"
       ],
       "source_type": "telegram",
       "source": "zaihuapd",
@@ -259,7 +266,8 @@
       "score": 6.0,
       "category": "apple",
       "tags": [
-        "apple"
+        "apple",
+        "self-service-repair"
       ],
       "source_type": "rss",
       "source": "MacRumors",
@@ -281,7 +289,8 @@
       "score": 6.5,
       "category": null,
       "tags": [
-        "apple"
+        "apple",
+        "账户政策"
       ],
       "source_type": "telegram",
       "source": "zaihuapd",
@@ -303,7 +312,8 @@
       "score": 6.5,
       "category": "weather",
       "tags": [
-        "天气预警"
+        "天气预警",
+        "雨雪冰冻"
       ],
       "source_type": "rss",
       "source": "中国天气网",
@@ -325,7 +335,8 @@
       "score": 7.0,
       "category": null,
       "tags": [
-        "食品安全"
+        "食品安全",
+        "挂牌督办"
       ],
       "source_type": "telegram",
       "source": "zaihuapd",
@@ -347,7 +358,8 @@
       "score": 6.5,
       "category": "domestic",
       "tags": [
-        "捐款造假"
+        "捐款造假",
+        "网络诚信"
       ],
       "source_type": "rss",
       "source": "中国新闻网 · 社会",
@@ -369,7 +381,8 @@
       "score": 6.5,
       "category": "domestic",
       "tags": [
-        "寒潮"
+        "寒潮",
+        "输电线路覆冰"
       ],
       "source_type": "rss",
       "source": "中国新闻网 · 社会",
@@ -392,7 +405,8 @@
       "category": null,
       "tags": [
         "欧盟",
-        "TikTok"
+        "TikTok",
+        "数字服务法案"
       ],
       "source_type": "telegram",
       "source": "zaihuapd",
@@ -414,7 +428,8 @@
       "score": 6.5,
       "category": "world",
       "tags": [
-        "US Congress"
+        "US Congress",
+        "veto override"
       ],
       "source_type": "rss",
       "source": "BBC World",

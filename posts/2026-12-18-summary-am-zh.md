@@ -49,7 +49,7 @@ Mistral 于 2026 年 12 月 17 日发布 Mistral 5 Nano 与 Flash 两款模型�
 
 hackernews · terramex · 12月17日 18:33 · [社区讨论](https://news.ycombinator.com/item?id=50940325)
 
-**标签**: `#AI models`, `#Mistral`
+**标签**: `#AI models`, `#Mistral`, `#benchmarks`
 
 ---
 
@@ -60,7 +60,7 @@ Anthropic 于 2026 年 12 月 17 日发布 Claude Conjectures 项目，拟资助
 
 hackernews · acossta · 12月17日 17:05 · [社区讨论](https://news.ycombinator.com/item?id=50938868)
 
-**标签**: `#ai-science`, `#hypothesis-generation`
+**标签**: `#ai-science`, `#hypothesis-generation`, `#anthropic`
 
 ---
 
@@ -87,7 +87,7 @@ hackernews · mkmk · 12月17日 17:43 · [社区讨论](https://news.ycombinato
 </ul>
 </details>
 
-**标签**: `#security`, `#password-manager`
+**标签**: `#security`, `#password-manager`, `#browser-extensions`
 
 ---
 
@@ -98,7 +98,7 @@ PHP 披露 CVE-2026-128988：shell 转义在旧式非 UTF-8 字符集下被绕�
 
 hackernews · petecooper · 12月17日 14:22 · [社区讨论](https://news.ycombinator.com/item?id=50936130)
 
-**标签**: `#security`
+**标签**: `#security`, `#php`
 
 ---
 
@@ -109,7 +109,7 @@ hackernews · petecooper · 12月17日 14:22 · [社区讨论](https://news.ycom
 
 hackernews · dvrp · 12月17日 04:44 · [社区讨论](https://news.ycombinator.com/item?id=50930817)
 
-**标签**: `#document-reconstruction`, `#computer-vision`
+**标签**: `#document-reconstruction`, `#computer-vision`, `#image-processing`
 
 ---
 
@@ -120,7 +120,7 @@ HeyGen 开源视频编辑器 HyperFrames（Apache 2.0，Node.js ≥22.19），�
 
 rss · GitHub Trending - Daily · 12月17日 06:49
 
-**标签**: `#open-source`, `#ai-video`
+**标签**: `#open-source`, `#ai-video`, `#developer-tools`
 
 ---
 
@@ -133,7 +133,7 @@ AMD 12 月 8 日披露 Radeon vBIOS 漏洞，RX 5000/6000 因硬件限制不修�
 
 telegram · zaihuapd · 12月17日 15:02
 
-**标签**: `#security`
+**标签**: `#security`, `#hardware`
 
 ---
 
@@ -144,7 +144,7 @@ telegram · zaihuapd · 12月17日 15:02
 
 rss · MacRumors · 12月17日 12:30
 
-**标签**: `#apple`
+**标签**: `#apple`, `#self-service-repair`
 
 ---
 
@@ -157,7 +157,7 @@ rss · MacRumors · 12月17日 12:30
 
 telegram · zaihuapd · 12月17日 13:47
 
-**标签**: `#apple`
+**标签**: `#apple`, `#账户政策`
 
 ---
 
@@ -168,7 +168,7 @@ telegram · zaihuapd · 12月17日 13:47
 
 rss · 中国天气网 · 12月17日 08:00
 
-**标签**: `#天气预警`
+**标签**: `#天气预警`, `#雨雪冰冻`
 
 ---
 
@@ -181,7 +181,7 @@ rss · 中国天气网 · 12月17日 08:00
 
 telegram · zaihuapd · 12月17日 13:15
 
-**标签**: `#食品安全`
+**标签**: `#食品安全`, `#挂牌督办`
 
 ---
 
@@ -192,7 +192,7 @@ telegram · zaihuapd · 12月17日 13:15
 
 rss · 中国新闻网 · 社会 · 12月17日 14:44
 
-**标签**: `#捐款造假`
+**标签**: `#捐款造假`, `#网络诚信`
 
 ---
 
@@ -203,7 +203,7 @@ rss · 中国新闻网 · 社会 · 12月17日 14:44
 
 rss · 中国新闻网 · 社会 · 12月17日 13:04
 
-**标签**: `#寒潮`
+**标签**: `#寒潮`, `#输电线路覆冰`
 
 ---
 
@@ -216,7 +216,7 @@ rss · 中国新闻网 · 社会 · 12月17日 13:04
 
 telegram · zaihuapd · 12月17日 14:32
 
-**标签**: `#欧盟`, `#TikTok`
+**标签**: `#欧盟`, `#TikTok`, `#数字服务法案`
 
 ---
 
@@ -227,7 +227,7 @@ telegram · zaihuapd · 12月17日 14:32
 
 rss · BBC World · 12月17日 22:21
 
-**标签**: `#US Congress`
+**标签**: `#US Congress`, `#veto override`
 
 ---
 {% endraw %}

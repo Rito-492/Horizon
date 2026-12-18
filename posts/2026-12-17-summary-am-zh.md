@@ -39,7 +39,7 @@ lang: zh
 
 hackernews · acossta · 12月16日 16:03 · [社区讨论](https://news.ycombinator.com/item?id=50921547)
 
-**标签**: `#cybersecurity`, `#AI models`
+**标签**: `#cybersecurity`, `#AI models`, `#Google`
 
 ---
 
@@ -50,7 +50,7 @@ hackernews · acossta · 12月16日 16:03 · [社区讨论](https://news.ycombin
 
 telegram · zaihuapd · 12月16日 13:37
 
-**标签**: `#IEDM 2026`, `#6G`
+**标签**: `#IEDM 2026`, `#6G`, `#GaN power amplifier`
 
 ---
 
@@ -63,7 +63,7 @@ telegram · zaihuapd · 12月16日 13:37
 
 hackernews · Ericuka · 12月16日 10:14 · [社区讨论](https://news.ycombinator.com/item?id=50917360)
 
-**标签**: `#open-source`, `#computer-graphics`
+**标签**: `#open-source`, `#computer-graphics`, `#webgl`
 
 ---
 
@@ -74,7 +74,7 @@ iOS 权限绕过漏洞 CVE-2026-86990 允许应用在用户点按“允许访问
 
 hackernews · MrFinch · 12月16日 19:19 · [社区讨论](https://news.ycombinator.com/item?id=50924548)
 
-**标签**: `#iOS security`, `#CVE`
+**标签**: `#iOS security`, `#CVE`, `#camera permission`
 
 ---
 
@@ -85,7 +85,7 @@ hackernews · MrFinch · 12月16日 19:19 · [社区讨论](https://news.ycombin
 
 telegram · zaihuapd · 12月16日 16:25
 
-**标签**: `#security`
+**标签**: `#security`, `#oracle-database`
 
 ---
 
@@ -96,7 +96,7 @@ Horizon 官方页面称其为用 Rust 从头重写的 Minecraft 26.3，可打开
 
 rss · GitHub Trending - Daily · 12月16日 12:04
 
-**标签**: `#open-source`, `#rust`
+**标签**: `#open-source`, `#rust`, `#game-engine`
 
 ---
 
@@ -107,7 +107,7 @@ rss · GitHub Trending - Daily · 12月16日 12:04
 
 hackernews · mfrw · 12月16日 14:01 · [社区讨论](https://news.ycombinator.com/item?id=50919789)
 
-**标签**: `#dynamic-linker`
+**标签**: `#dynamic-linker`, `#elf-loader`
 
 ---
 
@@ -120,7 +120,7 @@ hackernews · mfrw · 12月16日 14:01 · [社区讨论](https://news.ycombinato
 
 rss · 澎湃新闻 · 中国政库 · 12月16日 03:49
 
-**标签**: `#天气预警`
+**标签**: `#天气预警`, `#文旅部`
 
 ---
 
@@ -131,7 +131,7 @@ rss · 澎湃新闻 · 中国政库 · 12月16日 03:49
 
 rss · 中国新闻网 · 社会 · 12月16日 11:41
 
-**标签**: `#寒潮`
+**标签**: `#寒潮`, `#广东`
 
 ---
 
@@ -142,7 +142,7 @@ rss · 中国新闻网 · 社会 · 12月16日 11:41
 
 rss · 少数派 · 12月16日 03:08
 
-**标签**: `#数据安全`, `#AI`
+**标签**: `#数据安全`, `#AI`, `#云服务`
 
 ---
 
@@ -153,7 +153,7 @@ rss · 少数派 · 12月16日 03:08
 
 rss · 澎湃新闻 · 澎湃质量观 · 12月15日 23:40
 
-**标签**: `#消费维权`
+**标签**: `#消费维权`, `#预付卡`
 
 ---
 {% endraw %}
