@@ -1,0 +1,418 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-18",
+  "edition": "pm",
+  "language": "zh",
+  "run": {
+    "generated_at": "2026-12-18T10:43:22.108632+00:00",
+    "candidates": 109,
+    "analysis_failures": 0,
+    "by_section": {
+      "software": 16,
+      "blog": 10,
+      "ai": 4,
+      "world": 5,
+      "consumer": 9,
+      "domestic": 16,
+      "life": 10
+    },
+    "passed_by_section": {
+      "software": 10,
+      "ai": 1,
+      "world": 2,
+      "consumer": 6,
+      "life": 10,
+      "domestic": 2
+    },
+    "attempted_by_section": {
+      "software": 4,
+      "life": 4,
+      "ai": 1,
+      "domestic": 2,
+      "consumer": 4,
+      "world": 1
+    },
+    "passed": 31,
+    "deduplicated": 29,
+    "attempted": 16,
+    "failed": 1,
+    "collectors": [
+      {
+        "name": "GitHub",
+        "status": "empty",
+        "fetched": 0
+      },
+      {
+        "name": "Hacker News",
+        "status": "success",
+        "fetched": 14
+      },
+      {
+        "name": "RSS Feeds",
+        "status": "partial_failure",
+        "fetched": 241
+      },
+      {
+        "name": "Reddit",
+        "status": "failure",
+        "fetched": 0
+      },
+      {
+        "name": "Telegram",
+        "status": "success",
+        "fetched": 21
+      }
+    ]
+  },
+  "total": 276,
+  "selected": 15,
+  "items": [
+    {
+      "id": "3e15528617561ad2e56b43f6",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-1",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "Mathocalypse Tracker：追踪LLM解研究级数学问题",
+      "score": 6.5,
+      "category": null,
+      "tags": [
+        "LLM math reasoning",
+        "AI research progress"
+      ],
+      "source_type": "hackernews",
+      "source": "frozenseven",
+      "published_at": "2026-12-18T00:33:39+00:00",
+      "url": "https://defensesindepth.bio/mathocalypse-tracker/",
+      "discussion_url": "https://news.ycombinator.com/item?id=50945279",
+      "summary": "社区追踪表汇总LLM解决研究级数学问题的进度，引发对进展速度及对数学家影响的争论（2026年12月18日发布）。该表仅为结果汇总而非新研究，问题遴选方法近似，",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "7df224539f8c1b159abea093",
+      "section": "software",
+      "reading": "focus",
+      "anchor": "item-software-1",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "NoModem：在5美元ESP32-S3上以软件实现LTE",
+      "score": 7.5,
+      "category": null,
+      "tags": [
+        "software-defined radio",
+        "ESP32",
+        "LTE"
+      ],
+      "source_type": "hackernews",
+      "source": "goodburb",
+      "published_at": "2026-12-18T05:40:48+00:00",
+      "url": "https://github.com/jonathanmuller/NoModem",
+      "discussion_url": "https://news.ycombinator.com/item?id=50947421",
+      "summary": "开源项目NoModem称可在无调制解调器芯片、无SIM卡的5美元ESP32-S3上直接采样正交射频数据实现LTE物理层。评论者质疑其频段支持、约2秒发包延迟，并指出项目警告仅限实验室使用；另有意见认为射频前端仍算调制解调器。实际部署可行性与合规性尚不明确。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "82e466c8182787884c6a98c1",
+      "section": "software",
+      "reading": "focus",
+      "anchor": "item-software-2",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "opencode v2.6.0：以Rune原生渲染替换Electron",
+      "score": 7.5,
+      "category": null,
+      "tags": [
+        "opencode",
+        "Rust",
+        "Electron"
+      ],
+      "source_type": "hackernews",
+      "source": "wondersky",
+      "published_at": "2026-12-17T15:01:06+00:00",
+      "url": "https://opencode.ai/changelog/v2.6.0",
+      "discussion_url": "https://news.ycombinator.com/item?id=50936753",
+      "summary": "opencode于2026年12月17日发布v2.6.0，将桌面与网页前端由Electron改为Rust原生渲染层Rune，据称降低启动与内存开销。社区在Windows热启动实测首帧与可输入约快14.6–14.9倍，未能证实100倍提升。此举或减轻Electron内存与体积负担，属UI与运行时重构而非性能突破。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "26bd49273bb88eb2e8e51a0a",
+      "section": "software",
+      "reading": "brief",
+      "anchor": "item-software-3",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "Keycloak认证绕过漏洞可致账号接管",
+      "score": 6.5,
+      "category": null,
+      "tags": [
+        "Keycloak",
+        "authentication security"
+      ],
+      "source_type": "hackernews",
+      "source": "mahmoudimus",
+      "published_at": "2026-12-17T20:44:55+00:00",
+      "url": "https://nvd.nist.gov/vuln/detail/cve-2026-127227",
+      "discussion_url": "https://news.ycombinator.com/item?id=50942394",
+      "summary": "CERT-EU与NVD发布Keycloak认证绕过漏洞，可致账号接管；帖子仅含公告链接，受影响版本与技术细节未证实，评论提及升级坑与用户切换问题。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "c88ba2f48b05c2f1856d730c",
+      "section": "consumer",
+      "reading": "brief",
+      "anchor": "item-consumer-1",
+      "profile": "tech-news",
+      "group": "Consumer Tech",
+      "title": "Claude为Mac推出免费AI听写",
+      "score": 6.0,
+      "category": null,
+      "tags": [
+        "Claude",
+        "voice dictation"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-18T08:19:59+00:00",
+      "url": "https://www.cultofmac.com/news/claude-brings-free-ai-powered-dictation-almost-every-mac-app",
+      "discussion_url": null,
+      "summary": "Anthropic称Claude测试版新增快速书写，Mac端向含免费版的个人套餐开放，听写支持60种语言，实时翻译仅限Pro、Max、Ultra。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "1f1e342ae5ba7a9b7afe4d7b",
+      "section": "consumer",
+      "reading": "brief",
+      "anchor": "item-consumer-2",
+      "profile": "tech-news",
+      "group": "Consumer Tech",
+      "title": "Via浏览器云同步将于2027年1月31日停服",
+      "score": 6.0,
+      "category": null,
+      "tags": [
+        "Via 浏览器",
+        "云同步"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-18T09:27:47+00:00",
+      "url": "https://app.viayoo.com/",
+      "discussion_url": null,
+      "summary": "Via浏览器称因利用AI的网络攻击增多、维护困难，云同步将于2027年1月31日停服，建议用户尽快下载备份书签并改用WebDAV同步。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "87df4c8880f04bafd311e70a",
+      "section": "consumer",
+      "reading": "brief",
+      "anchor": "item-consumer-3",
+      "profile": "tech-news",
+      "group": "Consumer Tech",
+      "title": "OLED iPad mini拆解：电池更小、更易维修",
+      "score": 6.0,
+      "category": "apple",
+      "tags": [
+        "iPad mini",
+        "repairability"
+      ],
+      "source_type": "rss",
+      "source": "MacRumors",
+      "published_at": "2026-12-18T03:18:29+00:00",
+      "url": "https://www.macrumors.com/2026/12/17/oled-ipad-mini-teardown/",
+      "discussion_url": null,
+      "summary": "iFixit拆解称OLED iPad mini更易修：用标准螺丝、少胶、电池拉片；电池18.89Wh、扬声器粘合，可修性评分5/10。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "a521515567dc2ba31f9e64e4",
+      "section": "consumer",
+      "reading": "brief",
+      "anchor": "item-consumer-4",
+      "profile": "tech-news",
+      "group": "Consumer Tech",
+      "title": "ChatGPT推出Apple Watch应用",
+      "score": 5.5,
+      "category": null,
+      "tags": [
+        "ChatGPT",
+        "Apple Watch"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-18T04:10:26+00:00",
+      "url": "https://x.com/chatgpt/status/2133750211990425714",
+      "discussion_url": null,
+      "summary": "ChatGPT官方称Apple Watch版应用开始推送，可在手表收发dots消息、拨打电话，并支持表盘复杂功能及协助处理iPhone提醒和闹钟。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "714f793a159f09df0df5fa72",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-1",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "中央气象台继续发布暴雪橙色预警",
+      "score": 7.5,
+      "category": "weather",
+      "tags": [
+        "暴雪预警",
+        "极端天气"
+      ],
+      "source_type": "rss",
+      "source": "中国天气网",
+      "published_at": "2026-12-18T18:05:18+08:00",
+      "url": "https://news.weather.com.cn/2026/12/4901209.shtml",
+      "discussion_url": null,
+      "summary": "中央气象台12月18日继续发布暴雪橙色预警：18日20时至19日20时，安徽南部、湖北东南部、湖南北部等地有大暴雪，局地新增积雪超20厘米，需防雪防冻。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "87a113da06a1cf0822d6aa2e",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-2",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "寒潮影响福建，“两马”航线19日起停航三日",
+      "score": 6.0,
+      "category": "domestic",
+      "tags": [
+        "两马航线",
+        "寒潮"
+      ],
+      "source_type": "rss",
+      "source": "中国新闻网 · 社会",
+      "published_at": "2026-12-18T10:07:38+00:00",
+      "url": "https://www.chinanews.com.cn/sh/2026/12-18/10751183.shtml",
+      "discussion_url": null,
+      "summary": "据中新网12月18日援引福州港客运站通报，受新一轮寒潮影响，福州马尾至马祖“小三通”客运航线计划于12月19日至21日连续停航三日。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "f8ce8416e0de919a13bdd625",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-3",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "国家卫健委：抗炎无“超级食品”",
+      "score": 6.0,
+      "category": "domestic",
+      "tags": [
+        "抗炎饮食",
+        "健康科普"
+      ],
+      "source_type": "rss",
+      "source": "新华社 · 新华网（Google News）",
+      "published_at": "2026-12-17T23:21:04+00:00",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQQzRXLTFnV0VfaE9MbElVVldvX0lUSGF3U2F0VlNhbFFjXzRiWFpjZGZIMHNZZmktQ05helFGYWhjQVVqVGtwMmxoaWxvMEVpOXplSWdPZlFSRDZNUk1Vd0xocjFBVk5VakgyWnVscktWMFNiVHd6cmlmeExBbUg1WUEwQQ?oc=5",
+      "discussion_url": null,
+      "summary": "国家卫生健康委在发布会上澄清“抗炎饮食”概念，称抗炎不存在“超级食品”，提醒公众勿信夸大的食疗宣传；未提出新政策或数据。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "63b6f5183c2671b184f2c316",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-4",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "“全国干部培训资讯服务平台”冒用多所高校名义虚假宣传被打假",
+      "score": 6.0,
+      "category": "domestic",
+      "tags": [
+        "网络诈骗",
+        "教育培训"
+      ],
+      "source_type": "rss",
+      "source": "澎湃新闻 · 中国政库",
+      "published_at": "2026-12-18T10:15:20+00:00",
+      "url": "https://www.thepaper.cn/newsDetail_forward_34731827",
+      "discussion_url": null,
+      "summary": "12月18日浙江工业大学继续教育学院声明，该平台冒用其名义虚假招生，澎湃新闻称主办公司为重庆蔚来教育信息咨询有限公司，还设多个高校假站点。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "978d9235cd594992b59105f2",
+      "section": "domestic",
+      "reading": "brief",
+      "anchor": "item-domestic-1",
+      "profile": "society",
+      "group": "China",
+      "title": "国家消防救援局暗访十省份曝光多类消防隐患",
+      "score": 6.5,
+      "category": "domestic",
+      "tags": [
+        "消防安全",
+        "电动自行车"
+      ],
+      "source_type": "rss",
+      "source": "澎湃新闻 · 中国政库",
+      "published_at": "2026-12-18T04:27:23+00:00",
+      "url": "https://www.thepaper.cn/newsDetail_forward_34729909",
+      "discussion_url": null,
+      "summary": "国家消防救援局6个工作组“四不两直”暗访河北等10省份，曝光锁闭安全出口、电动车进楼入户、加装防盗窗、占堵消防车道等隐患，并要求各地依法查处、跟踪整改。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "f12c95fb9c83b5f258de74f5",
+      "section": "domestic",
+      "reading": "brief",
+      "anchor": "item-domestic-2",
+      "profile": "society",
+      "group": "China",
+      "title": "China GT上海站撞车起火：承办公司被罚50万元",
+      "score": 6.0,
+      "category": "domestic",
+      "tags": [
+        "赛事安全",
+        "体育监管"
+      ],
+      "source_type": "rss",
+      "source": "中国新闻网 · 社会",
+      "published_at": "2026-12-18T09:05:44+00:00",
+      "url": "https://www.chinanews.com.cn/sh/2026/12-18/10751108.shtml",
+      "discussion_url": null,
+      "summary": "上海市体育局12月18日通报称，2026年9月5日China GT上海站GT3组别赛车碰撞起火，2名车手受伤，承办公司被罚50万元。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "1de15eb094cabf6c7d41b351",
+      "section": "world",
+      "reading": "brief",
+      "anchor": "item-world-1",
+      "profile": "society",
+      "group": "World",
+      "title": "乌克兰袭击连接俄与克里米亚大桥，损坏程度不明",
+      "score": 7.0,
+      "category": "world",
+      "tags": [
+        "Russia-Ukraine war",
+        "Crimea bridge"
+      ],
+      "source_type": "rss",
+      "source": "BBC World",
+      "published_at": "2026-12-18T09:30:56+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/cvglrr7804rro?at_medium=RSS&at_campaign=rss",
+      "discussion_url": null,
+      "summary": "据BBC报道，乌克兰袭击连接俄罗斯与克里米亚的大桥；莫斯科任命的克里米亚负责人称交通暂停、救援人员到场，损坏程度仍不明。",
+      "sections": [],
+      "references": []
+    }
+  ]
+}
