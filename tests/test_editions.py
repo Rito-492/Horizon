@@ -287,3 +287,32 @@ def test_linkless_feed_entries_survive_selection_archive_and_api(tmp_path):
     remaining = editions.candidates(rows, [], [], _deduplication_url_key,
                                     published_ids=[i["id"] for i in published])
     assert remaining == [rows[2]]
+
+
+@pytest.mark.parametrize("slot", ["am", "pm"])
+def test_extra_briefs_only_use_spare_capacity(slot):
+    limits = config().digest.edition_limits
+    policy = limits.selection[slot]
+    batch = [item(f"{name}-{i}", section=name) for name in policy.extra_briefs
+             for i in range(policy.sections[name] + 3)]
+    selected = editions.assign_reading(editions.prioritize(batch), slot, limits)
+    assert Counter(i.metadata["section"] for i in selected) == {
+        name: policy.sections[name] + 1 for name in policy.extra_briefs
+    }
+    assert all(i.metadata["reading"] == "brief" for i in selected[-3:])
+    policy.extra_briefs.clear()
+    assert len(editions.assign_reading(batch, slot, limits)) == len(selected) - 3
+
+
+def test_extra_briefs_respect_regular_source_slots_and_score():
+    limits = config().digest.edition_limits
+    limits.pm.brief = 1
+    batch = [item(i, section="life") for i in range(6)]
+    batch[3].metadata["feed_name"] = "中国天气网"
+    batch[4].processing.analysis.score = 6
+    batch[5].processing.analysis.score = 7
+    batch.append(item(6, section="consumer", feed_name="中国天气网"))
+    batch[-1].processing.analysis.score = 6
+    selected = editions.assign_reading(editions.prioritize(batch), "pm", limits)
+    assert [i.id for i in selected] == ["0", "6", "1", "2", "5"]
+    assert selected[-1].metadata["reading"] == "brief"

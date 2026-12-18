@@ -92,5 +92,5 @@ can actually be reused; config files themselves are not immutable snapshots.
 
 Use `save_to_horizon_data: true` on summary generation or the full pipeline to
 archive the digest for history search. This is a local archive export, not email,
-Webhook, WeChat, or website deployment. For normal scheduled delivery, use the
+Webhook, or website deployment. For normal scheduled delivery, use the
 `horizon` CLI and the existing delivery guide.

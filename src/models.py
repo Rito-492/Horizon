@@ -474,14 +474,6 @@ class WebhookConfig(BaseModel):
     enabled: bool = False
 
 
-class WeChatConfig(BaseModel):
-    """Optional iLink delivery; credentials live in the data directory's session file."""
-
-    enabled: bool = False
-    languages: Optional[List[str]] = None
-    chunk_size: int = Field(default=4000, gt=0, le=4000)
-
-
 class EmailConfig(BaseModel):
     """Email configuration for updates/subscriptions."""
 
@@ -564,6 +556,7 @@ class ReadingLimits(BaseModel):
 class SelectionLimits(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
+    extra_briefs: Dict[Literal["software", "life", "domestic"], Annotated[int, Field(ge=0, strict=True)]] = Field(default_factory=dict)
     sections: Dict[EditionSection, Annotated[int, Field(ge=0, strict=True)]]
     sources: Dict[str, Annotated[int, Field(ge=0, strict=True)]] = Field(default_factory=dict)
     per_blog: int = Field(ge=1, strict=True)
@@ -616,4 +609,3 @@ class Config(BaseModel):
     extractors: Dict[str, ExtractorConfig] = Field(default_factory=dict)
     email: Optional[EmailConfig] = None
     webhook: Optional[WebhookConfig] = None
-    wechat: Optional[WeChatConfig] = None

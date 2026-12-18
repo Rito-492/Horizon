@@ -112,19 +112,20 @@ git push origin main
 
 ## 调整早晚报
 
-在 `data/config.github.json` 下修改 `digest.edition_limits`。早报用 `am`，晚报用 `pm`。下表都是上限，合格稿不足时留空。
+在 `data/config.github.json` 下修改 `digest.edition_limits`。早报用 `am`，晚报用 `pm`。下表列出最低分和常规名额，合格稿不足时留空。
 
 | 栏目 | 配置键 | 最低分 | 早报 | 晚报 |
 | --- | --- | ---: | ---: | ---: |
-| AI Frontiers | ai | 7 | 7 | 4 |
-| Code & Open Source | software | 6.5 | 5 | 3 |
-| Consumer Tech | consumer | 6 | 5 | 4 |
+| AI Frontiers | ai | 6.5 | 7 | 4 |
+| Code & Open Source | software | 6 | 5 | 3 |
+| Consumer Tech | consumer | 5.5 | 5 | 4 |
 | Tech Blogs | blog | 7.5 | 3 | 2 |
 | Everyday Life | life | 6 | 5 | 3 |
-| China | domestic | 6.5 | 3 | 3 |
+| China | domestic | 6 | 3 | 3 |
 | World | world | 6.5 | 2 | 1 |
 
-- `selection.am.sections` 和 `selection.pm.sections` 设置各栏目上限。缺少的栏目按 0 处理。China 栏目入选 2 条后才选第 1 条国际报道，达到 3 条后早报才可选第 2 条。Arch Alerts（手动干预公告）优先，占用当期总名额。
+- `selection.am.sections` 和 `selection.pm.sections` 设置各栏目常规名额。缺少的栏目按 0 处理。China 栏目入选 2 条后才选第 1 条国际报道，达到 3 条后早报才可选第 2 条。Arch Alerts（手动干预公告）优先，占用当期总名额。
+- `selection.am.extra_briefs` 和 `selection.pm.extra_briefs` 控制简讯补位。常规分配后还有简讯空位时，从已过线且去重的稿件中按分数补选。编程、生活、国内新闻每栏最多多选 1 条，仍受来源和当期总量限制。删除对应配置即可关闭补位。
 - `selection.am.sources` 和 `selection.pm.sources` 设置来源上限，RSS 使用准确的订阅名称，其他来源用采集器类型。Hacker News 早晚各最多 5、4 条，IT之家每期最多 4 条。`per_blog` 按博客域名限制，早晚各最多 2、1 条。同一栏目内优先高分，多栏目按配额轮流选取。
 - `am` 和 `pm` 下的 `deep`、`focus`、`brief` 三项之和决定当期总上限。建议保留 `digest.max_items` 为 `null`，避免提前截断。层级满额后只能缩短文章，不会为填满名额而扩写简讯。
 

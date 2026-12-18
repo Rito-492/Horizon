@@ -33,8 +33,6 @@ LABELS = {
         "title_daily": "Horizon {date} Daily",
         "title_overview": "Horizon {date} Overview",
         "title_collapsible": "Horizon {date} Collapsible Daily",
-        "wechat_budget_footer": "Reply to the bot to renew the WeChat reply budget.",
-        "wechat_test_message": "# Horizon WeChat test\n\nThis is a test message.",
         "empty_analyzed": "Analyzed {total} items, but none met the importance threshold.",
         "empty_body": (
             "No significant developments today. This might indicate:\n"
@@ -64,8 +62,6 @@ LABELS = {
         "title_daily": "Horizon {date} 日报",
         "title_overview": "Horizon {date} 总览",
         "title_collapsible": "Horizon {date} 折叠日报",
-        "wechat_budget_footer": "回复任意消息，以补充微信推送额度。",
-        "wechat_test_message": "# Horizon 微信推送测试\n\n这是一条测试消息。",
         "empty_analyzed": "已分析 {total} 条内容，但没有达到重要性阈值的条目。",
         "empty_body": (
             "今日暂无重要动态，可能原因：\n"
@@ -95,8 +91,6 @@ LABELS = {
         "title_daily": "Horizon {date}: ежедневный дайджест",
         "title_overview": "Horizon {date}: обзор",
         "title_collapsible": "Horizon {date}: дайджест с панелями",
-        "wechat_budget_footer": "Ответьте боту любым сообщением, чтобы продлить лимит ответов WeChat.",
-        "wechat_test_message": "# Тест WeChat Horizon\n\nЭто тестовое сообщение.",
         "empty_analyzed": "Среди проанализированных материалов ({total}) ни один не достиг порога значимости.",
         "empty_body": (
             "Сегодня нет важных новостей. Возможно, в источниках мало новых материалов "

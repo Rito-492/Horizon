@@ -68,7 +68,7 @@ owns configuration and extension details; inspect current schemas when uncertain
 | Choose/add sources | `docs/scrapers.md`; `src/setup/presets.py` | Actual feed/API entries and their credentials/dependencies are identified |
 | Tune or create a Profile | `docs/profiles.md`; a matching `profiles/<id>/` | Four-file contract, routing, and representative output are checked |
 | Understand scoring or quotas | `docs/scoring.md`; `docs/configuration.md` Filtering | The right rubric, threshold, category, or cap is adjusted |
-| Configure delivery | `docs/configuration.md` Email/Webhook/WeChat/Static Site | Preview and actual delivery/deployment status are distinguished |
+| Configure delivery | `docs/configuration.md` Email/Webhook/Static Site | Preview and actual delivery/deployment status are distinguished |
 | Extend a source/extractor | `CONTRIBUTING.md`; `docs/scrapers.md` or `docs/extractors.md` | Integration points and relevant tests are covered |
 
 Read [pipeline operations](references/pipeline.md) to generate, inspect, or resume
@@ -154,7 +154,7 @@ the equivalent calls. Pass consistent `horizon_path` and `config_path` values
 on each stage; helper-specific config recovery is not an MCP feature.
 
 Use the staged service for interactive generation and tuning. Use the existing
-`horizon` CLI for normal scheduled runs with configured email, Webhook, WeChat,
+`horizon` CLI for normal scheduled runs with configured email, Webhook,
 and Pages-post output. Choose the interface that matches the requested delivery.
 
 ## Contribute with the existing architecture

@@ -47,7 +47,6 @@ def make_orchestrator() -> HorizonOrchestrator:
     orchestrator.console = Console(file=StringIO())
     orchestrator.last_fetch_report = None
     orchestrator.webhook_notifier = None
-    orchestrator.wechat_notifier = None
     return orchestrator
 
 
@@ -142,8 +141,7 @@ def test_partial_failure_keeps_items_and_source_names(monkeypatch) -> None:
     assert source_reports[1]["error"] == "ValueError: unavailable"
 
 
-@pytest.mark.parametrize("channel", ["webhook_notifier", "wechat_notifier"])
-def test_native_run_raises_when_every_attempted_source_failed(monkeypatch, channel) -> None:
+def test_native_run_raises_when_every_attempted_source_failed(monkeypatch) -> None:
     orchestrator = make_orchestrator()
     orchestrator.config = SimpleNamespace(  # type: ignore[assignment]
         email=None,
@@ -151,7 +149,7 @@ def test_native_run_raises_when_every_attempted_source_failed(monkeypatch, chann
     )
     orchestrator.email_manager = None
     send_failure = AsyncMock()
-    setattr(orchestrator, channel, SimpleNamespace(send_failure=send_failure))
+    orchestrator.webhook_notifier = SimpleNamespace(send_failure=send_failure)
     report = FetchReport(
         [
             SourceFetchOutcome("GitHub", "failure", error="RuntimeError: down"),

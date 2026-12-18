@@ -9,7 +9,7 @@ Horizon is configured through a `.env` file for secrets, a JSON file for runtime
 
 ## Configuration Paths
 
-`horizon`, `horizon-wizard`, `horizon-webhook`, and `horizon-wechat` all resolve configuration and state paths the same way:
+`horizon`, `horizon-wizard`, and `horizon-webhook` all resolve configuration and state paths the same way:
 
 | Option | Effect |
 | --- | --- |
@@ -115,7 +115,7 @@ Configure which AI model analyzes and enriches your content.
 Set `ai.languages` to `["ru"]` for Russian Markdown digests or `["en", "ru"]`
 to produce both English and Russian digests. The same language setting applies
 to the overview and individual articles in multipart Markdown webhooks, webhook
-message titles, Feishu/Lark collapsible cards, and WeChat delivery notes.
+message titles, and Feishu/Lark collapsible cards.
 
 Fixed interface text (headings, labels, dates, message titles) is built in for
 `en`, `zh`, and `ru`. Other language tags still get AI-generated content in that
@@ -922,67 +922,13 @@ uv run horizon-webhook --dry-run
 | `-l`, `--log-level LEVEL` | `WARNING` | Logging level (DEBUG/INFO/WARNING/ERROR/CRITICAL) |
 
 
-## WeChat Notification
-
-Horizon sends briefings to your WeChat through the iLink Bot API, following
-Tencent's `openclaw-weixin` client protocol. Enable it in your configuration:
-
-```json
-{
-  "wechat": {
-    "enabled": true,
-    "languages": ["zh"],
-    "chunk_size": 4000
-  }
-}
-```
-
-- `enabled`: Defaults to `false`.
-- `languages`: Optional filter; omit it or use `null` to send all `ai.languages`.
-- `chunk_size`: Maximum characters per message, from 1 to 4000 (default: 4000).
-  Long briefings are split at paragraph or line boundaries where possible.
-
-```bash
-uv run horizon-wechat login                     # scan with WeChat, then message the bot
-uv run horizon-wechat status                    # connection and estimated replies left
-uv run horizon-wechat test --lang zh --dry-run  # preview without connecting or sending
-uv run horizon-wechat test --lang zh             # send a test message
-```
-
-The normal `horizon` run then delivers its generated briefings and failure
-notifications. Login credentials and the
-latest conversation context are saved in `<data-dir>/wechat_session.json`.
-Keep this file between scheduled runs; on POSIX it is written with mode `0600`.
-
-**WeChat limits:** a user message provides the context required for replies.
-Live testing of this integration observed a limit of 10 replies per context;
-Horizon tracks an estimate, reminds you when it runs low, and stops on a server
-rejection. Send the bot another message to refresh the context. Long or
-multilingual briefings may exhaust the budget partway through. A daily budget
-reset has not been confirmed; the API response remains authoritative.
-
-If setup timed out waiting for your first message, send one and run
-`uv run horizon-wechat status --refresh`. A receive-session timeout (`-14`) does
-not necessarily prevent delivery; if it persists, use `login --force`.
-Markdown is adapted for WeChat by flattening HTML and removing images and
-in-page links.
-
-For custom paths, put `-d` / `-c` before the subcommand, for example
-`uv run horizon-wechat -d ./my-data login`. With Docker, reuse the existing data
-mount and override the entrypoint:
-
-```bash
-docker compose run --rm --entrypoint uv horizon run horizon-wechat login
-docker compose run --rm --entrypoint uv horizon run horizon-wechat test --lang zh
-```
-
 ## Static Site
 
 The [Horizon Daily Pages workflow](https://github.com/Rito-492/Horizon/actions/workflows/deploy-docs.yml) builds this site with Jekyll and deploys it directly to GitHub Pages. In the repository settings, select **GitHub Actions** as the Pages source.
 
 An external VPS dispatches the workflow at 06:36 and 18:36 Shanghai time. Forks need their own scheduler. Add `DEEPSEEK_API_KEY` as a repository Actions secret to enable generation, then wait for the next scheduled run or choose **Run workflow** on `main`. The optional `LWN_KEY` secret enables the LWN subscriber feed. This deployment generates Chinese digests only. Documentation pushes publish existing content. A missing model key fails a requested generation. The VPS checks for missing editions for two hours and retries generation at least 30 minutes apart. Manual runs skip complete editions unless you select `force`. Leave `replace_history` off to preserve the archive.
 
-The CLI uses `data/config.github.json` as its base configuration. The public `digest-history` branch stores the Markdown from `data/summaries/` and `docs/_posts/` plus [versioned JSON for Astro](astro-integration) from `data/digests/`. The workflow restores all three directories before generation. It dates editions in `Asia/Shanghai` via `HORIZON_TIMEZONE` while retaining the rolling 24-hour collection window. Without that setting, local runs use UTC. Email, WeChat and webhook delivery are disabled.
+The CLI uses `data/config.github.json` as its base configuration. The public `digest-history` branch stores the Markdown from `data/summaries/` and `docs/_posts/` plus [versioned JSON for Astro](astro-integration) from `data/digests/`. The workflow restores all three directories before generation. It dates editions in `Asia/Shanghai` via `HORIZON_TIMEZONE` while retaining the rolling 24-hour collection window. Without that setting, local runs use UTC. Email and webhook delivery are disabled.
 
 For a manual model override, set `AI_PROVIDER` and `AI_MODEL` together in Actions Variables or a local `.env`. Include `AI_BASE_URL` for a custom API and `AI_API_KEY_ENV` for the name of the matching secret (defaults to `AI_API_KEY`). For example, Xiaomi MiMo uses the `openai` protocol, a model such as `mimo-v2.6-flash`, `https://api.xiaomimimo.com/v1` and the secret name `MIMO_API_KEY`. Keep the value in Actions Secrets or your local environment. Removing all four overrides restores the JSON settings. A manual run makes a small JSON request before starting the batch.
 

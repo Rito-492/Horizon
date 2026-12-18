@@ -53,10 +53,9 @@ def pipeline(tmp_path, monkeypatch):
     monkeypatch.setattr(orchestrator, "fetch_all_sources", AsyncMock(return_value=items))
     monkeypatch.setattr(orchestrator, "analyze_items", AsyncMock(return_value=items))
     monkeypatch.setattr(orchestrator, "select_digest_items", AsyncMock(return_value=SimpleNamespace(items=items)))
-    for channel in ("webhook_notifier", "wechat_notifier"):
-        setattr(orchestrator, channel, SimpleNamespace(
-            send_daily_summary=AsyncMock(), send_failure=AsyncMock(),
-        ))
+    orchestrator.webhook_notifier = SimpleNamespace(
+        send_daily_summary=AsyncMock(), send_failure=AsyncMock(),
+    )
     monkeypatch.chdir(tmp_path)
     return orchestrator, items
 
@@ -99,7 +98,6 @@ def test_partial_enrichment_excludes_failures_from_digest_and_delivery(pipeline,
     assert delivery["summary"] == summary
     assert delivery["important_items"] == [successful]
     assert delivery["all_items_count"] == 2
-    orchestrator.wechat_notifier.send_daily_summary.assert_awaited_once_with(summary, "zh")
     orchestrator.webhook_notifier.send_failure.assert_not_awaited()
 
 
@@ -115,9 +113,8 @@ def test_all_enrichment_failures_abort_publication(pipeline, tmp_path, monkeypat
     assert not list(orchestrator.storage.summaries_dir.glob("*.md"))
     assert not (tmp_path / "data/digests").exists()
     assert not (tmp_path / "docs" / "_posts").exists()
-    for notifier in (orchestrator.webhook_notifier, orchestrator.wechat_notifier):
-        notifier.send_daily_summary.assert_not_awaited()
-        notifier.send_failure.assert_awaited_once()
+    orchestrator.webhook_notifier.send_daily_summary.assert_not_awaited()
+    orchestrator.webhook_notifier.send_failure.assert_awaited_once()
 
 
 def test_empty_selection_still_publishes_empty_digest(pipeline, monkeypatch):
@@ -208,4 +205,3 @@ def test_published_pages_post_escapes_liquid_while_preserving_other_outputs(pipe
     delivery = orchestrator.webhook_notifier.send_daily_summary.await_args.kwargs
     assert delivery["summary"] == summary
     assert "{% raw %}" not in delivery["summary"]
-    orchestrator.wechat_notifier.send_daily_summary.assert_awaited_once_with(summary, "zh")

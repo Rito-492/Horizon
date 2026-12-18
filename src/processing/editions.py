@@ -184,12 +184,28 @@ def rank(items):
     return result
 
 
-def _balanced_order(items: list[ContentItem], policy: SelectionLimits) -> list[ContentItem]:
+def _balanced_order(items: list[ContentItem], policy: SelectionLimits) -> tuple[list[ContentItem], list[ContentItem]]:
     """Limit each source by score, then share scarce reading slots across sections."""
     sections = Counter()
     sources = Counter()
     blogs = Counter()
     ordered = []
+    overflow = []
+
+    def reserve_source(item: ContentItem) -> bool:
+        source = item.metadata.get("feed_name") or item.source_type.value
+        if source in policy.sources and sources[source] >= policy.sources[source]:
+            return False
+        # Count the same blog even if linked via a different aggregator.
+        blog = (item.url.host or "").removeprefix("www.")
+        is_blog = item.metadata["section"] == "blog" or item.processing.classification.profile == "tech-blog"
+        if is_blog and blogs[blog] >= policy.per_blog:
+            return False
+        sources[source] += 1
+        if is_blog:
+            blogs[blog] += 1
+        return True
+
     for item in sorted(items, key=lambda i: i.processing.analysis.score, reverse=True):
         section = item.metadata["section"]
         if section == "arch":
@@ -197,23 +213,25 @@ def _balanced_order(items: list[ContentItem], policy: SelectionLimits) -> list[C
             continue
         quota = policy.sections.get(section, 0)
         if sections[section] >= quota:
+            if quota and policy.extra_briefs.get(section):
+                overflow.append(item)
             continue
-        source = item.metadata.get("feed_name") or item.source_type.value
-        if source in policy.sources and sources[source] >= policy.sources[source]:
-            continue
-        # Count the same blog even if linked via a different aggregator.
-        blog = (item.url.host or "").removeprefix("www.")
-        is_blog = section == "blog" or item.processing.classification.profile == "tech-blog"
-        if is_blog and blogs[blog] >= policy.per_blog:
+        if not reserve_source(item):
             continue
         # Prioritize the least-filled fraction of each section.
         ordered.append((sections[section] / quota, item))
-        sources[source] += 1
         sections[section] += 1
-        if is_blog:
-            blogs[blog] += 1
 
-    return [item for _, item in sorted(ordered, key=lambda pair: pair[0])]
+    # Reserve sources for regular selections before considering extra briefs.
+    remaining = Counter(policy.extra_briefs)
+    reserves = []
+    for item in overflow:
+        section = item.metadata["section"]
+        if remaining[section] and reserve_source(item):
+            remaining[section] -= 1
+            reserves.append(item)
+
+    return [item for _, item in sorted(ordered, key=lambda pair: pair[0])], reserves
 
 
 def compact_tags(rows: list[tuple[str, list[str]]]) -> list[list[str]]:
@@ -244,8 +262,9 @@ def compact_tags(rows: list[tuple[str, list[str]]]) -> list[list[str]]:
 def assign_reading(items: list[ContentItem], slot: str, limits: EditionLimits) -> list[ContentItem]:
     remaining = Counter((limits.am if slot == "am" else limits.pm).model_dump())
     policy = limits.selection.get(slot)
+    reserves = []
     if policy:
-        items = _balanced_order(items, policy)
+        items, reserves = _balanced_order(items, policy)
     result = []
     levels = tuple(READING)
     domestic = 0
@@ -273,6 +292,10 @@ def assign_reading(items: list[ContentItem], slot: str, limits: EditionLimits) -
         while waiting and domestic >= world + 2:
             if assign(waiting.pop(0)):
                 world += 1
+
+    for item in reserves[:remaining["brief"]]:
+        item.metadata["reading"] = "brief"
+        result.append(item)
 
     # Apply after any downgrade, before Markdown and JSON share the same items.
     tags = compact_tags([(i.metadata["reading"], i.processing.analysis.tags) for i in result])

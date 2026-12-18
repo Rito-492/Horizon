@@ -16,9 +16,7 @@
    `--config` / `--data-dir` after `horizon` as required. The helper's staged
    `run_pipeline` is for generation and does not perform automatic delivery.
 4. Persist the actual data directory across runs. History search needs prior
-   `summaries/horizon-*.md`; email uses subscriber state; WeChat uses
-   `wechat_session.json` and valid reply context. Follow the current WeChat guide
-   for session and quota behavior.
+   `summaries/horizon-*.md`; email uses subscriber state.
 5. Avoid overlapping jobs. Retain logs, inspect a completed execution, and report
    the next trigger in the chosen timezone. Distinguish installed configuration,
    scheduler activation, successful generation, and successful delivery.

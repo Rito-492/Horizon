@@ -19,7 +19,6 @@ from .storage.digests import digest_date, save_digest
 from .storage.identity import url_key as _deduplication_url_key
 from .services.email import EmailManager
 from .services.webhook import WebhookNotifier
-from .services.wechat import WeChatNotifier
 from .scrapers.base import URL_IS_FALLBACK_KEY, BaseScraper
 from .scrapers.github import GitHubScraper
 from .scrapers.hackernews import HackerNewsScraper
@@ -200,11 +199,6 @@ class HorizonOrchestrator:
         self.webhook_notifier = (
             WebhookNotifier(config.webhook, console=self.console, icons=self.icons)
             if config.webhook and config.webhook.enabled
-            else None
-        )
-        self.wechat_notifier = (
-            WeChatNotifier(config.wechat, self.storage, console=self.console, icons=self.icons)
-            if config.wechat and config.wechat.enabled
             else None
         )
         self.last_fetch_report: Optional[FetchReport] = None
@@ -437,8 +431,6 @@ class HorizonOrchestrator:
                         lang=lang,
                         summarizer=summarizer,
                     )
-                if self.wechat_notifier:
-                    await self.wechat_notifier.send_daily_summary(summary, lang)
 
             self.console.print(
                 f"[bold green]{self.icons['success']} "
@@ -467,11 +459,6 @@ class HorizonOrchestrator:
             # Send webhook failure notification if configured
             if self.webhook_notifier:
                 await self.webhook_notifier.send_failure(
-                    date=datetime.now(timezone.utc).strftime("%Y-%m-%d"),
-                    error_message=str(e),
-                )
-            if self.wechat_notifier:
-                await self.wechat_notifier.send_failure(
                     date=datetime.now(timezone.utc).strftime("%Y-%m-%d"),
                     error_message=str(e),
                 )

@@ -2,7 +2,7 @@
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
 <svg xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xl="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 1200 836" width="1200" height="836" role="img" aria-labelledby="architecture-title architecture-desc" xml:lang="en">
   <title id="architecture-title">Horizon architecture</title>
-  <desc id="architecture-desc">Ten source types feed a shared pipeline: collect and merge, route to one profile, analyze and select, enrich selected items, and render a briefing. Profiles define matching, scoring, content blocks, and per-block permissions for history_search and web_search. Thick blue arrows show content flow; dashed orange arrows show profile rules. Runtime configuration controls sources, models, filtering, languages, and delivery. Outputs include Markdown files, GitHub Pages, email, WeChat through iLink Bot, and webhooks for Feishu, Lark, DingTalk, Slack, Discord, or custom endpoints. CLI and MCP tools invoke the pipeline.</desc>
+  <desc id="architecture-desc">Ten source types feed a shared pipeline: collect and merge, route to one profile, analyze and select, enrich selected items, and render a briefing. Profiles define matching, scoring, content blocks, and per-block permissions for history_search and web_search. Thick blue arrows show content flow; dashed orange arrows show profile rules. Runtime configuration controls sources, models, filtering, languages, and delivery. Outputs include Markdown files, GitHub Pages, email, and webhooks for Feishu, Lark, DingTalk, Slack, Discord, or custom endpoints. CLI and MCP tools invoke the pipeline.</desc>
   <defs>
     <marker orient="auto" overflow="visible" markerUnits="strokeWidth" id="FilledArrow_Marker" stroke-linejoin="miter" stroke-miterlimit="10" viewBox="-1 -3 7 6" markerWidth="7" markerHeight="6" color="#676a70">
       <g>
@@ -1038,45 +1038,6 @@
             <tspan font-family="Helvetica Neue" font-weight="bold" font-size="11" fill="#676a70" x="0" y="11" xml:space="preserve">WEBHOOKS</tspan>
           </text>
         </g>
-        <g id="Group_228">
-          <title>output/WeChat · iLink Bot</title>
-          <g id="Group_230">
-            <title>output/WeChat · iLink Bot/icon</title>
-            <g id="Line_234">
-              <title>output/WeChat · iLink Bot/icon/stroke</title>
-              <path d="M 896.75 542.75 L 910.1667 542.75 C 912.3758 542.75 914.1667 544.54086 914.1667 546.75 L 914.1667 551.58333 C 914.1667 553.7925 912.3758 555.58333 910.1667 555.58333 L 904.6149 555.58333 C 903.6791 555.58333 902.773 555.9114 902.0541 556.51045 L 899.4272 558.6996 C 898.9718 559.0791 898.295 559.01755 897.9154 558.56215 C 897.7547 558.36925 897.6667 558.1261 897.6667 557.875 L 897.6667 556.95833 C 897.6667 556.19894 897.0511 555.58333 896.2917 555.58333 L 896.2917 555.58333 C 895.5323 555.58333 894.9167 554.9677 894.9167 554.20833 L 894.9167 544.58333 C 894.9167 543.5708 895.7375 542.75 896.75 542.75 L 896.75 542.75" stroke="#20242b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8333333"/>
-            </g>
-            <g id="Graphic_233">
-              <title>output/WeChat · iLink Bot/icon/dot</title>
-              <circle cx="900.4167" cy="549.16667" r="1.10000175769197" fill="#20242b"/>
-            </g>
-            <g id="Graphic_232">
-              <title>output/WeChat · iLink Bot/icon/dot</title>
-              <circle cx="905" cy="549.16667" r="1.10000175769197" fill="#20242b"/>
-            </g>
-            <g id="Graphic_231">
-              <title>output/WeChat · iLink Bot/icon/dot</title>
-              <circle cx="909.5833" cy="549.16667" r="1.10000175769197" fill="#20242b"/>
-            </g>
-          </g>
-          <g id="Graphic_229">
-            <title>output/WeChat · iLink Bot/title</title>
-            <clipPath id="clip_path_44">
-              <rect x="0" y="0" width="219" height="34"/>
-            </clipPath>
-            <text clip-path="url(#clip_path_44)" transform="translate(933 540.762)" fill="#20242b">
-              <tspan font-family="Helvetica Neue" font-size="17" fill="#20242b" x="0" y="16" xml:space="preserve">WeChat · iLink Bot</tspan>
-            </text>
-          </g>
-        </g>
-      </g>
-      <g id="Line_235">
-        <title>output-edge/WeChat · iLink Bot</title>
-        <line x1="832" y1="551" x2="851.412" y2="551" marker-end="url(#FilledArrow_Marker_4)" stroke="#2852e6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
-      </g>
-      <g id="Graphic_236">
-        <title>junction</title>
-        <circle cx="832" cy="551" r="3.00000479370574" fill="#2852e6"/>
       </g>
       <g id="Group_242">
         <title>profiles</title>
