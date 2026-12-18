@@ -247,13 +247,18 @@ def test_rss_partial_failure_keeps_successful_feed_and_diagnostics(has_items):
                 RSSSourceConfig(name="bad", url="https://example.com/bad"),
                 RSSSourceConfig(name="good", url="https://example.com/good"),
             ], client)
-            return await make_orchestrator()._fetch_with_progress("RSS", scraper, SINCE)
+            return await make_orchestrator()._fetch_with_progress("RSS Feeds", scraper, SINCE)
 
     outcome = asyncio.run(fetch())
     report = FetchReport([outcome])
     assert outcome.status == "partial_failure"
     assert len(outcome.items) == int(has_items)
     assert set(outcome.failures) == {"bad"}
+    assert outcome.feeds == [
+        ("bad", "failure", 0),
+        ("good", "success" if has_items else "empty", int(has_items)),
+    ]
+    assert "feeds" not in outcome.to_dict()
     assert report.status == "partial_failure"
     assert not report.all_failed
     assert report.to_dict()["partial_failure"] == 1
@@ -278,3 +283,24 @@ def test_hackernews_reports_failed_story_requests_without_dropping_other_stories
     assert result.status == "partial_failure"
     assert [item.id for item in result.items] == ["hackernews:story:2"]
     assert set(result.failures) == {"story:1"}
+
+
+def test_actions_summary_has_feed_counts_without_errors_or_story_ids(tmp_path, monkeypatch):
+    from src.run_metrics import RunMetrics
+
+    path = tmp_path / "summary.md"
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(path))
+    metrics = RunMetrics()
+    with pytest.raises(RuntimeError), metrics.stage("采集"):
+        raise RuntimeError("sensitive request")
+    metrics.publish(None, FetchReport([
+        SourceFetchOutcome("RSS Feeds", "partial_failure", error="private URL",
+                           feeds=[("First", "empty", 0), ("Second", "failure", 0)]),
+        SourceFetchOutcome("Hacker News", "success", items=[make_item("story:12")]),
+    ]))
+    text = path.read_text()
+    assert "| 采集 |" in text
+    assert "| First | empty | 0 |" in text
+    assert "| Second | failure | 0 |" in text
+    assert "| Hacker News | — | success | 1 |" in text
+    assert all(value not in text for value in ("private URL", "story:12", "sensitive request"))

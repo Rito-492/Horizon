@@ -24,6 +24,8 @@ from .ai.analyzer import ContentAnalyzer
 from .ai.summarizer import DailySummarizer
 from .ai.enricher import ContentEnricher, EnrichmentBatchResult
 from .ai.tokens import get_usage_snapshot
+from .ai.score_cache import ScoreCache
+from .run_metrics import RunMetrics
 from .processing import ProfileRegistry, editions
 from .processing.content import COMMENTS_MARKER, split_content
 from .processing.tools import ToolRegistry
@@ -80,6 +82,7 @@ class SourceFetchOutcome:
     items: List[ContentItem] = field(default_factory=list)
     error: Optional[str] = None
     failures: Dict[str, str] = field(default_factory=dict)
+    feeds: list[tuple[str, str, int]] = field(default_factory=list)
 
     def to_dict(self) -> Dict[str, object]:
         result: Dict[str, object] = {
@@ -212,6 +215,8 @@ class HorizonOrchestrator:
             self.console.print(f"{self.icons['email']} Checking for new email subscriptions...")
             self.email_manager.check_subscriptions(self.storage)
 
+        metrics = RunMetrics()
+        cache = None
         try:
             # 1. Determine time window
             since = self._determine_time_window(force_hours)
@@ -221,7 +226,8 @@ class HorizonOrchestrator:
             )
 
             # 2. Fetch content from all sources
-            all_items = await self.fetch_all_sources(since)
+            with metrics.stage("采集"):
+                all_items = await self.fetch_all_sources(since)
             self.console.print(
                 f"{self.icons['fetched']} Fetched {len(all_items)} items from all sources\n"
             )
@@ -259,7 +265,16 @@ class HorizonOrchestrator:
                 self.console.print(f"   {len(merged_items)} candidates after edition filters")
                 if not merged_items:
                     return
-            analyzed_items = await self.analyze_items(merged_items)
+                cache = ScoreCache.from_env(self.config.ai)
+            with metrics.stage("分类与评分"):
+                try:
+                    if cache is None:
+                        analyzed_items = await self.analyze_items(merged_items)
+                    else:
+                        analyzed_items = await self.analyze_items(merged_items, score_cache=cache)
+                finally:
+                    if cache is not None:
+                        cache.save()
             self.console.print(
                 f"{self.icons['ai']} Analyzed {len(analyzed_items)} items with AI\n"
             )
@@ -272,14 +287,15 @@ class HorizonOrchestrator:
                 analyzed_items = editions.prioritize(analyzed_items)
 
             # 5. Filter, deduplicate, and balance the digest
-            filtering_result = await self.select_digest_items(
-                analyzed_items, previous_titles=previous_titles,
-            )
-            important_items = filtering_result.items
-            if edition:
-                important_items = editions.assign_reading(
-                    important_items, edition.slot, self.config.digest.edition_limits
+            with metrics.stage("筛选与去重"):
+                filtering_result = await self.select_digest_items(
+                    analyzed_items, previous_titles=previous_titles,
                 )
+                important_items = filtering_result.items
+                if edition:
+                    important_items = editions.assign_reading(
+                        important_items, edition.slot, self.config.digest.edition_limits
+                    )
 
             # Show per-sub-source selection breakdown
             selected_counts: Dict[str, int] = defaultdict(int)
@@ -291,7 +307,8 @@ class HorizonOrchestrator:
             self.console.print("")
 
             # 6. Search related stories + enrich with background knowledge (2nd AI pass)
-            enrichment_result = await self.enrich_items(important_items)
+            with metrics.stage("摘要与扩展"):
+                enrichment_result = await self.enrich_items(important_items)
             if enrichment_result.status == "failure":
                 raise RuntimeError(
                     f"Enrichment failed for all {len(important_items)} selected items: "
@@ -447,6 +464,8 @@ class HorizonOrchestrator:
                 )
 
             raise
+        finally:
+            metrics.publish(cache, self.last_fetch_report)
 
     def _determine_time_window(self, force_hours: Optional[int] = None) -> datetime:
         hours = force_hours if force_hours is not None else self.config.collection.time_window_hours
@@ -598,6 +617,7 @@ class HorizonOrchestrator:
             items=items,
             error="; ".join(f"{source}: {error}" for source, error in result.failures.items()) or None,
             failures=result.failures,
+            feeds=result.feeds if name in {"GitHub", "RSS Feeds", "Reddit", "Telegram"} else [],
         )
 
     @staticmethod
@@ -1219,7 +1239,9 @@ class HorizonOrchestrator:
         self.console.print("")
         return result
 
-    async def analyze_items(self, items: List[ContentItem]) -> List[ContentItem]:
+    async def analyze_items(
+        self, items: List[ContentItem], *, score_cache: ScoreCache | None = None,
+    ) -> List[ContentItem]:
         """Analyze content items with AI.
 
         Args:
@@ -1235,6 +1257,7 @@ class HorizonOrchestrator:
             ai_client, self.profiles, console=self.console,
             concurrency=self.config.ai.analysis_concurrency,
             throttle_sec=self.config.ai.throttle_sec,
+            score_cache=score_cache,
         )
 
         return await analyzer.analyze_batch(items)

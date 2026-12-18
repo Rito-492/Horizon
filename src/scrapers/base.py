@@ -20,6 +20,7 @@ class FetchResult:
     items: List[ContentItem] = field(default_factory=list)
     failures: dict[str, str] = field(default_factory=dict)
     successful: int = 0
+    feeds: list[tuple[str, str, int]] = field(default_factory=list)
 
     @property
     def status(self) -> Literal["success", "empty", "partial_failure", "failure"]:
@@ -28,6 +29,7 @@ class FetchResult:
         return "success" if self.items else "empty"
 
     def fail(self, source: str, error: Exception) -> None:
+        self.feeds.append((source, "failure", 0))
         self.failures[source] = f"{type(error).__name__}: {error}"
 
     async def collect(self, source: str, request: Awaitable[List[ContentItem]]) -> None:
@@ -37,6 +39,7 @@ class FetchResult:
         except Exception as exc:
             self.fail(source, exc)
         else:
+            self.feeds.append((source, "success" if items else "empty", len(items)))
             self.items.extend(items)
             self.successful += 1
 

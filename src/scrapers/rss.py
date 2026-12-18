@@ -147,8 +147,9 @@ class RSSScraper(BaseScraper):
             tasks = [group.create_task(fetch_source(source)) for source in sources]
 
         # Preserve configured feed order regardless of completion order.
-        for task in tasks:
+        for source, task in zip(sources, tasks, strict=True):
             feed_result = task.result()
+            result.feeds.append((source.name, feed_result.status, len(feed_result.items)))
             result.items.extend(feed_result.items)
             result.failures.update(feed_result.failures)
             result.successful += feed_result.successful

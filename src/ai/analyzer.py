@@ -13,6 +13,7 @@ logger = logging.getLogger(__name__)
 from .client import AIClient
 from .classifier import ContentClassifier
 from .prompting.analysis import analysis_system_prompt, analysis_user_prompt
+from .score_cache import ScoreCache
 from .utils import gather_ai_tasks, parse_json_response
 from .errors import AIProviderUnavailableError
 from ..models import ContentAnalysis, ContentItem
@@ -32,7 +33,9 @@ class ContentAnalyzer:
         *,
         concurrency: int = 1,
         throttle_sec: float = 0.0,
+        score_cache: ScoreCache | None = None,
     ):
+        self.score_cache = score_cache
         self.client = ai_client
         self.profiles = profiles
         self.classifier = ContentClassifier(ai_client, profiles)
@@ -53,8 +56,9 @@ class ContentAnalyzer:
 
         async def _process(item: ContentItem, index: int, progress_task) -> ContentItem:
             async with semaphore:
+                reused = False
                 try:
-                    await self._analyze_item(item)
+                    reused = await self._analyze_item(item)
                 except AIProviderUnavailableError:
                     raise
                 except Exception as e:
@@ -65,7 +69,7 @@ class ContentAnalyzer:
                             reason="Analysis failed",
                             summary=item.title,
                         )
-                if self.throttle_sec > 0 and index < len(items) - 1:
+                if not reused and self.throttle_sec > 0 and index < len(items) - 1:
                     await asyncio.sleep(self.throttle_sec)
             progress.advance(progress_task)
             return item
@@ -91,8 +95,8 @@ class ContentAnalyzer:
         stop=stop_after_attempt(3),
         wait=wait_exponential(min=2, max=10)
     )
-    async def _analyze_item(self, item: ContentItem) -> None:
-        """Analyze a single content item.
+    async def _analyze_item(self, item: ContentItem) -> bool:
+        """Analyze a single content item and return whether throttling can be skipped.
 
         Args:
             item: Content item to analyze (modified in-place)
@@ -149,6 +153,15 @@ class ContentAnalyzer:
             system += POLICY
             user_prompt += f"\nFeed: {item.metadata.get('feed_name', '')}"
 
+        key = None
+        if self.score_cache and item.metadata.get("edition_policy") and item.processing:
+            key = self.score_cache.fingerprint(profile.id, system, user_prompt)
+            cached = self.score_cache.get(key)
+            if cached is not None:
+                item.processing.analysis = cached
+                # Auto-classification may still have made a network call.
+                return item.processing.classification.method == "source_override"
+
         # Get AI completion
         response = await self.client.complete(
             system=system,
@@ -181,10 +194,13 @@ class ContentAnalyzer:
                     reason="Analysis response parse failed",
                     summary=item.title,
                 )
-            return
+            return False
 
         if item.processing:
             item.processing.analysis = result
+            if self.score_cache and key:
+                self.score_cache.put(key, result)
+        return False
 
     @classmethod
     def _validate_analysis_response(

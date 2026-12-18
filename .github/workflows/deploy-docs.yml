@@ -29,6 +29,7 @@ jobs:
       contents: write
       pages: read
     env:
+      REUSE_SCORES: ${{ !inputs.force && !inputs.replace_history && vars.HORIZON_SCORE_CACHE != 'off' }}
       AI_PROVIDER: ${{ vars.AI_PROVIDER }}
       AI_MODEL: ${{ vars.AI_MODEL }}
       AI_BASE_URL: ${{ vars.AI_BASE_URL }}
@@ -91,9 +92,21 @@ jobs:
         if: steps.guard.outputs.skip != 'true'
         run: uv run --no-sync python scripts/subscriptions.py --page docs/subscriptions.md
 
+      - name: Restore encrypted scores
+        if: steps.guard.outputs.slot != '' && env.REUSE_SCORES == 'true'
+        continue-on-error: true
+        timeout-minutes: 2
+        uses: actions/cache/restore@v5
+        with:
+          path: ${{ runner.temp }}/horizon-scores.enc
+          key: horizon-scores-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: horizon-scores-v1-
+
       - name: Generate morning or evening edition
+        id: generate
         if: steps.guard.outputs.slot != ''
         env:
+          HORIZON_SCORE_CACHE: ${{ env.REUSE_SCORES == 'true' && format('{0}/horizon-scores.enc', runner.temp) || '' }}
           KEY_NAME: ${{ steps.config.outputs.key_name }}
           MODEL_KEY: ${{ secrets[steps.config.outputs.key_name] }}
           HORIZON_EDITION: ${{ steps.guard.outputs.slot }}
@@ -114,6 +127,16 @@ jobs:
           fi
           uv run --no-sync horizon
           python scripts/edition_guard.py
+
+      # Keep validated scores even when a later stage fails and the VPS retries.
+      - name: Save encrypted scores
+        if: ${{ !cancelled() && (steps.generate.outcome == 'success' || steps.generate.outcome == 'failure') && env.REUSE_SCORES == 'true' }}
+        continue-on-error: true
+        timeout-minutes: 2
+        uses: actions/cache/save@v5
+        with:
+          path: ${{ runner.temp }}/horizon-scores.enc
+          key: horizon-scores-v1-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Validate replacement before publishing
         if: inputs.replace_history

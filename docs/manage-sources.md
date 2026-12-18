@@ -110,6 +110,20 @@ git push origin main
 5. [主流程](https://github.com/Rito-492/Horizon/blob/main/src/orchestrator.py) 对合格文章做事件去重。模型也会比对今天其他版次和昨天的标题，跳过同一事件的重复报道，保留新进展、不同地区或时段的预警。判断不确定或事件去重失败时仍可能有重复。
 6. [选稿规则](https://github.com/Rito-492/Horizon/blob/main/src/processing/editions.py) 控制栏目、来源和阅读层级。只输出中文，定时生成和手动补报使用模型，发布渠道仅为 GitHub Pages。
 
+## 查看运行统计与评分缓存
+
+在 [Horizon Daily Pages](https://github.com/Rito-492/Horizon/actions/workflows/deploy-docs.yml) 打开一次实际生成简报的运行，在 Summary 查看以下数据。仅发布页面或跳过已有版次时不会生成统计。
+
+- 评分缓存显示命中次数和查询次数。命中一次可省去一次首轮评分请求。模型重试可能重复查询，自动分类、事件去重和摘要仍按当期执行。
+- 分阶段查看采集、分类与评分、筛选与去重、摘要与扩展的耗时和模型返回的输入、输出 Token。统计不含独立的模型连通性测试。
+- 采集条数是过滤前的数量。状态 `empty` 表示采集成功但没有新内容，`partial_failure` 表示部分失败，`failure` 表示本次采集失败。连续多期失败时可按上文方法检查对应来源。
+
+早晚报默认复用 24 小时内的有效评分，包含未入选稿件。模型配置、处理规则或送给模型的文字发生变化时重新评分。命中不会延长有效期。有效期限制复用时间，Actions 中旧缓存文件的保留时间由 GitHub 管理。
+
+评分结果和输入指纹使用由当前模型密钥派生的密钥加密，最多保留 500 条，不保存原始提示词和密钥。缓存独立于简报归档和 Pages。密钥更换、缓存损坏或不可用时正常重新评分。未指定模型地址、使用多服务商回退或没有密钥时不启用缓存。
+
+如需临时关闭，在仓库 Settings → Secrets and variables → Actions → Variables 将 `HORIZON_SCORE_CACHE` 设为 `off`，删除变量即可恢复。手动勾选 `force` 或 `replace_history` 时自动绕过缓存。请勿用 `replace_history` 清理缓存，它会替换全部简报归档。
+
 ## 调整早晚报
 
 在 `data/config.github.json` 下修改 `digest.edition_limits`。早报用 `am`，晚报用 `pm`。下表列出最低分和常规名额，合格稿不足时留空。
