@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from enum import Enum
 import re
 from typing import Annotated, Literal, Optional, List, Dict, Any, NamedTuple, Union
-from pydantic import BaseModel, ConfigDict, HttpUrl, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, HttpUrl, Field, field_validator
 
 
 class SourceType(str, Enum):
@@ -16,7 +16,6 @@ class SourceType(str, Enum):
     REDDIT = "reddit"
     TELEGRAM = "telegram"
     TWITTER = "twitter"
-    OPENBB = "openbb"
     # Retired: OSS Insight shut down on 2026-12-04. Kept so previously stored
     # items with source_type="ossinsight" still deserialize.
     OSSINSIGHT = "ossinsight"
@@ -39,7 +38,6 @@ SOURCE_REGISTRY = {
     SourceType.REDDIT.value: SourceDefinition("reddit", item_fields=("subreddits", "users")),
     SourceType.TELEGRAM.value: SourceDefinition("telegram", item_fields=("channels",)),
     SourceType.TWITTER.value: SourceDefinition("twitter", item_fields=("users", "keywords")),
-    SourceType.OPENBB.value: SourceDefinition("openbb", item_fields=("watchlists",)),
     SourceType.GDELT.value: SourceDefinition("gdelt"),
     SourceType.GOOGLE_NEWS.value: SourceDefinition("google_news"),
 }
@@ -131,12 +129,9 @@ class ContentItem(BaseModel):
 class AIProvider(str, Enum):
     """Supported AI providers."""
 
-    ANTHROPIC = "anthropic"
     OPENAI = "openai"
-    OPENAI_CHATGPT = "openai-chatgpt"
     AZURE = "azure"
     ALI = "ali"
-    GEMINI = "gemini"
     DOUBAO = "doubao"
     MINIMAX = "minimax"
     DEEPSEEK = "deepseek"
@@ -146,19 +141,9 @@ class AIProvider(str, Enum):
 
 # Provider-specific defaults used by setup and provider-chain expansion.
 AI_PROVIDER_DEFAULTS = {
-    AIProvider.ANTHROPIC: {
-        "model": "claude-sonnet-5-5",
-        "api_key_env": "ANTHROPIC_API_KEY",
-        "base_url": None,
-    },
     AIProvider.OPENAI: {
         "model": "gpt-4",
         "api_key_env": "OPENAI_API_KEY",
-        "base_url": None,
-    },
-    AIProvider.OPENAI_CHATGPT: {
-        "model": "",  # Selected from the signed-in account's model catalog.
-        "api_key_env": "",
         "base_url": None,
     },
     AIProvider.AZURE: {
@@ -172,11 +157,6 @@ AI_PROVIDER_DEFAULTS = {
         "model": "qwen-plus",
         "api_key_env": "DASHSCOPE_API_KEY",
         "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
-    },
-    AIProvider.GEMINI: {
-        "model": "gemini-3.6-flash",
-        "api_key_env": "GOOGLE_API_KEY",
-        "base_url": None,
     },
     AIProvider.DOUBAO: {
         "model": "doubao-pro-32k",
@@ -214,7 +194,6 @@ class AIConfig(BaseModel):
     model: str
     base_url: Optional[str] = None
     api_key_env: str
-    chatgpt_account: Optional[str] = None
     extra_body: Optional[Dict[str, Any]] = None
     temperature: float = 0.3
     max_tokens: int = 4096
@@ -225,30 +204,6 @@ class AIConfig(BaseModel):
     # Azure OpenAI specific; required when provider == AZURE
     azure_endpoint_env: Optional[str] = None
     api_version: Optional[str] = None
-
-    @model_validator(mode="before")
-    @classmethod
-    def default_chatgpt_credentials(cls, value: Any) -> Any:
-        if isinstance(value, dict) and value.get("provider") == AIProvider.OPENAI_CHATGPT:
-            value = dict(value)
-            value.setdefault("api_key_env", "")
-        return value
-
-    @model_validator(mode="after")
-    def validate_chatgpt_settings(self) -> "AIConfig":
-        chain = [name.strip() for name in (self.provider_chain or "").split(",")]
-        if "openai-chatgpt" in chain and self.provider != AIProvider.OPENAI_CHATGPT:
-            raise ValueError("ChatGPT in provider_chain requires ai.provider=openai-chatgpt and its account-specific model")
-        if self.provider == AIProvider.OPENAI_CHATGPT:
-            if not self.model.strip():
-                raise ValueError("Choose a ChatGPT model using horizon-chatgpt models")
-            if self.base_url and self.base_url.rstrip("/") != "https://api.openai.com/v1":
-                raise ValueError("openai-chatgpt uses https://api.openai.com/v1; custom base_url is not supported")
-            if self.extra_body:
-                raise ValueError("ai.extra_body is not supported for openai-chatgpt preview requests")
-            if self.api_key_env:
-                raise ValueError("openai-chatgpt uses OAuth; leave api_key_env empty")
-        return self
 
     @field_validator("languages")
     @classmethod
@@ -422,40 +377,6 @@ class TwitterConfig(BaseModel):
     cookie_file_pattern: str = "x_cookies_*.json"
 
 
-class OpenBBWatchlist(BaseModel):
-    """A named watchlist of tickers fetched from one OpenBB provider.
-
-    Each watchlist produces one news.company() call per run, so group
-    symbols by provider rather than creating one watchlist per symbol.
-    """
-
-    name: str
-    symbols: List[str] = Field(default_factory=list)
-    enabled: bool = True
-    provider: str = "yfinance"
-    fetch_limit: int = 20
-    category: Optional[str] = None
-    profile: ProfileRoute = None
-
-
-class OpenBBConfig(BaseModel):
-    """OpenBB Platform source configuration.
-
-    Uses the installed `openbb` SDK to fetch news and filings for a set of
-    tickers. The SDK is an optional dependency; if it is not installed the
-    scraper reports a source failure while other sources can still run.
-
-    Provider credentials (FMP, Benzinga, Polygon, Intrinio, Tiingo, etc.)
-    are resolved by openbb from environment variables / its own user
-    settings file, so Horizon does not need to pass them explicitly.
-    """
-
-    enabled: bool = True
-    watchlists: List[OpenBBWatchlist] = Field(default_factory=list)
-    fetch_filings: bool = False
-    filings_provider: str = "sec"
-
-
 class OSSInsightConfig(BaseModel):
     """Deprecated OSS Insight source configuration.
 
@@ -525,7 +446,6 @@ class SourcesConfig(BaseModel):
     reddit: RedditConfig = Field(default_factory=RedditConfig)
     telegram: TelegramConfig = Field(default_factory=TelegramConfig)
     twitter: Optional[TwitterConfig] = None
-    openbb: Optional[OpenBBConfig] = None
     ossinsight: OSSInsightConfig = Field(default_factory=OSSInsightConfig)
     gdelt: Optional[GDELTConfig] = None
     google_news: Optional[GoogleNewsConfig] = None

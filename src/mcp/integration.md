@@ -63,8 +63,7 @@ Supported formats:
 ```json
 {
   "OPENAI_API_KEY": "sk-xxxx",
-  "ANTHROPIC_API_KEY": "sk-ant-xxxx",
-  "GOOGLE_API_KEY": "xxxx",
+  "DEEPSEEK_API_KEY": "sk-xxxx",
   "GITHUB_TOKEN": "ghp_xxxx"
 }
 ```
@@ -73,8 +72,7 @@ Supported formats:
 {
   "env": {
     "OPENAI_API_KEY": "sk-xxxx",
-    "ANTHROPIC_API_KEY": "sk-ant-xxxx",
-    "GOOGLE_API_KEY": "xxxx",
+    "DEEPSEEK_API_KEY": "sk-xxxx",
     "GITHUB_TOKEN": "ghp_xxxx"
   }
 }

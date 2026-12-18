@@ -1,21 +1,26 @@
-"""Provider defaults name models the provider still serves."""
+"""The available providers must work without optional vendor SDKs."""
 
-from src.models import AI_PROVIDER_DEFAULTS, AIProvider
+import pytest
+from pydantic import ValidationError
 
-# Shut down on the Gemini API: the 1.5 models on 2025-09-29, the 2.0 models on
-# 2026-06-01 (https://ai.google.dev/gemini-api/docs/changelog and /deprecations).
-SHUT_DOWN_GEMINI_MODELS = {
-    "gemini-1.5-pro",
-    "gemini-1.5-flash",
-    "gemini-1.5-flash-8b",
-    "gemini-2.0-flash",
-    "gemini-2.0-flash-001",
-    "gemini-2.0-flash-lite",
-    "gemini-2.0-flash-lite-001",
-}
+from src.ai.client import create_ai_client
+from src.models import AI_PROVIDER_DEFAULTS, AIConfig, AIProvider, SOURCE_REGISTRY
 
 
-def test_gemini_default_model_is_still_served():
-    model = AI_PROVIDER_DEFAULTS[AIProvider.GEMINI]["model"]
-    assert model
-    assert model not in SHUT_DOWN_GEMINI_MODELS
+def test_defaults_match_available_providers():
+    assert set(AI_PROVIDER_DEFAULTS) == set(AIProvider)
+    assert "openbb" not in SOURCE_REGISTRY
+
+
+@pytest.mark.parametrize("provider", ["anthropic", "gemini", "openai-chatgpt"])
+def test_removed_providers_cannot_route_requests(provider):
+    with pytest.raises(ValidationError):
+        AIConfig(provider=provider, model="test", api_key_env="TEST_KEY")
+
+
+def test_removed_minimax_protocol_fails_before_sending_credentials(monkeypatch):
+    monkeypatch.setenv("TEST_KEY", "offline")
+    config = AIConfig(provider="minimax", model="test", api_key_env="TEST_KEY",
+                      base_url="https://api.minimax.io/anthropic/")
+    with pytest.raises(ValueError, match="OpenAI-compatible"):
+        create_ai_client(config)

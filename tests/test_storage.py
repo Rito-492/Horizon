@@ -39,9 +39,9 @@ def test_load_config_success(tmp_path):
     config_path = tmp_path / "config.json"
     config_data = {
         "ai": {
-            "provider": "anthropic",
-            "model": "claude-3-sonnet",
-            "api_key_env": "ANTHROPIC_API_KEY"
+            "provider": "deepseek",
+            "model": "deepseek-v4-flash",
+            "api_key_env": "DEEPSEEK_API_KEY"
         },
         "sources": {
             "hackernews": {"enabled": True}
@@ -55,7 +55,7 @@ def test_load_config_success(tmp_path):
     storage = StorageManager(data_dir=str(tmp_path))
     config = storage.load_config()
     assert config.collection.time_window_hours == 24
-    assert config.ai.provider == "anthropic"
+    assert config.ai.provider == "deepseek"
 
 
 @pytest.mark.parametrize(

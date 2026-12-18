@@ -151,18 +151,18 @@ def test_candidate_profile_routes_are_hashable_and_preserve_route_distinctions()
         item(
             "candidate-one",
             "https://example.com/story",
-            profile=["tech-news", "finance-news"],
+            profile=["tech-news", "society"],
         ),
         item(
             "candidate-two",
             "https://example.com/story/",
             source_type=SourceType.TELEGRAM,
-            profile=["tech-news", "finance-news"],
+            profile=["tech-news", "society"],
         ),
         item(
             "different-order",
             "https://example.com/story",
-            profile=["finance-news", "tech-news"],
+            profile=["society", "tech-news"],
         ),
     ]
 

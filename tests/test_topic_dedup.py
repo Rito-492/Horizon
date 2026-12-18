@@ -133,7 +133,7 @@ def test_comment_only_duplicate_keeps_source_label(monkeypatch) -> None:
 
 def test_account_failure_stops_dedup_instead_of_continuing_pipeline(monkeypatch):
     async def complete(**kwargs):
-        raise AIProviderUnavailableError("ChatGPT plan usage limit reached")
+        raise AIProviderUnavailableError("Provider usage limit reached")
 
     monkeypatch.setattr(orchestrator_module, "create_ai_client", lambda _: SimpleNamespace(complete=complete))
     orchestrator = HorizonOrchestrator.__new__(HorizonOrchestrator)

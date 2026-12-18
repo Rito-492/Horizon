@@ -106,7 +106,7 @@ def test_build_config_hackernews_follows_selection_and_count():
     assert default_config.digest.profile_order == [
         "tech-news",
         "tech-blog",
-        "finance-news",
+        "society",
     ]
 
 
@@ -139,7 +139,6 @@ def test_merge_configs_preserves_all_existing_configuration_and_deduplicates_lis
                     "channels": [{"channel": "updates", "enabled": False, "fetch_limit": 7}],
                 },
                 "twitter": {"enabled": True, "users": ["openai"], "fetch_limit": 4},
-                "openbb": {"enabled": True, "watchlists": [{"name": "tech", "symbols": ["NVDA"]}]},
                 "ossinsight": {"enabled": True, "keywords": ["agent"], "max_items": 8},
                 "gdelt": {"enabled": True, "query": "robotics", "max_records": 13},
                 "google_news": {"enabled": True, "query": "semiconductors", "country": "GB"},
@@ -166,7 +165,7 @@ def test_merge_configs_preserves_all_existing_configuration_and_deduplicates_lis
     assert merged.ai == new.ai
     assert merged.collection == existing.collection
     assert merged.digest == existing.digest
-    for name in ("hackernews", "twitter", "openbb", "ossinsight", "gdelt", "google_news"):
+    for name in ("hackernews", "twitter", "ossinsight", "gdelt", "google_news"):
         assert getattr(merged.sources, name) == getattr(existing.sources, name)
     assert merged.sources.reddit.enabled is False
     assert merged.sources.reddit.fetch_comments == 42

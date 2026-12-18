@@ -169,49 +169,6 @@ Subreddits and users are fetched sequentially. Comments are sorted by score, lim
 
 **Extracted data**: title, URL, author, score, upvote ratio, comment count, subreddit, flair, self-text, top comments, and category.
 
-## OpenBB
-
-**File**: `src/scrapers/openbb.py`
-
-Uses the [OpenBB Platform](https://www.openbb.co/platform) Python SDK via `obb.news.company()` to fetch company news for one or more ticker watchlists.
-
-The scraper imports `openbb` lazily. If the optional dependency is not installed, it reports a source failure. Other healthy sources can still produce a digest; the CLI fails when every attempted source fails.
-
-**Config** (`sources.openbb`):
-
-```json
-{
-  "enabled": true,
-  "watchlists": [
-    {
-      "name": "megacaps",
-      "symbols": ["AAPL", "MSFT", "NVDA"],
-      "enabled": true,
-      "provider": "yfinance",
-      "fetch_limit": 20,
-      "category": "equities"
-    }
-  ]
-}
-```
-
-- `watchlists` — each enabled watchlist triggers one `news.company()` call per run
-- `provider` — OpenBB provider name for that watchlist
-- `symbols` — tickers fetched together for the same provider
-- `fetch_limit` — maximum rows requested from the provider
-- `category` — optional metadata tag stored on each item
-
-Behavior:
-
-- Wraps the synchronous OpenBB SDK in `asyncio.to_thread` so the event loop stays responsive
-- Deduplicates duplicate news across watchlists by article URL
-- Skips malformed rows, rows without URL/title/date, and items older than the current time window
-- Keeps fetching other watchlists if one provider call fails
-
-**Credentials**: provider-specific secrets are resolved by the OpenBB SDK from its own environment variables or settings file. Horizon does not pass those values directly.
-
-**Extracted data**: title, URL, author, published time, article body/excerpt, watchlist name, provider, category, and symbol list.
-
 ## Twitter
 
 **File**: `src/scrapers/twitter.py`

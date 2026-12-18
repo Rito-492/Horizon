@@ -465,7 +465,7 @@ def test_generate_summary_persists_informative_empty_summary(
     tmp_path: Path, monkeypatch
 ) -> None:
     service = HorizonPipelineService(runs_root=tmp_path / "mcp-runs")
-    profile_order = ["tech-news", "tech-blog", "finance-news"]
+    profile_order = ["tech-news", "tech-blog", "society"]
     received_orders = []
 
     class RecordingSummarizer(DailySummarizer):

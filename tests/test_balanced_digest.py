@@ -63,7 +63,7 @@ def make_orchestrator(digest: DigestConfig) -> HorizonOrchestrator:
                 "tech-blog": ProfileSettingsConfig(
                     threshold=4.0, topic_dedup=False
                 ),
-                "finance-news": ProfileSettingsConfig(threshold=7.0),
+                "society": ProfileSettingsConfig(threshold=7.0),
             }
         ),
     )
@@ -134,7 +134,7 @@ def test_group_by_profile_limits_by_resolved_profile_with_shared_quota() -> None
         group_by="profile",
         category_groups={
             "tech": CategoryGroupConfig(limit=2, categories=["tech-news", "tech-blog"]),
-            "finance": CategoryGroupConfig(limit=1, categories=["finance-news"]),
+            "finance": CategoryGroupConfig(limit=1, categories=["society"]),
         },
         default_group_limit=1,
     )
@@ -143,9 +143,9 @@ def test_group_by_profile_limits_by_resolved_profile_with_shared_quota() -> None
         make_item("blog-top", 9.6, None, profile="tech-blog"),
         make_item("news-second", 9.4, "tech-news", profile="tech-news"),
         make_item(
-            "finance-top", 9.0, "tech-news", profile="tech-news", resolved_profile="finance-news"
+            "finance-top", 9.0, "tech-news", profile="tech-news", resolved_profile="society"
         ),
-        make_item("finance-second", 8.8, "finance-news", profile="finance-news"),
+        make_item("finance-second", 8.8, "society", profile="society"),
         make_item("creator-top", 8.6, "tech-news", profile="ai-creator"),
         make_item("creator-second", 8.4, "tech-news", profile="ai-creator"),
     ]
@@ -165,13 +165,13 @@ def test_group_by_profile_leaves_unmatched_profiles_uncapped_by_default() -> Non
     filtering = DigestConfig(
         group_by="profile",
         category_groups={
-            "finance": CategoryGroupConfig(limit=1, categories=["finance-news"]),
+            "finance": CategoryGroupConfig(limit=1, categories=["society"]),
         },
     )
     items = [
-        make_item("news-1", 9.0, "finance-news", profile="tech-news"),
-        make_item("news-2", 8.0, "finance-news", profile="tech-news"),
-        make_item("news-3", 7.0, "finance-news", profile="tech-news"),
+        make_item("news-1", 9.0, "society", profile="tech-news"),
+        make_item("news-2", 8.0, "society", profile="tech-news"),
+        make_item("news-3", 7.0, "society", profile="tech-news"),
     ]
 
     result = make_orchestrator(filtering).apply_balanced_digest(items)
@@ -272,14 +272,13 @@ def test_appends_profiles_missing_from_configured_order() -> None:
         "tech-news",
         "tech-blog",
         "ai-creator",
-        "finance-news",
         "flightsim-news",
         "society",
     ]
 
 
 def test_rejects_unknown_profile_order() -> None:
-    profile_order = ["tech-news", "tech-blog", "finance-news", "missing"]
+    profile_order = ["tech-news", "tech-blog", "society", "missing"]
     config = Config(
         ai=AIConfig(
             provider="openai",

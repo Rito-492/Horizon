@@ -68,7 +68,7 @@ def test_load_mcp_secrets_loads_generic_env_keys(tmp_path: Path, monkeypatch) ->
         json.dumps(
             {
                 "env": {
-                    "ANTHROPIC_API_KEY": "sk-ant-test",
+                    "DEEPSEEK_API_KEY": "sk-ant-test",
                     "CUSTOM_TOKEN": "token-123",
                     "lowercase": "ignored",
                 }
@@ -79,12 +79,12 @@ def test_load_mcp_secrets_loads_generic_env_keys(tmp_path: Path, monkeypatch) ->
 
     repo_root = Path(__file__).resolve().parents[1]
     monkeypatch.setenv("HORIZON_MCP_SECRETS_PATH", str(secrets_path))
-    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.delenv("DEEPSEEK_API_KEY", raising=False)
     monkeypatch.delenv("CUSTOM_TOKEN", raising=False)
 
     _load_mcp_secrets(repo_root, override=False)
 
-    assert os.environ["ANTHROPIC_API_KEY"] == "sk-ant-test"
+    assert os.environ["DEEPSEEK_API_KEY"] == "sk-ant-test"
     assert os.environ["CUSTOM_TOKEN"] == "token-123"
     assert "lowercase" not in os.environ
 
@@ -113,7 +113,7 @@ def test_load_config_expands_env_vars(tmp_path: Path, monkeypatch) -> None:
     assert config.ai.base_url == "https://api.example.com/v1"
 
 
-def test_apply_source_filter_handles_twitter_and_openbb() -> None:
+def test_apply_source_filter_handles_twitter() -> None:
     config = Config.model_validate(
         {
             "ai": {
@@ -126,10 +126,6 @@ def test_apply_source_filter_handles_twitter_and_openbb() -> None:
                     "enabled": True,
                     "users": ["openai"],
                     "keywords": ["LLM"],
-                },
-                "openbb": {
-                    "enabled": True,
-                    "watchlists": [{"name": "ai", "symbols": ["NVDA"]}],
                 },
             },
             "collection": {},
@@ -144,17 +140,6 @@ def test_apply_source_filter_handles_twitter_and_openbb() -> None:
     assert filtered.sources.twitter.enabled is True
     assert filtered.sources.twitter.users == ["openai"]
     assert filtered.sources.twitter.keywords == ["LLM"]
-    assert filtered.sources.openbb.enabled is False
-    assert filtered.sources.openbb.watchlists == []
-
-    filtered_openbb, chosen_openbb, unknown_openbb = apply_source_filter(
-        config, ["openbb"]
-    )
-    assert chosen_openbb == ["openbb"]
-    assert unknown_openbb == []
-    assert filtered_openbb.sources.twitter.enabled is False
-    assert filtered_openbb.sources.twitter.users == []
-    assert filtered_openbb.sources.twitter.keywords == []
 
 
 def test_mcp_source_registry_covers_model_source_types() -> None:
@@ -176,7 +161,6 @@ def test_mcp_filter_and_reporting_support_every_registered_source() -> None:
                 "reddit": {"enabled": True, "subreddits": [{"subreddit": "python"}]},
                 "telegram": {"enabled": True, "channels": [{"channel": "updates"}]},
                 "twitter": {"enabled": True, "users": ["openai"]},
-                "openbb": {"enabled": True, "watchlists": [{"name": "tech", "symbols": ["NVDA"]}]},
                 "ossinsight": {"enabled": True},
                 "gdelt": {"enabled": True},
                 "google_news": {"enabled": True},

@@ -80,42 +80,18 @@ def configure_ai() -> Optional[AIConfig]:
     provider_enum = AIProvider(provider)
 
     provider_defaults = AI_PROVIDER_DEFAULTS.get(provider_enum, {})
-    chatgpt_account = None
-    if provider_enum == AIProvider.OPENAI_CHATGPT:
-        from ..ai.chatgpt_auth import ChatGPTAuth, MANAGE_USAGE_URL
-        auth = ChatGPTAuth()
-        session = auth.status()
-        if not session.get("plan_usage"):
-            console.print("Continue with ChatGPT in your browser.")
-            session = auth.sign_in(
-                enable_plan=session.get("connected", False),
-                show_url=lambda url: console.print(url, markup=False, soft_wrap=True),
-            )
-        chatgpt_account = session["client_id"]
-        catalog = auth.models(chatgpt_account)
-        if not catalog:
-            raise ValueError("No models are available for this ChatGPT account.")
-        for entry in catalog:
-            console.print(f"  {entry['slug']}: {entry['display_name']}", markup=False)
-        model = Prompt.ask(
-            "ChatGPT model", choices=[entry["slug"] for entry in catalog],
-            default=catalog[0]["slug"], console=console,
-        )
-        base_url, api_key_env = "", ""
-        console.print(f"Using ChatGPT plan. Manage usage: {MANAGE_USAGE_URL}")
-    else:
-        model = Prompt.ask(
-            "Model name", default=provider_defaults.get("model", ""), console=console
-        )
-        base_url = Prompt.ask(
-            "Ollama base URL (leave empty for http://localhost:11434)"
-            if provider_enum == AIProvider.OLLAMA else "Base URL (leave empty for default)",
-            default="", console=console,
-        )
-        api_key_env = Prompt.ask(
-            "API key environment variable name",
-            default=provider_defaults.get("api_key_env", "API_KEY"), console=console,
-        )
+    model = Prompt.ask(
+        "Model name", default=provider_defaults.get("model", ""), console=console
+    )
+    base_url = Prompt.ask(
+        "Ollama base URL (leave empty for http://localhost:11434)"
+        if provider_enum == AIProvider.OLLAMA else "Base URL (leave empty for default)",
+        default="", console=console,
+    )
+    api_key_env = Prompt.ask(
+        "API key environment variable name",
+        default=provider_defaults.get("api_key_env", "API_KEY"), console=console,
+    )
 
     # Check if the key is actually set
     if api_key_env and not os.getenv(api_key_env):
@@ -137,7 +113,6 @@ def configure_ai() -> Optional[AIConfig]:
         model=model,
         base_url=base_url or None,
         api_key_env=api_key_env,
-        chatgpt_account=chatgpt_account,
         temperature=0.3,
         max_tokens=8192,
         languages=lang_list,
@@ -145,9 +120,6 @@ def configure_ai() -> Optional[AIConfig]:
 
 
 def _ai_recommendations_available(ai_config: AIConfig) -> bool:
-    if ai_config.provider == AIProvider.OPENAI_CHATGPT:
-        from ..ai.chatgpt_auth import ChatGPTAuth
-        return ChatGPTAuth().status(ai_config.chatgpt_account)["plan_usage"]
     if ai_config.provider == AIProvider.OLLAMA:
         return True
     return bool(ai_config.api_key_env and os.getenv(ai_config.api_key_env))
@@ -329,7 +301,7 @@ def build_config(
         sources=sources,
         collection=collection,
         digest=DigestConfig(
-            profile_order=["tech-news", "tech-blog", "finance-news"]
+            profile_order=["tech-news", "tech-blog", "society"]
         ),
         processing=ProcessingConfig(
             profile_settings={
@@ -337,7 +309,7 @@ def build_config(
                 "tech-blog": ProfileSettingsConfig(
                     threshold=4.0, topic_dedup=False
                 ),
-                "finance-news": ProfileSettingsConfig(threshold=7.0),
+                "society": ProfileSettingsConfig(threshold=7.0),
             }
         ),
     )
@@ -530,8 +502,6 @@ def _count_sources(config: Config) -> int:
         count += len([s for s in config.sources.telegram.channels if s.enabled])
     if config.sources.twitter and config.sources.twitter.enabled:
         count += len(config.sources.twitter.users) + len(config.sources.twitter.keywords)
-    if config.sources.openbb and config.sources.openbb.enabled:
-        count += len([s for s in config.sources.openbb.watchlists if s.enabled])
     if config.sources.gdelt and config.sources.gdelt.enabled:
         count += 1
     if config.sources.google_news and config.sources.google_news.enabled:

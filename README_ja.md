@@ -17,9 +17,7 @@
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Thysrael/Horizon/pulls)
 ![Sources Welcome](https://img.shields.io/badge/sources-welcome-f97316?style=for-the-badge&logo=rss&logoColor=white)
 
-![Claude](https://img.shields.io/badge/Claude-f0daba?style=flat-square&logo=anthropic&logoColor=black)
 ![GPT](https://img.shields.io/badge/GPT-10A37F?style=flat-square&logo=data:image/svg%2bxml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTIyLjI4MTkgOS44MjExYTUuOTg0NyA1Ljk4NDcgMCAwIDAtLjUxNTctNC45MTA4IDYuMDQ2MiA2LjA0NjIgMCAwIDAtNi41MDk4LTIuOUE2LjA2NTEgNi4wNjUxIDAgMCAwIDQuOTgwNyA0LjE4MThhNS45ODQ3IDUuOTg0NyAwIDAgMC0zLjk5NzcgMi45IDYuMDQ2MiA2LjA0NjIgMCAwIDAgLjc0MjcgNy4wOTY2IDUuOTggNS45OCAwIDAgMCAuNTExIDQuOTEwNyA2LjA1MSA2LjA1MSAwIDAgMCA2LjUxNDYgMi45MDAxQTUuOTg0NyA1Ljk4NDcgMCAwIDAgMTMuMjU5OSAyNGE2LjA1NTcgNi4wNTU3IDAgMCAwIDUuNzcxOC00LjIwNTggNS45ODk0IDUuOTg5NCAwIDAgMCAzLjk5NzctMi45MDAxIDYuMDU1NyA2LjA1NTcgMCAwIDAtLjc0NzUtNy4wNzI5em0tOS4wMjIgMTIuNjA4MWE0LjQ3NTUgNC40NzU1IDAgMCAxLTIuODc2NC0xLjA0MDhsLjE0MTktLjA4MDQgNC43NzgzLTIuNzU4MmEuNzk0OC43OTQ4IDAgMCAwIC4zOTI3LS42ODEzdi02LjczNjlsMi4wMiAxLjE2ODZhLjA3MS4wNzEgMCAwIDEgLjAzOC4wNTJ2NS41ODI2YTQuNTA0IDQuNTA0IDAgMCAxLTQuNDk0NSA0LjQ5NDR6bS05LjY2MDctNC4xMjU0YTQuNDcwOCA0LjQ3MDggMCAwIDEtLjUzNDYtMy4wMTM3bC4xNDIuMDg1MiA0Ljc4MyAyLjc1ODJhLjc3MTIuNzcxMiAwIDAgMCAuNzgwNiAwbDUuODQyOC0zLjM2ODV2Mi4zMzI0YS4wODA0LjA4MDQgMCAwIDEtLjAzMzIuMDYxNUw5Ljc0IDE5Ljk1MDJhNC40OTkyIDQuNDk5MiAwIDAgMS02LjE0MDgtMS42NDY0ek0yLjM0MDggNy44OTU2YTQuNDg1IDQuNDg1IDAgMCAxIDIuMzY1NS0xLjk3MjhWMTEuNmEuNzY2NC43NjY0IDAgMCAwIC4zODc5LjY3NjVsNS44MTQ0IDMuMzU0My0yLjAyMDEgMS4xNjg1YS4wNzU3LjA3NTcgMCAwIDEtLjA3MSAwbC00LjgzMDMtMi43ODY1QTQuNTA0IDQuNTA0IDAgMCAxIDIuMzQwOCA3Ljg3MnptMTYuNTk2MyAzLjg1NThMMTMuMTAzOCA4LjM2NCAxNS4xMTkyIDcuMmEuMDc1Ny4wNzU3IDAgMCAxIC4wNzEgMGw0LjgzMDMgMi43OTEzYTQuNDk0NCA0LjQ5NDQgMCAwIDEtLjY3NjUgOC4xMDQydi01LjY3NzJhLjc5Ljc5IDAgMCAwLS40MDctLjY2N3ptMi4wMTA3LTMuMDIzMWwtLjE0Mi0uMDg1Mi00Ljc3MzUtMi43ODE4YS43NzU5Ljc3NTkgMCAwIDAtLjc4NTQgMEw5LjQwOSA5LjIyOTdWNi44OTc0YS4wNjYyLjA2NjIgMCAwIDEgLjAyODQtLjA2MTVsNC44MzAzLTIuNzg2NmE0LjQ5OTIgNC40OTkyIDAgMCAxIDYuNjgwMiA0LjY2ek04LjMwNjUgMTIuODYzbC0yLjAyLTEuMTYzOGEuMDgwNC4wODA0IDAgMCAxLS4wMzgtLjA1NjdWNi4wNzQyYTQuNDk5MiA0LjQ5OTIgMCAwIDEgNy4zNzU3LTMuNDUzN2wtLjE0Mi4wODA1TDguNzA0IDUuNDU5YS43OTQ4Ljc5NDggMCAwIDAtLjM5MjcuNjgxM3ptMS4wOTc2LTIuMzY1NGwyLjYwMi0xLjQ5OTggMi42MDY5IDEuNDk5OHYyLjk5OTRsLTIuNTk3NCAxLjQ5OTctMi42MDY3LTEuNDk5N1oiLz48L3N2Zz4=)
-![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)
 ![DeepSeek](https://img.shields.io/badge/DeepSeek-0A6DC2?style=flat-square&logo=deepseek&logoColor=white)
 ![Doubao](https://img.shields.io/badge/Doubao-00D6C2?style=flat-square&logo=bytedance&logoColor=white)
 ![MiniMax](https://img.shields.io/badge/MiniMax-FF6F00?style=flat-square&logo=minimax&logoColor=white)
@@ -82,7 +80,7 @@
 
 ## 機能
 
-- **📡 気になる情報を一か所に** — RSS、Hacker News、Reddit、Telegram、X、GitHub、金融ニュースなどをまとめて収集。
+- **📡 気になる情報を一か所に** — RSS、Hacker News、Reddit、Telegram、X、GitHubなどをまとめて収集。
 - **🎯 読む価値は、自分の基準で** — プロファイルごとに評価基準としきい値を設定し、同じプロファイル内の重複した話題を統合。
 - **🧩 ニュースには背景を、技術記事には学びを** — MarkdownのプロンプトとJSONで、要約・背景・解決策・学びなどの出力を定義。
 - **💬 見出しの先まで読む** — 必要に応じてWebで背景を調べ、コミュニティの議論も読み解く。
@@ -145,18 +143,6 @@ pip install -e .
 
 `dev`は現在`pyproject.toml`でオプションのextraとして定義されているため、pytestやその他の開発用依存には`uv sync --extra dev`を使用してください。
 
-オプションのOpenBB金融ニュース情報源が必要な場合は、そのextraもインストールしてください。
-
-```bash
-uv sync --extra openbb
-```
-
-`openbb`がお使いの環境でwheelのないパッケージを取得する場合は、バイナリのみでSDKを手動インストールしてください。
-
-```bash
-uv pip install --only-binary=:all: openbb openbb-benzinga
-```
-
 **オプションB: Docker**
 
 ```bash
@@ -164,7 +150,7 @@ git clone https://github.com/Thysrael/Horizon.git
 cd Horizon
 
 # オプション: 初回実行前にカンマ区切りのextrasを含めてビルド
-docker compose build --build-arg EXTRAS=openbb horizon
+docker compose build --build-arg EXTRAS=twitter horizon
 ```
 
 `trafilatura`による全文抽出は基本インストールに含まれます。`twitter` extraにはPlaywrightブラウザとシステムパッケージも必要ですが、現在のDockerfileはそれらをインストールしません。
@@ -179,7 +165,6 @@ uv run horizon-wizard
 
 ウィザードはあなたの興味（例: 「LLM inference」「嵌入式」「web security」）について質問し、`data/config.json`を自動生成します。CLIオプションは[対話式ウィザード](docs/configuration.md#interactive-wizard)を参照してください。
 
-対象のChatGPTサブスクリプションをお持ちの方は、`openai-chatgpt`を選び、[公式ログイン認証](docs/chatgpt.md)でプランの利用枠を使用できます。OpenAI APIキーは不要です。
 
 **オプションB: 手動設定**
 
@@ -221,7 +206,7 @@ cp data/config.example.json data/config.json  # 情報源をカスタマイズ
 
 情報源で`profile`を明示すると、そのプロファイルを直接使用します。省略するか
 `"auto"`を指定すると、AIが利用可能なプロファイルから選択します。
-`["tech-news", "finance-news"]`のような配列で候補を絞ることもでき、記事ごとにひとつが選ばれます。構造と動作は
+`["tech-news", "society"]`のような配列で候補を絞ることもでき、記事ごとにひとつが選ばれます。構造と動作は
 [処理プロファイル](docs/profiles.md)を参照してください。スコアしきい値やトピック
 重複排除などのユーザー設定は、プロファイルファイルではなく
 `processing.profile_settings`に記述します。
@@ -239,9 +224,9 @@ cp data/config.example.json data/config.json  # 情報源をカスタマイズ
         "limit": 5,
         "categories": ["ai-news", "ai-tools", "machine-learning"]
       },
-      "finance": {
+      "society": {
         "limit": 5,
-        "categories": ["finance", "business", "equities"]
+        "categories": ["domestic", "world", "life"]
       }
     },
     "default_group": "other",
@@ -256,18 +241,6 @@ cp data/config.example.json data/config.json  # 情報源をカスタマイズ
 
 ```bash
 OPENAI_API_KEY=sk-your-key
-```
-
-Geminiの場合は`GOOGLE_API_KEY`を使用します。
-
-```jsonc
-{
-  "ai": {
-    "provider": "gemini",
-    "model": "gemini-2.0-flash",
-    "api_key_env": "GOOGLE_API_KEY"
-  }
-}
 ```
 
 `data/config.json`内の任意の文字列値は、`${VAR_NAME}`で環境変数を参照できます。これは`ai.base_url`、非公開のRSSフィードURL、webhookエンドポイント、カスタムヘッダーテンプレートなどの値に便利です。
@@ -311,7 +284,6 @@ docker compose run --rm horizon [OPTIONS]
 | **Telegram** | 公開チャンネルのメッセージ | — |
 | **Twitter / X** | ユーザーの投稿 + キーワード検索（Apify） | あり（上位N件の返信） |
 | **GitHub** | ユーザーイベント & リポジトリのリリース | — |
-| **OpenBB** | ウォッチリスト/プロバイダー別の企業金融ニュース | — |
 | **GDELT** | クエリに一致するニュース | — |
 | **Google News** | RSSによるニュース検索 | — |
 

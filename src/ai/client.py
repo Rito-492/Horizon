@@ -1,5 +1,6 @@
 """AI client abstraction supporting multiple providers."""
 
+import logging
 import os
 import re
 from abc import ABC, abstractmethod
@@ -11,16 +12,6 @@ from openai import (
     AsyncAzureOpenAI,
     AsyncOpenAI,
 )
-from anthropic import (
-    APIConnectionError as AnthropicConnectionError,
-    AsyncAnthropic,
-    BadRequestError as AnthropicBadRequestError,
-)
-from google import genai
-from google.genai import types
-
-
-import logging
 
 from ..models import AIConfig, AIProvider, AI_PROVIDER_DEFAULTS
 from .tokens import record_usage
@@ -39,11 +30,9 @@ _SECRET_PREFIXES = (
     "hf_",
 )
 _DEFAULT_API_KEY_ENVS = {
-    AIProvider.ANTHROPIC: "ANTHROPIC_API_KEY",
     AIProvider.OPENAI: "OPENAI_API_KEY",
     AIProvider.AZURE: "AZURE_OPENAI_API_KEY",
     AIProvider.ALI: "DASHSCOPE_API_KEY",
-    AIProvider.GEMINI: "GOOGLE_API_KEY",
     AIProvider.DOUBAO: "DOUBAO_API_KEY",
     AIProvider.MINIMAX: "MINIMAX_API_KEY",
     AIProvider.DEEPSEEK: "DEEPSEEK_API_KEY",
@@ -110,7 +99,6 @@ def _is_temperature_unsupported(message: str) -> bool:
         or "only the default" in lowered
         or "may only be set to 1" in lowered
         or "only 1 is allowed" in lowered
-        # Anthropic: "temperature: Extra inputs are not permitted"
         or "extra inputs are not permitted" in lowered
     )
 
@@ -159,81 +147,6 @@ class AIClient(ABC):
             str: Generated completion text
         """
         pass
-
-
-class AnthropicClient(AIClient):
-    """Client for Anthropic-compatible models."""
-
-    def __init__(self, config: AIConfig):
-        """Initialize Anthropic client.
-
-        Args:
-            config: AI configuration
-        """
-        self.config = config
-
-        api_key = _resolve_api_key(config)
-
-        kwargs = {"api_key": api_key}
-        if config.base_url:
-            kwargs["base_url"] = config.base_url
-
-        self.client = AsyncAnthropic(**kwargs)
-        self.model = config.model
-        self.temperature = config.temperature
-        self.max_tokens = config.max_tokens
-        self._supports_temperature = True
-
-    async def complete(
-        self,
-        system: str,
-        user: str,
-        temperature: Optional[float] = None,
-        max_tokens: Optional[int] = None,
-    ) -> str:
-        """Generate completion using Claude.
-
-        Args:
-            system: System prompt
-            user: User prompt
-            temperature: Sampling temperature
-            max_tokens: Maximum tokens to generate
-
-        Returns:
-            str: Generated text
-        """
-        temperature = self.temperature if temperature is None else temperature
-        max_tokens = self.max_tokens if max_tokens is None else max_tokens
-
-        # SDK 1.x removed the temperature keyword; extra_body also works with
-        # older SDKs and Anthropic-compatible endpoints that still support it.
-        extra_body = {"temperature": temperature, **(self.config.extra_body or {})}
-        if not self._supports_temperature:
-            extra_body.pop("temperature", None)
-        request_kwargs = {
-            "model": self.model,
-            "max_tokens": max_tokens,
-            "system": system,
-            "messages": [{"role": "user", "content": user}],
-            "extra_body": extra_body,
-        }
-        try:
-            message = await self.client.messages.create(**request_kwargs)
-        except AnthropicBadRequestError as exc:
-            if "temperature" not in extra_body or not _is_temperature_unsupported(str(exc)):
-                raise
-            self._supports_temperature = False
-            extra_body.pop("temperature")
-            message = await self.client.messages.create(**request_kwargs)
-        usage = getattr(message, "usage", None)
-        if usage is not None:
-            record_usage(
-                self.config.provider.value,
-                input_tokens=getattr(usage, "input_tokens", 0),
-                output_tokens=getattr(usage, "output_tokens", 0),
-            )
-        # Thinking blocks (e.g. enabled via ai.extra_body) precede the answer text.
-        return "".join(block.text for block in message.content if block.type == "text")
 
 
 class OpenAIClient(AIClient):
@@ -297,6 +210,8 @@ class OpenAIClient(AIClient):
         if not base_url:
             base_url = AI_PROVIDER_DEFAULTS.get(config.provider, {}).get("base_url") or ""
 
+        if config.provider == AIProvider.MINIMAX and base_url.rstrip("/").endswith("/anthropic"):
+            raise ValueError("MiniMax requires an OpenAI-compatible /v1 endpoint")
         if config.provider == AIProvider.OLLAMA and base_url:
             return _normalize_ollama_base_url(base_url)
         return base_url or None
@@ -524,86 +439,10 @@ class AzureOpenAIClient(AIClient):
         )
 
 
-class GeminiClient(AIClient):
-    """Client for Google Gemini models."""
-
-    def __init__(self, config: AIConfig):
-        """Initialize Gemini client.
-
-        Args:
-            config: AI configuration
-        """
-        self.config = config
-        if config.extra_body:
-            raise ValueError("ai.extra_body is not supported for the gemini provider")
-
-        api_key = _resolve_api_key(config)
-
-        self.client = genai.Client(api_key=api_key)
-        self.model = config.model
-        self.temperature = config.temperature
-        self.max_tokens = config.max_tokens
-
-    async def complete(
-        self,
-        system: str,
-        user: str,
-        temperature: Optional[float] = None,
-        max_tokens: Optional[int] = None,
-    ) -> str:
-        """Generate completion using Gemini.
-
-        Args:
-            system: System prompt
-            user: User prompt
-            temperature: Sampling temperature
-            max_tokens: Maximum tokens to generate
-
-        Returns:
-            str: Generated text
-        """
-        temperature = self.temperature if temperature is None else temperature
-        max_tokens = self.max_tokens if max_tokens is None else max_tokens
-
-        response = await self.client.aio.models.generate_content(
-            model=self.model,
-            contents=user,
-            config=types.GenerateContentConfig(
-                system_instruction=system,
-                temperature=temperature,
-                max_output_tokens=max_tokens,
-                response_mime_type="application/json"
-            )
-        )
-        usage = getattr(response, "usage_metadata", None)
-        if usage is not None:
-            total = getattr(usage, "total_token_count", 0) or 0
-            prompt = getattr(usage, "prompt_token_count", 0) or 0
-            completion = max(0, total - prompt)
-            record_usage("gemini", input_tokens=prompt, output_tokens=completion)
-        return response.text
-
-
-def _uses_anthropic_compatible_api(config: AIConfig) -> bool:
-    """Return whether MiniMax is configured for its Anthropic-compatible API."""
-    base_url = (config.base_url or "").rstrip("/")
-    return config.provider == AIProvider.MINIMAX and base_url.endswith("/anthropic")
-
-
 def _create_single_client(config: AIConfig) -> AIClient:
     """Create a single AI client instance."""
-    if config.provider == AIProvider.OPENAI_CHATGPT:
-        from .chatgpt import ChatGPTClient
-        return ChatGPTClient(config)
-    if (
-        config.provider == AIProvider.ANTHROPIC
-        or _uses_anthropic_compatible_api(config)
-    ):
-        return AnthropicClient(config)
-    elif config.provider == AIProvider.AZURE:
+    if config.provider == AIProvider.AZURE:
         return AzureOpenAIClient(config)
-    elif config.provider == AIProvider.GEMINI:
-        return GeminiClient(config)
     elif config.provider in {
         AIProvider.OPENAI,
         AIProvider.ALI,
@@ -681,7 +520,7 @@ class ChainedAIClient(AIClient):
             return False
         if isinstance(
             exc,
-            (OpenAIConnectionError, AnthropicConnectionError, httpx.RequestError),
+            (OpenAIConnectionError, httpx.RequestError),
         ):
             return True
         msg = str(exc).lower()
@@ -716,11 +555,10 @@ def _create_chained_client(config: AIConfig) -> ChainedAIClient:
             provider=provider,
             model=(
                 config.model
-                if provider == config.provider and provider in {AIProvider.MINIMAX, AIProvider.OPENAI_CHATGPT}
+                if provider == config.provider and provider == AIProvider.MINIMAX
                 else defaults.get("model", config.model)
             ),
             api_key_env=defaults.get("api_key_env", config.api_key_env),
-            chatgpt_account=config.chatgpt_account if provider == AIProvider.OPENAI_CHATGPT else None,
             base_url=base_url,
             extra_body=config.extra_body if provider == config.provider else None,
             temperature=config.temperature,

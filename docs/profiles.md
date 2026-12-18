@@ -20,7 +20,7 @@ rather than process the item with all of them.
 | --- | --- | --- |
 | `tech-news` | Releases, incidents, research results, and technology-industry developments | Concrete changes and necessary background, with relevant past coverage, impact, and community discussion when useful |
 | `tech-blog` | Engineering deep dives, tutorials, investigations, and retrospectives | Background, solution, and takeaways |
-| `finance-news` | Markets, macroeconomics, company finance, and economically material policy | Summary and background; direct impact when useful |
+| `society` | Public affairs, everyday services and consumer rights | Summary and background; direct impact when useful |
 | `ai-creator` | AI developments with potential for content creation | Summary; timely hooks, content angles, and community discussion when useful |
 | `flightsim-news` | Consumer flight simulation: simulators, add-ons, hardware, online networks, and their communities | Concrete changes and necessary background, with what it means for simmers and community discussion when useful |
 
@@ -215,7 +215,7 @@ Set `profile` to an array to restrict automatic matching to a candidate subset:
 ```json
 {
   "channel": "zaihuapd",
-  "profile": ["tech-news", "finance-news"]
+  "profile": ["tech-news", "society"]
 }
 ```
 
@@ -232,7 +232,7 @@ Routing follows these rules:
 
 All source types support profile routing. For sources with nested entries, put
 `profile` on the item-producing configuration, such as a GitHub entry, RSS feed,
-Reddit subreddit or user, or OpenBB watchlist. Top-level single configurations,
+Reddit subreddit or user. Top-level single configurations,
 such as Hacker News, Twitter, GDELT, and Google News, carry the
 field directly.
 

@@ -21,7 +21,7 @@
         "threshold": 4.0,
         "topic_dedup": false
       },
-      "finance-news": {
+      "society": {
         "threshold": 7.0,
         "topic_dedup": true
       }
@@ -88,14 +88,6 @@
         "content_extractor": "trafilatura"
       },
       {
-        "name": "CNBC Finance",
-        "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
-        "enabled": true,
-        "category": "finance",
-        "profile": "finance-news",
-        "content_extractor": "trafilatura"
-      },
-      {
         "name": "NVIDIA CUDA Technical Blog",
         "url": "https://developer.nvidia.com/blog/tag/cuda/feed/",
         "enabled": true,
@@ -146,22 +138,6 @@
       "reply_min_likes": 5,
       "profile": "tech-news"
     },
-    "openbb": {
-      "enabled": false,
-      "fetch_filings": false,
-      "filings_provider": "sec",
-      "watchlists": [
-        {
-          "name": "megacaps",
-          "enabled": true,
-          "provider": "yfinance",
-          "fetch_limit": 20,
-          "category": "equities",
-          "symbols": ["AAPL", "MSFT", "NVDA", "GOOGL", "AMZN", "META", "TSLA"],
-          "profile": "tech-news"
-        }
-      ]
-    },
     "telegram": {
       "enabled": true,
       "channels": [
@@ -169,7 +145,7 @@
           "channel": "zaihuapd",
           "enabled": true,
           "fetch_limit": 20,
-          "profile": ["tech-news", "finance-news"]
+          "profile": ["tech-news", "society"]
         }
       ]
     },
@@ -203,7 +179,7 @@
     "profile_order": [
       "tech-news",
       "tech-blog",
-      "finance-news"
+      "society"
     ],
     "category_groups": {},
     "default_group": "other",

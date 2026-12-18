@@ -38,7 +38,7 @@ def record_usage(provider: str, input_tokens: int = 0, output_tokens: int = 0) -
     """Accumulate token usage for a given provider.
 
     Args:
-        provider: Provider identifier, e.g. "openai", "anthropic".
+        provider: Provider identifier, e.g. "openai", "deepseek".
         input_tokens: Prompt / input tokens used.
         output_tokens: Completion / output tokens used.
     """

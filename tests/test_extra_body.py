@@ -10,9 +10,7 @@ import pytest
 from pydantic import ValidationError
 
 from src.ai.client import (
-    AnthropicClient,
     AzureOpenAIClient,
-    GeminiClient,
     OpenAIClient,
     _create_chained_client,
 )
@@ -69,66 +67,6 @@ def test_azure_client_sends_extra_body(monkeypatch) -> None:
     kwargs = _complete_openai(AzureOpenAIClient(config))
 
     assert kwargs["extra_body"] == EXTRA_BODY
-
-
-def test_anthropic_client_sends_extra_body(monkeypatch) -> None:
-    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
-    client = AnthropicClient(
-        AIConfig(
-            provider=AIProvider.ANTHROPIC,
-            model="claude-test",
-            api_key_env="ANTHROPIC_API_KEY",
-            extra_body={"metadata": {"user_id": "horizon"}},
-        )
-    )
-    create = AsyncMock(
-        return_value=SimpleNamespace(
-            content=[SimpleNamespace(type="text", text="{}")], usage=None
-        )
-    )
-    client.client.messages.create = create
-
-    asyncio.run(client.complete(system="s", user="u"))
-
-    assert create.call_args.kwargs["extra_body"] == {
-        "temperature": 0.3, "metadata": {"user_id": "horizon"},
-    }
-
-
-def test_anthropic_client_skips_thinking_blocks(monkeypatch) -> None:
-    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
-    client = AnthropicClient(
-        AIConfig(
-            provider=AIProvider.ANTHROPIC,
-            model="claude-test",
-            api_key_env="ANTHROPIC_API_KEY",
-            extra_body={"thinking": {"type": "enabled", "budget_tokens": 1024}},
-        )
-    )
-    client.client.messages.create = AsyncMock(
-        return_value=SimpleNamespace(
-            content=[
-                SimpleNamespace(type="thinking", thinking="reasoning", signature="sig"),
-                SimpleNamespace(type="text", text='{"ok": true}'),
-            ],
-            usage=None,
-        )
-    )
-
-    assert asyncio.run(client.complete(system="s", user="u")) == '{"ok": true}'
-
-
-def test_gemini_client_rejects_extra_body(monkeypatch) -> None:
-    monkeypatch.setenv("GOOGLE_API_KEY", "test-key")
-    config = AIConfig(
-        provider=AIProvider.GEMINI,
-        model="gemini-test",
-        api_key_env="GOOGLE_API_KEY",
-        extra_body=EXTRA_BODY,
-    )
-
-    with pytest.raises(ValueError, match="extra_body is not supported"):
-        GeminiClient(config)
 
 
 def test_provider_chain_applies_extra_body_only_to_primary_provider() -> None:

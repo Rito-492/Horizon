@@ -6,7 +6,6 @@ from copy import deepcopy
 import json
 from unittest.mock import patch
 
-import anthropic
 import httpx
 import openai
 import pytest
@@ -15,7 +14,7 @@ from src.ai.client import create_ai_client
 from src.models import AIConfig
 
 
-PROVIDERS = ["anthropic", "azure", "openai", "minimax", "deepseek", "ali", "doubao", "ollama"]
+PROVIDERS = ["azure", "openai", "minimax", "deepseek", "ali", "doubao", "ollama"]
 CHAT_PROVIDERS = PROVIDERS[1:]
 TEMPERATURE_ERROR = "Unsupported value: 'temperature' does not support 0.3. Only the default (1) is supported."
 TOKEN_ERROR = "Unsupported parameter: 'max_tokens'. Use 'max_completion_tokens' instead."
@@ -38,9 +37,7 @@ async def client_for(provider, handler, **overrides):
     )
     async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as transport:
         options = {"api_key": "offline-test-key", "http_client": transport, "max_retries": 0}
-        if provider == "anthropic":
-            sdk_type = anthropic.AsyncAnthropic
-        elif provider == "azure":
+        if provider == "azure":
             sdk_type = openai.AsyncAzureOpenAI
             options.update(azure_endpoint="https://example.openai.azure.com", api_version=config.api_version)
         else:
@@ -51,21 +48,13 @@ async def client_for(provider, handler, **overrides):
 
 
 def success(provider):
-    if provider == "anthropic":
-        payload = {
-            "id": "msg_test", "type": "message", "role": "assistant", "model": "test",
-            "content": [{"type": "text", "text": "ok"}],
-            "stop_reason": "end_turn", "stop_sequence": None,
-            "usage": {"input_tokens": 2, "output_tokens": 1},
-        }
-    else:
-        payload = {
-            "id": "chat_test", "object": "chat.completion", "created": 0, "model": "test",
-            "choices": [{"index": 0, "finish_reason": "stop", "message": {
-                "role": "assistant", "content": "ok",
-            }}],
-            "usage": {"prompt_tokens": 2, "completion_tokens": 1, "total_tokens": 3},
-        }
+    payload = {
+        "id": "chat_test", "object": "chat.completion", "created": 0, "model": "test",
+        "choices": [{"index": 0, "finish_reason": "stop", "message": {
+            "role": "assistant", "content": "ok",
+        }}],
+        "usage": {"prompt_tokens": 2, "completion_tokens": 1, "total_tokens": 3},
+    }
     return httpx.Response(200, json=payload)
 
 
@@ -99,7 +88,7 @@ def test_temperature_rejection_is_retried_and_remembered(provider, override):
     assert bodies[1]["max_tokens"] == 1234
 
 
-@pytest.mark.parametrize("provider", ["anthropic", "azure", "openai"])
+@pytest.mark.parametrize("provider", ["azure", "openai"])
 @pytest.mark.parametrize("message", [
     "`temperature` is deprecated for this model.",
     "temperature may only be set to 1 when thinking is enabled",
@@ -241,7 +230,7 @@ def test_wrong_token_guess_can_fall_back_to_legacy_parameter(provider):
     assert bodies[1]["temperature"] == 0.3
 
 
-@pytest.mark.parametrize("provider", ["anthropic", "azure", "openai"])
+@pytest.mark.parametrize("provider", ["azure", "openai"])
 @pytest.mark.parametrize("status,message", [
     (400, "temperature must be between 0 and 1"),
     (400, "Unsupported parameter: top_p"),
@@ -259,7 +248,7 @@ def test_unrelated_errors_are_not_retried_or_remembered(provider, status, messag
 
     async def run():
         async with client_for(provider, handler, model="gpt-5-custom") as client:
-            with pytest.raises((anthropic.APIStatusError, openai.APIStatusError)) as caught:
+            with pytest.raises((openai.APIStatusError)) as caught:
                 await client.complete("system", "hello")
             assert caught.value.status_code == status
             assert len(bodies) == 1
@@ -269,7 +258,7 @@ def test_unrelated_errors_are_not_retried_or_remembered(provider, status, messag
     assert bodies[0] == bodies[1]
 
 
-@pytest.mark.parametrize("provider", ["anthropic", "azure", "openai"])
+@pytest.mark.parametrize("provider", ["azure", "openai"])
 def test_temperature_retry_failure_is_propagated(provider):
     bodies = []
 
@@ -279,7 +268,7 @@ def test_temperature_retry_failure_is_propagated(provider):
 
     async def run():
         async with client_for(provider, handler) as client:
-            with pytest.raises((anthropic.BadRequestError, openai.BadRequestError)):
+            with pytest.raises((openai.BadRequestError)):
                 await client.complete("system", "hello")
 
     asyncio.run(run())

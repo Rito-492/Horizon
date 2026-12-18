@@ -263,29 +263,29 @@
           </g>
         </g>
         <g id="Group_51">
-          <title>source/OpenBB</title>
+          <title>source/Web Feeds</title>
           <g id="Group_49">
-            <title>source/OpenBB/icon</title>
+            <title>source/Web Feeds/icon</title>
             <g id="Graphic_46">
-              <title>source/OpenBB/icon/shape</title>
+              <title>source/Web Feeds/icon/shape</title>
               <path d="M 57.83333 499.83333 L 59.5 499.83333 C 60.052285 499.83333 60.5 500.28105 60.5 500.83333 L 60.5 506.16667 C 60.5 506.71895 60.052285 507.16667 59.5 507.16667 L 57.83333 507.16667 C 57.28105 507.16667 56.83333 506.71895 56.83333 506.16667 L 56.83333 500.83333 C 56.83333 500.28105 57.28105 499.83333 57.83333 499.83333 Z" fill="#20242b"/>
             </g>
             <g id="Graphic_47">
-              <title>source/OpenBB/icon/shape</title>
+              <title>source/Web Feeds/icon/shape</title>
               <path d="M 65.16667 494.33333 L 66.83333 494.33333 C 67.38562 494.33333 67.83333 494.78105 67.83333 495.33333 L 67.83333 506.16667 C 67.83333 506.71895 67.38562 507.16667 66.83333 507.16667 L 65.16667 507.16667 C 64.61438 507.16667 64.16667 506.71895 64.16667 506.16667 L 64.16667 495.33333 C 64.16667 494.78105 64.61438 494.33333 65.16667 494.33333 Z" fill="#20242b"/>
             </g>
             <g id="Graphic_48">
-              <title>source/OpenBB/icon/shape</title>
+              <title>source/Web Feeds/icon/shape</title>
               <path d="M 72.5 488.83333 L 74.16667 488.83333 C 74.71895 488.83333 75.16667 489.28105 75.16667 489.83333 L 75.16667 506.16667 C 75.16667 506.71895 74.71895 507.16667 74.16667 507.16667 L 72.5 507.16667 C 71.947715 507.16667 71.5 506.71895 71.5 506.16667 L 71.5 489.83333 C 71.5 489.28105 71.947715 488.83333 72.5 488.83333 Z" fill="#20242b"/>
             </g>
           </g>
           <g id="Graphic_50">
-            <title>source/OpenBB/title</title>
+            <title>source/Web Feeds/title</title>
             <clipPath id="clip_path_14">
               <rect x="0" y="0" width="170" height="28"/>
             </clipPath>
             <text clip-path="url(#clip_path_14)" transform="translate(94 487.762)" fill="#20242b">
-              <tspan font-family="Helvetica Neue" font-size="17" fill="#20242b" x="0" y="16" xml:space="preserve">OpenBB</tspan>
+              <tspan font-family="Helvetica Neue" font-size="17" fill="#20242b" x="0" y="16" xml:space="preserve">Web Feeds</tspan>
             </text>
           </g>
         </g>

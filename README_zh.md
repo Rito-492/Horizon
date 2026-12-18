@@ -17,9 +17,7 @@
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Thysrael/Horizon/pulls)
 ![Sources Welcome](https://img.shields.io/badge/sources-welcome-f97316?style=for-the-badge&logo=rss&logoColor=white)
 
-![Claude](https://img.shields.io/badge/Claude-f0daba?style=flat-square&logo=anthropic&logoColor=black)
 ![GPT](https://img.shields.io/badge/GPT-10A37F?style=flat-square&logo=data:image/svg%2bxml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTIyLjI4MTkgOS44MjExYTUuOTg0NyA1Ljk4NDcgMCAwIDAtLjUxNTctNC45MTA4IDYuMDQ2MiA2LjA0NjIgMCAwIDAtNi41MDk4LTIuOUE2LjA2NTEgNi4wNjUxIDAgMCAwIDQuOTgwNyA0LjE4MThhNS45ODQ3IDUuOTg0NyAwIDAgMC0zLjk5NzcgMi45IDYuMDQ2MiA2LjA0NjIgMCAwIDAgLjc0MjcgNy4wOTY2IDUuOTggNS45OCAwIDAgMCAuNTExIDQuOTEwNyA2LjA1MSA2LjA1MSAwIDAgMCA2LjUxNDYgMi45MDAxQTUuOTg0NyA1Ljk4NDcgMCAwIDAgMTMuMjU5OSAyNGE2LjA1NTcgNi4wNTU3IDAgMCAwIDUuNzcxOC00LjIwNTggNS45ODk0IDUuOTg5NCAwIDAgMCAzLjk5NzctMi45MDAxIDYuMDU1NyA2LjA1NTcgMCAwIDAtLjc0NzUtNy4wNzI5em0tOS4wMjIgMTIuNjA4MWE0LjQ3NTUgNC40NzU1IDAgMCAxLTIuODc2NC0xLjA0MDhsLjE0MTktLjA4MDQgNC43NzgzLTIuNzU4MmEuNzk0OC43OTQ4IDAgMCAwIC4zOTI3LS42ODEzdi02LjczNjlsMi4wMiAxLjE2ODZhLjA3MS4wNzEgMCAwIDEgLjAzOC4wNTJ2NS41ODI2YTQuNTA0IDQuNTA0IDAgMCAxLTQuNDk0NSA0LjQ5NDR6bS05LjY2MDctNC4xMjU0YTQuNDcwOCA0LjQ3MDggMCAwIDEtLjUzNDYtMy4wMTM3bC4xNDIuMDg1MiA0Ljc4MyAyLjc1ODJhLjc3MTIuNzcxMiAwIDAgMCAuNzgwNiAwbDUuODQyOC0zLjM2ODV2Mi4zMzI0YS4wODA0LjA4MDQgMCAwIDEtLjAzMzIuMDYxNUw5Ljc0IDE5Ljk1MDJhNC40OTkyIDQuNDk5MiAwIDAgMS02LjE0MDgtMS42NDY0ek0yLjM0MDggNy44OTU2YTQuNDg1IDQuNDg1IDAgMCAxIDIuMzY1NS0xLjk3MjhWMTEuNmEuNzY2NC43NjY0IDAgMCAwIC4zODc5LjY3NjVsNS44MTQ0IDMuMzU0My0yLjAyMDEgMS4xNjg1YS4wNzU3LjA3NTcgMCAwIDEtLjA3MSAwbC00LjgzMDMtMi43ODY1QTQuNTA0IDQuNTA0IDAgMCAxIDIuMzQwOCA3Ljg3MnptMTYuNTk2MyAzLjg1NThMMTMuMTAzOCA4LjM2NCAxNS4xMTkyIDcuMmEuMDc1Ny4wNzU3IDAgMCAxIC4wNzEgMGw0LjgzMDMgMi43OTEzYTQuNDk0NCA0LjQ5NDQgMCAwIDEtLjY3NjUgOC4xMDQydi01LjY3NzJhLjc5Ljc5IDAgMCAwLS40MDctLjY2N3ptMi4wMTA3LTMuMDIzMWwtLjE0Mi0uMDg1Mi00Ljc3MzUtMi43ODE4YS43NzU5Ljc3NTkgMCAwIDAtLjc4NTQgMEw5LjQwOSA5LjIyOTdWNi44OTc0YS4wNjYyLjA2NjIgMCAwIDEgLjAyODQtLjA2MTVsNC44MzAzLTIuNzg2NmE0LjQ5OTIgNC40OTkyIDAgMCAxIDYuNjgwMiA0LjY2ek04LjMwNjUgMTIuODYzbC0yLjAyLTEuMTYzOGEuMDgwNC4wODA0IDAgMCAxLS4wMzgtLjA1NjdWNi4wNzQyYTQuNDk5MiA0LjQ5OTIgMCAwIDEgNy4zNzU3LTMuNDUzN2wtLjE0Mi4wODA1TDguNzA0IDUuNDU5YS43OTQ4Ljc5NDggMCAwIDAtLjM5MjcuNjgxM3ptMS4wOTc2LTIuMzY1NGwyLjYwMi0xLjQ5OTggMi42MDY5IDEuNDk5OHYyLjk5OTRsLTIuNTk3NCAxLjQ5OTctMi42MDY3LTEuNDk5N1oiLz48L3N2Zz4=)
-![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)
 ![DeepSeek](https://img.shields.io/badge/DeepSeek-0A6DC2?style=flat-square&logo=deepseek&logoColor=white)
 ![Doubao](https://img.shields.io/badge/Doubao-00D6C2?style=flat-square&logo=bytedance&logoColor=white)
 ![MiniMax](https://img.shields.io/badge/MiniMax-FF6F00?style=flat-square&logo=minimax&logoColor=white)
@@ -82,7 +80,7 @@
 
 ## 功能特性
 
-- **📡 把关注汇到一处** — 从 RSS、Hacker News、Reddit、Telegram、X、GitHub 和金融新闻等来源收集内容。
+- **📡 把关注汇到一处** — 从 RSS、Hacker News、Reddit、Telegram、X、GitHub 等来源收集内容。
 - **🎯 值不值得读，你定标准** — 用 Profile 定义评分规则，分别设置筛选门槛，合并同一 Profile 下的重复报道。
 - **🧩 新闻看背景，长文看方法** — 自定义摘要、背景、方案、启示等内容区块，修改 Markdown 提示词和 JSON 配置即可。
 - **💬 多看一层，再下判断** — 按需搜索背景、提炼社区讨论，读到标题之外的信息。
@@ -157,18 +155,6 @@ pip install -e .
 
 当前 `dev` 在 `pyproject.toml` 中定义为 optional extra，因此安装 `pytest` 等开发依赖时应使用 `uv sync --extra dev`。
 
-如果你要启用可选的 OpenBB 金融新闻源，还需要安装对应 extra：
-
-```bash
-uv sync --extra openbb
-```
-
-如果 `openbb` 在你的机器上会拉到缺少 wheel 的依赖，建议改用只安装二进制包：
-
-```bash
-uv pip install --only-binary=:all: openbb openbb-benzinga
-```
-
 #### 方式 B：Docker
 
 ```bash
@@ -176,7 +162,7 @@ git clone https://github.com/Thysrael/Horizon.git
 cd horizon
 
 # 可选：首次运行前构建逗号分隔的 extras
-docker compose build --build-arg EXTRAS=openbb horizon
+docker compose build --build-arg EXTRAS=twitter horizon
 ```
 
 基础安装已包含 `trafilatura` 全文提取。`twitter` extra 还需要 Playwright 浏览器及系统依赖，当前 Dockerfile 不会安装这些组件。
@@ -191,7 +177,6 @@ uv run horizon-wizard
 
 向导会询问你的兴趣（如"LLM 推理"、"嵌入式"、"web 安全"），自动推荐并生成 `data/config.json`，还可选让 AI 补充推荐小众源。若你想分享信息源，请前往 [horizon1123.top](https://horizon1123.top/)。CLI 选项见[交互式向导](docs/configuration.md#interactive-wizard)。
 
-符合条件的 ChatGPT 订阅用户可选择 `openai-chatgpt`，通过[官方登录授权](docs/chatgpt.md)使用订阅额度，无需 OpenAI API Key。
 
 **方式 B：手动配置**
 
@@ -233,7 +218,7 @@ cp data/config.example.json data/config.json  # 自定义信息源
 
 信息源显式指定 `profile` 时会直接使用该 Profile；省略该字段或设为
 `"auto"` 时，AI 会在全部 Profile 中自动匹配。也可设置
-`["tech-news", "finance-news"]`，将匹配范围限定在这些候选项中，每条内容选一个。
+`["tech-news", "society"]`，将匹配范围限定在这些候选项中，每条内容选一个。
 详见 [Profile 指南](docs/profiles.md)。筛选阈值和主题去重等个人偏好配置在
 `processing.profile_settings` 中。
 
@@ -251,9 +236,9 @@ cp data/config.example.json data/config.json  # 自定义信息源
         "limit": 5,
         "categories": ["ai-news", "ai-tools", "machine-learning"]
       },
-      "finance": {
+      "society": {
         "limit": 5,
-        "categories": ["finance", "business", "equities"]
+        "categories": ["domestic", "world", "life"]
       }
     },
     "default_group": "other",
@@ -328,7 +313,6 @@ uv run python scripts/check_model.py data/config.github.json
 | **Telegram** | 公开频道消息 | — |
 | **Twitter / X** | 用户推文 + 关键词搜索（Apify） | 支持（前 N 条回复） |
 | **GitHub** | 用户动态 & 仓库 Release | — |
-| **OpenBB** | 按观察列表 / provider 抓取金融公司新闻 | — |
 | **GDELT** | 按查询搜索新闻 | — |
 | **Google News** | 通过 RSS 搜索新闻 | — |
 

@@ -28,7 +28,6 @@ TAG_ALIASES: dict[str, list[str]] = {
     "dataeng": ["数据工程", "data-engineering", "Data Engineering"],
     "datascience": ["数据科学", "data-science", "Data Science"],
     "datastructure": ["数据结构", "data-structures", "Data Structures"],
-    "defi": ["DeFi", "去中心化金融"],
     "designpattern": ["设计模式", "design-patterns", "Design Patterns"],
     "devops": ["DevOps"],
     "distributed": ["分布式系统", "distributed-systems"],

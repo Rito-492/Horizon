@@ -29,7 +29,7 @@ Redact API keys, tokens, cookies, passwords, webhook URLs, and chat IDs.
 - Horizon commit or image tag: <!-- `git rev-parse --short HEAD` for source installs -->
 - Install method / Python: <!-- uv | Docker | pip; e.g. uv, Python 3.12 -->
 - OS:
-- Affected area: <!-- e.g. scraper (rss, github, telegram, openbb...), extractor (trafilatura...), profile, delivery (email, wechat, webhook), mcp, wizard -->
+- Affected area: <!-- e.g. scraper (rss, github, telegram...), extractor (trafilatura...), profile, delivery (email, wechat, webhook), mcp, wizard -->
 - AI provider / model:
 - Output language(s):
 - Relevant `config.json` block (redacted):

@@ -15,7 +15,6 @@ from .logging_config import configure_logging
 from .storage.manager import ConfigError, StorageManager
 from .orchestrator import HorizonOrchestrator
 from .collection_window import collection_hours
-from .models import AIProvider
 
 
 console = Console(stderr=True)
@@ -109,9 +108,6 @@ def main():
             sys.exit(1)
 
         icons = get_icons(config.display.icon_style)
-        if config.ai.provider == AIProvider.OPENAI_CHATGPT:
-            from .ai.chatgpt_auth import MANAGE_USAGE_URL
-            console.print(f"Using ChatGPT plan. Manage usage: {MANAGE_USAGE_URL}")
 
         # Config value and CLI override meet here. The orchestrator receives the int.
         try:

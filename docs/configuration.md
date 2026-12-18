@@ -72,8 +72,8 @@ and webhook message content are unchanged.
 
 Profiles define how to evaluate and present content; the runtime configuration
 defines what you collect, how much you keep, and where it goes. Use `tech-news`
-for events and context, `tech-blog` for engineering lessons, `finance-news` for
-market developments, or `ai-creator` for content ideas.
+for events and context, `tech-blog` for engineering lessons, `society` for
+public affairs, or `ai-creator` for content ideas.
 
 The `processing` section controls profile discovery and the fallback used when
 automatic matching cannot select a profile:
@@ -121,19 +121,13 @@ Fixed interface text (headings, labels, dates, message titles) is built in for
 `en`, `zh`, and `ru`. Other language tags still get AI-generated content in that
 language, but the fixed interface text falls back to English.
 
-For eligible ChatGPT subscribers, [Sign in with ChatGPT](chatgpt.md) provides an
-optional `openai-chatgpt` provider using the official ChatGPT plan-usage flow.
-Run `uv run horizon-chatgpt login`, then select a model with
-`uv run horizon-chatgpt models`, or choose `openai-chatgpt` in `horizon-wizard`.
-This provider uses saved OAuth credentials instead of an API key.
-
 `api_key_env` is always an environment variable name, not the API key value.
 Store secrets in `.env` or your shell environment, then point `api_key_env` at
 that variable:
 
 ```bash
 OPENAI_API_KEY=sk-your-key
-GOOGLE_API_KEY=your-gemini-key
+DEEPSEEK_API_KEY=your-key
 ```
 
 When Horizon starts, environment variables have priority because
@@ -144,30 +138,15 @@ Common API key variable names:
 
 | Provider | `api_key_env` value |
 | --- | --- |
-| Anthropic | `ANTHROPIC_API_KEY` |
 | OpenAI | `OPENAI_API_KEY` |
 | Azure OpenAI | `AZURE_OPENAI_API_KEY` |
-| Gemini | `GOOGLE_API_KEY` |
 | MiniMax | `MINIMAX_API_KEY` |
 | Aliyun DashScope | `DASHSCOPE_API_KEY` |
 | Doubao | `DOUBAO_API_KEY` |
 | DeepSeek | `DEEPSEEK_API_KEY` |
 | Atlas Cloud | `ATLASCLOUD_API_KEY` |
 
-**Anthropic Claude**:
-
-```json
-{
-  "ai": {
-    "provider": "anthropic",
-    "model": "claude-sonnet-5-5",
-    "api_key_env": "ANTHROPIC_API_KEY",
-    "throttle_sec": 0
-  }
-}
-```
-
-For Anthropic, Azure OpenAI, and OpenAI-compatible APIs, Horizon retries without `temperature` when the
+For Azure OpenAI and OpenAI-compatible APIs, Horizon retries without `temperature` when the
 model explicitly rejects it, then omits it for the rest of that client's lifetime.
 This also applies to internal `temperature=0` overrides and a `temperature` field
 in `ai.extra_body`. Models that accept temperature keep the configured value.
@@ -182,19 +161,6 @@ temperature in the same call, with at most one retry per parameter.
     "provider": "openai",
     "model": "gpt-4",
     "api_key_env": "OPENAI_API_KEY",
-    "throttle_sec": 0
-  }
-}
-```
-
-**Gemini**:
-
-```json
-{
-  "ai": {
-    "provider": "gemini",
-    "model": "gemini-2.0-flash",
-    "api_key_env": "GOOGLE_API_KEY",
     "throttle_sec": 0
   }
 }
@@ -244,33 +210,16 @@ interface is single-turn and does not expose tool conversations; to send
 provider-specific fields such as effort settings, use
 [`ai.extra_body`](#extra-request-fields).
 
-Use the endpoint for your account region and preferred compatible API:
+Use the endpoint for your account region:
 
-| Region | OpenAI-compatible base URL | Anthropic-compatible base URL |
-| --- | --- | --- |
-| Global | `https://api.minimax.io/v1` | `https://api.minimax.io/anthropic` |
-| China | `https://api.minimax.cn/v1` | `https://api.minimax.cn/anthropic` |
+| Region | OpenAI-compatible base URL |
+| --- | --- |
+| Global | `https://api.minimax.io/v1` |
+| China | `https://api.minimax.cn/v1` |
 
 These are the current [China SDK endpoints](https://platform.minimaxi.com/docs/api-reference/text-openai-api).
 Existing custom base URLs, including previously configured regional URLs, are
 passed through unchanged.
-
-For the Anthropic-compatible API, keep `provider` set to `minimax` and pass
-the base URL directly without adding `/v1`. Horizon selects its Anthropic
-client for this endpoint, and the SDK appends `/v1/messages` when sending a
-request:
-
-```json
-{
-  "ai": {
-    "provider": "minimax",
-    "model": "MiniMax-M3.1-Flash",
-    "api_key_env": "MINIMAX_API_KEY",
-    "base_url": "https://api.minimax.io/anthropic",
-    "throttle_sec": 0
-  }
-}
-```
 
 **Aliyun DashScope** (OpenAI-compatible):
 
@@ -381,8 +330,7 @@ otherwise return reasoning text instead of the requested JSON:
 
 - `extra_body`: Optional JSON object merged into the request body as is. Which
   fields work depends on the server; Horizon does not validate them.
-- Supported for OpenAI-compatible, Azure OpenAI and Anthropic-compatible
-  providers. The `gemini` and `openai-chatgpt` providers reject it.
+- Supported for OpenAI-compatible providers and Azure OpenAI.
 - With `provider_chain`, it applies only to the configured `provider`, like
   `base_url`.
 
@@ -391,7 +339,7 @@ otherwise return reasoning text instead of the requested JSON:
 ```json
 {
   "ai": {
-    "provider": "anthropic",
+    "provider": "openai",
     "base_url": "https://your-proxy.com/v1",
     ...
   }
@@ -409,11 +357,11 @@ Source entries also accept `profile`:
 | --- | --- |
 | `"tech-blog"` | Use that profile directly, without an AI matching call |
 | `"auto"` or omitted | Let AI choose one of all loaded profiles |
-| `["tech-news", "finance-news"]` | Let AI choose one profile from this candidate list |
+| `["tech-news", "society"]` | Let AI choose one profile from this candidate list |
 
 An unknown profile ID is an error. For nested sources, set the field on the
 item-producing entry, such as an RSS feed, Reddit subreddit or user, Telegram
-channel, or OpenBB watchlist. See [Source Routing](profiles.md#source-routing)
+channel. See [Source Routing](profiles.md#source-routing)
 for validation and fallback rules.
 
 ### GitHub
@@ -532,7 +480,7 @@ Telegram scraping uses the public web preview at `https://t.me/s/<channel>`, so 
 - `channels` — list of public Telegram channels to monitor
 - `channel` — Telegram channel username only, without `@` or the full `https://t.me/` URL
 - `fetch_limit` — maximum number of recent messages to inspect per channel per run (default: `20`)
-- `category` — optional tag for balanced digest grouping (e.g., `"ai-news"`, `"finance"`)
+- `category` — optional tag for balanced digest grouping (e.g., `"ai-news"`, `"society"`)
 
 ### Twitter
 
@@ -571,52 +519,6 @@ For example, the configuration above starts three discovery runs: one for both u
 
 The scraper uses the `altimis/scweet` actor by default. You can override it with `actor_id` if needed.
 
-### OpenBB Financial News
-
-OpenBB is useful when you want equity or macro news from providers such as yfinance, Benzinga, FMP, Intrinio, Tiingo, SEC, or Federal Reserve through one SDK.
-
-Install the optional dependency before enabling the source:
-
-```bash
-uv sync --extra openbb
-```
-
-If your platform struggles to build transitive dependencies, prefer:
-
-```bash
-uv pip install --only-binary=:all: openbb openbb-benzinga
-```
-
-```json
-{
-  "sources": {
-    "openbb": {
-      "enabled": true,
-      "watchlists": [
-        {
-          "name": "megacaps",
-          "enabled": true,
-          "provider": "yfinance",
-          "fetch_limit": 20,
-          "category": "equities",
-          "symbols": ["AAPL", "MSFT", "NVDA", "GOOGL", "AMZN", "META", "TSLA"]
-        }
-      ]
-    }
-  }
-}
-```
-
-- `enabled` — enable or disable the OpenBB source globally
-- `watchlists` — list of named ticker groups; each watchlist becomes one `news.company()` call per run
-- `name` — label shown in Horizon metadata and selection breakdowns
-- `provider` — OpenBB provider name such as `yfinance` or `benzinga`
-- `fetch_limit` — maximum news rows requested for that watchlist
-- `category` — optional tag stored on fetched items
-- `symbols` — ticker symbols to fetch together; group symbols by provider to keep requests efficient
-
-OpenBB provider credentials are handled by the OpenBB SDK itself, using its own environment variables or user settings. Horizon does not pass those secrets through the active config file.
-
 ### OSS Insight (Removed)
 
 OSS Insight [shut down on December 4, 2026](https://ossinsight.io/blog/ossinsight-is-shutting-down), and `api.ossinsight.io` now returns `410 Gone`. The OSS Insight source has been removed. Existing configs that still contain a `sources.ossinsight` section continue to load, but the section is ignored; if it is enabled, Horizon prints a warning on each run. Remove the section from your config to silence it.
@@ -648,17 +550,17 @@ digest limits:
 {
   "digest": {
     "max_items": 20,
-    "profile_order": ["tech-news", "tech-blog", "finance-news"],
+    "profile_order": ["tech-news", "tech-blog", "society"],
     "category_groups": {
       "ai": {
         "name": "AI / Machine Learning",
         "limit": 5,
         "categories": ["ai-news", "ai-tools", "machine-learning", "llm"]
       },
-      "finance": {
-        "name": "Finance",
+      "society": {
+        "name": "Society",
         "limit": 5,
-        "categories": ["finance", "equities", "crypto"]
+        "categories": ["domestic", "world", "life"]
       }
     },
     "default_group": "other",
@@ -695,7 +597,6 @@ All source types support a `category` field: `sources.rss[].category`,
 `sources.github[].category`, `sources.hackernews.category`,
 `sources.reddit.subreddits[].category`, `sources.reddit.users[].category`,
 `sources.telegram.channels[].category`, `sources.twitter.category`,
-`sources.openbb.watchlists[].category`,
 `sources.gdelt.category`, and `sources.google_news.category`.
 Sources without a category set enter the default group.
 
@@ -716,10 +617,10 @@ routing:
         "limit": 12,
         "categories": ["tech-news", "tech-blog"]
       },
-      "finance": {
-        "name": "Finance",
+      "society": {
+        "name": "Society",
         "limit": 5,
-        "categories": ["finance-news"]
+        "categories": ["society"]
       }
     },
     "default_group_limit": 3
