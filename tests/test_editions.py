@@ -258,3 +258,29 @@ def test_tag_limit_uses_final_reading_tier():
     assert result.metadata["reading"] == "brief"
     assert result.processing.analysis.tags == ["Python"]
     assert all(label.isascii() for label in editions.SECTIONS.values())
+
+
+def test_linkless_feed_entries_survive_selection_archive_and_api(tmp_path):
+    from src.ai.summarizer import DailySummarizer
+    from src.scrapers.base import URL_IS_FALLBACK_KEY
+    from src.storage.digests import save_digest
+    from src.storage.public_api import build
+
+    feed = HttpUrl("https://example.com/notes.xml")
+    rows = [item(i, title=f"Story {i}") for i in range(3)]
+    for row in rows:
+        row.url = feed
+        row.metadata[URL_IS_FALLBACK_KEY] = True
+    selected = editions.candidates(rows[:2], [], [str(feed)], _deduplication_url_key)
+    assert len(selected) == 2
+    renderer = DailySummarizer()
+    view = renderer.build_view(editions.prioritize(selected), "zh")
+    assert str(feed) not in renderer.render_summary(view, "2026-12-18", 2, "zh")
+    save_digest(tmp_path, "2026-12-18", "zh", 2, view, edition="am")
+    build(tmp_path / "digests", tmp_path / "api")
+    published = json.loads((tmp_path / "api/latest.json").read_text())["items"]
+    assert len({i["article_id"] for i in published}) == 2
+    assert all(i["url"] is None for i in published)
+    remaining = editions.candidates(rows, [], [], _deduplication_url_key,
+                                    published_ids=[i["id"] for i in published])
+    assert remaining == [rows[2]]

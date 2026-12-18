@@ -1,5 +1,6 @@
 """Shared conservative URL identity for selection and public article links."""
 
+from hashlib import sha256
 from typing import Optional
 from urllib.parse import unquote_plus, urlsplit
 
@@ -18,6 +19,11 @@ _TRACKING_QUERY_PARAMETERS = {
     "twclid",
     "vero_id",
 }
+
+
+def linkless_id(item_id: str) -> str:
+    """The native RSS ID is feed-scoped and available before profile selection."""
+    return sha256(f"linkless\0{item_id}".encode()).hexdigest()[:24]
 
 
 def url_key(url: str) -> tuple[str, str, str, str, Optional[int], str, str]:

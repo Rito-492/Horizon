@@ -13,6 +13,8 @@ from pydantic import HttpUrl, ValidationError
 from .._file_utils import _atomic_write_text
 from ..ai.localization import normalize_language
 from ..ai.summarizer import DailySummaryView, SummaryItemView
+from ..scrapers.base import URL_IS_FALLBACK_KEY
+from .identity import linkless_id
 from .manager import safe_output_path
 
 
@@ -55,10 +57,12 @@ def _news(entry: SummaryItemView, profile: str, group: str, language: str) -> di
     source = meta.get("feed_name") or item.author or "unknown"
     if meta.get("subreddit"):
         source = f"r/{meta['subreddit']} · {source}"
-    url = _link(item.url)
+    linkless = meta.get(URL_IS_FALLBACK_KEY)
+    url = None if linkless else _link(item.url)
     discussion = _link(meta.get("discussion_url"))
     return {
-        "id": sha256(f"{profile}\0{item.id}\0{item.url}".encode()).hexdigest()[:24],
+        "id": (linkless_id(item.id) if linkless else
+               sha256(f"{profile}\0{item.id}\0{item.url}".encode()).hexdigest()[:24]),
         **({key: meta[key] for key in ("section", "reading") if key in meta}
            if meta.get("edition_policy") else {}),
         "anchor": entry.anchor_id,

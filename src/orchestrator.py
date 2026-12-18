@@ -278,6 +278,7 @@ class HorizonOrchestrator:
                 merged_items = editions.candidates(
                     merged_items, self.config.sources.rss,
                     (entry["url"] for entry in previous if entry.get("url")), _deduplication_url_key,
+                    published_ids=(entry["id"] for entry in previous if not entry.get("url")),
                 )
                 self.console.print(f"   {len(merged_items)} candidates after edition filters")
                 if not merged_items:

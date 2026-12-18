@@ -8,6 +8,7 @@ from urllib.parse import quote, urlsplit
 
 from .localization import LABELS, get_labels, normalize_language  # noqa: F401  (LABELS re-exported)
 from ..models import ContentItem
+from ..scrapers.base import URL_IS_FALLBACK_KEY
 from ..processing.editions import READING, SECTIONS
 
 
@@ -26,6 +27,10 @@ def _escape_markdown(value: object) -> str:
     escaped = _MARKDOWN_SPECIAL.sub(r"\\\1", escaped)
     escaped = _MARKDOWN_BLOCK_START.sub(r"\1\\\2", escaped)
     return _MARKDOWN_ORDERED_START.sub(r"\1\\\2", escaped)
+
+
+def _article_url(item: ContentItem) -> Optional[str]:
+    return None if item.metadata.get(URL_IS_FALLBACK_KEY) else _safe_url(item.url)
 
 
 def _safe_url(value: object) -> Optional[str]:
@@ -273,7 +278,7 @@ class DailySummarizer:
                 title = _escape_markdown(view_item.title)
                 if language == "zh":
                     title = _pangu(title)
-                url = _safe_url(view_item.item.url)
+                url = _article_url(view_item.item)
                 title_link = f"[{title}]({url})" if url else title
                 entries.append(
                     f"{view_item.index}. {title_link} "
@@ -328,7 +333,7 @@ class DailySummarizer:
         _title = title_override or (artifact.title if artifact else item.title)
         title = _escape_markdown(_title)
         raw_url = str(item.url)
-        url = _safe_url(raw_url)
+        url = _article_url(item)
         score = (
             score_override
             if score_override is not None

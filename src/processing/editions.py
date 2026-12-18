@@ -10,6 +10,8 @@ import re
 from zoneinfo import ZoneInfo
 
 from ..models import ContentItem, EditionLimits, SelectionLimits
+from ..scrapers.base import URL_IS_FALLBACK_KEY
+from ..storage.identity import linkless_id
 from .profiles import LoadedProfile, ProfileBlock
 
 SECTIONS = {
@@ -96,9 +98,10 @@ class Edition:
                 yield from json.loads(path.read_text(encoding="utf-8"))["items"]
 
 
-def candidates(items, feeds, published, url_key):
+def candidates(items, feeds, published, url_key, *, published_ids=()):
     """Filter before scoring. Sample busy feeds across the available time range."""
     seen = {url_key(url) for url in published}
+    seen_ids = set(published_ids)
     limits = {feed.name: feed.candidate_limit for feed in feeds if feed.candidate_limit}
     grouped = {}
     for item in items:
@@ -110,10 +113,16 @@ def candidates(items, feeds, published, url_key):
             continue
         if category == "weekly" and "科技爱好者周刊" not in item.title:
             continue
-        key = url_key(str(item.url))
-        if key in seen:
-            continue
-        seen.add(key)
+        if item.metadata.get(URL_IS_FALLBACK_KEY):
+            key = linkless_id(item.id)
+            if key in seen_ids:
+                continue
+            seen_ids.add(key)
+        else:
+            key = url_key(str(item.url))
+            if key in seen:
+                continue
+            seen.add(key)
         item.metadata["edition_policy"] = True
         grouped.setdefault(item.metadata.get("feed_name"), []).append(item)
     result = []
