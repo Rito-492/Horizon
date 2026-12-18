@@ -1,0 +1,534 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-19",
+  "edition": "am",
+  "language": "zh",
+  "run": {
+    "generated_at": "2026-12-18T22:41:18.156422+00:00",
+    "candidates": 108,
+    "analysis_failures": 1,
+    "by_section": {
+      "blog": 11,
+      "software": 14,
+      "ai": 8,
+      "domestic": 20,
+      "world": 4,
+      "consumer": 9,
+      "life": 7
+    },
+    "passed_by_section": {
+      "blog": 2,
+      "software": 9,
+      "ai": 4,
+      "consumer": 4,
+      "domestic": 2,
+      "life": 7
+    },
+    "attempted_by_section": {
+      "blog": 2,
+      "ai": 3,
+      "software": 6,
+      "domestic": 2,
+      "life": 4,
+      "consumer": 3
+    },
+    "passed": 28,
+    "deduplicated": 26,
+    "attempted": 20,
+    "failed": 1,
+    "collectors": [
+      {
+        "name": "GitHub",
+        "status": "empty",
+        "fetched": 0
+      },
+      {
+        "name": "Hacker News",
+        "status": "success",
+        "fetched": 11
+      },
+      {
+        "name": "RSS Feeds",
+        "status": "partial_failure",
+        "fetched": 257
+      },
+      {
+        "name": "Reddit",
+        "status": "failure",
+        "fetched": 0
+      },
+      {
+        "name": "Telegram",
+        "status": "success",
+        "fetched": 22
+      }
+    ]
+  },
+  "total": 290,
+  "selected": 19,
+  "items": [
+    {
+      "id": "6899c82f446fd4aeb3b82e02",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-1",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "OpenAI 推出 GPT-Live-1.2 全双工视频",
+      "score": 8.5,
+      "category": "ai",
+      "tags": [
+        "GPT-Live-1.2",
+        "real-time multimodal AI",
+        "OpenAI"
+      ],
+      "source_type": "hackernews",
+      "source": "OpenAI News",
+      "published_at": "2026-12-18T16:04:39+00:00",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+      "discussion_url": "https://news.ycombinator.com/item?id=50953208",
+      "summary": "OpenAI 于2026年12月18日推出GPT-Live-1.2，据称在ChatGPT与API中加入全双工视频，可边听边说边看实时共享画面。社区有人已将其接入游戏等实时场景，也有人反映近期音频模型体验下降、质疑产品定位及视觉理解原理。后述均为社区个人看法，未见独立验证。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "ba000309f181b992bfd33512",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-2",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "谷歌推出 Gemini Helium 模型",
+      "score": 7.5,
+      "category": null,
+      "tags": [
+        "Gemini",
+        "AI models"
+      ],
+      "source_type": "hackernews",
+      "source": "_hmj",
+      "published_at": "2026-12-18T16:33:12+00:00",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "discussion_url": "https://news.ycombinator.com/item?id=50953587",
+      "summary": "谷歌2026年12月推出Gemini Helium，面向高并发与低延迟多智能体任务，提供100万Tokens上下文，输入每百万Tokens 1.5美元、输出7.5美元，已全球推送。官方称其多项基准较Gemini Hydrogen更强且成本更低，但部分成绩来自内部评测，尚待独立验证。社区认可其速度与能力，却普遍批评命名令人困惑。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "b24db00c976277c2c98b9588",
+      "section": "ai",
+      "reading": "brief",
+      "anchor": "item-ai-3",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "华为2027年AI芯片出货目标超200万颗，HBM短缺成变数",
+      "score": 6.5,
+      "category": null,
+      "tags": [
+        "华为",
+        "AI芯片"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-18T10:37:12+00:00",
+      "url": "https://www.reuters.com/world/china/huawei-targets-over-2-million-ai-chips-2027-memory-shortage-threatens-goal-2026-12-18/",
+      "discussion_url": null,
+      "summary": "路透社12月18日援引三名知情人士称，华为向供应商提出2027年出货超200万颗AI芯片的规划指引，约为今年两倍，非交付预测，HBM短缺或令目标存不确定性。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "3839cd98adefd3b98c60f608",
+      "section": "software",
+      "reading": "focus",
+      "anchor": "item-software-1",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "Anthropic发布早期研究语言Rattle",
+      "score": 8.0,
+      "category": null,
+      "tags": [
+        "Rattle",
+        "programming languages",
+        "formal verification"
+      ],
+      "source_type": "hackernews",
+      "source": "guybedo",
+      "published_at": "2026-12-18T16:15:01+00:00",
+      "url": "https://github.com/anthropics/rattle",
+      "discussion_url": "https://news.ycombinator.com/item?id=50953345",
+      "summary": "Anthropic研究人员发布Rattle编程语言的研究性版本，强调形式化验证与正确性保证（精化定理），公开源码与文档并征集反馈。该项目明确处于早期阶段、非成熟工具；社区有人质疑其验证假设表述不足，也有评论推测它源自Anthropic用模型扩展形式化验证的尝试，后者未获证实。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "88fb60cbc807b0555d98cdd6",
+      "section": "software",
+      "reading": "focus",
+      "anchor": "item-software-2",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "ATor：为低种子内容排优先级的存档工具",
+      "score": 6.5,
+      "category": null,
+      "tags": [
+        "open source tools",
+        "digital preservation",
+        "BitTorrent"
+      ],
+      "source_type": "hackernews",
+      "source": "rendx",
+      "published_at": "2026-12-18T18:06:01+00:00",
+      "url": "https://project-elyx.github.io/ATor/",
+      "discussion_url": "https://news.ycombinator.com/item?id=50955002",
+      "summary": "开源工具ATor用于梳理Anna's Archive种子群，找出低种子内容并优先保存。HN评论认为“dead”分类名易误导，因小文件种子可能仍部分可用；另有评论探讨分布式对象存储替代方案及日期含义。项目于2026-12-18发布，暂无成效数据。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "54da2507878c4ee720d91a45",
+      "section": "software",
+      "reading": "focus",
+      "anchor": "item-software-3",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "Passenger：开源跨平台 C#/.NET IDE 发布",
+      "score": 6.5,
+      "category": "github-trending",
+      "tags": [
+        "Passenger",
+        ".NET tooling",
+        "IDE"
+      ],
+      "source_type": "rss",
+      "source": "GitHub Trending - Daily",
+      "published_at": "2026-12-18T06:05:45+00:00",
+      "url": "https://github.com/Zaneris/passenger",
+      "discussion_url": null,
+      "summary": "Passenger 自称是一款免费、开源（MIT）、跨 Windows/macOS/Linux 的 C#/.NET IDE，内置回溯调试、Hot Reload、CPU/内存分析、数据库工具、实时 XAML 预览及 AI 代理接入，支持 .NET 11 与 C# 15。上述功能与性能说法均来自项目 README，尚无独立验证，实际效果待观察。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "f529cda7043af4dbcad609fa",
+      "section": "software",
+      "reading": "brief",
+      "anchor": "item-software-4",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "Anomaly开源免费PDF编辑器Darkline：Rust开发，支持Windows、macOS、Linux与Web",
+      "score": 6.5,
+      "category": "tech-flash",
+      "tags": [
+        "Darkline",
+        "PDF"
+      ],
+      "source_type": "rss",
+      "source": "IT之家",
+      "published_at": "2026-12-18T15:12:55+00:00",
+      "url": "https://www.ithome.com/1/044/339.htm",
+      "discussion_url": null,
+      "summary": "12月18日，Anomaly开源免费PDF工具Darkline，支持Windows/macOS/Linux/Web，提供CLI和MCP服务，成熟度待验证。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "16f06c5f8c2ec5da0f4287ce",
+      "section": "software",
+      "reading": "brief",
+      "anchor": "item-software-5",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "Swarmholler：离线检索Anna's Archive等书目目录",
+      "score": 6.0,
+      "category": null,
+      "tags": [
+        "open source tools",
+        "Swarmholler"
+      ],
+      "source_type": "hackernews",
+      "source": "rendx",
+      "published_at": "2026-12-18T18:04:36+00:00",
+      "url": "https://github.com/emberian/swarmholler",
+      "discussion_url": "https://news.ycombinator.com/item?id=50954980",
+      "summary": "据称Swarmholler将Anna's Archive等目录建成SQLite索引离线检索，可按需抓torrent分片校验哈希，经OpenAlex查开放PDF。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "93a30d985dd541b58c9874ae",
+      "section": "consumer",
+      "reading": "brief",
+      "anchor": "item-consumer-1",
+      "profile": "tech-news",
+      "group": "Consumer Tech",
+      "title": "iOS 27.3十项新变化",
+      "score": 6.0,
+      "category": "apple",
+      "tags": [
+        "iOS",
+        "iPhone"
+      ],
+      "source_type": "rss",
+      "source": "MacRumors",
+      "published_at": "2026-12-18T17:02:00+00:00",
+      "url": "https://www.macrumors.com/2026/12/18/new-things-iphone-can-do-ios-27-3/",
+      "discussion_url": null,
+      "summary": "MacRumors称苹果12月14日发布iOS 27.3，含改版健康、Siri AI及Safari暗色；部分功能限机型地区，服务器请求有每日上限。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "9f777dcf266cc59b161a9f2a",
+      "section": "consumer",
+      "reading": "brief",
+      "anchor": "item-consumer-2",
+      "profile": "tech-news",
+      "group": "Consumer Tech",
+      "title": "TP-Link美国公司更名Arqorem",
+      "score": 5.5,
+      "category": null,
+      "tags": [
+        "TP-Link",
+        "routers"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-18T12:36:17+00:00",
+      "url": "https://www.theverge.com/gadgets/1059006/tp-link-arqorem-name-change-chinese-router-ban",
+      "discussion_url": null,
+      "summary": "据The Verge，TP-Link美国公司更名Arqorem，产品保留原品牌；公司称系在路由器禁令下与中国切割。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "1ad92dcba5594f7c69639198",
+      "section": "consumer",
+      "reading": "brief",
+      "anchor": "item-consumer-3",
+      "profile": "tech-news",
+      "group": "Consumer Tech",
+      "title": "TCL自述2026年Token消耗超14万亿，AI设计显示器面板已发布",
+      "score": 5.5,
+      "category": "tech-flash",
+      "tags": [
+        "TCL",
+        "显示面板"
+      ],
+      "source_type": "rss",
+      "source": "IT之家",
+      "published_at": "2026-12-18T13:36:55+00:00",
+      "url": "https://www.ithome.com/1/044/322.htm",
+      "discussion_url": null,
+      "summary": "TCL称已上线超1万个AI Agent、2026年Token消耗超14万亿，AI设计的首款显示器面板32UD已发布；相关制造与效益数据为企业自述，未见独立验证。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "1669cdc8d90d306db353a222",
+      "section": "blog",
+      "reading": "deep",
+      "anchor": "item-blog-1",
+      "profile": "tech-blog",
+      "group": "Tech Blogs",
+      "title": "科技爱好者周刊（第 424 期）：Awesome 仓库不再 awesome",
+      "score": 4.5,
+      "category": "weekly",
+      "tags": [
+        "内容策展",
+        "AI 与信息收集"
+      ],
+      "source_type": "rss",
+      "source": "科技爱好者周刊",
+      "published_at": "2026-12-18T00:12:18+00:00",
+      "url": "http://www.ruanyifeng.com/blog/2026/12/weekly-issue-424.html",
+      "discussion_url": null,
+      "summary": "",
+      "sections": [
+        {
+          "title": "主文观点",
+          "content": "阮一峰在本期主文中认为，GitHub 的 Awesome 精选仓库更新慢、易过时，而直接问 AI 更通俗透彻，因此所有以信息收集、整理为目的的项目都已无用；他计划把周刊转为个人知识笔记与观点分享。这是作者的判断，文中未附对照证据。"
+        },
+        {
+          "title": "值得一看的工具",
+          "content": "Zellij：较新的终端复用器，可管理多个远程连接、断线后重连，可替代 Tmux。Portable Markdown：扩展 Markdown 语法，可含样式、字体和图像，跨平台打开样式一致，拟替代 PDF。coneshare：自托管文档分享工具，可了解对方是否打开、每页停留时长，并有动态水印防转发。"
+        },
+        {
+          "title": "适合谁读",
+          "content": "关注 AI 如何改变内容策展与信息获取的读者，可读主文并自行判断其主张；想寻找终端、文档或自托管工具的开发者，适合从工具栏快速扫一遍。"
+        }
+      ],
+      "references": []
+    },
+    {
+      "id": "ffe3c4ad0edadf13c0ebd500",
+      "section": "blog",
+      "reading": "deep",
+      "anchor": "item-blog-2",
+      "profile": "tech-news",
+      "group": "Tech Blogs",
+      "title": "AI 基准测试为何误导模型比较：任务设计与验证器的缺陷",
+      "score": 7.5,
+      "category": null,
+      "tags": [
+        "AI benchmarks",
+        "model evaluation"
+      ],
+      "source_type": "hackernews",
+      "source": "matt_d",
+      "published_at": "2026-12-18T08:44:07+00:00",
+      "url": "https://hamel.dev/blog/posts/benchmarks/",
+      "discussion_url": "https://news.ycombinator.com/item?id=50948647",
+      "summary": "Hamel 的博客文章《Lies, Damned Lies, and AI Benchmarks》系统剖析了 AI 基准测试的有效性问题，指出有缺陷的任务设计、自动验证器（verifier）和基准审计会扭曲模型之间的比较结论。文章具体讨论了测试被“钻空子”（模型针对测试而非真实能力取巧）、验证器判定错误，以及审计本身可信度存疑等失效模式，供从业者在评估模型宣称的能力时参考。这是一篇原创分析文章而非产品发布或实测结果，文中的问题清单来自作者对基准构建实践的批判性梳理。",
+      "sections": [
+        {
+          "title": "背景",
+          "content": "AI 基准测试通常由任务集和自动验证器（如单元测试或命令检查）组成：模型在任务上产出解决方案，验证器判定是否通过，得分据此比较不同模型。正因如此，任务设计和验证器本身若有缺陷——例如测试可被应试式代码轻易通过、或隐藏测试导致分数退化为猜测出题意图——模型排名就可能失真，这正是本文批判评测有效性的出发点。"
+        },
+        {
+          "title": "社区讨论",
+          "content": "Hacker News 读者大体认同文章，但也补充了反面视角：stbenjam 认为对基准审计本身也应保持怀疑，因为该领域存在“追名逐利”的动机，他举例说一个不懂 vim 的模型来审计“退出 vim 不保存”任务时，可能认可只检查 `:q!` 的验证器，说明审计质量取决于审计者的领域知识。artrockalter 则从实践出发指出编码基准两难：测试公开时 AI 会写出轻易通过的代码，隐藏测试时得分又退化为“猜出题者意图”的能力。A_D_E_P_T 的个人经验是当前前沿模型能力参差不齐、基准分数参考价值有限，应按具体用途（编码、多模态、研究写作）逐一试用后选型。"
+        }
+      ],
+      "references": []
+    },
+    {
+      "id": "e2a717166de3c99f3b6b34f3",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-1",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "中央气象台继续发布冰冻黄色预警",
+      "score": 7.5,
+      "category": "weather",
+      "tags": [
+        "冰冻预警",
+        "冻雨"
+      ],
+      "source_type": "rss",
+      "source": "中国天气网",
+      "published_at": "2026-12-18T18:10:06+08:00",
+      "url": "https://news.weather.com.cn/2026/12/4901210.shtml",
+      "discussion_url": null,
+      "summary": "中央气象台12月18日18时继续发布冰冻黄色预警，18日20时至19日20时贵州中部和东南部、湖南西部和南部、安徽西南部等地有冻雨或冰粒，局地8毫米以上。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "bdc06ff254227c0f7a563bc5",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-2",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "官方确认：跨线兰渝铁路D字头列车2027年一季度起停运",
+      "score": 6.5,
+      "category": "domestic",
+      "tags": [
+        "铁路调图",
+        "兰渝铁路"
+      ],
+      "source_type": "rss",
+      "source": "澎湃新闻 · 中国政库",
+      "published_at": "2026-12-18T12:39:34+00:00",
+      "url": "https://www.thepaper.cn/newsDetail_forward_34732942",
+      "discussion_url": null,
+      "summary": "巴中市交通运输局12月18日答复称，因国铁执行“动货分离”，2027年一季度调图起跨线兰渝铁路的D字头列车全部停运，巴中至广州、杭州车次受影响。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "f6b20fd0dec7789d53cac6a2",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-3",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "寒潮致长江部分航段临时管制、15条客汽渡线停航",
+      "score": 6.0,
+      "category": "domestic",
+      "tags": [
+        "长江航运",
+        "寒潮天气"
+      ],
+      "source_type": "rss",
+      "source": "中国新闻网 · 社会",
+      "published_at": "2026-12-18T14:02:10+00:00",
+      "url": "https://www.chinanews.com.cn/sh/2026/12-18/10751419.shtml",
+      "discussion_url": null,
+      "summary": "据长江海事局，截至12月18日19时，寒潮致长江安庆、芜湖段江面能见度不良，实施临时交通管制，黄石、九江段协助交通组织，15条客汽渡线停航。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "3f0587314333c2555291991e",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-4",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "北京基本建成老年健康服务体系",
+      "score": 6.0,
+      "category": "domestic",
+      "tags": [
+        "老年健康服务",
+        "社区卫生"
+      ],
+      "source_type": "rss",
+      "source": "中国新闻网 · 社会",
+      "published_at": "2026-12-18T12:04:53+00:00",
+      "url": "https://www.chinanews.com.cn/sh/2026/12-18/10751273.shtml",
+      "discussion_url": null,
+      "summary": "中新网12月18日报道，北京已基本建成老年健康服务体系，含65岁以上免费体检、入院评估和家庭医生随访。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "740fce77968c24130bc435e5",
+      "section": "domestic",
+      "reading": "brief",
+      "anchor": "item-domestic-1",
+      "profile": "society",
+      "group": "China",
+      "title": "乌鲁木齐确诊3例中东呼吸综合征，1例死亡",
+      "score": 7.5,
+      "category": null,
+      "tags": [
+        "中东呼吸综合征",
+        "公共卫生"
+      ],
+      "source_type": "telegram",
+      "source": "tnews365",
+      "published_at": "2026-12-18T10:41:22+00:00",
+      "url": "https://www.wlmq.gov.cn/wlmqs/c119054/202612/1f17bf8f205e42b7b5b2755fafce4a09.shtml",
+      "discussion_url": null,
+      "summary": "乌鲁木齐通报，11月30日起发现的3例不明原因肺炎于12月17日确诊为中东呼吸综合征，1例79岁女性因基础疾病并发症死亡；现无新增病例，密切接触者监测无异常。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "1513d29fbfeee683f196c4d2",
+      "section": "domestic",
+      "reading": "brief",
+      "anchor": "item-domestic-2",
+      "profile": "society",
+      "group": "China",
+      "title": "宁夏西吉地震受灾群众回迁",
+      "score": 6.0,
+      "category": "domestic",
+      "tags": [
+        "西吉地震",
+        "宁夏"
+      ],
+      "source_type": "rss",
+      "source": "中国新闻网 · 社会",
+      "published_at": "2026-12-18T11:13:14+00:00",
+      "url": "https://www.chinanews.com.cn/sh/2026/12-18/10751228.shtml",
+      "discussion_url": null,
+      "summary": "受甘肃会宁5.8级地震影响的宁夏西吉县完成房屋安全鉴定后，12月18日组织173名群众返回震湖乡、田坪乡，入住安全住房或过渡安置板房。",
+      "sections": [],
+      "references": []
+    }
+  ]
+}
