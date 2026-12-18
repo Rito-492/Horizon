@@ -11,36 +11,36 @@ lang: zh
 
 ---
 
-**AI 与技术前沿**
+**AI Frontiers**
 1. 【重点关注】[Mistral 5 Nano 与 Flash 发布](#item-ai-1) ⭐️ 8.0/10
 2. 【重点关注】[Claude 猜想计划](#item-ai-2) ⭐️ 7.5/10
 
-**编程与开源**
+**Code &amp; Open Source**
 1. 【深度阅读】[1Password 浏览器自动填充被指泄露姓名、邮箱与部分卡号](#item-software-1) ⭐️ 7.5/10
 2. 【快讯】[CVE-2026-128988：PHP 旧式字符集转义绕过](#item-software-2) ⭐️ 7.5/10
 3. 【重点关注】[解密爱泼斯坦碎纸文件](#item-software-3) ⭐️ 7.0/10
 4. 【重点关注】[HeyGen 开源 HyperFrames 视频编辑器](#item-software-4) ⭐️ 7.0/10
 
-**消费科技**
+**Consumer Tech**
 1. 【快讯】[AMD Radeon vBIOS 漏洞：部分系列不修复](#item-consumer-1) ⭐️ 6.5/10
 2. 【快讯】[苹果自助维修计划扩展至印度](#item-consumer-2) ⭐️ 6.0/10
 
-**生活与服务**
+**Everyday Life**
 1. 【快讯】[苹果收紧中国大陆 Apple 账户换区规则](#item-life-1) ⭐️ 6.5/10
 2. 【快讯】[新一轮雨雪冰冻来袭 中东部气温持续偏低](#item-life-2) ⭐️ 6.5/10
 
-**国内社会**
+**China**
 1. 【快讯】[国务院食安办挂牌督办哈尔滨濒死猪肉案](#item-domestic-1) ⭐️ 7.0/10
 2. 【快讯】[博主伪造百万元捐款截图、实际仅捐 0.1 元](#item-domestic-2) ⭐️ 6.5/10
 3. 【快讯】[南方五省区 123 条输电线路覆冰](#item-domestic-3) ⭐️ 6.5/10
 
-**国际动态**
+**World**
 1. 【重点关注】[欧盟因成瘾性设计对 TikTok 罚款 19.1 亿欧元，TikTok 将上诉](#item-world-1) ⭐️ 6.5/10
 2. 【快讯】[美国国会推翻特朗普否决，爱泼斯坦档案法案生效](#item-world-2) ⭐️ 6.5/10
 
 ---
 
-## AI 与技术前沿
+## AI Frontiers
 
 <a id="item-ai-1"></a>
 ### [Mistral 5 Nano 与 Flash 发布](https://mistral.ai/news/mistral-5/) ⭐️ 8.0/10
@@ -49,7 +49,7 @@ Mistral 于 2026 年 12 月 17 日发布 Mistral 5 Nano 与 Flash 两款模型�
 
 hackernews · terramex · 12月17日 18:33 · [社区讨论](https://news.ycombinator.com/item?id=50940325)
 
-**标签**: `#AI models`, `#Mistral`, `#benchmarks`, `#open models`, `#efficiency`
+**标签**: `#AI models`, `#Mistral`
 
 ---
 
@@ -60,11 +60,11 @@ Anthropic 于 2026 年 12 月 17 日发布 Claude Conjectures 项目，拟资助
 
 hackernews · acossta · 12月17日 17:05 · [社区讨论](https://news.ycombinator.com/item?id=50938868)
 
-**标签**: `#ai-science`, `#hypothesis-generation`, `#anthropic`, `#biology`, `#research-funding`
+**标签**: `#ai-science`, `#hypothesis-generation`
 
 ---
 
-## 编程与开源
+## Code &amp; Open Source
 
 <a id="item-software-1"></a>
 ### [1Password 浏览器自动填充被指泄露姓名、邮箱与部分卡号](https://www.terra.security/blog/1leak-1password-autofill-leak) ⭐️ 7.5/10
@@ -87,7 +87,7 @@ hackernews · mkmk · 12月17日 17:43 · [社区讨论](https://news.ycombinato
 </ul>
 </details>
 
-**标签**: `#security`, `#password-manager`, `#browser-extensions`, `#privacy`, `#vulnerability`
+**标签**: `#security`, `#password-manager`
 
 ---
 
@@ -98,7 +98,7 @@ PHP 披露 CVE-2026-128988：shell 转义在旧式非 UTF-8 字符集下被绕�
 
 hackernews · petecooper · 12月17日 14:22 · [社区讨论](https://news.ycombinator.com/item?id=50936130)
 
-**标签**: `#php`, `#security`, `#command-injection`, `#cve`, `#shell-escaping`
+**标签**: `#security`
 
 ---
 
@@ -109,7 +109,7 @@ hackernews · petecooper · 12月17日 14:22 · [社区讨论](https://news.ycom
 
 hackernews · dvrp · 12月17日 04:44 · [社区讨论](https://news.ycombinator.com/item?id=50930817)
 
-**标签**: `#document-reconstruction`, `#computer-vision`, `#image-processing`, `#open-source-tools`, `#forensics`
+**标签**: `#document-reconstruction`, `#computer-vision`
 
 ---
 
@@ -120,11 +120,11 @@ HeyGen 开源视频编辑器 HyperFrames（Apache 2.0，Node.js ≥22.19），�
 
 rss · GitHub Trending - Daily · 12月17日 06:49
 
-**标签**: `#open-source`, `#ai-video`, `#developer-tools`, `#github-trending`
+**标签**: `#open-source`, `#ai-video`
 
 ---
 
-## 消费科技
+## Consumer Tech
 
 <a id="item-consumer-1"></a>
 ### [AMD Radeon vBIOS 漏洞：部分系列不修复](https://news.qq.com/rain/a/20261216A07S9B00) ⭐️ 6.5/10
@@ -133,7 +133,7 @@ AMD 12 月 8 日披露 Radeon vBIOS 漏洞，RX 5000/6000 因硬件限制不修�
 
 telegram · zaihuapd · 12月17日 15:02
 
-**标签**: `#security`, `#hardware`, `#amd`, `#firmware`, `#gpu`
+**标签**: `#security`
 
 ---
 
@@ -144,11 +144,11 @@ telegram · zaihuapd · 12月17日 15:02
 
 rss · MacRumors · 12月17日 12:30
 
-**标签**: `#apple`, `#self-service-repair`, `#right-to-repair`, `#india`
+**标签**: `#apple`
 
 ---
 
-## 生活与服务
+## Everyday Life
 
 <a id="item-life-1"></a>
 ### [苹果收紧中国大陆 Apple 账户换区规则](https://support.apple.com/zh-cn/118283) ⭐️ 6.5/10
@@ -157,7 +157,7 @@ rss · MacRumors · 12月17日 12:30
 
 telegram · zaihuapd · 12月17日 13:47
 
-**标签**: `#apple`, `#账户政策`, `#中国区`, `#消费者权益`
+**标签**: `#apple`
 
 ---
 
@@ -168,11 +168,11 @@ telegram · zaihuapd · 12月17日 13:47
 
 rss · 中国天气网 · 12月17日 08:00
 
-**标签**: `#天气预警`, `#雨雪冰冻`, `#暴雪`, `#交通出行`, `#低温`
+**标签**: `#天气预警`
 
 ---
 
-## 国内社会
+## China
 
 <a id="item-domestic-1"></a>
 ### [国务院食安办挂牌督办哈尔滨濒死猪肉案](https://www.news.cn/20261217/b792232ce63d400ba627eb0f8686429f/c.html) ⭐️ 7.0/10
@@ -181,7 +181,7 @@ rss · 中国天气网 · 12月17日 08:00
 
 telegram · zaihuapd · 12月17日 13:15
 
-**标签**: `#食品安全`, `#挂牌督办`, `#哈尔滨`, `#市场监管`, `#公众健康`
+**标签**: `#食品安全`
 
 ---
 
@@ -192,7 +192,7 @@ telegram · zaihuapd · 12月17日 13:15
 
 rss · 中国新闻网 · 社会 · 12月17日 14:44
 
-**标签**: `#捐款造假`, `#网络诚信`, `#地震`, `#法律责任`, `#慈善`
+**标签**: `#捐款造假`
 
 ---
 
@@ -203,11 +203,11 @@ rss · 中国新闻网 · 社会 · 12月17日 14:44
 
 rss · 中国新闻网 · 社会 · 12月17日 13:04
 
-**标签**: `#寒潮`, `#输电线路覆冰`, `#南方电网`, `#天气`, `#电力安全`
+**标签**: `#寒潮`
 
 ---
 
-## 国际动态
+## World
 
 <a id="item-world-1"></a>
 ### [欧盟因成瘾性设计对 TikTok 罚款 19.1 亿欧元，TikTok 将上诉](https://digital-strategy.ec.europa.eu/en/news/commission-fines-tiktok-eur191-billion-breaching-digital-services-act?hl=zh-CN) ⭐️ 6.5/10
@@ -216,7 +216,7 @@ rss · 中国新闻网 · 社会 · 12月17日 13:04
 
 telegram · zaihuapd · 12月17日 14:32
 
-**标签**: `#欧盟`, `#TikTok`, `#数字服务法案`, `#平台监管`, `#未成年人保护`, `#罚款`
+**标签**: `#欧盟`, `#TikTok`
 
 ---
 
@@ -227,7 +227,7 @@ telegram · zaihuapd · 12月17日 14:32
 
 rss · BBC World · 12月17日 22:21
 
-**标签**: `#US Congress`, `#veto override`, `#Epstein files`, `#legislation`
+**标签**: `#US Congress`
 
 ---
 {% endraw %}

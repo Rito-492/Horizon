@@ -75,16 +75,13 @@
       "reading": "focus",
       "anchor": "item-ai-1",
       "profile": "tech-news",
-      "group": "AI 与技术前沿",
+      "group": "AI Frontiers",
       "title": "Google发布Gemini Live 1与Gemini Live Duplex 1",
       "score": 7.5,
       "category": null,
       "tags": [
         "gemini",
-        "google",
-        "voice-ai",
-        "full-duplex-speech",
-        "real-time-ai"
+        "google"
       ],
       "source_type": "hackernews",
       "source": "acossta",
@@ -101,16 +98,13 @@
       "reading": "focus",
       "anchor": "item-ai-2",
       "profile": "tech-news",
-      "group": "AI 与技术前沿",
+      "group": "AI Frontiers",
       "title": "Meta 发布 Muse Video 2，报道列称其居多项视频榜单首位",
       "score": 7.5,
       "category": "tech-flash",
       "tags": [
         "video generation",
-        "Meta",
-        "AI models",
-        "benchmarks",
-        "text-to-video"
+        "Meta"
       ],
       "source_type": "rss",
       "source": "IT之家",
@@ -127,15 +121,12 @@
       "reading": "brief",
       "anchor": "item-ai-3",
       "profile": "tech-news",
-      "group": "AI 与技术前沿",
+      "group": "AI Frontiers",
       "title": "腾讯混元发布混元图像3.5，面向专业视觉设计",
       "score": 7.0,
       "category": null,
       "tags": [
-        "text-to-image",
-        "image-editing",
-        "generative-ai",
-        "Tencent-Hunyuan"
+        "text-to-image"
       ],
       "source_type": "telegram",
       "source": "zaihuapd",
@@ -152,16 +143,13 @@
       "reading": "focus",
       "anchor": "item-software-1",
       "profile": "tech-news",
-      "group": "编程与开源",
+      "group": "Code & Open Source",
       "title": "Linux内核DirtyWrap提权漏洞影响v4.20起内核",
       "score": 8.0,
       "category": null,
       "tags": [
         "linux-kernel",
-        "privilege-escalation",
-        "security-vulnerability",
-        "docker-escape",
-        "ktls"
+        "privilege-escalation"
       ],
       "source_type": "hackernews",
       "source": "MarcScott",
@@ -178,16 +166,12 @@
       "reading": "brief",
       "anchor": "item-software-2",
       "profile": "tech-news",
-      "group": "编程与开源",
+      "group": "Code & Open Source",
       "title": "PgBouncer 1.26.2 修复 10 个 CVE",
       "score": 8.0,
       "category": null,
       "tags": [
-        "pgbouncer",
-        "security",
-        "cve",
-        "postgresql",
-        "open-source"
+        "pgbouncer"
       ],
       "source_type": "hackernews",
       "source": "wondersky",
@@ -204,16 +188,12 @@
       "reading": "brief",
       "anchor": "item-consumer-1",
       "profile": "tech-news",
-      "group": "消费科技",
+      "group": "Consumer Tech",
       "title": "绿联 ZFS 存储模式开启公测招募，仅限 DXP 机型",
       "score": 6.5,
       "category": "tech-flash",
       "tags": [
-        "NAS",
-        "ZFS",
-        "UGOS",
-        "存储",
-        "公测"
+        "NAS"
       ],
       "source_type": "rss",
       "source": "IT之家",
@@ -230,16 +210,12 @@
       "reading": "brief",
       "anchor": "item-consumer-2",
       "profile": "tech-news",
-      "group": "消费科技",
+      "group": "Consumer Tech",
       "title": "赛力斯 AIROB 首款消费级四足机器人 Brio 首秀",
       "score": 6.0,
       "category": "tech-flash",
       "tags": [
-        "四足机器人",
-        "具身智能",
-        "消费级硬件",
-        "豆包模型",
-        "产品发布"
+        "四足机器人"
       ],
       "source_type": "rss",
       "source": "IT之家",
@@ -256,16 +232,13 @@
       "reading": "deep",
       "anchor": "item-blog-1",
       "profile": "tech-news",
-      "group": "技术博客与思考",
+      "group": "Tech Blogs",
       "title": "用 pymobiledevice3 逆向 iOS「系统数据」存储",
       "score": 7.5,
       "category": null,
       "tags": [
         "ios",
-        "storage",
-        "apfs",
-        "filesystem",
-        "reverse-engineering"
+        "storage"
       ],
       "source_type": "hackernews",
       "source": "skimberk1",
@@ -308,17 +281,13 @@
       "reading": "focus",
       "anchor": "item-life-1",
       "profile": "society",
-      "group": "生活与服务",
+      "group": "Everyday Life",
       "title": "涉“幽灵外卖”，快手平台被罚没4.17亿元",
       "score": 8.5,
       "category": null,
       "tags": [
-        "食品安全",
-        "幽灵外卖",
-        "快手",
-        "市场监管",
-        "外卖平台",
-        "消费者权益"
+        "消费者权益",
+        "食品安全"
       ],
       "source_type": "telegram",
       "source": "zaihuapd",
@@ -335,16 +304,12 @@
       "reading": "brief",
       "anchor": "item-life-2",
       "profile": "society",
-      "group": "生活与服务",
+      "group": "Everyday Life",
       "title": "17家平台金融营销整改情况通报，8家被指不到位",
       "score": 7.0,
       "category": "consumer-rights",
       "tags": [
-        "金融监管",
-        "消费者权益",
-        "互联网平台",
-        "信贷营销",
-        "行业自律"
+        "消费者权益"
       ],
       "source_type": "rss",
       "source": "澎湃新闻 · 澎湃质量观",
@@ -361,15 +326,12 @@
       "reading": "brief",
       "anchor": "item-life-3",
       "profile": "society",
-      "group": "生活与服务",
+      "group": "Everyday Life",
       "title": "言短意长｜高铁电子发票180天开票时限的三层规则出处与旅客诉讼",
       "score": 7.0,
       "category": "domestic",
       "tags": [
-        "消费者权益",
-        "铁路",
-        "电子发票",
-        "12306"
+        "消费者权益"
       ],
       "source_type": "rss",
       "source": "澎湃新闻 · 中国政库",
@@ -386,18 +348,13 @@
       "reading": "focus",
       "anchor": "item-domestic-1",
       "profile": "society",
-      "group": "国内社会",
+      "group": "China",
       "title": "全球碳计划预测2026年中国碳排放或现2016年以来首次下降",
       "score": 6.5,
       "category": null,
       "tags": [
         "碳排放",
-        "气候变化",
-        "能源",
-        "中国",
-        "预测",
-        "煤炭",
-        "可再生能源"
+        "气候变化"
       ],
       "source_type": "telegram",
       "source": "zaihuapd",
@@ -414,16 +371,12 @@
       "reading": "brief",
       "anchor": "item-domestic-2",
       "profile": "society",
-      "group": "国内社会",
+      "group": "China",
       "title": "上海警方披露两起“回流药”跨省贩售案",
       "score": 6.5,
       "category": "domestic",
       "tags": [
-        "医保基金",
-        "回流药",
-        "警方",
-        "药品安全",
-        "上海"
+        "医保基金"
       ],
       "source_type": "rss",
       "source": "中国新闻网 · 社会",
@@ -440,16 +393,12 @@
       "reading": "brief",
       "anchor": "item-domestic-3",
       "profile": "society",
-      "group": "国内社会",
+      "group": "China",
       "title": "国家移民管理局推出6项措施支持海南自贸港，新增20国免签入境",
       "score": 6.5,
       "category": "domestic",
       "tags": [
-        "海南自贸港",
-        "出入境管理",
-        "免签政策",
-        "口岸通关",
-        "公共政策"
+        "海南自贸港"
       ],
       "source_type": "rss",
       "source": "澎湃新闻 · 中国政库",
@@ -466,16 +415,12 @@
       "reading": "brief",
       "anchor": "item-world-1",
       "profile": "society",
-      "group": "国际动态",
+      "group": "World",
       "title": "美参议院通过网联汽车法案 尚待签署",
       "score": 7.0,
       "category": null,
       "tags": [
-        "中美关系",
-        "汽车出口",
-        "立法",
-        "网联汽车",
-        "贸易限制"
+        "中美关系"
       ],
       "source_type": "telegram",
       "source": "zaihuapd",

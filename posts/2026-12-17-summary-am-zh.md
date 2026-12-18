@@ -11,18 +11,18 @@ lang: zh
 
 ---
 
-**AI 与技术前沿**
+**AI Frontiers**
 1. 【重点关注】[Gemini Titanium 网络安全模型](#item-ai-1) ⭐️ 7.0/10
 2. 【重点关注】[小米射频团队论文入选 IEDM 2026](#item-ai-2) ⭐️ 7.0/10
 
-**编程与开源**
+**Code &amp; Open Source**
 1. 【重点关注】[浏览器内实时体积极云渲染（WebGL 2）](#item-software-1) ⭐️ 7.5/10
 2. 【重点关注】[iOS“不允许”未能阻止应用访问摄像头：CVE-2026-86990 已修复](#item-software-2) ⭐️ 7.5/10
 3. 【快讯】[Oracle24Shell 漏洞：需认证前远程执行命令](#item-software-3) ⭐️ 7.5/10
 4. 【重点关注】[Horizon：用 Rust 重写 Minecraft 26.3](#item-software-4) ⭐️ 7.5/10
 5. 【快讯】[Unix 动态链接器与 C 库解耦论文](#item-software-5) ⭐️ 7.0/10
 
-**生活与服务**
+**Everyday Life**
 1. 【快讯】[文旅部提示：黄河以南大范围雨雪冰冻](#item-life-1) ⭐️ 7.0/10
 2. 【快讯】[寒潮致粤北连州低温雨雪 瑶乡新八村迎今冬首雪](#item-life-2) ⭐️ 6.5/10
 3. 【重点关注】[AI 使用前先管好数据：备份、导出与本地保护](#item-life-3) ⭐️ 6.5/10
@@ -30,7 +30,7 @@ lang: zh
 
 ---
 
-## AI 与技术前沿
+## AI Frontiers
 
 <a id="item-ai-1"></a>
 ### [Gemini Titanium 网络安全模型](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/) ⭐️ 7.0/10
@@ -39,7 +39,7 @@ lang: zh
 
 hackernews · acossta · 12月16日 16:03 · [社区讨论](https://news.ycombinator.com/item?id=50921547)
 
-**标签**: `#cybersecurity`, `#AI models`, `#Google`, `#security research`
+**标签**: `#cybersecurity`, `#AI models`
 
 ---
 
@@ -50,11 +50,11 @@ hackernews · acossta · 12月16日 16:03 · [社区讨论](https://news.ycombin
 
 telegram · zaihuapd · 12月16日 13:37
 
-**标签**: `#IEDM 2026`, `#6G`, `#GaN power amplifier`, `#RF front-end`, `#mobile hardware`
+**标签**: `#IEDM 2026`, `#6G`
 
 ---
 
-## 编程与开源
+## Code &amp; Open Source
 
 <a id="item-software-1"></a>
 ### [浏览器内实时体积极云渲染（WebGL 2）](https://cloud-lab-lovis.vercel.app/) ⭐️ 7.5/10
@@ -63,7 +63,7 @@ telegram · zaihuapd · 12月16日 13:37
 
 hackernews · Ericuka · 12月16日 10:14 · [社区讨论](https://news.ycombinator.com/item?id=50917360)
 
-**标签**: `#computer-graphics`, `#webgl`, `#raymarching`, `#browser-graphics`, `#open-source`
+**标签**: `#open-source`, `#computer-graphics`
 
 ---
 
@@ -74,7 +74,7 @@ iOS 权限绕过漏洞 CVE-2026-86990 允许应用在用户点按“允许访问
 
 hackernews · MrFinch · 12月16日 19:19 · [社区讨论](https://news.ycombinator.com/item?id=50924548)
 
-**标签**: `#iOS security`, `#CVE`, `#camera permission`, `#privacy`, `#Apple`
+**标签**: `#iOS security`, `#CVE`
 
 ---
 
@@ -85,7 +85,7 @@ hackernews · MrFinch · 12月16日 19:19 · [社区讨论](https://news.ycombin
 
 telegram · zaihuapd · 12月16日 16:25
 
-**标签**: `#security`, `#oracle-database`, `#rce`, `#vulnerability`, `#enterprise-software`
+**标签**: `#security`
 
 ---
 
@@ -96,7 +96,7 @@ Horizon 官方页面称其为用 Rust 从头重写的 Minecraft 26.3，可打开
 
 rss · GitHub Trending - Daily · 12月16日 12:04
 
-**标签**: `#rust`, `#open-source`, `#game-engine`, `#minecraft`, `#cross-platform`
+**标签**: `#open-source`, `#rust`
 
 ---
 
@@ -107,11 +107,11 @@ rss · GitHub Trending - Daily · 12月16日 12:04
 
 hackernews · mfrw · 12月16日 14:01 · [社区讨论](https://news.ycombinator.com/item?id=50919789)
 
-**标签**: `#dynamic-linker`, `#elf-loader`, `#systems-research`, `#unix`, `#glibc`
+**标签**: `#dynamic-linker`
 
 ---
 
-## 生活与服务
+## Everyday Life
 
 <a id="item-life-1"></a>
 ### [文旅部提示：黄河以南大范围雨雪冰冻](https://www.thepaper.cn/newsDetail_forward_34710514) ⭐️ 7.0/10
@@ -120,7 +120,7 @@ hackernews · mfrw · 12月16日 14:01 · [社区讨论](https://news.ycombinato
 
 rss · 澎湃新闻 · 中国政库 · 12月16日 03:49
 
-**标签**: `#天气预警`, `#文旅部`, `#雨雪冰冻`, `#旅游安全`, `#景区管理`
+**标签**: `#天气预警`
 
 ---
 
@@ -131,7 +131,7 @@ rss · 澎湃新闻 · 中国政库 · 12月16日 03:49
 
 rss · 中国新闻网 · 社会 · 12月16日 11:41
 
-**标签**: `#寒潮`, `#广东`, `#低温`, `#道路结冰`, `#清远连州`
+**标签**: `#寒潮`
 
 ---
 
@@ -142,7 +142,7 @@ rss · 中国新闻网 · 社会 · 12月16日 11:41
 
 rss · 少数派 · 12月16日 03:08
 
-**标签**: `#数据安全`, `#AI`, `#云服务`, `#数据备份`, `#数字生活`
+**标签**: `#数据安全`, `#AI`
 
 ---
 
@@ -153,7 +153,7 @@ rss · 少数派 · 12月16日 03:08
 
 rss · 澎湃新闻 · 澎湃质量观 · 12月15日 23:40
 
-**标签**: `#消费维权`, `#预付卡`, `#美容院`, `#上海`, `#法院判决`
+**标签**: `#消费维权`
 
 ---
 {% endraw %}

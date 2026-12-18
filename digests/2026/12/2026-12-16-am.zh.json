@@ -12,16 +12,13 @@
       "reading": "focus",
       "anchor": "item-ai-1",
       "profile": "tech-news",
-      "group": "AI 与技术前沿",
+      "group": "AI Frontiers",
       "title": "OpenPilot 1.0 发布：开放权重的端到端驾驶模型",
       "score": 8.0,
       "category": null,
       "tags": [
         "openpilot",
-        "autonomous-driving",
-        "open-weights",
-        "machine-learning",
-        "adas"
+        "autonomous-driving"
       ],
       "source_type": "hackernews",
       "source": "aghuang",
@@ -38,16 +35,13 @@
       "reading": "deep",
       "anchor": "item-ai-2",
       "profile": "tech-blog",
-      "group": "AI 与技术前沿",
+      "group": "AI Frontiers",
       "title": "MI355X 多节点分离推理的实测调优",
       "score": 8.0,
       "category": "llm-inference",
       "tags": [
         "disaggregated-inference",
-        "vllm",
-        "speculative-decoding",
-        "AMD-Instinct",
-        "LLM-serving"
+        "vllm"
       ],
       "source_type": "rss",
       "source": "vLLM Blog",
@@ -77,14 +71,11 @@
       "reading": "focus",
       "anchor": "item-ai-3",
       "profile": "tech-news",
-      "group": "AI 与技术前沿",
+      "group": "AI Frontiers",
       "title": "HN 问答：你在用同事的 AI 生成内部工具吗？",
       "score": 7.0,
       "category": null,
       "tags": [
-        "ai-assisted-development",
-        "internal-tooling",
-        "software-engineering",
         "developer-tools",
         "security"
       ],
@@ -103,15 +94,12 @@
       "reading": "brief",
       "anchor": "item-ai-4",
       "profile": "tech-news",
-      "group": "AI 与技术前沿",
+      "group": "AI Frontiers",
       "title": "英伟达暂停向中国供应四款合规AI芯片",
       "score": 7.0,
       "category": null,
       "tags": [
-        "英伟达",
-        "AI芯片",
-        "出口管制",
-        "半导体供应链"
+        "英伟达"
       ],
       "source_type": "telegram",
       "source": "zaihuapd",
@@ -128,15 +116,13 @@
       "reading": "focus",
       "anchor": "item-ai-5",
       "profile": "tech-news",
-      "group": "AI 与技术前沿",
+      "group": "AI Frontiers",
       "title": "美团发布 AI 浏览器 Tabbit 2.0，启用中文名“页问”",
       "score": 7.0,
       "category": null,
       "tags": [
         "ai-browser",
-        "local-processing",
-        "codex-cli",
-        "linux-desktop"
+        "local-processing"
       ],
       "source_type": "telegram",
       "source": "zaihuapd",
@@ -153,16 +139,13 @@
       "reading": "focus",
       "anchor": "item-ai-6",
       "profile": "tech-news",
-      "group": "AI 与技术前沿",
+      "group": "AI Frontiers",
       "title": "用 Fly Sprites 为 Datasette Agent 搭建沙箱代码执行环境（Advent Day 15）",
       "score": 7.0,
       "category": "ai-tools",
       "tags": [
-        "sandboxed-execution",
-        "ai-agents",
         "open-source",
-        "fly-io",
-        "datasette"
+        "ai-agents"
       ],
       "source_type": "rss",
       "source": "Simon Willison",
@@ -179,14 +162,11 @@
       "reading": "brief",
       "anchor": "item-ai-7",
       "profile": "tech-news",
-      "group": "AI 与技术前沿",
+      "group": "AI Frontiers",
       "title": "obra/superpowers：面向编码智能体的技能框架与开发方法论",
       "score": 7.0,
       "category": "github-trending",
       "tags": [
-        "agentic-framework",
-        "ai-coding-agents",
-        "software-development-methodology",
         "open-source"
       ],
       "source_type": "rss",
@@ -204,15 +184,12 @@
       "reading": "brief",
       "anchor": "item-ai-8",
       "profile": "tech-news",
-      "group": "AI 与技术前沿",
+      "group": "AI Frontiers",
       "title": "AI-Hulud 自复制病毒借 AI 编程助手配置文件传播",
       "score": 7.0,
       "category": "tech-flash",
       "tags": [
-        "AI security",
-        "coding agents",
-        "supply chain attack",
-        "malware"
+        "AI security"
       ],
       "source_type": "rss",
       "source": "IT之家",
@@ -229,16 +206,12 @@
       "reading": "brief",
       "anchor": "item-ai-9",
       "profile": "tech-news",
-      "group": "AI 与技术前沿",
+      "group": "AI Frontiers",
       "title": "谷歌发布 Lyria 4 音乐生成模型：可生成最长 5 分钟音频并支持定向编辑",
       "score": 7.0,
       "category": "tech-flash",
       "tags": [
-        "ai",
-        "music-generation",
-        "google-deepmind",
-        "generative-audio",
-        "audio-editing"
+        "ai"
       ],
       "source_type": "rss",
       "source": "IT之家",
@@ -255,16 +228,13 @@
       "reading": "focus",
       "anchor": "item-software-1",
       "profile": "tech-news",
-      "group": "编程、开源与科技",
+      "group": "Code & Open Source",
       "title": "动态怪异机器编程用于评估 NGINX HTTP/2 漏洞",
       "score": 8.0,
       "category": "ai",
       "tags": [
         "security",
-        "nginx",
-        "http2",
-        "ai-research",
-        "vulnerability-analysis"
+        "nginx"
       ],
       "source_type": "rss",
       "source": "OpenAI News",
@@ -281,16 +251,13 @@
       "reading": "focus",
       "anchor": "item-software-2",
       "profile": "tech-news",
-      "group": "编程、开源与科技",
+      "group": "Code & Open Source",
       "title": "Go 在 LLM 时代的贡献新要求",
       "score": 7.0,
       "category": null,
       "tags": [
         "golang",
-        "llm-assistance",
-        "open-source-governance",
-        "code-review",
-        "ai-policy"
+        "llm-assistance"
       ],
       "source_type": "hackernews",
       "source": "technics256",
@@ -307,16 +274,13 @@
       "reading": "focus",
       "anchor": "item-software-3",
       "profile": "tech-news",
-      "group": "编程、开源与科技",
+      "group": "Code & Open Source",
       "title": "ZRuby：Zig 实现的 Ruby 实验项目",
       "score": 7.0,
       "category": null,
       "tags": [
         "ruby",
-        "zig",
-        "programming-languages",
-        "garbage-collection",
-        "implementations"
+        "zig"
       ],
       "source_type": "hackernews",
       "source": "ksec",
@@ -333,16 +297,13 @@
       "reading": "deep",
       "anchor": "item-software-4",
       "profile": "tech-news",
-      "group": "编程、开源与科技",
+      "group": "Code & Open Source",
       "title": "Anthropic 与 OpenAI 的 Go SDK 让二进制膨胀 75 MB",
       "score": 7.0,
       "category": null,
       "tags": [
-        "golang",
-        "ai-sdk",
-        "binary-size",
-        "openai",
-        "developer-tools"
+        "developer-tools",
+        "golang"
       ],
       "source_type": "hackernews",
       "source": "jo3_l",
@@ -381,15 +342,12 @@
       "reading": "brief",
       "anchor": "item-software-5",
       "profile": "tech-news",
-      "group": "编程、开源与科技",
+      "group": "Code & Open Source",
       "title": "mksglu/context-mode：本地插件将工具输出移出代理上下文窗口",
       "score": 7.0,
       "category": "github-trending",
       "tags": [
-        "ai-agents",
-        "context-window",
-        "developer-tools",
-        "open-source"
+        "developer-tools"
       ],
       "source_type": "rss",
       "source": "GitHub Trending - Daily",
@@ -406,16 +364,12 @@
       "reading": "brief",
       "anchor": "item-software-6",
       "profile": "tech-news",
-      "group": "编程、开源与科技",
+      "group": "Code & Open Source",
       "title": "iOS 27.4 测试版代码显示 Apple Music 与 App Store 或将推出对话式 AI 搜索",
       "score": 7.0,
       "category": "apple",
       "tags": [
-        "apple",
-        "ai-search",
-        "ios-beta",
-        "app-store",
-        "apple-music"
+        "apple"
       ],
       "source_type": "rss",
       "source": "MacRumors",
@@ -432,16 +386,12 @@
       "reading": "brief",
       "anchor": "item-domestic-1",
       "profile": "society",
-      "group": "国内社会",
+      "group": "China",
       "title": "长江沿线雨雪暂歇，17日起新一轮雨雪冰冻将影响南方",
       "score": 7.0,
       "category": "domestic",
       "tags": [
-        "weather",
-        "freezing rain",
-        "southern China",
-        "central meteorological",
-        "public safety"
+        "weather"
       ],
       "source_type": "rss",
       "source": "中国新闻网 · 社会",
@@ -458,16 +408,12 @@
       "reading": "brief",
       "anchor": "item-domestic-2",
       "profile": "society",
-      "group": "国内社会",
+      "group": "China",
       "title": "充电宝乘机新规征求意见：3C认证旧充电宝能否登机仍待明确",
       "score": 7.0,
       "category": "domestic",
       "tags": [
-        "航空安全",
-        "充电宝",
-        "3C认证",
-        "新规",
-        "公共政策"
+        "航空安全"
       ],
       "source_type": "rss",
       "source": "中国新闻网 · 社会",
@@ -484,16 +430,12 @@
       "reading": "brief",
       "anchor": "item-world-1",
       "profile": "society",
-      "group": "国际动态",
+      "group": "World",
       "title": "比利时确认对与刚果（金）总统相关住所实施搜查",
       "score": 7.0,
       "category": "world",
       "tags": [
-        "dr congo",
-        "belgium",
-        "money laundering",
-        "corruption",
-        "investigation"
+        "dr congo"
       ],
       "source_type": "rss",
       "source": "BBC World",

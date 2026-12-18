@@ -4,31 +4,31 @@
 
 ---
 
-**AI 与技术前沿**
+**AI Frontiers**
 1. 【重点关注】[研究者因未获回应公开 iOS 零日，引发苹果赏金机制争议](#item-ai-1) ⭐️ 8.0/10
 2. 【快讯】[Gemini 决策模型发布，HN 用户反馈任务效果分化](#item-ai-2) ⭐️ 8.0/10
 3. 【快讯】[AI 攻击工具催逼技术债清偿](#item-ai-3) ⭐️ 7.5/10
 
-**编程与开源**
+**Code &amp; Open Source**
 1. 【重点关注】[开源跨平台 C\#/.NET IDE：Passenger](#item-software-1) ⭐️ 7.5/10
 
-**消费科技**
+**Consumer Tech**
 1. 【重点关注】[LG 电视固件被指在测试中识别 Rtings](#item-consumer-1) ⭐️ 7.5/10
 2. 【快讯】[苹果为旧款 Mac 修复 200 余个安全漏洞](#item-consumer-2) ⭐️ 7.0/10
 3. 【快讯】[Google 向免费 Gemini Mac 用户开放后台 Computer Use](#item-consumer-3) ⭐️ 6.0/10
 4. 【快讯】[吉利与沃尔沃洽谈根特、成都工厂产能协同](#item-consumer-4) ⭐️ 6.0/10
 
-**生活与服务**
+**Everyday Life**
 1. 【重点关注】[含海马的增高汤包被判违法添加药品食品](#item-life-1) ⭐️ 7.5/10
 2. 【快讯】[西城推进家庭病床与慢病管理](#item-life-2) ⭐️ 6.5/10
 3. 【快讯】[15 款被约谈、26 款被通报，这些 APP 涉诈情况突出](#item-life-3) ⭐️ 6.5/10
 
-**国内社会**
+**China**
 1. 【重点关注】[演出服穿完即退？评论：别让钻规则的“小聪明”影响师德](#item-domestic-1) ⭐️ 6.5/10
 
 ---
 
-## AI 与技术前沿
+## AI Frontiers
 
 <a id="item-ai-1"></a>
 ### [研究者因未获回应公开 iOS 零日，引发苹果赏金机制争议](https://github.com/lostfnm/hotd0g) ⭐️ 8.0/10
@@ -37,7 +37,7 @@
 
 hackernews · edent · 12月15日 16:03 · [社区讨论](https://news.ycombinator.com/item?id=50906571)
 
-**标签**: `#ios`, `#zero-day`, `#security`, `#vulnerability`, `#bug-bounty`
+**标签**: `#ios`, `#zero-day`
 
 ---
 
@@ -48,7 +48,7 @@ Google 宣布 Gemini 决策模型；HN 评论者称其拉丁语解析、钱币�
 
 hackernews · ravenical · 12月15日 22:07 · [社区讨论](https://news.ycombinator.com/item?id=50911482)
 
-**标签**: `#gemini`, `#decision-models`, `#google-deepmind`, `#model-evaluation`
+**标签**: `#gemini`
 
 ---
 
@@ -59,11 +59,11 @@ hackernews · ravenical · 12月15日 22:07 · [社区讨论](https://news.ycomb
 
 hackernews · notfried · 12月16日 03:26 · [社区讨论](https://news.ycombinator.com/item?id=50914441)
 
-**标签**: `#ai-security`, `#technical-debt`, `#cyberattack`, `#software-engineering`
+**标签**: `#ai-security`
 
 ---
 
-## 编程与开源
+## Code &amp; Open Source
 
 <a id="item-software-1"></a>
 ### [开源跨平台 C\#/.NET IDE：Passenger](https://github.com/Zaneris/passenger) ⭐️ 7.5/10
@@ -72,11 +72,11 @@ GitHub Trending 2026 年 12 月 16 日收录的开源 IDE。据项目自述，�
 
 rss · GitHub Trending - Daily · 12月16日 12:04
 
-**标签**: `#ide`, `#dotnet`, `#developer-tools`, `#open-source`, `#ai-agents`
+**标签**: `#ide`, `#dotnet`
 
 ---
 
-## 消费科技
+## Consumer Tech
 
 <a id="item-consumer-1"></a>
 ### [LG 电视固件被指在测试中识别 Rtings](https://www.youtube.com/watch?v=1Lka-hNXP74) ⭐️ 7.5/10
@@ -85,7 +85,7 @@ rss · GitHub Trending - Daily · 12月16日 12:04
 
 hackernews · zdw · 12月16日 00:26 · [社区讨论](https://news.ycombinator.com/item?id=50912948)
 
-**标签**: `#benchmarking`, `#TV firmware`, `#testing integrity`, `#LG`, `#reviewers`
+**标签**: `#benchmarking`, `#TV firmware`
 
 ---
 
@@ -96,7 +96,7 @@ Apple 于 12 月 14 日发布 macOS Tahoe 26.7.4 与 Sequoia 15.8.4，分别修�
 
 rss · MacRumors · 12月16日 12:08
 
-**标签**: `#macOS`, `#security-patch`, `#CVE`, `#Apple`
+**标签**: `#macOS`
 
 ---
 
@@ -107,7 +107,7 @@ Google 宣布为免费 Gemini 账户开放 Mac 端后台 Computer Use 等更新�
 
 telegram · zaihuapd · 12月16日 05:43
 
-**标签**: `#gemini`, `#computer-use`, `#agentic-ai`, `#google`
+**标签**: `#gemini`
 
 ---
 
@@ -118,11 +118,11 @@ telegram · zaihuapd · 12月16日 05:43
 
 rss · IT之家 · 12月16日 12:20
 
-**标签**: `#automotive manufacturing`, `#Geely`, `#Volvo`, `#capacity collaboration`, `#industry news`
+**标签**: `#automotive manufacturing`
 
 ---
 
-## 生活与服务
+## Everyday Life
 
 <a id="item-life-1"></a>
 ### [含海马的增高汤包被判违法添加药品食品](https://www.thepaper.cn/newsDetail_forward_34712746) ⭐️ 7.5/10
@@ -131,7 +131,7 @@ rss · IT之家 · 12月16日 12:20
 
 rss · 澎湃新闻 · 澎湃质量观 · 12月16日 08:31
 
-**标签**: `#食品安全`, `#行政处罚`, `#法院案例`, `#消费者权益`, `#深圳`
+**标签**: `#食品安全`, `#行政处罚`
 
 ---
 
@@ -142,7 +142,7 @@ rss · 澎湃新闻 · 澎湃质量观 · 12月16日 08:31
 
 rss · 中国新闻网 · 社会 · 12月16日 11:44
 
-**标签**: `#healthcare`, `#public-services`, `#beijing`, `#xicheng`, `#family-sickbed`, `#chronic-disease`
+**标签**: `#healthcare`
 
 ---
 
@@ -153,11 +153,11 @@ rss · 中国新闻网 · 社会 · 12月16日 11:44
 
 rss · 新华社 · 新华网（Google News） · 12月16日 10:13
 
-**标签**: `#app`, `#fraud`, `#consumer-protection`, `#digital-safety`, `#china`
+**标签**: `#app`
 
 ---
 
-## 国内社会
+## China
 
 <a id="item-domestic-1"></a>
 ### [演出服穿完即退？评论：别让钻规则的“小聪明”影响师德](https://www.thepaper.cn/newsDetail_forward_34711561) ⭐️ 6.5/10
@@ -166,7 +166,7 @@ rss · 新华社 · 新华网（Google News） · 12月16日 10:13
 
 rss · 澎湃新闻 · 中国政库 · 12月16日 06:41
 
-**标签**: `#消费权益`, `#退货规则`, `#师德教育`, `#高校`, `#电商`
+**标签**: `#消费权益`, `#退货规则`
 
 ---
 

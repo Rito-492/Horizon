@@ -72,16 +72,13 @@
       "reading": "focus",
       "anchor": "item-ai-1",
       "profile": "tech-news",
-      "group": "AI 与技术前沿",
+      "group": "AI Frontiers",
       "title": "研究者因未获回应公开iOS零日，引发苹果赏金机制争议",
       "score": 8.0,
       "category": null,
       "tags": [
         "ios",
-        "zero-day",
-        "security",
-        "vulnerability",
-        "bug-bounty"
+        "zero-day"
       ],
       "source_type": "hackernews",
       "source": "edent",
@@ -98,15 +95,12 @@
       "reading": "brief",
       "anchor": "item-ai-2",
       "profile": "tech-news",
-      "group": "AI 与技术前沿",
+      "group": "AI Frontiers",
       "title": "Gemini决策模型发布，HN用户反馈任务效果分化",
       "score": 8.0,
       "category": null,
       "tags": [
-        "gemini",
-        "decision-models",
-        "google-deepmind",
-        "model-evaluation"
+        "gemini"
       ],
       "source_type": "hackernews",
       "source": "ravenical",
@@ -123,15 +117,12 @@
       "reading": "brief",
       "anchor": "item-ai-3",
       "profile": "tech-news",
-      "group": "AI 与技术前沿",
+      "group": "AI Frontiers",
       "title": "AI攻击工具催逼技术债清偿",
       "score": 7.5,
       "category": null,
       "tags": [
-        "ai-security",
-        "technical-debt",
-        "cyberattack",
-        "software-engineering"
+        "ai-security"
       ],
       "source_type": "hackernews",
       "source": "notfried",
@@ -148,16 +139,13 @@
       "reading": "focus",
       "anchor": "item-software-1",
       "profile": "tech-news",
-      "group": "编程与开源",
+      "group": "Code & Open Source",
       "title": "开源跨平台 C#/.NET IDE：Passenger",
       "score": 7.5,
       "category": "github-trending",
       "tags": [
         "ide",
-        "dotnet",
-        "developer-tools",
-        "open-source",
-        "ai-agents"
+        "dotnet"
       ],
       "source_type": "rss",
       "source": "GitHub Trending - Daily",
@@ -174,16 +162,13 @@
       "reading": "focus",
       "anchor": "item-consumer-1",
       "profile": "tech-news",
-      "group": "消费科技",
+      "group": "Consumer Tech",
       "title": "LG电视固件被指在测试中识别Rtings",
       "score": 7.5,
       "category": null,
       "tags": [
         "benchmarking",
-        "TV firmware",
-        "testing integrity",
-        "LG",
-        "reviewers"
+        "TV firmware"
       ],
       "source_type": "hackernews",
       "source": "zdw",
@@ -200,15 +185,12 @@
       "reading": "brief",
       "anchor": "item-consumer-2",
       "profile": "tech-news",
-      "group": "消费科技",
+      "group": "Consumer Tech",
       "title": "苹果为旧款Mac修复200余个安全漏洞",
       "score": 7.0,
       "category": "apple",
       "tags": [
-        "macOS",
-        "security-patch",
-        "CVE",
-        "Apple"
+        "macOS"
       ],
       "source_type": "rss",
       "source": "MacRumors",
@@ -225,15 +207,12 @@
       "reading": "brief",
       "anchor": "item-consumer-3",
       "profile": "tech-news",
-      "group": "消费科技",
+      "group": "Consumer Tech",
       "title": "Google 向免费 Gemini Mac 用户开放后台 Computer Use",
       "score": 6.0,
       "category": null,
       "tags": [
-        "gemini",
-        "computer-use",
-        "agentic-ai",
-        "google"
+        "gemini"
       ],
       "source_type": "telegram",
       "source": "zaihuapd",
@@ -250,16 +229,12 @@
       "reading": "brief",
       "anchor": "item-consumer-4",
       "profile": "tech-news",
-      "group": "消费科技",
+      "group": "Consumer Tech",
       "title": "吉利与沃尔沃洽谈根特、成都工厂产能协同",
       "score": 6.0,
       "category": "tech-flash",
       "tags": [
-        "automotive manufacturing",
-        "Geely",
-        "Volvo",
-        "capacity collaboration",
-        "industry news"
+        "automotive manufacturing"
       ],
       "source_type": "rss",
       "source": "IT之家",
@@ -276,16 +251,13 @@
       "reading": "focus",
       "anchor": "item-life-1",
       "profile": "society",
-      "group": "生活与服务",
+      "group": "Everyday Life",
       "title": "含海马的增高汤包被判违法添加药品食品",
       "score": 7.5,
       "category": "consumer-rights",
       "tags": [
         "食品安全",
-        "行政处罚",
-        "法院案例",
-        "消费者权益",
-        "深圳"
+        "行政处罚"
       ],
       "source_type": "rss",
       "source": "澎湃新闻 · 澎湃质量观",
@@ -302,17 +274,12 @@
       "reading": "brief",
       "anchor": "item-life-2",
       "profile": "society",
-      "group": "生活与服务",
+      "group": "Everyday Life",
       "title": "西城推进家庭病床与慢病管理",
       "score": 6.5,
       "category": "domestic",
       "tags": [
-        "healthcare",
-        "public-services",
-        "beijing",
-        "xicheng",
-        "family-sickbed",
-        "chronic-disease"
+        "healthcare"
       ],
       "source_type": "rss",
       "source": "中国新闻网 · 社会",
@@ -329,16 +296,12 @@
       "reading": "brief",
       "anchor": "item-life-3",
       "profile": "society",
-      "group": "生活与服务",
+      "group": "Everyday Life",
       "title": "15款被约谈、26款被通报，这些APP涉诈情况突出",
       "score": 6.5,
       "category": "domestic",
       "tags": [
-        "app",
-        "fraud",
-        "consumer-protection",
-        "digital-safety",
-        "china"
+        "app"
       ],
       "source_type": "rss",
       "source": "新华社 · 新华网（Google News）",
@@ -355,16 +318,13 @@
       "reading": "focus",
       "anchor": "item-domestic-1",
       "profile": "society",
-      "group": "国内社会",
+      "group": "China",
       "title": "演出服穿完即退？评论：别让钻规则的“小聪明”影响师德",
       "score": 6.5,
       "category": "domestic",
       "tags": [
         "消费权益",
-        "退货规则",
-        "师德教育",
-        "高校",
-        "电商"
+        "退货规则"
       ],
       "source_type": "rss",
       "source": "澎湃新闻 · 中国政库",

@@ -12,15 +12,13 @@
       "reading": "focus",
       "anchor": "item-ai-1",
       "profile": "tech-news",
-      "group": "AI 与技术前沿",
+      "group": "AI Frontiers",
       "title": "GPT-6.3 Astra 在视频创作与3D建模上表现强劲",
       "score": 8.0,
       "category": null,
       "tags": [
         "generative models",
-        "3D modeling",
-        "video generation",
-        "AI benchmarks"
+        "3D modeling"
       ],
       "source_type": "hackernews",
       "source": "bigwheels",
@@ -37,16 +35,13 @@
       "reading": "deep",
       "anchor": "item-ai-2",
       "profile": "tech-news",
-      "group": "AI 与技术前沿",
+      "group": "AI Frontiers",
       "title": "AI 写代码的“回路工程”原则引发讨论",
       "score": 7.0,
       "category": null,
       "tags": [
         "ai-assisted-development",
-        "software-engineering",
-        "feedback-loops",
-        "formal-verification",
-        "testing"
+        "software-engineering"
       ],
       "source_type": "hackernews",
       "source": "goatley",
@@ -81,15 +76,13 @@
       "reading": "focus",
       "anchor": "item-ai-3",
       "profile": "tech-news",
-      "group": "AI 与技术前沿",
+      "group": "AI Frontiers",
       "title": "遭遇入侵后加强本地环境安全",
       "score": 7.0,
       "category": null,
       "tags": [
-        "ai-security",
-        "secrets-management",
         "sandboxing",
-        "local-development"
+        "ai-security"
       ],
       "source_type": "hackernews",
       "source": "MrLokans",
@@ -106,16 +99,12 @@
       "reading": "brief",
       "anchor": "item-ai-4",
       "profile": "tech-news",
-      "group": "AI 与技术前沿",
+      "group": "AI Frontiers",
       "title": "Meta“羊皮纸计划”：2000万本书切脊扫描喂AI",
       "score": 7.0,
       "category": null,
       "tags": [
-        "ai-training",
-        "copyright-law",
-        "books-scanning",
-        "meta",
-        "fair-use"
+        "ai-training"
       ],
       "source_type": "telegram",
       "source": "zaihuapd",
@@ -132,15 +121,11 @@
       "reading": "brief",
       "anchor": "item-ai-5",
       "profile": "tech-news",
-      "group": "AI 与技术前沿",
+      "group": "AI Frontiers",
       "title": "Skydive：OpenAI 推出 ChatGPT Mac 应用的免手/语音驱动计算模式，引发语音交互是否能替代键鼠的争论",
       "score": 7.0,
       "category": "ai",
       "tags": [
-        "human-computer-interaction",
-        "voice-assistant",
-        "openai",
-        "ai-products",
         "developer-tools"
       ],
       "source_type": "hackernews",
@@ -158,15 +143,13 @@
       "reading": "deep",
       "anchor": "item-software-1",
       "profile": "tech-news",
-      "group": "编程、开源与科技",
+      "group": "Code & Open Source",
       "title": "Oxide RFD 801 讨论 LLM 时代的代码评审实践",
       "score": 7.0,
       "category": null,
       "tags": [
         "code review",
-        "AI-assisted development",
-        "software engineering practices",
-        "LLM code comments"
+        "AI-assisted development"
       ],
       "source_type": "hackernews",
       "source": "steveklabnik",
@@ -205,16 +188,13 @@
       "reading": "deep",
       "anchor": "item-software-2",
       "profile": "tech-news",
-      "group": "编程、开源与科技",
+      "group": "Code & Open Source",
       "title": "Marcotte 批评 Figma 强推 AI 功能",
       "score": 7.0,
       "category": null,
       "tags": [
-        "product-management",
         "developer-tools",
-        "privacy",
-        "ai-features",
-        "tech-criticism"
+        "privacy"
       ],
       "source_type": "hackernews",
       "source": "mikhael",
@@ -253,16 +233,13 @@
       "reading": "focus",
       "anchor": "item-software-3",
       "profile": "tech-news",
-      "group": "编程、开源与科技",
+      "group": "Code & Open Source",
       "title": "单个二次复杂度 JSON 解析缺陷拖慢 GTA Online 70% 加载时间",
       "score": 7.0,
       "category": null,
       "tags": [
         "performance",
-        "reverse-engineering",
-        "profiling",
-        "json",
-        "gaming"
+        "reverse-engineering"
       ],
       "source_type": "hackernews",
       "source": "ohy",
@@ -279,16 +256,12 @@
       "reading": "brief",
       "anchor": "item-software-4",
       "profile": "tech-news",
-      "group": "编程、开源与科技",
+      "group": "Code & Open Source",
       "title": "苹果发布 iOS 27.3，Apple 智能入华，手表 Siri Recap 与 Live Rewind 推迟",
       "score": 7.0,
       "category": null,
       "tags": [
-        "ios",
-        "apple",
-        "siri",
-        "smartwatch",
-        "mobile-software"
+        "ios"
       ],
       "source_type": "telegram",
       "source": "zaihuapd",
@@ -305,15 +278,12 @@
       "reading": "brief",
       "anchor": "item-software-5",
       "profile": "tech-news",
-      "group": "编程、开源与科技",
+      "group": "Code & Open Source",
       "title": "iOS 27.3 被指致 iCloud 私人中继再次泄露 IP",
       "score": 7.0,
       "category": null,
       "tags": [
-        "privacy",
-        "ios",
-        "security",
-        "networking"
+        "ios"
       ],
       "source_type": "telegram",
       "source": "zaihuapd",
@@ -330,16 +300,12 @@
       "reading": "brief",
       "anchor": "item-software-6",
       "profile": "tech-news",
-      "group": "编程、开源与科技",
+      "group": "Code & Open Source",
       "title": "Datasette 新增\"提取列\"功能：将反规范化表重构为外键关系表",
       "score": 7.0,
       "category": "ai-tools",
       "tags": [
-        "datasette",
-        "data-cleaning",
-        "sqlite",
-        "open-source",
-        "schema-design"
+        "datasette"
       ],
       "source_type": "rss",
       "source": "Simon Willison",
@@ -356,15 +322,12 @@
       "reading": "brief",
       "anchor": "item-software-7",
       "profile": "tech-news",
-      "group": "编程、开源与科技",
+      "group": "Code & Open Source",
       "title": "引用 Sarah Drasner：AI 改变了采用 WebAssembly 的权衡",
       "score": 7.0,
       "category": "ai-tools",
       "tags": [
-        "webassembly",
-        "sandboxing",
-        "ai-tooling",
-        "wasm"
+        "sandboxing"
       ],
       "source_type": "rss",
       "source": "Simon Willison",
@@ -381,16 +344,12 @@
       "reading": "brief",
       "anchor": "item-software-8",
       "profile": "tech-news",
-      "group": "编程、开源与科技",
+      "group": "Code & Open Source",
       "title": "Apple 在 iOS 27.2 引入 App Replacement，或助 EU 浏览器厂商迁移用户",
       "score": 7.0,
       "category": "apple",
       "tags": [
-        "iOS",
-        "browser-engine",
-        "EU-DMA",
-        "developer-tools",
-        "Apple"
+        "ios"
       ],
       "source_type": "rss",
       "source": "MacRumors",
@@ -407,15 +366,12 @@
       "reading": "brief",
       "anchor": "item-blog-1",
       "profile": "tech-news",
-      "group": "技术博客与思考",
+      "group": "Tech Blogs",
       "title": "Arm 授权社区汇编文档站点继续运营",
       "score": 7.0,
       "category": null,
       "tags": [
-        "arm",
-        "documentation",
-        "open source",
-        "intellectual property"
+        "arm"
       ],
       "source_type": "hackernews",
       "source": "tech234a",
@@ -432,16 +388,13 @@
       "reading": "focus",
       "anchor": "item-domestic-1",
       "profile": "society",
-      "group": "国内社会",
+      "group": "China",
       "title": "深圳电动自行车管理新规发布：号牌5年有效、违规改装最高罚5000元",
       "score": 8.0,
       "category": null,
       "tags": [
         "shenzhen",
-        "e-bike",
-        "regulation",
-        "traffic-enforcement",
-        "public-policy"
+        "e-bike"
       ],
       "source_type": "telegram",
       "source": "zaihuapd",
@@ -458,15 +411,12 @@
       "reading": "brief",
       "anchor": "item-domestic-2",
       "profile": "society",
-      "group": "国内社会",
+      "group": "China",
       "title": "宁波舟山港新增百万箱级铁路港站",
       "score": 7.0,
       "category": "domestic",
       "tags": [
-        "港口",
-        "铁路物流",
-        "宁波舟山港",
-        "基础设施"
+        "港口"
       ],
       "source_type": "rss",
       "source": "中国新闻网 · 社会",
@@ -483,16 +433,12 @@
       "reading": "brief",
       "anchor": "item-world-1",
       "profile": "society",
-      "group": "国际动态",
+      "group": "World",
       "title": "俄乌启动战争以来最大规模战俘交换",
       "score": 7.0,
       "category": "world",
       "tags": [
-        "russia",
-        "ukraine",
-        "prisoner-exchange",
-        "war",
-        "diplomacy"
+        "russia"
       ],
       "source_type": "rss",
       "source": "BBC World",

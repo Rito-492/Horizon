@@ -4,7 +4,7 @@
 
 ---
 
-**AI 与技术前沿**
+**AI Frontiers**
 1. 【重点关注】[OpenPilot 1.0 发布：开放权重的端到端驾驶模型](#item-ai-1) ⭐️ 8.0/10
 2. 【深度阅读】[MI355X 多节点分离推理的实测调优](#item-ai-2) ⭐️ 8.0/10
 3. 【重点关注】[HN 问答：你在用同事的 AI 生成内部工具吗？](#item-ai-3) ⭐️ 7.0/10
@@ -15,7 +15,7 @@
 8. 【快讯】[AI-Hulud 自复制病毒借 AI 编程助手配置文件传播](#item-ai-8) ⭐️ 7.0/10
 9. 【快讯】[谷歌发布 Lyria 4 音乐生成模型：可生成最长 5 分钟音频并支持定向编辑](#item-ai-9) ⭐️ 7.0/10
 
-**编程、开源与科技**
+**Code &amp; Open Source**
 1. 【重点关注】[动态怪异机器编程用于评估 NGINX HTTP/2 漏洞](#item-software-1) ⭐️ 8.0/10
 2. 【重点关注】[Go 在 LLM 时代的贡献新要求](#item-software-2) ⭐️ 7.0/10
 3. 【重点关注】[ZRuby：Zig 实现的 Ruby 实验项目](#item-software-3) ⭐️ 7.0/10
@@ -23,16 +23,16 @@
 5. 【快讯】[mksglu/context-mode：本地插件将工具输出移出代理上下文窗口](#item-software-5) ⭐️ 7.0/10
 6. 【快讯】[iOS 27.4 测试版代码显示 Apple Music 与 App Store 或将推出对话式 AI 搜索](#item-software-6) ⭐️ 7.0/10
 
-**国内社会**
+**China**
 1. 【快讯】[长江沿线雨雪暂歇，17 日起新一轮雨雪冰冻将影响南方](#item-domestic-1) ⭐️ 7.0/10
 2. 【快讯】[充电宝乘机新规征求意见：3C 认证旧充电宝能否登机仍待明确](#item-domestic-2) ⭐️ 7.0/10
 
-**国际动态**
+**World**
 1. 【快讯】[比利时确认对与刚果（金）总统相关住所实施搜查](#item-world-1) ⭐️ 7.0/10
 
 ---
 
-## AI 与技术前沿
+## AI Frontiers
 
 <a id="item-ai-1"></a>
 ### [OpenPilot 1.0 发布：开放权重的端到端驾驶模型](https://blog.comma.ai/openpilot1.0/) ⭐️ 8.0/10
@@ -45,7 +45,7 @@
 
 hackernews · aghuang · 12月15日 19:14 · [社区讨论](https://news.ycombinator.com/item?id=50909348)
 
-**标签**: `#openpilot`, `#autonomous-driving`, `#open-weights`, `#machine-learning`, `#adas`
+**标签**: `#openpilot`, `#autonomous-driving`
 
 ---
 
@@ -60,7 +60,7 @@ rss · vLLM Blog · 12月16日 00:00
 
 **「启示」** 作者的核心结论是：按阶段差异化并行、把集合通信消除与 HBM 容量回收协同设计、并用主机内存和调度替代重算与排队，是多节点 DI 提升 tokens/$ 与交互性的三个系统性来源。由于这些取舍（主机 DRAM 对重算、EP8 对 TP8、DCP1 对 DCP8）都给出了理由，其方法论可迁移到该硬件栈之外。
 
-**标签**: `#disaggregated-inference`, `#vllm`, `#speculative-decoding`, `#AMD-Instinct`, `#LLM-serving`
+**标签**: `#disaggregated-inference`, `#vllm`
 
 ---
 
@@ -71,7 +71,7 @@ rss · vLLM Blog · 12月16日 00:00
 
 hackernews · ex-aws-dude · 12月15日 18:02
 
-**标签**: `#ai-assisted-development`, `#internal-tooling`, `#software-engineering`, `#developer-tools`, `#security`
+**标签**: `#developer-tools`, `#security`
 
 ---
 
@@ -82,7 +82,7 @@ hackernews · ex-aws-dude · 12月15日 18:02
 
 telegram · zaihuapd · 12月15日 06:31
 
-**标签**: `#英伟达`, `#AI芯片`, `#出口管制`, `#半导体供应链`
+**标签**: `#英伟达`
 
 ---
 
@@ -93,7 +93,7 @@ telegram · zaihuapd · 12月15日 06:31
 
 telegram · zaihuapd · 12月15日 07:02
 
-**标签**: `#ai-browser`, `#local-processing`, `#codex-cli`, `#linux-desktop`
+**标签**: `#ai-browser`, `#local-processing`
 
 ---
 
@@ -104,7 +104,7 @@ Simon Willison 在本文中演示了新插件 datasette-agent-sandbox-sprites，
 
 rss · Simon Willison · 12月15日 23:54
 
-**标签**: `#sandboxed-execution`, `#ai-agents`, `#open-source`, `#fly-io`, `#datasette`
+**标签**: `#open-source`, `#ai-agents`
 
 ---
 
@@ -115,7 +115,7 @@ obra/superpowers 是一个开源项目，提供一套可组合的技能（skills
 
 rss · GitHub Trending - Daily · 12月15日 19:58
 
-**标签**: `#agentic-framework`, `#ai-coding-agents`, `#software-development-methodology`, `#open-source`
+**标签**: `#open-source`
 
 ---
 
@@ -130,7 +130,7 @@ Hoffman 认为，这是 AI 软件开发实践（尤其是智能体编程工具�
 
 rss · IT之家 · 12月15日 23:37
 
-**标签**: `#AI security`, `#coding agents`, `#supply chain attack`, `#malware`
+**标签**: `#AI security`
 
 ---
 
@@ -141,11 +141,11 @@ rss · IT之家 · 12月15日 23:37
 
 rss · IT之家 · 12月15日 22:48
 
-**标签**: `#ai`, `#music-generation`, `#google-deepmind`, `#generative-audio`, `#audio-editing`
+**标签**: `#ai`
 
 ---
 
-## 编程、开源与科技
+## Code &amp; Open Source
 
 <a id="item-software-1"></a>
 ### [动态怪异机器编程用于评估 NGINX HTTP/2 漏洞](https://openai.com/index/dynamic-weird-machine-programming) ⭐️ 8.0/10
@@ -154,7 +154,7 @@ OpenAI 报道使用 GPT-6 Cyber 结合&quot;动态怪异机器编程&quot;（dyn
 
 rss · OpenAI News · 12月15日 18:00
 
-**标签**: `#security`, `#nginx`, `#http2`, `#ai-research`, `#vulnerability-analysis`
+**标签**: `#security`, `#nginx`
 
 ---
 
@@ -165,7 +165,7 @@ Go 项目官方博客宣布，贡献者在请求维护者审查代码或错误�
 
 hackernews · technics256 · 12月15日 14:53 · [社区讨论](https://news.ycombinator.com/item?id=50905666)
 
-**标签**: `#golang`, `#llm-assistance`, `#open-source-governance`, `#code-review`, `#ai-policy`
+**标签**: `#golang`, `#llm-assistance`
 
 ---
 
@@ -176,7 +176,7 @@ Aaron Patterson（tenderlove）发布了 ZRuby，一个用 Zig 编写的实验�
 
 hackernews · ksec · 12月15日 15:31 · [社区讨论](https://news.ycombinator.com/item?id=50906148)
 
-**标签**: `#ruby`, `#zig`, `#programming-languages`, `#garbage-collection`, `#implementations`
+**标签**: `#ruby`, `#zig`
 
 ---
 
@@ -201,7 +201,7 @@ hackernews · jo3\_l · 12月15日 16:19 · [社区讨论](https://news.ycombina
 </ul>
 </details>
 
-**标签**: `#golang`, `#ai-sdk`, `#binary-size`, `#openai`, `#developer-tools`
+**标签**: `#developer-tools`, `#golang`
 
 ---
 
@@ -212,7 +212,7 @@ mksglu/context-mode 是一个免费、本地运行的开源插件（ELv2 许可�
 
 rss · GitHub Trending - Daily · 12月15日 19:58
 
-**标签**: `#ai-agents`, `#context-window`, `#developer-tools`, `#open-source`
+**标签**: `#developer-tools`
 
 ---
 
@@ -233,11 +233,11 @@ MacRumors 在 iOS 27.4 测试版代码中发现了尚未发布的 &quot;Ask Musi
 
 rss · MacRumors · 12月15日 19:13
 
-**标签**: `#apple`, `#ai-search`, `#ios-beta`, `#app-store`, `#apple-music`
+**标签**: `#apple`
 
 ---
 
-## 国内社会
+## China
 
 <a id="item-domestic-1"></a>
 ### [长江沿线雨雪暂歇，17 日起新一轮雨雪冰冻将影响南方](https://www.chinanews.com.cn/sh/2026/12-16/10749443.shtml) ⭐️ 7.0/10
@@ -246,7 +246,7 @@ rss · MacRumors · 12月15日 19:13
 
 rss · 中国新闻网 · 社会 · 12月16日 01:12
 
-**标签**: `#weather`, `#freezing rain`, `#southern China`, `#central meteorological`, `#public safety`
+**标签**: `#weather`
 
 ---
 
@@ -257,11 +257,11 @@ rss · 中国新闻网 · 社会 · 12月16日 01:12
 
 rss · 中国新闻网 · 社会 · 12月15日 23:16
 
-**标签**: `#航空安全`, `#充电宝`, `#3C认证`, `#新规`, `#公共政策`
+**标签**: `#航空安全`
 
 ---
 
-## 国际动态
+## World
 
 <a id="item-world-1"></a>
 ### [比利时确认对与刚果（金）总统相关住所实施搜查](https://www.bbc.co.uk/news/articles/cqg7lx2dyvjko?at_medium=RSS&amp;at_campaign=rss) ⭐️ 7.0/10
@@ -270,7 +270,7 @@ rss · 中国新闻网 · 社会 · 12月15日 23:16
 
 rss · BBC World · 12月15日 16:49
 
-**标签**: `#dr congo`, `#belgium`, `#money laundering`, `#corruption`, `#investigation`
+**标签**: `#dr congo`
 
 ---
 

@@ -11,14 +11,14 @@ lang: zh
 
 ---
 
-**AI 与技术前沿**
+**AI Frontiers**
 1. 【重点关注】[GPT-6.3 Astra 在视频创作与 3D 建模上表现强劲](#item-ai-1) ⭐️ 8.0/10
 2. 【深度阅读】[AI 写代码的“回路工程”原则引发讨论](#item-ai-2) ⭐️ 7.0/10
 3. 【重点关注】[遭遇入侵后加强本地环境安全](#item-ai-3) ⭐️ 7.0/10
 4. 【快讯】[Meta“羊皮纸计划”：2000 万本书切脊扫描喂 AI](#item-ai-4) ⭐️ 7.0/10
 5. 【快讯】[Skydive：OpenAI 推出 ChatGPT Mac 应用的免手/语音驱动计算模式，引发语音交互是否能替代键鼠的争论](#item-ai-5) ⭐️ 7.0/10
 
-**编程、开源与科技**
+**Code &amp; Open Source**
 1. 【深度阅读】[Oxide RFD 801 讨论 LLM 时代的代码评审实践](#item-software-1) ⭐️ 7.0/10
 2. 【深度阅读】[Marcotte 批评 Figma 强推 AI 功能](#item-software-2) ⭐️ 7.0/10
 3. 【重点关注】[单个二次复杂度 JSON 解析缺陷拖慢 GTA Online 70% 加载时间](#item-software-3) ⭐️ 7.0/10
@@ -28,19 +28,19 @@ lang: zh
 7. 【快讯】[引用 Sarah Drasner：AI 改变了采用 WebAssembly 的权衡](#item-software-7) ⭐️ 7.0/10
 8. 【快讯】[Apple 在 iOS 27.2 引入 App Replacement，或助 EU 浏览器厂商迁移用户](#item-software-8) ⭐️ 7.0/10
 
-**技术博客与思考**
+**Tech Blogs**
 1. 【快讯】[Arm 授权社区汇编文档站点继续运营](#item-blog-1) ⭐️ 7.0/10
 
-**国内社会**
+**China**
 1. 【重点关注】[深圳电动自行车管理新规发布：号牌 5 年有效、违规改装最高罚 5000 元](#item-domestic-1) ⭐️ 8.0/10
 2. 【快讯】[宁波舟山港新增百万箱级铁路港站](#item-domestic-2) ⭐️ 7.0/10
 
-**国际动态**
+**World**
 1. 【快讯】[俄乌启动战争以来最大规模战俘交换](#item-world-1) ⭐️ 7.0/10
 
 ---
 
-## AI 与技术前沿
+## AI Frontiers
 
 <a id="item-ai-1"></a>
 ### [GPT-6.3 Astra 在视频创作与 3D 建模上表现强劲](https://simonwillison.net/2026/Dec/13/astra-is-a-beast/) ⭐️ 8.0/10
@@ -49,7 +49,7 @@ Hacker News 上围绕 Simon Willison 对 GPT-6.3 Astra 的评测（原帖正文�
 
 hackernews · bigwheels · 12月15日 00:41 · [社区讨论](https://news.ycombinator.com/item?id=50899404)
 
-**标签**: `#generative models`, `#3D modeling`, `#video generation`, `#AI benchmarks`
+**标签**: `#generative models`, `#3D modeling`
 
 ---
 
@@ -72,7 +72,7 @@ hackernews · goatley · 12月15日 11:35 · [社区讨论](https://news.ycombin
 </ul>
 </details>
 
-**标签**: `#ai-assisted-development`, `#software-engineering`, `#feedback-loops`, `#formal-verification`, `#testing`
+**标签**: `#ai-assisted-development`, `#software-engineering`
 
 ---
 
@@ -83,7 +83,7 @@ hackernews · goatley · 12月15日 11:35 · [社区讨论](https://news.ycombin
 
 hackernews · MrLokans · 12月14日 19:14 · [社区讨论](https://news.ycombinator.com/item?id=50895210)
 
-**标签**: `#ai-security`, `#secrets-management`, `#sandboxing`, `#local-development`
+**标签**: `#sandboxing`, `#ai-security`
 
 ---
 
@@ -94,7 +94,7 @@ hackernews · MrLokans · 12月14日 19:14 · [社区讨论](https://news.ycombi
 
 telegram · zaihuapd · 12月15日 01:20
 
-**标签**: `#ai-training`, `#copyright-law`, `#books-scanning`, `#meta`, `#fair-use`
+**标签**: `#ai-training`
 
 ---
 
@@ -105,11 +105,11 @@ OpenAI 宣布在 ChatGPT Mac 应用中推出新功能 Skydive，用户可边说�
 
 hackernews · OpenAI News · 12月14日 19:02 · [社区讨论](https://news.ycombinator.com/item?id=50895017)
 
-**标签**: `#human-computer-interaction`, `#voice-assistant`, `#openai`, `#ai-products`, `#developer-tools`
+**标签**: `#developer-tools`
 
 ---
 
-## 编程、开源与科技
+## Code &amp; Open Source
 
 <a id="item-software-1"></a>
 ### [Oxide RFD 801 讨论 LLM 时代的代码评审实践](https://rfd.shared.oxide.computer/rfd/0801) ⭐️ 7.0/10
@@ -132,7 +132,7 @@ hackernews · steveklabnik · 12月14日 19:25 · [社区讨论](https://news.yc
 </ul>
 </details>
 
-**标签**: `#code review`, `#AI-assisted development`, `#software engineering practices`, `#LLM code comments`
+**标签**: `#code review`, `#AI-assisted development`
 
 ---
 
@@ -156,7 +156,7 @@ hackernews · mikhael · 12月14日 18:15 · [社区讨论](https://news.ycombin
 </ul>
 </details>
 
-**标签**: `#product-management`, `#developer-tools`, `#privacy`, `#ai-features`, `#tech-criticism`
+**标签**: `#developer-tools`, `#privacy`
 
 ---
 
@@ -167,7 +167,7 @@ hackernews · mikhael · 12月14日 18:15 · [社区讨论](https://news.ycombin
 
 hackernews · ohy · 12月14日 18:00 · [社区讨论](https://news.ycombinator.com/item?id=50893962)
 
-**标签**: `#performance`, `#reverse-engineering`, `#profiling`, `#json`, `#gaming`
+**标签**: `#performance`, `#reverse-engineering`
 
 ---
 
@@ -178,7 +178,7 @@ hackernews · ohy · 12月14日 18:00 · [社区讨论](https://news.ycombinator
 
 telegram · zaihuapd · 12月15日 02:52
 
-**标签**: `#ios`, `#apple`, `#siri`, `#smartwatch`, `#mobile-software`
+**标签**: `#ios`
 
 ---
 
@@ -189,7 +189,7 @@ telegram · zaihuapd · 12月15日 02:52
 
 telegram · zaihuapd · 12月15日 13:39
 
-**标签**: `#privacy`, `#ios`, `#security`, `#networking`
+**标签**: `#ios`
 
 ---
 
@@ -200,7 +200,7 @@ Simon Willison 在 Datasette Advent 第 14 天预览了他刚落地但尚未发�
 
 rss · Simon Willison · 12月14日 23:52
 
-**标签**: `#datasette`, `#data-cleaning`, `#sqlite`, `#open-source`, `#schema-design`
+**标签**: `#datasette`
 
 ---
 
@@ -211,7 +211,7 @@ Simon Willison 引用了 Sarah Drasner 的观点：AI 吸收了许多此前阻�
 
 rss · Simon Willison · 12月14日 23:01
 
-**标签**: `#webassembly`, `#sandboxing`, `#ai-tooling`, `#wasm`
+**标签**: `#sandboxing`
 
 ---
 
@@ -222,11 +222,11 @@ rss · Simon Willison · 12月14日 23:01
 
 rss · MacRumors · 12月14日 23:33
 
-**标签**: `#iOS`, `#browser-engine`, `#EU-DMA`, `#developer-tools`, `#Apple`
+**标签**: `#ios`
 
 ---
 
-## 技术博客与思考
+## Tech Blogs
 
 <a id="item-blog-1"></a>
 ### [Arm 授权社区汇编文档站点继续运营](https://arm.jonpalmisc.com/?date=20261214) ⭐️ 7.0/10
@@ -235,11 +235,11 @@ rss · MacRumors · 12月14日 23:33
 
 hackernews · tech234a · 12月14日 18:28 · [社区讨论](https://news.ycombinator.com/item?id=50894458)
 
-**标签**: `#arm`, `#documentation`, `#open source`, `#intellectual property`
+**标签**: `#arm`
 
 ---
 
-## 国内社会
+## China
 
 <a id="item-domestic-1"></a>
 ### [深圳电动自行车管理新规发布：号牌 5 年有效、违规改装最高罚 5000 元](https://www.sz.gov.cn/cn/xxgk/zfxxgj/zcfg/content/post_13112454.html) ⭐️ 8.0/10
@@ -254,7 +254,7 @@ hackernews · tech234a · 12月14日 18:28 · [社区讨论](https://news.ycombi
 
 telegram · zaihuapd · 12月15日 11:21
 
-**标签**: `#shenzhen`, `#e-bike`, `#regulation`, `#traffic-enforcement`, `#public-policy`
+**标签**: `#shenzhen`, `#e-bike`
 
 ---
 
@@ -265,11 +265,11 @@ telegram · zaihuapd · 12月15日 11:21
 
 rss · 中国新闻网 · 社会 · 12月15日 11:19
 
-**标签**: `#港口`, `#铁路物流`, `#宁波舟山港`, `#基础设施`
+**标签**: `#港口`
 
 ---
 
-## 国际动态
+## World
 
 <a id="item-world-1"></a>
 ### [俄乌启动战争以来最大规模战俘交换](https://www.bbc.co.uk/news/articles/cm4gn138dl9wo?at_medium=RSS&amp;at_campaign=rss) ⭐️ 7.0/10
@@ -278,7 +278,7 @@ rss · 中国新闻网 · 社会 · 12月15日 11:19
 
 rss · BBC World · 12月15日 15:28
 
-**标签**: `#russia`, `#ukraine`, `#prisoner-exchange`, `#war`, `#diplomacy`
+**标签**: `#russia`
 
 ---
 {% endraw %}

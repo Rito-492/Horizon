@@ -73,16 +73,13 @@
       "reading": "focus",
       "anchor": "item-ai-1",
       "profile": "tech-news",
-      "group": "AI 与技术前沿",
+      "group": "AI Frontiers",
       "title": "Mistral 5 Nano与Flash发布",
       "score": 8.0,
       "category": null,
       "tags": [
         "AI models",
-        "Mistral",
-        "benchmarks",
-        "open models",
-        "efficiency"
+        "Mistral"
       ],
       "source_type": "hackernews",
       "source": "terramex",
@@ -99,16 +96,13 @@
       "reading": "focus",
       "anchor": "item-ai-2",
       "profile": "tech-news",
-      "group": "AI 与技术前沿",
+      "group": "AI Frontiers",
       "title": "Claude 猜想计划",
       "score": 7.5,
       "category": null,
       "tags": [
         "ai-science",
-        "hypothesis-generation",
-        "anthropic",
-        "biology",
-        "research-funding"
+        "hypothesis-generation"
       ],
       "source_type": "hackernews",
       "source": "acossta",
@@ -125,16 +119,13 @@
       "reading": "deep",
       "anchor": "item-software-1",
       "profile": "tech-news",
-      "group": "编程与开源",
+      "group": "Code & Open Source",
       "title": "1Password 浏览器自动填充被指泄露姓名、邮箱与部分卡号",
       "score": 7.5,
       "category": null,
       "tags": [
         "security",
-        "password-manager",
-        "browser-extensions",
-        "privacy",
-        "vulnerability"
+        "password-manager"
       ],
       "source_type": "hackernews",
       "source": "mkmk",
@@ -173,16 +164,12 @@
       "reading": "brief",
       "anchor": "item-software-2",
       "profile": "tech-news",
-      "group": "编程与开源",
+      "group": "Code & Open Source",
       "title": "CVE-2026-128988：PHP旧式字符集转义绕过",
       "score": 7.5,
       "category": null,
       "tags": [
-        "php",
-        "security",
-        "command-injection",
-        "cve",
-        "shell-escaping"
+        "security"
       ],
       "source_type": "hackernews",
       "source": "petecooper",
@@ -199,16 +186,13 @@
       "reading": "focus",
       "anchor": "item-software-3",
       "profile": "tech-news",
-      "group": "编程与开源",
+      "group": "Code & Open Source",
       "title": "解密爱泼斯坦碎纸文件",
       "score": 7.0,
       "category": null,
       "tags": [
         "document-reconstruction",
-        "computer-vision",
-        "image-processing",
-        "open-source-tools",
-        "forensics"
+        "computer-vision"
       ],
       "source_type": "hackernews",
       "source": "dvrp",
@@ -225,15 +209,13 @@
       "reading": "focus",
       "anchor": "item-software-4",
       "profile": "tech-news",
-      "group": "编程与开源",
+      "group": "Code & Open Source",
       "title": "HeyGen 开源 HyperFrames 视频编辑器",
       "score": 7.0,
       "category": "github-trending",
       "tags": [
         "open-source",
-        "ai-video",
-        "developer-tools",
-        "github-trending"
+        "ai-video"
       ],
       "source_type": "rss",
       "source": "GitHub Trending - Daily",
@@ -250,16 +232,12 @@
       "reading": "brief",
       "anchor": "item-consumer-1",
       "profile": "tech-news",
-      "group": "消费科技",
+      "group": "Consumer Tech",
       "title": "AMD Radeon vBIOS 漏洞：部分系列不修复",
       "score": 6.5,
       "category": null,
       "tags": [
-        "security",
-        "hardware",
-        "amd",
-        "firmware",
-        "gpu"
+        "security"
       ],
       "source_type": "telegram",
       "source": "zaihuapd",
@@ -276,15 +254,12 @@
       "reading": "brief",
       "anchor": "item-consumer-2",
       "profile": "tech-news",
-      "group": "消费科技",
+      "group": "Consumer Tech",
       "title": "苹果自助维修计划扩展至印度",
       "score": 6.0,
       "category": "apple",
       "tags": [
-        "apple",
-        "self-service-repair",
-        "right-to-repair",
-        "india"
+        "apple"
       ],
       "source_type": "rss",
       "source": "MacRumors",
@@ -301,15 +276,12 @@
       "reading": "brief",
       "anchor": "item-life-1",
       "profile": "tech-news",
-      "group": "生活与服务",
+      "group": "Everyday Life",
       "title": "苹果收紧中国大陆 Apple 账户换区规则",
       "score": 6.5,
       "category": null,
       "tags": [
-        "apple",
-        "账户政策",
-        "中国区",
-        "消费者权益"
+        "apple"
       ],
       "source_type": "telegram",
       "source": "zaihuapd",
@@ -326,16 +298,12 @@
       "reading": "brief",
       "anchor": "item-life-2",
       "profile": "society",
-      "group": "生活与服务",
+      "group": "Everyday Life",
       "title": "新一轮雨雪冰冻来袭 中东部气温持续偏低",
       "score": 6.5,
       "category": "weather",
       "tags": [
-        "天气预警",
-        "雨雪冰冻",
-        "暴雪",
-        "交通出行",
-        "低温"
+        "天气预警"
       ],
       "source_type": "rss",
       "source": "中国天气网",
@@ -352,16 +320,12 @@
       "reading": "brief",
       "anchor": "item-domestic-1",
       "profile": "society",
-      "group": "国内社会",
+      "group": "China",
       "title": "国务院食安办挂牌督办哈尔滨濒死猪肉案",
       "score": 7.0,
       "category": null,
       "tags": [
-        "食品安全",
-        "挂牌督办",
-        "哈尔滨",
-        "市场监管",
-        "公众健康"
+        "食品安全"
       ],
       "source_type": "telegram",
       "source": "zaihuapd",
@@ -378,16 +342,12 @@
       "reading": "brief",
       "anchor": "item-domestic-2",
       "profile": "society",
-      "group": "国内社会",
+      "group": "China",
       "title": "博主伪造百万元捐款截图、实际仅捐0.1元",
       "score": 6.5,
       "category": "domestic",
       "tags": [
-        "捐款造假",
-        "网络诚信",
-        "地震",
-        "法律责任",
-        "慈善"
+        "捐款造假"
       ],
       "source_type": "rss",
       "source": "中国新闻网 · 社会",
@@ -404,16 +364,12 @@
       "reading": "brief",
       "anchor": "item-domestic-3",
       "profile": "society",
-      "group": "国内社会",
+      "group": "China",
       "title": "南方五省区123条输电线路覆冰",
       "score": 6.5,
       "category": "domestic",
       "tags": [
-        "寒潮",
-        "输电线路覆冰",
-        "南方电网",
-        "天气",
-        "电力安全"
+        "寒潮"
       ],
       "source_type": "rss",
       "source": "中国新闻网 · 社会",
@@ -430,17 +386,13 @@
       "reading": "focus",
       "anchor": "item-world-1",
       "profile": "society",
-      "group": "国际动态",
+      "group": "World",
       "title": "欧盟因成瘾性设计对 TikTok 罚款 19.1 亿欧元，TikTok 将上诉",
       "score": 6.5,
       "category": null,
       "tags": [
         "欧盟",
-        "TikTok",
-        "数字服务法案",
-        "平台监管",
-        "未成年人保护",
-        "罚款"
+        "TikTok"
       ],
       "source_type": "telegram",
       "source": "zaihuapd",
@@ -457,15 +409,12 @@
       "reading": "brief",
       "anchor": "item-world-2",
       "profile": "society",
-      "group": "国际动态",
+      "group": "World",
       "title": "美国国会推翻特朗普否决，爱泼斯坦档案法案生效",
       "score": 6.5,
       "category": "world",
       "tags": [
-        "US Congress",
-        "veto override",
-        "Epstein files",
-        "legislation"
+        "US Congress"
       ],
       "source_type": "rss",
       "source": "BBC World",

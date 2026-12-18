@@ -72,15 +72,13 @@
       "reading": "focus",
       "anchor": "item-ai-1",
       "profile": "tech-news",
-      "group": "AI 与技术前沿",
+      "group": "AI Frontiers",
       "title": "Gemini Titanium 网络安全模型",
       "score": 7.0,
       "category": null,
       "tags": [
         "cybersecurity",
-        "AI models",
-        "Google",
-        "security research"
+        "AI models"
       ],
       "source_type": "hackernews",
       "source": "acossta",
@@ -97,16 +95,13 @@
       "reading": "focus",
       "anchor": "item-ai-2",
       "profile": "tech-news",
-      "group": "AI 与技术前沿",
+      "group": "AI Frontiers",
       "title": "小米射频团队论文入选 IEDM 2026",
       "score": 7.0,
       "category": null,
       "tags": [
         "IEDM 2026",
-        "6G",
-        "GaN power amplifier",
-        "RF front-end",
-        "mobile hardware"
+        "6G"
       ],
       "source_type": "telegram",
       "source": "zaihuapd",
@@ -123,16 +118,13 @@
       "reading": "focus",
       "anchor": "item-software-1",
       "profile": "tech-news",
-      "group": "编程与开源",
+      "group": "Code & Open Source",
       "title": "浏览器内实时体积极云渲染（WebGL 2）",
       "score": 7.5,
       "category": null,
       "tags": [
-        "computer-graphics",
-        "webgl",
-        "raymarching",
-        "browser-graphics",
-        "open-source"
+        "open-source",
+        "computer-graphics"
       ],
       "source_type": "hackernews",
       "source": "Ericuka",
@@ -149,16 +141,13 @@
       "reading": "focus",
       "anchor": "item-software-2",
       "profile": "tech-news",
-      "group": "编程与开源",
+      "group": "Code & Open Source",
       "title": "iOS“不允许”未能阻止应用访问摄像头：CVE-2026-86990已修复",
       "score": 7.5,
       "category": null,
       "tags": [
         "iOS security",
-        "CVE",
-        "camera permission",
-        "privacy",
-        "Apple"
+        "CVE"
       ],
       "source_type": "hackernews",
       "source": "MrFinch",
@@ -175,16 +164,12 @@
       "reading": "brief",
       "anchor": "item-software-3",
       "profile": "tech-news",
-      "group": "编程与开源",
+      "group": "Code & Open Source",
       "title": "Oracle24Shell漏洞：需认证前远程执行命令",
       "score": 7.5,
       "category": null,
       "tags": [
-        "security",
-        "oracle-database",
-        "rce",
-        "vulnerability",
-        "enterprise-software"
+        "security"
       ],
       "source_type": "telegram",
       "source": "zaihuapd",
@@ -201,16 +186,13 @@
       "reading": "focus",
       "anchor": "item-software-4",
       "profile": "tech-news",
-      "group": "编程与开源",
+      "group": "Code & Open Source",
       "title": "Horizon：用 Rust 重写 Minecraft 26.3",
       "score": 7.5,
       "category": "github-trending",
       "tags": [
-        "rust",
         "open-source",
-        "game-engine",
-        "minecraft",
-        "cross-platform"
+        "rust"
       ],
       "source_type": "rss",
       "source": "GitHub Trending - Daily",
@@ -227,16 +209,12 @@
       "reading": "brief",
       "anchor": "item-software-5",
       "profile": "tech-news",
-      "group": "编程与开源",
+      "group": "Code & Open Source",
       "title": "Unix动态链接器与C库解耦论文",
       "score": 7.0,
       "category": null,
       "tags": [
-        "dynamic-linker",
-        "elf-loader",
-        "systems-research",
-        "unix",
-        "glibc"
+        "dynamic-linker"
       ],
       "source_type": "hackernews",
       "source": "mfrw",
@@ -253,16 +231,12 @@
       "reading": "brief",
       "anchor": "item-life-1",
       "profile": "society",
-      "group": "生活与服务",
+      "group": "Everyday Life",
       "title": "文旅部提示：黄河以南大范围雨雪冰冻",
       "score": 7.0,
       "category": "domestic",
       "tags": [
-        "天气预警",
-        "文旅部",
-        "雨雪冰冻",
-        "旅游安全",
-        "景区管理"
+        "天气预警"
       ],
       "source_type": "rss",
       "source": "澎湃新闻 · 中国政库",
@@ -279,16 +253,12 @@
       "reading": "brief",
       "anchor": "item-life-2",
       "profile": "society",
-      "group": "生活与服务",
+      "group": "Everyday Life",
       "title": "寒潮致粤北连州低温雨雪 瑶乡新八村迎今冬首雪",
       "score": 6.5,
       "category": "domestic",
       "tags": [
-        "寒潮",
-        "广东",
-        "低温",
-        "道路结冰",
-        "清远连州"
+        "寒潮"
       ],
       "source_type": "rss",
       "source": "中国新闻网 · 社会",
@@ -305,16 +275,13 @@
       "reading": "focus",
       "anchor": "item-life-3",
       "profile": "society",
-      "group": "生活与服务",
+      "group": "Everyday Life",
       "title": "AI 使用前先管好数据：备份、导出与本地保护",
       "score": 6.5,
       "category": "digital-life",
       "tags": [
         "数据安全",
-        "AI",
-        "云服务",
-        "数据备份",
-        "数字生活"
+        "AI"
       ],
       "source_type": "rss",
       "source": "少数派",
@@ -331,16 +298,12 @@
       "reading": "brief",
       "anchor": "item-life-4",
       "profile": "society",
-      "group": "生活与服务",
+      "group": "Everyday Life",
       "title": "上海女子称在京世沙龙充值近200万元，质疑异常扣费",
       "score": 6.5,
       "category": "consumer-rights",
       "tags": [
-        "消费维权",
-        "预付卡",
-        "美容院",
-        "上海",
-        "法院判决"
+        "消费维权"
       ],
       "source_type": "rss",
       "source": "澎湃新闻 · 澎湃质量观",

@@ -4,38 +4,38 @@
 
 ---
 
-**AI 与技术前沿**
+**AI Frontiers**
 1. 【重点关注】[Google 发布 Gemini Live 1 与 Gemini Live Duplex 1](#item-ai-1) ⭐️ 7.5/10
 2. 【重点关注】[Meta 发布 Muse Video 2，报道列称其居多项视频榜单首位](#item-ai-2) ⭐️ 7.5/10
 3. 【快讯】[腾讯混元发布混元图像 3.5，面向专业视觉设计](#item-ai-3) ⭐️ 7.0/10
 
-**编程与开源**
+**Code &amp; Open Source**
 1. 【重点关注】[Linux 内核 DirtyWrap 提权漏洞影响 v4.20 起内核](#item-software-1) ⭐️ 8.0/10
 2. 【快讯】[PgBouncer 1.26.2 修复 10 个 CVE](#item-software-2) ⭐️ 8.0/10
 
-**消费科技**
+**Consumer Tech**
 1. 【快讯】[绿联 ZFS 存储模式开启公测招募，仅限 DXP 机型](#item-consumer-1) ⭐️ 6.5/10
 2. 【快讯】[赛力斯 AIROB 首款消费级四足机器人 Brio 首秀](#item-consumer-2) ⭐️ 6.0/10
 
-**技术博客与思考**
+**Tech Blogs**
 1. 【深度阅读】[用 pymobiledevice3 逆向 iOS「系统数据」存储](#item-blog-1) ⭐️ 7.5/10
 
-**生活与服务**
+**Everyday Life**
 1. 【重点关注】[涉“幽灵外卖”，快手平台被罚没 4.17 亿元](#item-life-1) ⭐️ 8.5/10
 2. 【快讯】[17 家平台金融营销整改情况通报，8 家被指不到位](#item-life-2) ⭐️ 7.0/10
 3. 【快讯】[言短意长｜高铁电子发票 180 天开票时限的三层规则出处与旅客诉讼](#item-life-3) ⭐️ 7.0/10
 
-**国内社会**
+**China**
 1. 【重点关注】[全球碳计划预测 2026 年中国碳排放或现 2016 年以来首次下降](#item-domestic-1) ⭐️ 6.5/10
 2. 【快讯】[上海警方披露两起“回流药”跨省贩售案](#item-domestic-2) ⭐️ 6.5/10
 3. 【快讯】[国家移民管理局推出 6 项措施支持海南自贸港，新增 20 国免签入境](#item-domestic-3) ⭐️ 6.5/10
 
-**国际动态**
+**World**
 1. 【快讯】[美参议院通过网联汽车法案 尚待签署](#item-world-1) ⭐️ 7.0/10
 
 ---
 
-## AI 与技术前沿
+## AI Frontiers
 
 <a id="item-ai-1"></a>
 ### [Google 发布 Gemini Live 1 与 Gemini Live Duplex 1](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/) ⭐️ 7.5/10
@@ -44,7 +44,7 @@ Google 发布实时全双工语音模型 Gemini Live 1 与 Gemini Live Duplex 1�
 
 hackernews · acossta · 12月16日 20:07 · [社区讨论](https://news.ycombinator.com/item?id=50925298)
 
-**标签**: `#gemini`, `#google`, `#voice-ai`, `#full-duplex-speech`, `#real-time-ai`
+**标签**: `#gemini`, `#google`
 
 ---
 
@@ -55,7 +55,7 @@ hackernews · acossta · 12月16日 20:07 · [社区讨论](https://news.ycombin
 
 rss · IT之家 · 12月17日 07:37
 
-**标签**: `#video generation`, `#Meta`, `#AI models`, `#benchmarks`, `#text-to-video`
+**标签**: `#video generation`, `#Meta`
 
 ---
 
@@ -66,11 +66,11 @@ rss · IT之家 · 12月17日 07:37
 
 telegram · zaihuapd · 12月17日 08:59
 
-**标签**: `#text-to-image`, `#image-editing`, `#generative-ai`, `#Tencent-Hunyuan`
+**标签**: `#text-to-image`
 
 ---
 
-## 编程与开源
+## Code &amp; Open Source
 
 <a id="item-software-1"></a>
 ### [Linux 内核 DirtyWrap 提权漏洞影响 v4.20 起内核](https://seclists.org/oss-sec/2026/q4/1214) ⭐️ 8.0/10
@@ -79,7 +79,7 @@ telegram · zaihuapd · 12月17日 08:59
 
 hackernews · MarcScott · 12月17日 00:04 · [社区讨论](https://news.ycombinator.com/item?id=50928210)
 
-**标签**: `#linux-kernel`, `#privilege-escalation`, `#security-vulnerability`, `#docker-escape`, `#ktls`
+**标签**: `#linux-kernel`, `#privilege-escalation`
 
 ---
 
@@ -90,11 +90,11 @@ hackernews · MarcScott · 12月17日 00:04 · [社区讨论](https://news.ycomb
 
 hackernews · wondersky · 12月17日 01:12 · [社区讨论](https://news.ycombinator.com/item?id=50928992)
 
-**标签**: `#pgbouncer`, `#security`, `#cve`, `#postgresql`, `#open-source`
+**标签**: `#pgbouncer`
 
 ---
 
-## 消费科技
+## Consumer Tech
 
 <a id="item-consumer-1"></a>
 ### [绿联 ZFS 存储模式开启公测招募，仅限 DXP 机型](https://www.ithome.com/1/043/597.htm) ⭐️ 6.5/10
@@ -103,7 +103,7 @@ hackernews · wondersky · 12月17日 01:12 · [社区讨论](https://news.ycomb
 
 rss · IT之家 · 12月17日 09:32
 
-**标签**: `#NAS`, `#ZFS`, `#UGOS`, `#存储`, `#公测`
+**标签**: `#NAS`
 
 ---
 
@@ -114,11 +114,11 @@ rss · IT之家 · 12月17日 09:32
 
 rss · IT之家 · 12月17日 08:27
 
-**标签**: `#四足机器人`, `#具身智能`, `#消费级硬件`, `#豆包模型`, `#产品发布`
+**标签**: `#四足机器人`
 
 ---
 
-## 技术博客与思考
+## Tech Blogs
 
 <a id="item-blog-1"></a>
 ### [用 pymobiledevice3 逆向 iOS「系统数据」存储](https://sebastian.io/blog/tracking-ios-storage-system-data) ⭐️ 7.5/10
@@ -142,11 +142,11 @@ hackernews · skimberk1 · 12月16日 16:00 · [社区讨论](https://news.ycomb
 </ul>
 </details>
 
-**标签**: `#ios`, `#storage`, `#apfs`, `#filesystem`, `#reverse-engineering`
+**标签**: `#ios`, `#storage`
 
 ---
 
-## 生活与服务
+## Everyday Life
 
 <a id="item-life-1"></a>
 ### [涉“幽灵外卖”，快手平台被罚没 4.17 亿元](https://content-static.cctvnews.cctv.com/snow-book/index.html?item_id=3951529932942218615) ⭐️ 8.5/10
@@ -155,7 +155,7 @@ hackernews · skimberk1 · 12月16日 16:00 · [社区讨论](https://news.ycomb
 
 telegram · zaihuapd · 12月17日 10:30
 
-**标签**: `#食品安全`, `#幽灵外卖`, `#快手`, `#市场监管`, `#外卖平台`, `#消费者权益`
+**标签**: `#消费者权益`, `#食品安全`
 
 ---
 
@@ -166,7 +166,7 @@ telegram · zaihuapd · 12月17日 10:30
 
 rss · 澎湃新闻 · 澎湃质量观 · 12月17日 09:20
 
-**标签**: `#金融监管`, `#消费者权益`, `#互联网平台`, `#信贷营销`, `#行业自律`
+**标签**: `#消费者权益`
 
 ---
 
@@ -177,11 +177,11 @@ rss · 澎湃新闻 · 澎湃质量观 · 12月17日 09:20
 
 rss · 澎湃新闻 · 中国政库 · 12月17日 08:18
 
-**标签**: `#消费者权益`, `#铁路`, `#电子发票`, `#12306`
+**标签**: `#消费者权益`
 
 ---
 
-## 国内社会
+## China
 
 <a id="item-domestic-1"></a>
 ### [全球碳计划预测 2026 年中国碳排放或现 2016 年以来首次下降](https://www.reuters.com/sustainability/cop/chinas-carbon-emissions-set-first-fall-decade-early-peak-looks-likelier-2026-12-17/) ⭐️ 6.5/10
@@ -190,7 +190,7 @@ rss · 澎湃新闻 · 中国政库 · 12月17日 08:18
 
 telegram · zaihuapd · 12月17日 08:26
 
-**标签**: `#碳排放`, `#气候变化`, `#能源`, `#中国`, `#预测`, `#煤炭`, `#可再生能源`
+**标签**: `#碳排放`, `#气候变化`
 
 ---
 
@@ -201,7 +201,7 @@ telegram · zaihuapd · 12月17日 08:26
 
 rss · 中国新闻网 · 社会 · 12月17日 08:42
 
-**标签**: `#医保基金`, `#回流药`, `#警方`, `#药品安全`, `#上海`
+**标签**: `#医保基金`
 
 ---
 
@@ -212,11 +212,11 @@ rss · 中国新闻网 · 社会 · 12月17日 08:42
 
 rss · 澎湃新闻 · 中国政库 · 12月17日 07:01
 
-**标签**: `#海南自贸港`, `#出入境管理`, `#免签政策`, `#口岸通关`, `#公共政策`
+**标签**: `#海南自贸港`
 
 ---
 
-## 国际动态
+## World
 
 <a id="item-world-1"></a>
 ### [美参议院通过网联汽车法案 尚待签署](https://m.thepaper.cn/newsDetail_forward_34721527?hl=zh-CN) ⭐️ 7.0/10
@@ -225,7 +225,7 @@ rss · 澎湃新闻 · 中国政库 · 12月17日 07:01
 
 telegram · zaihuapd · 12月17日 07:50
 
-**标签**: `#中美关系`, `#汽车出口`, `#立法`, `#网联汽车`, `#贸易限制`
+**标签**: `#中美关系`
 
 ---
 
