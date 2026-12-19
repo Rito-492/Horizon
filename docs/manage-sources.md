@@ -147,8 +147,8 @@ git push origin main
 | --- | --- | ---: | ---: | ---: |
 | AI Frontiers | ai | 6.5 | 7 | 4 |
 | Code & Open Source | software | 6 | 5 | 3 |
-| Consumer Tech | consumer | 5.5 | 5 | 4 |
 | Tech Blogs | blog | 7.5 | 3 | 2 |
+| Consumer Tech | consumer | 5.5 | 5 | 4 |
 | Everyday Life | life | 6 | 5 | 3 |
 | China | domestic | 6 | 3 | 3 |
 | World | world | 6.5 | 2 | 1 |
