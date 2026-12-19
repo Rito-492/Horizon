@@ -1,0 +1,408 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-19",
+  "edition": "pm",
+  "language": "zh",
+  "run": {
+    "generated_at": "2026-12-19T10:41:16.060075+00:00",
+    "candidates": 110,
+    "analysis_failures": 0,
+    "by_section": {
+      "blog": 7,
+      "ai": 10,
+      "software": 20,
+      "world": 2,
+      "life": 10,
+      "consumer": 7,
+      "domestic": 16
+    },
+    "passed_by_section": {
+      "ai": 4,
+      "software": 9,
+      "blog": 1,
+      "life": 9,
+      "consumer": 2,
+      "domestic": 1
+    },
+    "attempted_by_section": {
+      "life": 4,
+      "software": 4,
+      "blog": 1,
+      "ai": 2,
+      "domestic": 1,
+      "consumer": 2
+    },
+    "passed": 26,
+    "deduplicated": 24,
+    "attempted": 14,
+    "failed": 1,
+    "collectors": [
+      {
+        "name": "GitHub",
+        "status": "empty",
+        "fetched": 0
+      },
+      {
+        "name": "Hacker News",
+        "status": "success",
+        "fetched": 18
+      },
+      {
+        "name": "RSS Feeds",
+        "status": "partial_failure",
+        "fetched": 226
+      },
+      {
+        "name": "Reddit",
+        "status": "failure",
+        "fetched": 0
+      },
+      {
+        "name": "Telegram",
+        "status": "success",
+        "fetched": 23
+      }
+    ]
+  },
+  "total": 267,
+  "selected": 13,
+  "items": [
+    {
+      "id": "7294b51780ca03ef73fbb602",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-1",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "Anthropic拟限制Claude用于LLM预训练研究",
+      "score": 7.5,
+      "category": null,
+      "tags": [
+        "Anthropic",
+        "AI safety",
+        "AI policy"
+      ],
+      "source_type": "hackernews",
+      "source": "surprisetalk",
+      "published_at": "2026-12-19T01:45:19+00:00",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "discussion_url": "https://news.ycombinator.com/item?id=50960304",
+      "summary": "Anthropic称将扩大AI研究保障：自下一款Opus模型起，禁止用Claude开展LLM预训练研究；并表示自Claude Fable 5.2发布后已调整公开模型训练，以减缓其LLM研发能力提升速度。HN评论担忧这会抬高新竞争者的门槛，也有人提出能力趋稳等替代解释。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "0eaadd19289dcf158af8398a",
+      "section": "software",
+      "reading": "focus",
+      "anchor": "item-software-1",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "CockroachDB 新版本将不再开源",
+      "score": 8.0,
+      "category": null,
+      "tags": [
+        "CockroachDB",
+        "open source licensing",
+        "databases"
+      ],
+      "source_type": "hackernews",
+      "source": "aghuang",
+      "published_at": "2026-12-18T20:50:26+00:00",
+      "url": "https://www.cockroachlabs.com/blog/source-code-protection/",
+      "discussion_url": "https://news.ycombinator.com/item?id=50957123",
+      "summary": "CockroachDB 于2026年12月18日宣布新版本不再开源，或将影响依赖其 PostgreSQL 兼容分布式数据库的用户。社区评论称23.1.28是最后一个 BSL 版本，已于2026年4月以 Apache-v2 重新授权；Oxide 维护22.1分支，Cloudflare 疑似有私有分支。采用者宜评估迁移或跟进分支的方案。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "f7ce03f10e0845b6a3c5c451",
+      "section": "software",
+      "reading": "brief",
+      "anchor": "item-software-2",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "Redis称GitHub组织遭账号劫持，包签名密钥受影响",
+      "score": 7.5,
+      "category": null,
+      "tags": [
+        "supply chain security",
+        "Redis"
+      ],
+      "source_type": "hackernews",
+      "source": "MadrasThorn",
+      "published_at": "2026-12-18T20:56:56+00:00",
+      "url": "https://knoxcall.com/blog/article/redis-github-breach-package-signing-key",
+      "discussion_url": "https://news.ycombinator.com/item?id=50957204",
+      "summary": "分析称Redis确认其GitHub组织遭被劫持账号入侵，包签名密钥受影响；因无原始内容，入侵细节与波及范围尚无法核实。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "5e612d811251b13a0ccba4e8",
+      "section": "software",
+      "reading": "brief",
+      "anchor": "item-software-3",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "Grok Build 云端智能体新增 macOS 虚拟机（测试版）",
+      "score": 6.0,
+      "category": null,
+      "tags": [
+        "Grok Build",
+        "AI coding agents"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-19T03:34:02+00:00",
+      "url": "https://x.com/build/status/2133990381687918854",
+      "discussion_url": null,
+      "summary": "Grok Build 称，云端智能体新增测试版 macOS 虚拟机，可在 Xcode 构建并测试 iOS 应用、为 PR 录制演示视频。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "e537381ac0d186c086c15d90",
+      "section": "software",
+      "reading": "brief",
+      "anchor": "item-software-4",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "Datasette Advent Day 18：搜索开放数据门户的两个插件",
+      "score": 6.0,
+      "category": "ai-tools",
+      "tags": [
+        "Datasette",
+        "open data"
+      ],
+      "source_type": "rss",
+      "source": "Simon Willison",
+      "published_at": "2026-12-18T21:31:00+00:00",
+      "url": "https://simonwillison.net/2026/Dec/18/search-open-data-portals/",
+      "discussion_url": null,
+      "summary": "Simon Willison于2026-12-18发布两个Datasette插件，可搜索Socrata开放数据门户并经URL导入CSV/TSV/JSON。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "5fef184a6cd3dd7bb409b8f3",
+      "section": "blog",
+      "reading": "deep",
+      "anchor": "item-blog-1",
+      "profile": "tech-news",
+      "group": "Tech Blogs",
+      "title": "Anthropic Rattle 验证编译器解析器中的三个漏洞",
+      "score": 7.5,
+      "category": null,
+      "tags": [
+        "formal verification",
+        "Rattle",
+        "parser"
+      ],
+      "source_type": "hackernews",
+      "source": "modulovalue",
+      "published_at": "2026-12-18T23:17:24+00:00",
+      "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
+      "discussion_url": "https://news.ycombinator.com/item?id=50958822",
+      "summary": "一位研究人员在其博客中记录了 Anthropic 形式化验证编译器 Rattle 前端解析器中的三个漏洞，并附代码级证据。文章的核心论点是：即便编译器经过形式化验证，正确性规范本身的缺陷以及被信任的前端组件仍会削弱整体保证。Rattle 的 README 明确说明，由于表面语言目前尚无定义语义，前端从 Rattle 源码到 MIR 的编译是被信任的（trusted），即解析器并未被验证，其威胁模型文档中另有“前端已知漏洞”一节。该项目属于实验性质，并非广泛部署的技术。",
+      "sections": [
+        {
+          "title": "背景",
+          "content": "Rattle 是 Anthropic 开源的一门类 Rust、带依赖类型的语言，配套一个用 Lean 编写并形式化验证的编译器，目标是把程序正确性一路证明到 x86 机器码；代码于 12 月 17 日以单个“Initial release”提交在 GitHub 上发布，采用 Apache 2.0 许可，项目本身仍是小规模的实验性工程。形式化验证的保证依赖于规范（specification）本身的正确性以及被明确列为“受信任”的组件——编译器前端通常包括解析器——因此在已验证编译器中，这些环节的缺陷可以绕开证明。"
+        },
+        {
+          "title": "对使用者的影响",
+          "content": "由于这三个缺陷对应的输入仍会被解析器接受、而形式化证明本身并未被推翻（验证覆盖范围之外的前端仍属受信任环节），计划试用或基于 Rattle 研究预览版做实验的开发者不能把“解析器已验证”当作端到端正确性保证，对不受信任的输入仍需自行校验，并应单独跟踪前端的已知缺陷修复进度。"
+        },
+        {
+          "title": "社区讨论",
+          "content": "olaird25 认为，程序的正确性规范往往长达数千行、充满边界情况且带主观性，因此规范本身比数学定理的规范更容易写错；tgma 则主张，从代码或提示词自动生成规范再进行验证只能算验证活动（validation）而非形式化验证，因为生成的规范未必正确形式化了意图。pastel8739 引用 Rattle 的 README 指出，官方文档已明确承认前端（通常包含解析器）可能不正确，因此这些漏洞并未违反项目自身的声明。"
+        }
+      ],
+      "references": [
+        {
+          "title": "GitHub - anthropics/ rattle · GitHub",
+          "url": "https://github.com/anthropics/rattle"
+        },
+        {
+          "title": "Anthropic 's Rattle : A Language for Proven AI Code | CellCog",
+          "url": "https://cellcog.ai/blog/anthropic-rattle-language/"
+        },
+        {
+          "title": "Anthropic Releases Rattle , A Rust-Like Language Built To Prove...",
+          "url": "https://officechai.com/ai/anthropic-releases-rattle-a-rust-like-language-built-to-prove-ai-written-code-is-correct/"
+        },
+        {
+          "title": "Anthropic's Verified Rattle Parser Has 3 Bugs - DEV Community",
+          "url": "https://dev.to/shakeelahmed/anthropics-verified-rattle-parser-has-3-bugs-and-the-proof-still-holds-here-is-why-2gb7"
+        },
+        {
+          "title": "Three bugs in Anthropic's verified Rattle parser | modulovalue",
+          "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/"
+        }
+      ]
+    },
+    {
+      "id": "c19c9cba214926ec9a993470",
+      "section": "consumer",
+      "reading": "focus",
+      "anchor": "item-consumer-1",
+      "profile": "tech-news",
+      "group": "Consumer Tech",
+      "title": "Govee应用漏洞或影响3700万台智能家居设备，已修复",
+      "score": 6.5,
+      "category": "apple",
+      "tags": [
+        "Govee",
+        "IoT security",
+        "smart home"
+      ],
+      "source_type": "rss",
+      "source": "MacRumors",
+      "published_at": "2026-12-19T01:15:37+00:00",
+      "url": "https://www.macrumors.com/2026/12/18/govee-security-flaws/",
+      "discussion_url": null,
+      "summary": "研究员Sammy Azdoufal称Govee应用漏洞可伪造令牌，远程控制最多3700万台设备并获取用户邮箱与位置。Govee称未发现漏洞被利用的证据，已在数日内修复大部分问题。建议用户核查共享设置、删除陌生自动化与场景、使用独立邮箱，并避免空水壶通电无人看管。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "6ac170603693c877e10bb3ff",
+      "section": "consumer",
+      "reading": "brief",
+      "anchor": "item-consumer-2",
+      "profile": "tech-news",
+      "group": "Consumer Tech",
+      "title": "Meta将用Muse聊天摘要用于Facebook和Instagram广告",
+      "score": 6.0,
+      "category": "apple",
+      "tags": [
+        "Meta",
+        "ad targeting"
+      ],
+      "source_type": "rss",
+      "source": "MacRumors",
+      "published_at": "2026-12-19T01:56:53+00:00",
+      "url": "https://www.macrumors.com/2026/12/18/meta-muse-chats-ad-targeting/",
+      "discussion_url": null,
+      "summary": "据Axios，Meta将加Interests连接器，用Muse兴趣摘要定向FB、IG广告；老用户可选，部分新用户默认开，2027年3月底前不启用。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "349fc373c2471cf416aa5205",
+      "section": "life",
+      "reading": "focus",
+      "anchor": "item-life-1",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "三部门通报尊界V800制动踏板支架断裂调查结论",
+      "score": 8.5,
+      "category": null,
+      "tags": [
+        "尊界V800",
+        "汽车召回"
+      ],
+      "source_type": "telegram",
+      "source": "tnews365",
+      "published_at": "2026-12-19T01:10:18+00:00",
+      "url": "https://mp.weixin.qq.com/s/nezyyE1IfDWl134ZdO6ZPg",
+      "discussion_url": null,
+      "summary": "工信部、中央网信办、市场监管总局12月19日通报，尊界V800制动踏板支架断裂发生在销轴孔处，主因是结构强度设计问题，未发现制造、装配等其他因素。江淮汽车称已改进设计并制定尊界V800等车型召回方案、启动召回，具体范围和措施待官方公布。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "b53d1fbc9b623217fbaa6e77",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-2",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "中央气象台继续发布低温黄色预警",
+      "score": 6.5,
+      "category": "weather",
+      "tags": [
+        "低温预警",
+        "寒潮"
+      ],
+      "source_type": "rss",
+      "source": "中国天气网",
+      "published_at": "2026-12-19T18:05:14+08:00",
+      "url": "https://news.weather.com.cn/2026/12/4902450.shtml",
+      "discussion_url": null,
+      "summary": "中央气象台12月19日继续发布低温黄色预警，19日20时至22日08时多地最低气温较历史同期偏低5℃以上、局地偏低7℃以上，0℃线将位于云南北部至福建南部。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "cec3945009f4100c2bbeb28a",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-3",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "完美邮箱将于2027年1月18日停止全部产品与服务",
+      "score": 6.0,
+      "category": null,
+      "tags": [
+        "完美邮箱",
+        "服务停运"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-19T05:44:48+00:00",
+      "url": "https://www.88.com/notice/index.html",
+      "discussion_url": null,
+      "summary": "完美邮箱运营方称因产品与业务调整，将于2027年1月18日0时停止全部产品与服务，用户须提前导出邮件、通讯录等数据，退款及靓号事宜办理截止2027年3月18日。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "b0e559c55bed353f3110ad46",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-4",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "金融监管总局出台金融消费投诉处理办法",
+      "score": 6.0,
+      "category": null,
+      "tags": [
+        "金融消费投诉",
+        "消费者权益保护"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-19T10:20:56+00:00",
+      "url": "https://weibo.com/1642634100/RwGmKiR1G",
+      "discussion_url": null,
+      "summary": "金融监管总局18日出台银行保险机构金融消费投诉处理办法，媒体转述称：简单投诉10个工作日内解决，复杂投诉最长30天，不满结果可30天内逐级申请核查，原文未核。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "e0d39d06563b9324fcb1b1cc",
+      "section": "domestic",
+      "reading": "brief",
+      "anchor": "item-domestic-1",
+      "profile": "society",
+      "group": "China",
+      "title": "四部门约谈哈尔滨市政府负责人",
+      "score": 7.0,
+      "category": "domestic",
+      "tags": [
+        "食品安全",
+        "哈尔滨"
+      ],
+      "source_type": "rss",
+      "source": "澎湃新闻 · 中国政库",
+      "published_at": "2026-12-19T03:37:59+00:00",
+      "url": "https://www.thepaper.cn/newsDetail_forward_34739595",
+      "discussion_url": null,
+      "summary": "12月19日，国务院食安办等四部门就哈尔滨濒死病猪非法屠宰销售事件约谈市政府主要负责人，要求严惩违法犯罪、严肃追责问责，并对整改全程跟踪督办。",
+      "sections": [],
+      "references": []
+    }
+  ]
+}
