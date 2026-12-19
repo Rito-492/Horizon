@@ -1,0 +1,415 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-20",
+  "edition": "am",
+  "language": "zh",
+  "run": {
+    "generated_at": "2026-12-19T22:39:58.502728+00:00",
+    "candidates": 90,
+    "analysis_failures": 0,
+    "by_section": {
+      "blog": 6,
+      "software": 15,
+      "world": 4,
+      "life": 9,
+      "consumer": 6,
+      "ai": 3,
+      "domestic": 12
+    },
+    "passed_by_section": {
+      "software": 6,
+      "life": 8,
+      "ai": 1,
+      "consumer": 2,
+      "world": 2
+    },
+    "attempted_by_section": {
+      "ai": 1,
+      "life": 6,
+      "software": 6,
+      "consumer": 2
+    },
+    "passed": 19,
+    "deduplicated": 19,
+    "attempted": 15,
+    "failed": 0,
+    "collectors": [
+      {
+        "name": "GitHub",
+        "status": "empty",
+        "fetched": 0
+      },
+      {
+        "name": "Hacker News",
+        "status": "success",
+        "fetched": 7
+      },
+      {
+        "name": "RSS Feeds",
+        "status": "partial_failure",
+        "fetched": 190
+      },
+      {
+        "name": "Reddit",
+        "status": "failure",
+        "fetched": 0
+      },
+      {
+        "name": "Telegram",
+        "status": "success",
+        "fetched": 20
+      }
+    ]
+  },
+  "total": 217,
+  "selected": 15,
+  "items": [
+    {
+      "id": "c79c2987a9d94bf84eb017a4",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-1",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "OpenAI模型28小时为Etched新硬件写出内核，达roofline 97%",
+      "score": 8.5,
+      "category": null,
+      "tags": [
+        "OpenAI",
+        "inference optimization",
+        "kernel development"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-19T04:18:55+00:00",
+      "url": "https://openai.com/index/faster-inference-with-etched/",
+      "discussion_url": null,
+      "summary": "OpenAI与Etched称，模型从未见过该架构，仅凭文档从零写出Kimi-K3内核，28小时优化至roofline 97%；另称prefill提升14.2%、DeepSeek-V3.1解码在并发1/16/256下提升27%/49%/116%，输出相似度超0.999。为厂商公布的实验结果，未见第三方复现。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "b7b0c95516211c15c2a736fb",
+      "section": "software",
+      "reading": "focus",
+      "anchor": "item-software-1",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "1Password拟停用公司Linux设备",
+      "score": 6.5,
+      "category": null,
+      "tags": [
+        "1Password",
+        "Linux",
+        "MDM"
+      ],
+      "source_type": "hackernews",
+      "source": "taubek",
+      "published_at": "2026-12-19T15:15:45+00:00",
+      "url": "https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662",
+      "discussion_url": "https://news.ycombinator.com/item?id=50965782",
+      "summary": "1Password称，一起始于虚假求职面试的入侵促使其停止使用公司Linux设备，并以技术手段阻断对公司机器的入站远程访问，此前该类访问仅由政策禁止。评论者认为Linux的MDM能力薄弱，但此为社区观点，非官方说明。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "b9de97a9d409a4decdca9c4c",
+      "section": "software",
+      "reading": "focus",
+      "anchor": "item-software-2",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "OpenAI 发布 Codex 插件示例库",
+      "score": 6.5,
+      "category": "github-trending",
+      "tags": [
+        "Codex plugins",
+        "OpenAI Codex"
+      ],
+      "source_type": "rss",
+      "source": "GitHub Trending - Daily",
+      "published_at": "2026-12-19T05:53:55+00:00",
+      "url": "https://github.com/openai/plugins",
+      "discussion_url": null,
+      "summary": "OpenAI 于2026年12月19日发布Codex插件示例库，说明插件清单结构、skills与MCP等扩展面及marketplace配置，并收录Figma、Notion、iOS/macOS/Web等示例。为开发者编写插件提供可复用模板，属文档与示例而非新功能；API密钥登录用户使用独立marketplace。首批收录哪些插件以仓库为准。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "2228ddac42c9786d53671dce",
+      "section": "software",
+      "reading": "brief",
+      "anchor": "item-software-3",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "Superpowers：编程智能体技能框架",
+      "score": 6.5,
+      "category": "github-trending",
+      "tags": [
+        "coding agents",
+        "developer tools"
+      ],
+      "source_type": "rss",
+      "source": "GitHub Trending - Daily",
+      "published_at": "2026-12-19T05:53:55+00:00",
+      "url": "https://github.com/obra/superpowers",
+      "discussion_url": null,
+      "summary": "GitHub Trending 2026-12-19：obra/superpowers 自述为编程智能体的可组合技能方法，可装于多种工具，效果未验证。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "a71cdb23d99e410a8702abdd",
+      "section": "software",
+      "reading": "brief",
+      "anchor": "item-software-4",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "微软调整驱动认证：2027下半年起生产驱动须WHCP签名",
+      "score": 6.0,
+      "category": null,
+      "tags": [
+        "Windows drivers",
+        "Microsoft"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-19T13:16:42+00:00",
+      "url": "https://techcommunity.microsoft.com/blog/hardware-dev-center/driver-certification-requirements-are-changing-attestation-signing-for-testing-w/4583417",
+      "discussion_url": null,
+      "summary": "微软宣布2027下半年起零售Windows设备生产驱动须经HLK测试和WHCP签名，Attestation仅限测试；non-PnP驱动该签名2028上半年弃用。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "2eef4c71c636d0d4110e7d38",
+      "section": "software",
+      "reading": "brief",
+      "anchor": "item-software-5",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "Google开源Gemini技能库",
+      "score": 6.0,
+      "category": "github-trending",
+      "tags": [
+        "Gemini",
+        "LLM tooling"
+      ],
+      "source_type": "rss",
+      "source": "GitHub Trending - Daily",
+      "published_at": "2026-12-19T05:53:55+00:00",
+      "url": "https://github.com/google-gemini/gemini-skills",
+      "discussion_url": null,
+      "summary": "Google开源gemini-skills（2026-12-19）：Gemini API/SDK技能库，官方评估称代码正确率升至87%和96%，尚无第三方验证。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "cd6465ca3a1e29e61656defe",
+      "section": "software",
+      "reading": "brief",
+      "anchor": "item-software-6",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "anarlog：本地优先开源会议笔记",
+      "score": 6.0,
+      "category": "github-trending",
+      "tags": [
+        "open source",
+        "AI notetaking"
+      ],
+      "source_type": "rss",
+      "source": "GitHub Trending - Daily",
+      "published_at": "2026-12-19T05:53:55+00:00",
+      "url": "https://github.com/fastrepl/anarlog",
+      "discussion_url": null,
+      "summary": "开源MIT、本地优先的Rust/GPUI会议笔记anarlog：转写可本机、笔记存本地SQLite、支持自带密钥；仅据仓库描述，功能与采用度未验证。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "8c8da41e85a45e12dd0936e1",
+      "section": "consumer",
+      "reading": "brief",
+      "anchor": "item-consumer-1",
+      "profile": "tech-news",
+      "group": "Consumer Tech",
+      "title": "翻新内存进入低价手机",
+      "score": 5.5,
+      "category": null,
+      "tags": [
+        "memory chips",
+        "smartphones"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-19T14:51:06+00:00",
+      "url": "https://mp.weixin.qq.com/s/gLxtWfAOfoIlJgR5WNlJzA",
+      "discussion_url": null,
+      "summary": "Counterpoint数据显示2026年约2000万台手机用翻新内存，2027年或超5000万台；主流品牌未采用，多为低价非正规机型。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "3884ff358a90da6ace891e78",
+      "section": "consumer",
+      "reading": "brief",
+      "anchor": "item-consumer-2",
+      "profile": "tech-news",
+      "group": "Consumer Tech",
+      "title": "蔚来ET5T发布：租电17.08万起，2027年4月交付",
+      "score": 5.5,
+      "category": "tech-flash",
+      "tags": [
+        "蔚来ET5T",
+        "电动汽车"
+      ],
+      "source_type": "rss",
+      "source": "IT之家",
+      "published_at": "2026-12-19T12:55:14+00:00",
+      "url": "https://www.ithome.com/1/044/602.htm",
+      "discussion_url": null,
+      "summary": "蔚来在2026 NIO Day发布全新ET5T，租电17.08万元起、整车27.88万元起，宣称CLTC最高805公里，2027年4月上旬交付。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "7d86c837b7f9fd9317eea3cb",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-1",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "三部门调查组认定尊界V800制动踏板结构强度设计有问题，江淮将召回",
+      "score": 7.0,
+      "category": null,
+      "tags": [
+        "尊界V800",
+        "汽车召回"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-19T01:10:33+00:00",
+      "url": "https://mp.weixin.qq.com/s/L7lIVlNex5k5okmwGEs-8A",
+      "discussion_url": null,
+      "summary": "据Telegram频道转述（标注人民日报）：三部门联合调查组认定尊界V800制动踏板断裂源于结构强度设计问题，江淮称立即启动召回；结论细节待官方通报核实。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "4c24a5493476656f6c807d92",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-2",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "肇庆启动中小学AI教育全覆盖项目",
+      "score": 6.0,
+      "category": "domestic",
+      "tags": [
+        "中小学AI教育",
+        "肇庆"
+      ],
+      "source_type": "rss",
+      "source": "中国新闻网 · 社会",
+      "published_at": "2026-12-19T13:17:12+00:00",
+      "url": "https://www.chinanews.com.cn/sh/2026/12-19/10751791.shtml",
+      "discussion_url": null,
+      "summary": "广东肇庆12月19日启动中小学人工智能教育全覆盖项目，计划2027年起全市中小学开设AI通识课，按小学、初中、高中梯度培养，拟用两到三年推进全覆盖。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "8ab4a673944e4f7bfeb37004",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-3",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "南铁19日18时启动二级应急处置应对雨雪冰冻",
+      "score": 6.0,
+      "category": "domestic",
+      "tags": [
+        "南铁",
+        "雨雪冰冻天气"
+      ],
+      "source_type": "rss",
+      "source": "中国新闻网 · 社会",
+      "published_at": "2026-12-19T12:27:53+00:00",
+      "url": "https://www.chinanews.com.cn/sh/2026/12-19/10751756.shtml",
+      "discussion_url": null,
+      "summary": "南铁称，为保障铁路运输安全，12月19日18时起启动二级应急处置，应对低温雨雪天气的不利影响；未说明具体线路、停运情况及旅客措施。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "fb7fee1a2938e1e4a3b36684",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-4",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "成年居民健康生活方式行动指南发布",
+      "score": 6.0,
+      "category": "domestic",
+      "tags": [
+        "健康指南",
+        "公共卫生"
+      ],
+      "source_type": "rss",
+      "source": "新华社 · 新华网（Google News）",
+      "published_at": "2026-12-19T14:16:28+00:00",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQa0wxdjEwT3RMZHVoWG5hY21NZFhhY2VfU2xXV1ZPemlocXV1SUtnTWQ4cUdvSmxkYWFuc3Vzb1lCXzNNWnJxNXkyYW5uY192UEhvMnNSMjVtbUlMV05HMUlVMEpmYWlxb19EcE1mZm54Q3FSVUZkbmlqaklhU250Z3RUTQ?oc=5",
+      "discussion_url": null,
+      "summary": "新华网报道成年居民健康生活方式行动指南发布，旨在为日常健康行为提供指导；发布机构、生效时间及具体条款未见披露。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "782c578d134242276c284be1",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-5",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "中央气象台12月19日10时发布暴雪黄色预警",
+      "score": 6.0,
+      "category": "domestic",
+      "tags": [
+        "暴雪预警",
+        "天气"
+      ],
+      "source_type": "rss",
+      "source": "新华社 · 新华网（Google News）",
+      "published_at": "2026-12-19T02:31:38+00:00",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQQnpvNDBEYmdwSlpyRjJRMXlUUmRwRTNleWp2MjVNT1RCN0VfTzFYcUdKYUlDVnZqV3BPOW1LZ2EwMWUxS1lrT0NIcVM1bm9UTGJ4WG9aNzhFLXUwNnpkdlJmbG9KalJ0aWFOclMydHFSTlAtRnBwckZiNmtlQXFrblF1VQ?oc=5",
+      "discussion_url": null,
+      "summary": "中央气象台于12月19日10时发布暴雪黄色预警，提示降雪风险；但条目仅有标题，受影响区域、降雪量与持续时间等具体信息无法核实。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "bbb9ddcb6c30332964557b05",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-6",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "强降雪区域东移 多地气温创下半年新低",
+      "score": 6.0,
+      "category": "weather",
+      "tags": [
+        "强降雪预警",
+        "寒潮低温"
+      ],
+      "source_type": "rss",
+      "source": "中国天气网",
+      "published_at": "2026-12-19T08:00:03+08:00",
+      "url": "https://news.weather.com.cn/2026/12/4901062.shtml",
+      "discussion_url": null,
+      "summary": "中国天气网12月19日称，强降雪东移，安徽南部、湖南东部、江西北部、浙江西北部等地或有暴雪至大暴雪；20—21日晨多地最低气温或创下半年新低。",
+      "sections": [],
+      "references": []
+    }
+  ]
+}
