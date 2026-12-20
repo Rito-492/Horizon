@@ -1,0 +1,447 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-20",
+  "edition": "pm",
+  "language": "zh",
+  "run": {
+    "generated_at": "2026-12-20T10:40:52.474893+00:00",
+    "candidates": 88,
+    "analysis_failures": 0,
+    "by_section": {
+      "blog": 8,
+      "ai": 7,
+      "software": 10,
+      "world": 3,
+      "consumer": 4,
+      "life": 12,
+      "domestic": 10
+    },
+    "passed_by_section": {
+      "ai": 4,
+      "software": 2,
+      "consumer": 1,
+      "life": 8,
+      "domestic": 2,
+      "world": 1
+    },
+    "attempted_by_section": {
+      "ai": 4,
+      "domestic": 2,
+      "software": 2,
+      "consumer": 1,
+      "life": 4,
+      "world": 1
+    },
+    "passed": 18,
+    "deduplicated": 17,
+    "attempted": 14,
+    "failed": 0,
+    "collectors": [
+      {
+        "name": "GitHub",
+        "status": "empty",
+        "fetched": 0
+      },
+      {
+        "name": "Hacker News",
+        "status": "success",
+        "fetched": 11
+      },
+      {
+        "name": "RSS Feeds",
+        "status": "partial_failure",
+        "fetched": 180
+      },
+      {
+        "name": "Reddit",
+        "status": "failure",
+        "fetched": 0
+      },
+      {
+        "name": "Telegram",
+        "status": "success",
+        "fetched": 15
+      }
+    ]
+  },
+  "total": 206,
+  "selected": 14,
+  "items": [
+    {
+      "id": "5ebda6bedb45efa4193804d7",
+      "section": "ai",
+      "reading": "deep",
+      "anchor": "item-ai-1",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "OpenAI 数学项目声称证明 Q 上椭圆曲线的 BSD 秩猜想",
+      "score": 8.5,
+      "category": null,
+      "tags": [
+        "Birch and Swinnerton-Dyer conjecture",
+        "AI mathematics",
+        "OpenAI"
+      ],
+      "source_type": "hackernews",
+      "source": "aghuang",
+      "published_at": "2026-12-20T00:59:15+00:00",
+      "url": "https://www.alphaxiv.org/abs/2612.birch-and-swinnerton-dyer-rank-conjecture",
+      "discussion_url": "https://news.ycombinator.com/item?id=50972208",
+      "summary": "OpenAI 的 math 开源仓库发布了一份借助 AI 完成的证明，声称解决了 Birch 和 Swinnerton-Dyer 猜想的秩部分：对有理数域 Q 上的椭圆曲线，其 L-函数在 s=1 处的零点阶数等于曲线的秩。该结果只涉及秩的对应关系，不包含完整 BSD 猜想中对 L-函数泰勒展开首项系数的预测。现有材料仅指向 GitHub 上的代码与证明文件，未提供独立数学界验证，因此这仍应视为待同行审查的声称性结果而非已确认定理。",
+      "sections": [
+        {
+          "title": "背景",
+          "content": "Birch 和 Swinnerton-Dyer（BSD）猜想是 2000 年公布的七个克雷数学研究所千禧年大奖难题之一，悬赏 100 万美元；其中秩猜想断言椭圆曲线的秩等于其 L 函数 L(E,s) 在 s=1 处的零点阶数，而完整猜想还预测该处泰勒展开的首个系数。相关资料提及，OpenAI 在 2026 年批量发布的一批 AI 生成数学论文中已包含对 BSD 猜想的部分结果，本次工作是该系列中专门针对秩部分的证明。"
+        },
+        {
+          "title": "验证与悬赏的影响",
+          "content": "由于现有材料只给出 OpenAI 的公开发布，尚无独立同行核查，数论研究者的下一步工作是逐条验证该证明中秩与 L 函数在 s=1 处零点阶数相等这一结论的每一步。另一个实际后果是：Clay 数学研究所的千禧年问题按完整 BSD 猜想表述（含 L(E,s) 在 s=1 处展开的首项系数预测），而该工作只处理秩部分，因此即使证明成立，也不能据此认为百万美元悬赏问题已被完整解决。"
+        },
+        {
+          "title": "社区讨论",
+          "content": "Hacker News 上的 QuesnayJr 提醒读者这是 BSD 的原始版本（秩等于 L(E,1) 的零点阶数），而非预测首项系数 C 的完整猜想；yyyk 则抱怨讨论几乎全在谈 AI 而无人分析数学内容本身。另有用户感叹进展速度空前，但这些情绪化反应不构成对证明正确性的任何验证。"
+        }
+      ],
+      "references": [
+        {
+          "title": "OpenAI bulk release of mathematical papers - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/OpenAI_bulk_release_of_mathematical_papers"
+        },
+        {
+          "title": "On the Birch and Swinnerton - Dyer Conjecture for elliptic... | alphaXiv",
+          "url": "https://www.alphaxiv.org/abs/2612.birch-and-swinnerton-dyer-rank-conjecture"
+        },
+        {
+          "title": "On the Birch and Swinnerton - Dyer Conjecture for elliptic... | alphaXiv",
+          "url": "https://www.alphaxiv.org/abs/2612.birch-and-swinnerton-dyer-rank-conjecture"
+        },
+        {
+          "title": "Birch and Swinnerton - Dyer Conjecture - Clay Mathematics Institute",
+          "url": "https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/"
+        }
+      ]
+    },
+    {
+      "id": "cd0d29fb89ab1c399fb62697",
+      "section": "ai",
+      "reading": "deep",
+      "anchor": "item-ai-2",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "内蒙古数据中心承诺容量约34GW，远超此前估算",
+      "score": 8.0,
+      "category": "semiconductors",
+      "tags": [
+        "AI datacenters",
+        "China compute infrastructure"
+      ],
+      "source_type": "rss",
+      "source": "Semianalysis",
+      "published_at": "2026-12-20T05:34:35+00:00",
+      "url": "https://newsletter.semianalysis.com/p/chinas-west-texas-inside-inner-mongolias",
+      "discussion_url": null,
+      "summary": "SemiAnalysis 根据实地走访和自建的中国数据中心模型估算，截至2026年11月，内蒙古乌兰察布承诺容量约25GW、全区约34GW，远高于此前广泛引用的乌兰察布12.5GW（截至6月）；其中约4GW已交付、4GW在建、7GW已有开工时间表，其余处于土地或电力指标阶段。实地观察显示已交付机柜利用率保持65%以上，乌兰察布数据中心用电较2024年增长约6倍、约占全市用电9%，隐含负载率从2025年的约60%升至2026年8月的约80%。该机构预计2026至2028年投运容量增至三倍，但认为电力外送是瓶颈，现有配套电力规划仅支撑7.6GW满负荷负荷，2027年将偏紧，需进一步扩建才能覆盖全部承诺容量。",
+      "sections": [
+        {
+          "title": "背景：内蒙古的算力枢纽定位",
+          "content": "内蒙古此前已被官方定位为全国一体化算力网络的重要节点，当地提出扩大绿色算力基础设施、打造“绿色算力+AI”应用基地的规划，这为乌兰察布、和林格尔等地大规模承接数据中心提供了政策与电力基础。中国电信云计算内蒙古信息园还入选了国家数据局首批“算力电力协同”示范项目，是该自治区绿色算力的标杆工程。这些布局解释了为何该区域能在短时间内积累数十GW级的承诺数据中心容量。"
+        },
+        {
+          "title": "对算力规划的影响",
+          "content": "对在中国境内部署或采购 AI 算力的机构而言，SemiAnalysis 将内蒙古已承诺容量估算上调至约 34GW（此前广泛引用的数字仅为乌兰察布 12.5GW），意味着远超预期的算力供给管线；但其中仅约 4GW 已交付、4GW 在建，且配套输变电难以跟上园区接入需求，SemiAnalysis 预计 2027 年电力将偏紧，现有电力规划仅支撑满建时 7.6GW 负荷。因此，把"
+        }
+      ],
+      "references": [
+        {
+          "title": "Inner Mongolia to turn its vast renewable energy... - Chinadaily.com.cn",
+          "url": "https://www.chinadaily.com.cn/a/202606/14/WS6a2e5324a310986e2b45fcfb.html"
+        },
+        {
+          "title": "Computing - Power and Electricity Synergy: Why is Inner Mongolia ...",
+          "url": "https://www.eefocus.com/en/article/computing-power-and-electricity-synergy-why-is-inner-mongolia-taking-the-lead.html"
+        },
+        {
+          "title": "Inner Mongolia to turn its vast renewable energy... | english.scio.gov.cn",
+          "url": "http://english.scio.gov.cn/chinavoices/2026-06/15/content_118548757.html"
+        }
+      ]
+    },
+    {
+      "id": "1126bbfee694bbacabb035f4",
+      "section": "ai",
+      "reading": "brief",
+      "anchor": "item-ai-3",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "OpenAI 介绍 ChatGPT「智能 UI」：模型可为每个回答生成专属界面",
+      "score": 7.0,
+      "category": null,
+      "tags": [
+        "ChatGPT",
+        "Intelligent UI"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-20T00:01:47+00:00",
+      "url": "https://openai.com/index/how-we-built-intelligent-ui/",
+      "discussion_url": null,
+      "summary": "OpenAI 称 ChatGPT「智能 UI」可按用户与任务为每个回答生成专属界面，支持文字、语音、触控；转述称缺实现细节与实测证据。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "85b0c3336aa7590001e64651",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-4",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "谷歌开源GNM三维人体参数模型生态",
+      "score": 7.0,
+      "category": "github-trending",
+      "tags": [
+        "GNM",
+        "3D parametric human models"
+      ],
+      "source_type": "rss",
+      "source": "GitHub Trending - Daily",
+      "published_at": "2026-12-20T05:51:56+00:00",
+      "url": "https://github.com/google/GNM",
+      "discussion_url": null,
+      "summary": "谷歌以Apache 2.0开源GNM参数化人体模型生态，现含GNM Head头部模型与2026年12月17日发布的GNM Prediction单目拟合工具（需Python 3.12+），可用于非商业与商业场景。官方称其最准确完整，但该说法尚无独立验证；更多模型仍属规划。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "f70df26d84310997e30310d7",
+      "section": "software",
+      "reading": "focus",
+      "anchor": "item-software-1",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "微软混合密码迁移目标提前至2027年底",
+      "score": 6.5,
+      "category": "tech-flash",
+      "tags": [
+        "post-quantum cryptography",
+        "Microsoft",
+        "AI security"
+      ],
+      "source_type": "rss",
+      "source": "IT之家",
+      "published_at": "2026-12-20T09:52:14+00:00",
+      "url": "https://www.ithome.com/1/044/787.htm",
+      "discussion_url": null,
+      "summary": "微软宣布将全球关键产品和服务迁移至混合经典/后量子密码的目标从2029年提前到2027年底，理由是AI加速密码分析或削弱经典算法，该说法未附具体证据。完整路线图定于2027年1月下旬公布，统一密码资产清单计划2027年初推出。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "0cfece7c8b9c89cad01f5653",
+      "section": "software",
+      "reading": "brief",
+      "anchor": "item-software-2",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "antirez开源DwarfStar本地推理引擎",
+      "score": 6.0,
+      "category": "github-trending",
+      "tags": [
+        "LLM inference engines",
+        "DeepSeek"
+      ],
+      "source_type": "rss",
+      "source": "GitHub Trending - Daily",
+      "published_at": "2026-12-20T05:51:56+00:00",
+      "url": "https://github.com/antirez/ds4",
+      "discussion_url": null,
+      "summary": "antirez推出DwarfStar(ds4)本地推理引擎，支持DeepSeek、GLM、Mistral等模型与Metal/CUDA/ROCm，项目自称测试版。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "6ae25e396129209e5a10fb6d",
+      "section": "consumer",
+      "reading": "brief",
+      "anchor": "item-consumer-1",
+      "profile": "tech-news",
+      "group": "Consumer Tech",
+      "title": "Meta 在美推送 Hologram 虚拟分身体验版",
+      "score": 6.5,
+      "category": "tech-flash",
+      "tags": [
+        "Meta Ray-Ban",
+        "虚拟分身"
+      ],
+      "source_type": "rss",
+      "source": "IT之家",
+      "published_at": "2026-12-20T04:34:43+00:00",
+      "url": "https://www.ithome.com/1/044/701.htm",
+      "discussion_url": null,
+      "summary": "Meta 称已向美国雷朋智能眼镜用户推送 Hologram 体验版，初期仅支持 WhatsApp 视频通话，系 Codec Avatars 首次进入消费产品。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "b65aba9187e69cb0fb623563",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-1",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "上海出租汽车新规施行并同步整治",
+      "score": 6.5,
+      "category": "domestic",
+      "tags": [
+        "出租车",
+        "网约车"
+      ],
+      "source_type": "rss",
+      "source": "中国新闻网 · 社会",
+      "published_at": "2026-12-20T08:43:20+00:00",
+      "url": "https://www.chinanews.com.cn/sh/2026/12-20/10751999.shtml",
+      "discussion_url": null,
+      "summary": "新修订的《上海市出租汽车条例》12月20日起施行，上海对巡游出租车和网约车一体化管理；当日在虹桥枢纽等地普法，并启动整治非法客运、拒载议价等行为。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "709736edfbcedc52c4c7d657",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-2",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "中央气象台继续发布低温黄色预警",
+      "score": 6.5,
+      "category": "weather",
+      "tags": [
+        "低温预警",
+        "寒潮天气"
+      ],
+      "source_type": "rss",
+      "source": "中国天气网",
+      "published_at": "2026-12-20T06:05:11+08:00",
+      "url": "https://news.weather.com.cn/2026/12/4902523.shtml",
+      "discussion_url": null,
+      "summary": "中央气象台12月20日06时继续发布低温黄色预警：20日08时至22日08时，全国多地最低气温较同期偏低5℃以上，0℃线南压至云南北部至福建南部。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "5b7f77d67f43b41e6e64a760",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-3",
+      "profile": "tech-news",
+      "group": "Everyday Life",
+      "title": "中通回应海外直邮发货地质疑",
+      "score": 6.0,
+      "category": "tech-report",
+      "tags": [
+        "中通快递",
+        "消费者权益"
+      ],
+      "source_type": "rss",
+      "source": "36氪",
+      "published_at": "2026-12-20T07:30:15+00:00",
+      "url": "https://36kr.com/newsflashes/4120245296468225?f=rss",
+      "discussion_url": null,
+      "summary": "针对“海外直邮实为青岛发货”的质疑，中通称正配合调查并暂停涉事网点国际业务；因正文为安全检测页面，仅标题提供上述信息，具体情况不明。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "8b4fc80a6ad8373e76f3f990",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-4",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "强冷空气袭粤 21日全省将现大范围5℃以下低温",
+      "score": 6.0,
+      "category": "domestic",
+      "tags": [
+        "寒潮",
+        "广东"
+      ],
+      "source_type": "rss",
+      "source": "中国新闻网 · 社会",
+      "published_at": "2026-12-20T10:28:20+00:00",
+      "url": "https://www.chinanews.com.cn/sh/2026/12-20/10752034.shtml",
+      "discussion_url": null,
+      "summary": "广东受强冷空气持续影响，20日早晨粤北已出现大范围5℃以下低温；据广东省气象部门预计，21日冷空气主体南下后全省最低气温继续下降，将有大范围5℃以下低温。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "a53b9d09b4b764ad78014ad5",
+      "section": "domestic",
+      "reading": "brief",
+      "anchor": "item-domestic-1",
+      "profile": "society",
+      "group": "China",
+      "title": "黑龙江对哈尔滨企业宰销濒死病猪问题提级调查",
+      "score": 8.0,
+      "category": "domestic",
+      "tags": [
+        "食品安全",
+        "哈尔滨病猪调查"
+      ],
+      "source_type": "rss",
+      "source": "澎湃新闻 · 中国政库",
+      "published_at": "2026-12-20T08:40:34+00:00",
+      "url": "https://www.thepaper.cn/newsDetail_forward_34748120",
+      "discussion_url": null,
+      "summary": "黑龙江省委、省政府对哈尔滨有关企业宰销濒死病猪问题提级调查；据记者获悉，公安机关已对60人采取刑事强制措施，检察机关批准逮捕15人，纪委监委对5人采取留置措施。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "fda9193abc616397b2b3daaa",
+      "section": "domestic",
+      "reading": "brief",
+      "anchor": "item-domestic-2",
+      "profile": "society",
+      "group": "China",
+      "title": "黑龙江省就宰销濒死病猪问题召开会议要求严惩追责",
+      "score": 7.0,
+      "category": "domestic",
+      "tags": [
+        "食品安全",
+        "哈尔滨"
+      ],
+      "source_type": "rss",
+      "source": "澎湃新闻 · 中国政库",
+      "published_at": "2026-12-20T01:30:08+00:00",
+      "url": "https://www.thepaper.cn/newsDetail_forward_34746144",
+      "discussion_url": null,
+      "summary": "12月19日国务院食安办等四部门因企业宰销濒死病猪约谈哈尔滨市政府后，黑龙江省召开会议要求深入调查、严惩违法犯罪并严肃追责问责，调查结果尚待公布。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "40bede160d3e07236a4d419a",
+      "section": "world",
+      "reading": "brief",
+      "anchor": "item-world-1",
+      "profile": "society",
+      "group": "World",
+      "title": "罗马尼亚指控俄罗斯袭击三艘货船",
+      "score": 6.5,
+      "category": "world",
+      "tags": [
+        "Russia-NATO",
+        "Black Sea"
+      ],
+      "source_type": "rss",
+      "source": "BBC World",
+      "published_at": "2026-12-19T17:22:40+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/ck1wrwzzd1vxo?at_medium=RSS&at_campaign=rss",
+      "discussion_url": null,
+      "summary": "罗马尼亚指控俄方在该国海域袭击三艘货船，事件为官方指控、尚无独立核实；欧洲对俄针对援乌国家行动的担忧上升。",
+      "sections": [],
+      "references": []
+    }
+  ]
+}
