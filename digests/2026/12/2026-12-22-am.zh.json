@@ -1,0 +1,512 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-22",
+  "edition": "am",
+  "language": "zh",
+  "run": {
+    "generated_at": "2026-12-21T22:40:14.623003+00:00",
+    "candidates": 104,
+    "analysis_failures": 0,
+    "by_section": {
+      "ai": 12,
+      "blog": 6,
+      "software": 14,
+      "domestic": 19,
+      "life": 4,
+      "consumer": 12,
+      "world": 4
+    },
+    "passed_by_section": {
+      "ai": 7,
+      "software": 5,
+      "life": 3,
+      "consumer": 3,
+      "domestic": 2,
+      "world": 1
+    },
+    "attempted_by_section": {
+      "ai": 6,
+      "software": 4,
+      "life": 3,
+      "consumer": 3,
+      "domestic": 2,
+      "world": 1
+    },
+    "passed": 21,
+    "deduplicated": 19,
+    "attempted": 19,
+    "failed": 0,
+    "collectors": [
+      {
+        "name": "GitHub",
+        "status": "empty",
+        "fetched": 0
+      },
+      {
+        "name": "Hacker News",
+        "status": "success",
+        "fetched": 13
+      },
+      {
+        "name": "RSS Feeds",
+        "status": "partial_failure",
+        "fetched": 242
+      },
+      {
+        "name": "Reddit",
+        "status": "failure",
+        "fetched": 0
+      },
+      {
+        "name": "Telegram",
+        "status": "success",
+        "fetched": 22
+      }
+    ]
+  },
+  "total": 277,
+  "selected": 19,
+  "items": [
+    {
+      "id": "4db63678174a9b77e0c6d7da",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-1",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "Anthropic 发布 Opus 5.6 与 Sonnet 5.6，防护机制引争议",
+      "score": 9.0,
+      "category": null,
+      "tags": [
+        "AI models",
+        "Claude"
+      ],
+      "source_type": "hackernews",
+      "source": "_hmj",
+      "published_at": "2026-12-21T19:36:02+00:00",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "discussion_url": "https://news.ycombinator.com/item?id=50995718",
+      "summary": "Anthropic 于2026年12月21日发布 Claude Opus 5.6 和 Sonnet 5.6 及系统卡，称较5.5在编码、视觉等有提升，价格不变，并新增3D建模功能。官方对生物、网络安全、密码学等设保守防护，部分查询或转至旧模型；有用户称数学问题被以[cryptanalysis]拦截。社区关于刻意削弱的猜测尚无证据，实际影响待观察。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "ee651b3390e1c91970daa2c7",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-2",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "skills.sh 被曝约四千恶意技能传播 Windows 信息窃取程序",
+      "score": 7.5,
+      "category": null,
+      "tags": [
+        "agent skills",
+        "supply chain security",
+        "infostealer"
+      ],
+      "source_type": "hackernews",
+      "source": "acossta",
+      "published_at": "2026-12-21T15:50:02+00:00",
+      "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+      "discussion_url": "https://news.ycombinator.com/item?id=50992330",
+      "summary": "JFrog 研究人员称在 skills.sh 注册表发现约 4,000 个恶意 agent 技能，可向 Windows 投放信息窃取程序，模糊指令下自动安装技能的 AI 代理风险尤高。社区评论中一名自称 Vercel 员工称已下架 surge.sh 相关来源并改进扫描，但通过扫描也不保证安全。使用者应审查技能来源，避免 AI 自动安装不明技能。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "33c8a17f1c504c45380ecb79",
+      "section": "ai",
+      "reading": "brief",
+      "anchor": "item-ai-3",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "OpenAI发布GPT-6.2 Cyber网络安全模型",
+      "score": 7.5,
+      "category": "ai",
+      "tags": [
+        "AI models",
+        "OpenAI"
+      ],
+      "source_type": "rss",
+      "source": "OpenAI News",
+      "published_at": "2026-12-21T00:00:00+00:00",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "discussion_url": null,
+      "summary": "OpenAI称将推出网络安全模型GPT-6.2 Cyber，用于漏洞研究与二进制逆向，经Daybreak Red早期访问，暂无细节。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "aee24c26a5a8cd3152964be7",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-4",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "OpenAI称GPT-Ada助力两项物理预印本研究",
+      "score": 7.0,
+      "category": "ai",
+      "tags": [
+        "GPT-Ada",
+        "AI for science"
+      ],
+      "source_type": "hackernews",
+      "source": "OpenAI News",
+      "published_at": "2026-12-21T13:56:21+00:00",
+      "url": "https://openai.com/index/gpt-ada-physics/",
+      "discussion_url": "https://news.ycombinator.com/item?id=50990663",
+      "summary": "OpenAI称物理学家在两篇预印本中借助GPT-Ada建模加速膨胀的宇宙，并向实时模拟标准模型迈进。社区反应不一：有评论指细节不足、相对既有系统（人工深度参与）的增益不明，实际影响尚未证实。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "a658f3667b8fd47826c8847f",
+      "section": "ai",
+      "reading": "brief",
+      "anchor": "item-ai-5",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "诉讼指Meta借AWS服务器为盗版书库做种",
+      "score": 6.5,
+      "category": null,
+      "tags": [
+        "Meta",
+        "AI training data"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-21T13:44:36+00:00",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/meta-allegedly-seeded-82-tib-of-pirated-books-via-annas-archive-in-largest-known-piracy-operation-lawsuit-claims-2-000-aws-servers-ran-torrents-for-21-months",
+      "discussion_url": null,
+      "summary": "原告诉称Meta在2022年10月至2024年6月用约2000台AWS服务器为Anna's Archive做种，上传约82TiB供AI训练，尚无裁决。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "85b0c3336aa7590001e64651",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-6",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "Google开源GNM三维参数化人体模型生态",
+      "score": 6.5,
+      "category": "github-trending",
+      "tags": [
+        "GNM",
+        "3D parametric human models",
+        "computer vision"
+      ],
+      "source_type": "rss",
+      "source": "GitHub Trending - Daily",
+      "published_at": "2026-12-21T06:41:13+00:00",
+      "url": "https://github.com/google/GNM",
+      "discussion_url": null,
+      "summary": "Google在GitHub开源GNM，含GNM Head头部3D统计模型与GNM Prediction单目图像/视频推断拟合套件，采用Apache 2.0许可，支持商用；技术报告2026-07-28发布。README宣称其\"最准确完整\"但未附基准证据，更多模型仍在路线图，实际效果待验证。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "e1ccb2b6f8a46691b111defd",
+      "section": "software",
+      "reading": "focus",
+      "anchor": "item-software-1",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "Darktable 5.8.0 发布",
+      "score": 7.0,
+      "category": null,
+      "tags": [
+        "open source",
+        "darktable",
+        "photo editing"
+      ],
+      "source_type": "hackernews",
+      "source": "xiaoyu2006",
+      "published_at": "2026-12-21T14:25:54+00:00",
+      "url": "https://www.darktable.org/2026/12/darktable-5.8.0-released/",
+      "discussion_url": "https://news.ycombinator.com/item?id=50991037",
+      "summary": "Darktable 5.8.0 于2026年12月21日发布，分析摘要称其新增原生 Wayland 色彩管理、胶片模拟、HDR 支持及 MCP 服务器。社区关注单库无冲突解决的协作局限，以及从 Lightroom 迁移并保留非破坏性编辑的需求。因无原文，上述功能细节仍待官方页面核实。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "0cfece7c8b9c89cad01f5653",
+      "section": "software",
+      "reading": "focus",
+      "anchor": "item-software-2",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "antirez发布DwarfStar本地推理引擎",
+      "score": 7.0,
+      "category": "github-trending",
+      "tags": [
+        "DeepSeek",
+        "open source",
+        "local LLM inference"
+      ],
+      "source_type": "rss",
+      "source": "GitHub Trending - Daily",
+      "published_at": "2026-12-21T06:41:13+00:00",
+      "url": "https://github.com/antirez/ds4",
+      "discussion_url": null,
+      "summary": "antirez发布DwarfStar（ds4），一个面向消费级Metal、CUDA、ROCm硬件的本地推理引擎，支持DeepSeek V4、Mistral 5、GLM 5.x、Qwen等模型及SSD流式。项目自称beta、变动快，须用其产出的GGUF文件；官方示例称八张L40S跑Flash约126 t/s。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "d4ea596a4bfc65ecf626cde0",
+      "section": "software",
+      "reading": "focus",
+      "anchor": "item-software-3",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "Pi Roam：远程接入 pi 编程代理会话的 Mac 应用",
+      "score": 6.5,
+      "category": null,
+      "tags": [
+        "AI coding agents",
+        "pi"
+      ],
+      "source_type": "hackernews",
+      "source": "warthog",
+      "published_at": "2026-12-21T17:05:56+00:00",
+      "url": "https://pi.dev/roam",
+      "discussion_url": "https://news.ycombinator.com/item?id=50993391",
+      "summary": "2026年12月21日发布的 Mac 应用 Pi Roam，据称可远程连接并控制运行中的 pi 编程代理会话，并提供会话持久化。HN 讨论反映 AI 工具链迭代过快带来的运维负担；有开发者希望改以 pi 内置 API 形式提供以便自行扩展，也有人询问是否开源。功能细节与实际效果尚待验证。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "8468955a521ee12e644dcd68",
+      "section": "software",
+      "reading": "brief",
+      "anchor": "item-software-4",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "Google Antigravity 登陆移动端",
+      "score": 6.5,
+      "category": null,
+      "tags": [
+        "AI coding agents",
+        "Antigravity"
+      ],
+      "source_type": "hackernews",
+      "source": "xnx",
+      "published_at": "2026-12-21T17:48:14+00:00",
+      "url": "https://antigravity.google/blog/antigravity-mobile/",
+      "discussion_url": "https://news.ycombinator.com/item?id=50994007",
+      "summary": "Google称已发布Antigravity的Android和iOS应用，支持管理智能体、查看代码改动并批准或拒绝命令；官方文档记载移动端有地区限制。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "d3a89080ca5520d2bf0ba00d",
+      "section": "consumer",
+      "reading": "brief",
+      "anchor": "item-consumer-1",
+      "profile": "tech-news",
+      "group": "Consumer Tech",
+      "title": "DeepSeek 将按量计费向网页与App普通用户收费",
+      "score": 6.5,
+      "category": null,
+      "tags": [
+        "DeepSeek",
+        "AI 定价"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-21T12:05:35+00:00",
+      "url": "https://mp.weixin.qq.com/s/NGSsqwZoQQSNb6f21ZVYuQ",
+      "discussion_url": null,
+      "summary": "据晚点 LatePost 独家消息，DeepSeek 将在网页和App对普通用户按量计费，免费额度用完后可自行开启，参考API定价。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "11c4d911c38620566f12c63b",
+      "section": "consumer",
+      "reading": "brief",
+      "anchor": "item-consumer-2",
+      "profile": "tech-news",
+      "group": "Consumer Tech",
+      "title": "苹果Siri AI和解索赔今日截止",
+      "score": 6.0,
+      "category": "apple",
+      "tags": [
+        "Apple",
+        "Siri"
+      ],
+      "source_type": "rss",
+      "source": "MacRumors",
+      "published_at": "2026-12-21T13:48:37+00:00",
+      "url": "https://www.macrumors.com/2026/12/21/siri-ai-settlement-claims-end-today/",
+      "discussion_url": null,
+      "summary": "苹果因Siri AI延迟推出的美国集体诉讼2.5亿美元和解案索赔于12月21日截止，合资格iPhone每台最多获95美元，实际金额视有效索赔数量而定。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "d6ddbefb14c7d2d48cbba492",
+      "section": "consumer",
+      "reading": "brief",
+      "anchor": "item-consumer-3",
+      "profile": "tech-news",
+      "group": "Consumer Tech",
+      "title": "AION i60登陆香港，意向价25.99万港元",
+      "score": 5.5,
+      "category": "tech-flash",
+      "tags": [
+        "AION i60",
+        "electric vehicles"
+      ],
+      "source_type": "rss",
+      "source": "IT之家",
+      "published_at": "2026-12-21T13:58:21+00:00",
+      "url": "https://www.ithome.com/1/045/390.htm",
+      "discussion_url": null,
+      "summary": "据港媒Unwire报道，广汽埃安AION i60纯电SUV近日登陆香港，官方意向价259,900港元，增程版拟2027年一季度推出。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "a49431dc7de4a33d7d03aa61",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-1",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "上海出租汽车条例施行：中途甩客将吊销从业资格",
+      "score": 7.0,
+      "category": null,
+      "tags": [
+        "上海出租车",
+        "网约车监管"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-21T05:53:44+00:00",
+      "url": "https://www.news.cn/20261220/3682edd59a8f4526a64746c76eef902f/c.html",
+      "discussion_url": null,
+      "summary": "新修订《上海市出租汽车条例》12月20日起施行，巡游出租车与网约车统一管理；中途甩客吊销从业资格，无证网约车平台最高罚500万元，首日已查处27件违规案件。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "9666f924c6eb2d61d03eb36a",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-2",
+      "profile": "tech-news",
+      "group": "Everyday Life",
+      "title": "澳门轻轨首批逾80条多元支付闸机投运",
+      "score": 6.0,
+      "category": "tech-flash",
+      "tags": [
+        "澳门轻轨",
+        "交通一卡通"
+      ],
+      "source_type": "rss",
+      "source": "IT之家",
+      "published_at": "2026-12-21T15:34:11+00:00",
+      "url": "https://www.ithome.com/1/045/413.htm",
+      "discussion_url": null,
+      "summary": "澳门轻轨首批逾80条多元支付闸机12月21日投运，全线支持微信、支付宝、云闪付乘车码及交通一卡通；新旧闸机暂并用，东线开通时全换新机，计划2027年分阶段换卡。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "7ea972004aba52d07d5c273f",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-3",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "广西北海滨海湿地保护条例2027年施行",
+      "score": 6.0,
+      "category": "domestic",
+      "tags": [
+        "北海市滨海国家湿地公园保护条例",
+        "湿地保护"
+      ],
+      "source_type": "rss",
+      "source": "中国新闻网 · 社会",
+      "published_at": "2026-12-21T14:30:46+00:00",
+      "url": "https://www.chinanews.com.cn/sh/2026/12-21/10752560.shtml",
+      "discussion_url": null,
+      "summary": "广西北海《滨海国家湿地公园保护条例》自2027年1月1日起施行，对无序赶海、滩涂违规行车、摩托车非法载客、惊扰保护野生动物等行为设约束和罚则。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "851663720567c90c67b821a6",
+      "section": "domestic",
+      "reading": "brief",
+      "anchor": "item-domestic-1",
+      "profile": "society",
+      "group": "China",
+      "title": "柴达木盆地水资源配置一期工程总干段通水",
+      "score": 6.5,
+      "category": "domestic",
+      "tags": [
+        "水利工程",
+        "青海"
+      ],
+      "source_type": "rss",
+      "source": "中国新闻网 · 社会",
+      "published_at": "2026-12-21T14:15:05+00:00",
+      "url": "https://www.chinanews.com.cn/sh/2026/12-21/10752541.shtml",
+      "discussion_url": null,
+      "summary": "中新网报道，柴达木盆地水资源配置一期工程总干段21日通水，由南水北调集团青海公司承建，青海水网骨干工程取得进展。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "d23f7606b44ade70a06353b6",
+      "section": "domestic",
+      "reading": "brief",
+      "anchor": "item-domestic-2",
+      "profile": "society",
+      "group": "China",
+      "title": "金坛清退50处独立院落，释放8.68万平方米办公用房",
+      "score": 6.0,
+      "category": "domestic",
+      "tags": [
+        "机关办公用房",
+        "基层政务服务"
+      ],
+      "source_type": "rss",
+      "source": "澎湃新闻 · 中国政库",
+      "published_at": "2026-12-21T15:02:00+00:00",
+      "url": "https://www.thepaper.cn/newsDetail_forward_34755632",
+      "discussion_url": null,
+      "summary": "据江苏省机关事务管理局刊文介绍，常州金坛区清查265家机关事业单位房产，累计清退50处独立院落、释放8.68万平方米办公用房，推动集中办公与配套共享。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "95acdb1bec2eeed4ebcbab46",
+      "section": "world",
+      "reading": "brief",
+      "anchor": "item-world-1",
+      "profile": "society",
+      "group": "World",
+      "title": "泰警方就240名外国人被带至泰国营地立案调查人口贩卖",
+      "score": 6.5,
+      "category": "world",
+      "tags": [
+        "human trafficking",
+        "Thailand"
+      ],
+      "source_type": "rss",
+      "source": "BBC World",
+      "published_at": "2026-12-21T04:56:57+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/ck9qqgn3gy10o?at_medium=RSS&at_campaign=rss",
+      "discussion_url": null,
+      "summary": "据泰国警方，240名付费欲赴马来西亚的外国人被带至泰国一处营地，警方已就此展开人口贩卖调查（报道日期为2026年12月21日）。",
+      "sections": [],
+      "references": []
+    }
+  ]
+}
