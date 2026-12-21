@@ -107,7 +107,7 @@
       "source_type": "telegram",
       "source": "zaihuapd",
       "published_at": "2026-12-20T11:18:04+00:00",
-      "url": "http://4.10.2.0/",
+      "url": "https://github.com/EmbySupport/Emby.Security/security/advisories/GHSA-vfxf-qh5w-fjfw",
       "discussion_url": null,
       "summary": "GitHub安全通告称，Emby Server 4.10.2.0未授权字幕转换接口存在参数注入，已验证可致任意文件写入与RCE，影响可访问HTTP端口的部署。",
       "sections": [],

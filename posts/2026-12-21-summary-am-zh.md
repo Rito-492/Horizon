@@ -50,7 +50,7 @@ telegram · zaihuapd · 12月20日 16:56
 ## Code &amp; Open Source
 
 <a id="item-software-1"></a>
-### [Emby 4.10.2.0 未授权字幕接口参数注入或致远程代码执行](http://4.10.2.0/) ⭐️ 6.5/10
+### [Emby 4.10.2.0 未授权字幕接口参数注入或致远程代码执行](https://github.com/EmbySupport/Emby.Security/security/advisories/GHSA-vfxf-qh5w-fjfw) ⭐️ 6.5/10
 
 GitHub 安全通告称，Emby Server 4.10.2.0 未授权字幕转换接口存在参数注入，已验证可致任意文件写入与 RCE，影响可访问 HTTP 端口的部署。
 
