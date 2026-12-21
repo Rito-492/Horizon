@@ -4,9 +4,10 @@ import html
 import re
 from dataclasses import dataclass
 from typing import Dict, List, Optional
-from urllib.parse import quote, urlsplit
+from urllib.parse import quote
 
 from .localization import LABELS, get_labels, normalize_language  # noqa: F401  (LABELS re-exported)
+from ..links import public_url
 from ..models import ContentItem
 from ..scrapers.base import URL_IS_FALLBACK_KEY
 from ..processing.editions import READING, SECTIONS
@@ -30,20 +31,13 @@ def _escape_markdown(value: object) -> str:
 
 
 def _article_url(item: ContentItem) -> Optional[str]:
-    return None if item.metadata.get(URL_IS_FALLBACK_KEY) else _safe_url(item.url)
+    return None if item.metadata.get(URL_IS_FALLBACK_KEY) else _safe_url(item.url, item.title)
 
 
-def _safe_url(value: object) -> Optional[str]:
+def _safe_url(value: object, context: str = "") -> Optional[str]:
     """Return an HTML/Markdown-safe HTTP(S) URL, or None for unsafe URLs."""
-    raw = str(value).strip()
-    if not raw or any(ord(char) < 32 or ord(char) == 127 for char in raw):
-        return None
-    try:
-        parsed = urlsplit(raw)
-        if parsed.scheme.lower() not in {"http", "https"} or not parsed.netloc:
-            return None
-        parsed.port
-    except (TypeError, ValueError):
+    raw = public_url(value, context=context)
+    if not raw:
         return None
     encoded = quote(raw, safe=_URL_SAFE_CHARS)
     return html.escape(encoded, quote=True)
@@ -375,7 +369,7 @@ class DailySummarizer:
 
         discussion_url = meta.get("discussion_url")
         if discussion_url:
-            safe_discussion_url = _safe_url(discussion_url)
+            safe_discussion_url = _safe_url(discussion_url, item.title)
             if safe_discussion_url and str(discussion_url) != raw_url:
                 source_line += f' · [{labels["discussion"]}]({safe_discussion_url})'
 
@@ -407,7 +401,7 @@ class DailySummarizer:
             reference_items = []
             for source in sources:
                 reference_title = html.escape(source.title, quote=True)
-                reference_url = _safe_url(source.url)
+                reference_url = _safe_url(source.url, f"{item.title} {source.title}")
                 if reference_url:
                     reference_items.append(f'<li><a href="{reference_url}">{reference_title}</a></li>\n')
                 else:

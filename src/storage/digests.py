@@ -8,9 +8,8 @@ from pathlib import Path
 import re
 from zoneinfo import ZoneInfo
 
-from pydantic import HttpUrl, ValidationError
-
 from .._file_utils import _atomic_write_text
+from ..links import public_url
 from ..ai.localization import normalize_language
 from ..ai.summarizer import DailySummaryView, SummaryItemView
 from ..scrapers.base import URL_IS_FALLBACK_KEY
@@ -26,16 +25,6 @@ def digest_date() -> str:
     """Use the publication timezone without changing the UTC collection window."""
     name = os.getenv("HORIZON_TIMEZONE")
     return datetime.now(ZoneInfo(name) if name else timezone.utc).date().isoformat()
-
-
-def _link(raw: object) -> str | None:
-    if not isinstance(raw, (str, HttpUrl)):
-        return None
-    try:
-        url = HttpUrl(raw)
-    except ValidationError:
-        return None
-    return None if url.username or url.password else str(url)
 
 
 def _news(entry: SummaryItemView, profile: str, group: str, language: str) -> dict:
@@ -58,8 +47,9 @@ def _news(entry: SummaryItemView, profile: str, group: str, language: str) -> di
     if meta.get("subreddit"):
         source = f"r/{meta['subreddit']} · {source}"
     linkless = meta.get(URL_IS_FALLBACK_KEY)
-    url = None if linkless else _link(item.url)
-    discussion = _link(meta.get("discussion_url"))
+    context = f"{entry.title} {item.title} {summary}"
+    url = None if linkless else public_url(item.url, context=context)
+    discussion = public_url(meta.get("discussion_url"), context=context, field="discussion_url")
     return {
         "id": (linkless_id(item.id) if linkless else
                sha256(f"{profile}\0{item.id}\0{item.url}".encode()).hexdigest()[:24]),
@@ -83,7 +73,10 @@ def _news(entry: SummaryItemView, profile: str, group: str, language: str) -> di
             for block in blocks if not block.primary
         ],
         "references": [
-            {"title": localized(ref.title), "url": _link(ref.url)}
+            {
+                "title": localized(ref.title),
+                "url": public_url(ref.url, context=f"{context} {ref.title}", field="references[].url"),
+            }
             for ref in artifact.sources
         ] if artifact else [],
     }

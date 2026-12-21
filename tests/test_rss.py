@@ -105,7 +105,9 @@ _THREE_ENTRIES = _FEED.replace(
 )
 
 
-def test_invalid_entry_url_keeps_siblings_and_reports_warning(caplog) -> None:
+def test_invalid_entry_url_keeps_story_and_reports_warning(caplog) -> None:
+    from src.scrapers.base import URL_IS_FALLBACK_KEY
+
     feed = _THREE_ENTRIES.replace("https://example.com/item-2", "mailto:invalid")
     client = _make_feed_client(feed)
     source = RSSSourceConfig(name="Test", url="https://example.com/feed.xml")
@@ -113,16 +115,15 @@ def test_invalid_entry_url_keeps_siblings_and_reports_warning(caplog) -> None:
     with caplog.at_level(logging.WARNING, logger="src.scrapers.rss"):
         result = asyncio.run(RSSScraper([source], client).fetch(_SINCE))
 
-    assert [item.title for item in result.items] == ["Item 1", "Item 3"]
+    assert [item.title for item in result.items] == ["Item 1", "Item 2", "Item 3"]
+    assert result.items[1].metadata[URL_IS_FALLBACK_KEY]
     assert result.status == "partial_failure"
     assert result.successful == 1
     assert set(result.failures) == {"Test/entry:2"}
-    assert result.failures["Test/entry:2"].startswith("ValidationError:")
+    assert result.failures["Test/entry:2"] == "Invalid entry URL"
     assert len(caplog.records) == 1
     warning = caplog.records[0].getMessage()
     assert "Test/entry:2" in warning
-    assert "ValidationError" in warning
-    assert "validation error" in warning
     assert "mailto:invalid" not in warning
     assert "input_value" not in warning
 
@@ -151,9 +152,9 @@ def test_all_invalid_entries_report_each_failure() -> None:
 
     result = asyncio.run(RSSScraper([source], client).fetch(_SINCE))
 
-    assert result.items == []
-    assert result.status == "failure"
-    assert result.successful == 0
+    assert len(result.items) == 3
+    assert result.status == "partial_failure"
+    assert result.successful == 1
     assert set(result.failures) == {
         "Test/entry:1", "Test/entry:2", "Test/entry:3"
     }

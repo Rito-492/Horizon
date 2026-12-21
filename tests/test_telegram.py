@@ -170,3 +170,23 @@ def test_retry_after_supports_delay_and_http_date(header, expected, monkeypatch)
     assert result.successful == 1
     sleep.assert_awaited_once_with(expected)
     assert [request.url.host for request in requests] == ["telegram.me", "telegram.me", "telegram.dog"]
+
+
+@pytest.mark.parametrize("has_advisory", [True, False])
+def test_emby_version_autolink_is_not_the_source(has_advisory, caplog):
+    advisory = "https://github.com/EmbySupport/Emby.Security/security/advisories/GHSA-vfxf-qh5w-fjfw"
+    link = f'<a href="{advisory}">GitHub</a>' if has_advisory else ""
+    html = f"""
+    <div class="tgme_widget_message" data-post="zaihuapd/45901">
+      <div class="tgme_widget_message_text js-message_text">
+        Emby <a href="http://4.10.2.0/">4.10.2.0</a> 未授权字幕接口参数注入或致远程代码执行
+        <a href="http://12345/">12345</a>{link}
+      </div>
+      <time datetime="2026-12-20T11:18:04+00:00"></time>
+    </div>"""
+    items = _scraper()._parse_channel_html(
+        html, TelegramChannelConfig(channel="zaihuapd"), datetime(2026, 12, 20, tzinfo=timezone.utc)
+    )
+    assert str(items[0].url) == (advisory if has_advisory else "https://telegram.me/zaihuapd/45901")
+    assert "Emby 4.10.2.0" in items[0].content
+    assert "zaihuapd/45901" in caplog.text

@@ -16,6 +16,7 @@ import feedparser
 
 from .base import URL_IS_FALLBACK_KEY, BaseScraper, FetchResult
 from .publisher_feeds import publisher_entries
+from ..links import public_url
 from ..extractors import ExtractorRegistry
 from ..models import ContentItem, SourceType, RSSSourceConfig
 
@@ -218,29 +219,25 @@ class RSSScraper(BaseScraper):
                 entry_hash = hashlib.sha256(str(entry_id).encode("utf-8")).hexdigest()[:16]
                 content = self._extract_content(entry)
 
-                if source.content_extractor and self._extractors:
+                raw_link = entry.get("link")
+                label = f"{source.name}/entry:{ordinal}"
+                link = public_url(raw_link, context=str(entry.get("title", "")),
+                                  field=f"RSS link in {label}") if raw_link else None
+                if raw_link and not link:
+                    result.failures[label] = "Invalid entry URL"
+                if link and source.content_extractor and self._extractors:
                     extractor = self._extractors.get(source.content_extractor)
                     if extractor:
-                        url = entry.get("link", "")
-                        if url:
-                            full = await extractor.extract(url, self.client)
-                            if full:
-                                content = full
+                        full = await extractor.extract(link, self.client)
+                        if full:
+                            content = full
 
-                raw_link = entry.get("link")
-                link_missing = raw_link is None or (
-                    isinstance(raw_link, str) and not raw_link.strip()
-                )
-                if link_missing:
-                    item_url = safe_feed_url
-                else:
-                    item_url = raw_link
                 metadata = {
                     "feed_name": source.name,
                     "category": source.category,
                     "tags": [tag.term for tag in entry.get("tags", [])],
                 }
-                if link_missing:
+                if not link:
                     # The URL is the feed's, not the entry's: equal URLs must not
                     # make cross-source deduplication merge different entries.
                     metadata[URL_IS_FALLBACK_KEY] = True
@@ -249,7 +246,7 @@ class RSSScraper(BaseScraper):
                     id=self._generate_id("rss", feed_id, entry_hash),
                     source_type=SourceType.RSS,
                     title=entry.get("title", "Untitled"),
-                    url=item_url,
+                    url=link or safe_feed_url,
                     content=content,
                     author=entry.get("author", source.name),
                     published_at=published_at,

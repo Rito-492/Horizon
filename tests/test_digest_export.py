@@ -102,3 +102,40 @@ def test_publication_timezone(monkeypatch):
         assert digest_date() == "2026-12-14"
         monkeypatch.setenv("HORIZON_TIMEZONE", "Asia/Shanghai")
         assert digest_date() == "2026-12-15"
+
+
+@pytest.mark.parametrize("bad", ["http://4.10.2.0/", "https://user:private@example.org"])
+def test_invalid_links_keep_story_and_reference(tmp_path, bad, caplog):
+    item = sample()
+    item.title = "Emby 4.10.2.0 未授权字幕接口参数注入或致远程代码执行"
+    item.url = type(item.url)(bad)
+    item.metadata["discussion_url"] = bad
+    item.processing.artifacts["zh"].sources[0].url = bad
+    view = DailySummarizer().build_view([item, sample()], "zh")
+    path = save_digest(tmp_path, "2026-12-21", "zh", 2, view, edition="am")
+    first, second = json.loads(path.read_text())["items"]
+    assert first["url"] is first["discussion_url"] is None
+    assert first["references"] == [{"title": "Example", "url": None}]
+    assert first["summary"] and second["url"].startswith("https://example.com/")
+    assert "private" not in caplog.text
+
+
+@pytest.mark.parametrize("raw", [
+    "4.10.2.0", "123", "ordinary text", "http://123/", "http:example.org",
+    "https://[broken", "https://example.org:99999", "javascript:alert(1)",
+    "https://host\n.example.org", "https://name:pass@example.org", 42,
+])
+def test_reject_non_links(raw):
+    from src.links import public_url
+
+    assert public_url(raw) is None
+
+
+@pytest.mark.parametrize("url", [
+    "https://example.com/4.10.2.0?q=123#release", "http://192.0.2.1:8080/news",
+    "https://[2001:db8::1]/", "https://1.1.1.1/", "https://123.example.org/",
+])
+def test_preserve_explicit_links(url):
+    from src.links import public_url
+
+    assert public_url(url, context=f"Emby 4.10.2.0 {url}") == url

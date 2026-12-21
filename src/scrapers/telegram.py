@@ -13,6 +13,7 @@ import httpx
 from bs4 import BeautifulSoup
 
 from .base import BaseScraper, FetchResult
+from ..links import public_url
 from ..models import ContentItem, TelegramConfig, TelegramChannelConfig, SourceType
 
 logger = logging.getLogger(__name__)
@@ -143,14 +144,11 @@ class TelegramScraper(BaseScraper):
         msg_url = f"{TELEGRAM_LINK_BASE}/{channel}/{msg_id}"
         canonical_url = msg_url
         for a in text_el.find_all("a", href=True):
-            href = a["href"]
-            try:
-                parsed = urlsplit(href)
-            except ValueError:
-                continue
-            if parsed.scheme in {"http", "https"} and parsed.hostname not in {
+            href = public_url(a["href"], context=a.get_text(strip=True),
+                              field=f"Telegram link in {channel}/{msg_id}")
+            if href and urlsplit(href).hostname not in {
                 "t.me", "telegram.me", "telegram.dog",
-            } and parsed.hostname:
+            }:
                 canonical_url = href
                 break
 
