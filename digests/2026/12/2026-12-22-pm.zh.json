@@ -1,0 +1,509 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-22",
+  "edition": "pm",
+  "language": "zh",
+  "run": {
+    "generated_at": "2026-12-22T10:44:08.145634+00:00",
+    "candidates": 113,
+    "analysis_failures": 0,
+    "by_section": {
+      "software": 13,
+      "blog": 3,
+      "ai": 14,
+      "consumer": 4,
+      "world": 5,
+      "life": 5,
+      "domestic": 8
+    },
+    "passed_by_section": {
+      "software": 10,
+      "blog": 1,
+      "ai": 14,
+      "consumer": 4,
+      "life": 4,
+      "domestic": 8
+    },
+    "attempted_by_section": {
+      "domestic": 3,
+      "software": 4,
+      "ai": 7,
+      "consumer": 4,
+      "life": 2
+    },
+    "passed": 41,
+    "deduplicated": 41,
+    "attempted": 20,
+    "failed": 1,
+    "collectors": [
+      {
+        "name": "GitHub",
+        "status": "success",
+        "fetched": 1
+      },
+      {
+        "name": "Hacker News",
+        "status": "success",
+        "fetched": 17
+      },
+      {
+        "name": "RSS Feeds",
+        "status": "success",
+        "fetched": 236
+      },
+      {
+        "name": "Reddit",
+        "status": "failure",
+        "fetched": 0
+      },
+      {
+        "name": "Telegram",
+        "status": "success",
+        "fetched": 20
+      }
+    ]
+  },
+  "total": 274,
+  "selected": 19,
+  "items": [
+    {
+      "id": "2b9e5889a4b520de27e5071a",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-1",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "Anthropic发布Claude 5.6双模型，宣布限制LLM预训练研究",
+      "score": 8.9,
+      "category": "ai-tools",
+      "tags": [
+        "Claude",
+        "Anthropic",
+        "LLM policy"
+      ],
+      "source_type": "rss",
+      "source": "Simon Willison",
+      "published_at": "2026-12-21T23:47:39+00:00",
+      "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+      "discussion_url": "https://news.ycombinator.com/item?id=50999634",
+      "summary": "Anthropic于2026年12月21日发布Sonnet 5.6与Opus 5.6，定价与前代相同，订阅者假期获2倍用量及一次重置。公司宣布自下一代Opus起屏蔽LLM预训练研究，引发MITNC-1.0反弹；Willison实测称能力有提升，但官方自测性能仍待独立验证。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "d01c5e42ce7a662b4572b154",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-2",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "Anthropic拟限制分词器与预训练支持引争议",
+      "score": 7.9,
+      "category": null,
+      "tags": [
+        "Anthropic",
+        "AI safeguards",
+        "tokenizers"
+      ],
+      "source_type": "hackernews",
+      "source": "ubutler",
+      "published_at": "2026-12-21T23:34:20+00:00",
+      "url": "https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1",
+      "discussion_url": "https://news.ycombinator.com/item?id=50999227",
+      "summary": "据HN评论区转述，Anthropic于2026年12月18日宣布，自下一款Opus模型起将拦截涉及预训练数据、分词器、模型架构、优化器与规模扩展的协助，属已公布计划而非已生效措施。一篇Claude对话分享显示对分词器工作的拒绝，开发者称普通ML任务中也出现类似拒答，引发对工具可靠性与过度拦截的讨论；核心证据为个案分享与转述，尚无系统验证。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "d282268d80af4f81519bfb0f",
+      "section": "ai",
+      "reading": "brief",
+      "anchor": "item-ai-3",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "Willison转引：Opus 5.6居智能指数榜首",
+      "score": 7.8,
+      "category": "ai-tools",
+      "tags": [
+        "Claude",
+        "LLM benchmarks"
+      ],
+      "source_type": "rss",
+      "source": "Simon Willison",
+      "published_at": "2026-12-21T23:59:32+00:00",
+      "url": "https://simonwillison.net/2026/Dec/21/artificial-analysis/",
+      "discussion_url": null,
+      "summary": "Willison转引Artificial Analysis称，Claude Opus 5.6以65分居智能指数榜首，单任务成本不足原榜首一半，未经独立核实。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "bc568ce7f4f122b9fdb8f4be",
+      "section": "ai",
+      "reading": "brief",
+      "anchor": "item-ai-4",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "Moonshot AI发布Kimi K3.2 Flash",
+      "score": 7.6,
+      "category": null,
+      "tags": [
+        "Kimi",
+        "LLM release"
+      ],
+      "source_type": "hackernews",
+      "source": "tocariimaa",
+      "published_at": "2026-12-22T02:10:43+00:00",
+      "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+      "discussion_url": "https://news.ycombinator.com/item?id=51000756",
+      "summary": "Moonshot AI发布Kimi K3.2 Flash，官方坦承与前沿模型有差距并披露局限；社区实测较快，但有人质疑定价高于DeepSeek。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "af606ea9f318b3b60a1da18a",
+      "section": "ai",
+      "reading": "brief",
+      "anchor": "item-ai-5",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "Anthropic 更新《Claude 宪法》",
+      "score": 7.3,
+      "category": null,
+      "tags": [
+        "Claude",
+        "AI safety"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-22T03:08:33+00:00",
+      "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+      "discussion_url": null,
+      "summary": "Anthropic更新《Claude宪法》，新增自主AI与多智能体协作规范并停用一项训练方法；据其称因未提升真实安全性。以上为Telegram转述公告摘要。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "527a918adbebde7eedf8d9f2",
+      "section": "ai",
+      "reading": "brief",
+      "anchor": "item-ai-6",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "Anthropic 试点为 AI 自我改进设“速度限制”：新模型 14 天内暂停用于能力研究",
+      "score": 7.2,
+      "category": null,
+      "tags": [
+        "Anthropic",
+        "AI safety"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-22T03:43:33+00:00",
+      "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+      "discussion_url": null,
+      "summary": "Anthropic 12月21日称完成前沿模型14天等待期试点，新模型仅用于安全研究，受限研究用量约0.3%（上一代约12%）；规则由公司定，立法界限待明。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "9eda63c9e9f4dac4f5c01fe4",
+      "section": "ai",
+      "reading": "brief",
+      "anchor": "item-ai-7",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "OpenAI推出Voyager计划与GPT-Ada等模型",
+      "score": 7.2,
+      "category": "digital-life",
+      "tags": [
+        "OpenAI",
+        "AI 模型"
+      ],
+      "source_type": "rss",
+      "source": "少数派",
+      "published_at": "2026-12-22T00:17:49+00:00",
+      "url": "https://sspai.com/post/121210",
+      "discussion_url": null,
+      "summary": "OpenAI 12月21日公布Voyager与GPT-Ada、GPT-6.2 Cyber，称芯片设计和网络安全指标优于对照模型；均为厂商自报，未独立验证。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "4d39d9d266616cbb0932ce61",
+      "section": "software",
+      "reading": "focus",
+      "anchor": "item-software-1",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "SGLang 发布 v1.0.1，新增多种模型支持",
+      "score": 9.0,
+      "category": null,
+      "tags": [
+        "SGLang",
+        "LLM inference"
+      ],
+      "source_type": "github",
+      "source": "Fridge003",
+      "published_at": "2026-12-22T05:08:06+00:00",
+      "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.1",
+      "discussion_url": null,
+      "summary": "SGLang 于 2026-12-22 发布 v1.0.1，官方称含 2256 个 PR、485 位贡献者，新增 Qwen4、Mistral-Large-4、Hy4 等多款模型。该版本要求 PyTorch 2.15（CUDA 13.4），并调整 Docker 镜像仓库布局，升级需按新命令安装。部分性能数据为发布说明自述，且内容被截断，完整变更范围未核实。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "8c5f2fc2264c9cd1ff2346fc",
+      "section": "software",
+      "reading": "focus",
+      "anchor": "item-software-2",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "Git 2.98 发布：预告 3.0 与 sha256 迁移",
+      "score": 8.4,
+      "category": null,
+      "tags": [
+        "Git",
+        "sha256 migration"
+      ],
+      "source_type": "hackernews",
+      "source": "ndr",
+      "published_at": "2026-12-21T18:24:44+00:00",
+      "url": "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
+      "discussion_url": "https://news.ycombinator.com/item?id=50994523",
+      "summary": "Git 2.98 发布；据社区引述的说明，版本号从 2.56.1 跳至 2.98.0 是为提示 Git 3.0 临近，sha256 对象格式迁移成为焦点。有社区用户称旧仓库迁移可能需用 git fast-export 重写全部历史，或影响提交信息中引用的哈希；各项目是否迁移尚不确定。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "73f09638688875a9a5a3f480",
+      "section": "software",
+      "reading": "brief",
+      "anchor": "item-software-3",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "Samba修复CVSS 9.8漏洞，匿名可窃取密码哈希",
+      "score": 8.1,
+      "category": null,
+      "tags": [
+        "Samba",
+        "安全漏洞"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-22T06:31:46+00:00",
+      "url": "https://www.samba.org/samba/security/CVE-2026-125632.html",
+      "discussion_url": null,
+      "summary": "Telegram投稿转述：Samba三版本修复CVE-2026-125632，影响3.4.0以来所有版本，匿名可泄露内存与密码哈希，建议升级并更换密码。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "9315b96a189170601f50798d",
+      "section": "software",
+      "reading": "brief",
+      "anchor": "item-software-4",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "Apple Container（2025）讨论",
+      "score": 7.2,
+      "category": null,
+      "tags": [
+        "Apple Container",
+        "macOS container runtimes"
+      ],
+      "source_type": "hackernews",
+      "source": "based2",
+      "published_at": "2026-12-21T23:42:42+00:00",
+      "url": "https://github.com/apple/container",
+      "discussion_url": "https://news.ycombinator.com/item?id=50999318",
+      "summary": "用户称Apple 2025年开源macOS容器可拉取/构建/运行，但有镜像与内存bug，virtio网络受企业防火墙限制且缺GPU直通；系旧项目重发，无新版本。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "9856b0ff361c2e58a7ce8863",
+      "section": "consumer",
+      "reading": "brief",
+      "anchor": "item-consumer-1",
+      "profile": "tech-news",
+      "group": "Consumer Tech",
+      "title": "Arc浏览器Mac/Windows版今日停用",
+      "score": 7.4,
+      "category": "apple",
+      "tags": [
+        "Arc browser",
+        "The Browser Company"
+      ],
+      "source_type": "rss",
+      "source": "MacRumors",
+      "published_at": "2026-12-22T09:00:08+00:00",
+      "url": "https://www.macrumors.com/2026/12/22/arc-browser-shuts-down-today/",
+      "discussion_url": null,
+      "summary": "Browser Company今日停用Arc的Mac/Windows版，注销账户并30天内删除数据，转向Dia；iPhone版Arc Search仍可用。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "7b823d0d3b71ee19bcc1c677",
+      "section": "consumer",
+      "reading": "brief",
+      "anchor": "item-consumer-2",
+      "profile": "tech-news",
+      "group": "Consumer Tech",
+      "title": "Claude 假期用量翻倍并赠老订户一次重置",
+      "score": 6.0,
+      "category": null,
+      "tags": [
+        "Claude",
+        "Anthropic"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-22T04:28:33+00:00",
+      "url": "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion",
+      "discussion_url": null,
+      "summary": "据官方帮助中心公告，北京时间12月22日3时至1月4日8时Claude付费订阅用量翻倍，老订户另获一次重置须在25日15:59前使用，免费版与API不参与。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "65ed0877cde4ac2f2a9d8e4f",
+      "section": "consumer",
+      "reading": "brief",
+      "anchor": "item-consumer-3",
+      "profile": "tech-news",
+      "group": "Consumer Tech",
+      "title": "Meta推出Muse Network，让两人的AI助手协商日程",
+      "score": 5.8,
+      "category": "apple",
+      "tags": [
+        "Meta Muse",
+        "AI agents"
+      ],
+      "source_type": "rss",
+      "source": "MacRumors",
+      "published_at": "2026-12-22T00:43:15+00:00",
+      "url": "https://www.macrumors.com/2026/12/21/meta-muse-network/",
+      "discussion_url": null,
+      "summary": "Meta于2026年12月21日推出Muse Network，经双方同意后Muse助手在加密通道协商日程，Meta称无需暴露日历，WhatsApp稍后支持。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "63f2a781224051267a8542e5",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-1",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "寒潮23日起影响新疆及中东部 大部降温6至8℃",
+      "score": 7.2,
+      "category": "weather",
+      "tags": [
+        "寒潮",
+        "天气预警"
+      ],
+      "source_type": "rss",
+      "source": "中国天气网",
+      "published_at": "2026-12-22T07:56:19+08:00",
+      "url": "https://news.weather.com.cn/2026/12/4904665.shtml",
+      "discussion_url": null,
+      "summary": "预报显示，23日至26日寒潮将影响新疆及中东部，大部降温6至8℃、局地12℃以上；南方降雨增多，新疆北部今天有中到大雪、局地暴雪，需防寒并注意出行。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "a15784d0261d26ab04078a2f",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-2",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "上海查扣2000余个伪劣锂电池",
+      "score": 6.9,
+      "category": "domestic",
+      "tags": [
+        "电动自行车换电",
+        "消费安全"
+      ],
+      "source_type": "rss",
+      "source": "中国新闻网 · 社会",
+      "published_at": "2026-12-22T05:49:34+00:00",
+      "url": "https://www.chinanews.com.cn/sh/2026/12-22/10752850.shtml",
+      "discussion_url": null,
+      "summary": "上海警方通报查扣2000余个用不合格电芯组装的伪劣锂电池，涉及外卖、快递员常用的街头换电柜（月费约300元）；报道仅有导语，涉案规模等细节未披露。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "a048c8f0eead0de97419a91c",
+      "section": "domestic",
+      "reading": "focus",
+      "anchor": "item-domestic-1",
+      "profile": "society",
+      "group": "China",
+      "title": "国务院公布浏阳华盛烟花“5·4”特别重大爆炸事故调查报告",
+      "score": 9.3,
+      "category": "domestic",
+      "tags": [
+        "安全生产",
+        "烟花爆竹"
+      ],
+      "source_type": "rss",
+      "source": "澎湃新闻 · 中国政库",
+      "published_at": "2026-12-22T09:01:31+00:00",
+      "url": "https://www.thepaper.cn/newsDetail_forward_34761428",
+      "discussion_url": null,
+      "summary": "2026年5月4日16时42分，湖南长沙浏阳市华盛烟花公司爆炸致38死62伤、直接损失8560.98万元。国务院调查组认定系企业“三超一改”等违法违规生产、中介机构造假及地方监管失职所致；报告经国务院常务会议审议通过，公职人员问题线索已移交，五项整改建议尚待落实。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "61a0b5bb16fbcdb2da194883",
+      "section": "domestic",
+      "reading": "brief",
+      "anchor": "item-domestic-2",
+      "profile": "society",
+      "group": "China",
+      "title": "华盛烟花“5·4”事故37人被立案、73名公职人员被问责",
+      "score": 8.5,
+      "category": "domestic",
+      "tags": [
+        "安全生产",
+        "公职人员问责"
+      ],
+      "source_type": "rss",
+      "source": "澎湃新闻 · 中国政库",
+      "published_at": "2026-12-22T09:42:09+00:00",
+      "url": "https://www.thepaper.cn/newsDetail_forward_34761621",
+      "discussion_url": null,
+      "summary": "湖南浏阳华盛烟花“5·4”特别重大事故追责：据有关部门，37人被立案侦查，73名公职人员被问责。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "8bfc6059ffe9e7cc90c6eca2",
+      "section": "domestic",
+      "reading": "brief",
+      "anchor": "item-domestic-3",
+      "profile": "society",
+      "group": "China",
+      "title": "政治局常委会部署甘肃会宁抗震救灾",
+      "score": 7.9,
+      "category": "domestic",
+      "tags": [
+        "甘肃地震",
+        "抗震救灾"
+      ],
+      "source_type": "rss",
+      "source": "澎湃新闻 · 中国政库",
+      "published_at": "2026-12-22T05:48:31+00:00",
+      "url": "https://www.thepaper.cn/newsDetail_forward_34760381",
+      "discussion_url": null,
+      "summary": "12月22日中共中央政治局常委会开会，部署甘肃会宁5.8级地震抗震救灾，要求救治伤员、安置群众并制定恢复重建方案；通稿未披露伤亡数字。",
+      "sections": [],
+      "references": []
+    }
+  ]
+}
