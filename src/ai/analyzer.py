@@ -3,7 +3,7 @@
 import asyncio
 import logging
 from typing import List, Optional
-from pydantic import ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from rich.console import Console
 from rich.progress import Progress, SpinnerColumn, BarColumn, TextColumn, MofNCompleteColumn
 from tenacity import retry, retry_if_exception_type, retry_if_not_exception_type, stop_after_attempt, wait_exponential
@@ -16,10 +16,21 @@ from .prompting.analysis import analysis_system_prompt, analysis_user_prompt
 from .score_cache import ScoreCache
 from .utils import gather_ai_tasks, parse_json_response
 from .errors import AIProviderUnavailableError
-from ..models import ContentAnalysis, ContentItem
+from ..models import ContentAnalysis, ContentItem, EditionAnalysis
 from ..processing.content import select_content, split_content
 from ..processing.profiles import ProfileRegistry
 from ..processing.editions import POLICY
+
+
+class EditionRating(BaseModel):
+    """Add bounded integer components locally so the model cannot mis-sum them."""
+
+    model_config = ConfigDict(strict=True, extra="forbid")
+    value: int = Field(ge=0, le=30)
+    relevance: int = Field(ge=0, le=25)
+    impact: int = Field(ge=0, le=20)
+    credibility: int = Field(ge=0, le=15)
+    timeliness: int = Field(ge=0, le=10)
 
 
 class ContentAnalyzer:
@@ -148,8 +159,9 @@ class ContentAnalyzer:
         # Generate user prompt
         user_prompt = analysis_user_prompt(item, content_section, discussion_section)
 
-        system = analysis_system_prompt(profile)
-        if item.metadata.get("edition_policy"):
+        edition = bool(item.metadata.get("edition_policy"))
+        system = analysis_system_prompt(profile, edition=edition)
+        if edition:
             system += POLICY
             user_prompt += f"\nFeed: {item.metadata.get('feed_name', '')}"
 
@@ -168,7 +180,6 @@ class ContentAnalyzer:
             user=user_prompt,
         )
 
-        edition = bool(item.metadata.get("edition_policy"))
         result, failure = self._validate_analysis_response(response, edition=edition)
         if result is None:
             repair_response = await self.client.complete(
@@ -213,7 +224,16 @@ class ContentAnalyzer:
         if not isinstance(parsed, dict):
             return None, "response was not a JSON object"
         try:
-            result = ContentAnalysis.model_validate(parsed)
+            if edition:
+                rating = EditionRating.model_validate(parsed.get("score"))
+                # Even an otherwise high total cannot compensate for weak evidence.
+                if parsed.get("section") and (rating.credibility < 10 or rating.value < 14):
+                    parsed["section"] = "drop"
+                points = 0 if parsed.get("section") == "drop" else sum(rating.model_dump().values())
+                parsed.update(score=points, score_scale=100)
+                result = EditionAnalysis.model_validate(parsed)
+            else:
+                result = ContentAnalysis.model_validate(parsed)
         except ValidationError as exc:
             first_error = exc.errors(include_url=False)[0]
             location = ".".join(str(part) for part in first_error["loc"])

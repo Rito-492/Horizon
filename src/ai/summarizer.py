@@ -146,8 +146,8 @@ class DailySummarizer:
                             artifact.title if artifact else item.title, language
                         ),
                         score=(
-                            analysis.score
-                            if analysis and analysis.score is not None
+                            analysis.display_score
+                            if analysis and analysis.display_score is not None
                             else "?"
                         ),
                         anchor_id=self._item_anchor(profile_id, index),
@@ -331,8 +331,8 @@ class DailySummarizer:
         score = (
             score_override
             if score_override is not None
-            else analysis.score
-            if analysis and analysis.score is not None
+            else analysis.display_score
+            if analysis and analysis.display_score is not None
             else "?"
         )
         meta = item.metadata

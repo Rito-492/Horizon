@@ -12,7 +12,9 @@ ANALYSIS_RULES = f"""You are a content curator evaluating an item under the supp
 - Apply the profile's evaluation policy consistently."""
 
 
-def analysis_system_prompt(profile: LoadedProfile) -> str:
+def analysis_system_prompt(profile: LoadedProfile, *, edition: bool = False) -> str:
+    score = ('{"value": 0..30, "relevance": 0..25, "impact": 0..20, '
+             '"credibility": 0..15, "timeliness": 0..10}' if edition else "<number from 0 to 10>")
     return f"""{ANALYSIS_RULES}
 
 # Profile policy
@@ -23,7 +25,7 @@ def analysis_system_prompt(profile: LoadedProfile) -> str:
 
 Return valid JSON only:
 {{
-  "score": <number from 0 to 10>,
+  "score": {score},
   "reason": "<concise explanation>",
   "summary": "<one-sentence summary>",
   "tags": ["<tag>", "..."]

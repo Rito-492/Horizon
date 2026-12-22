@@ -373,6 +373,10 @@ class HorizonOrchestrator:
                     edition=edition.slot if edition else "", run=run,
                 )
 
+                if edition and (lang == "zh" or metrics.run is None):
+                    metrics.run = run
+                    metrics.stories = language_items
+
                 # Save to data/summaries/
                 summary_path = self.storage.save_daily_summary(today + suffix, summary, language=lang)
                 self.console.print(
@@ -1035,7 +1039,8 @@ class HorizonOrchestrator:
         if item.metadata.get("edition_policy") and subscriptions.required(item):
             return True
         minimum = self._score_threshold(item, threshold)
-        score = item.processing.analysis.score
+        analysis = item.processing.analysis
+        score = analysis.points if item.metadata.get("edition_policy") else analysis.score
         return minimum is None or (score is not None and score >= minimum)
 
     def _score_threshold(self, item: ContentItem, threshold: Optional[float]) -> Optional[float]:
@@ -1044,9 +1049,16 @@ class HorizonOrchestrator:
         effective_threshold = threshold
         if effective_threshold is None and item.metadata.get("edition_policy"):
             section = item.metadata.get("section")
-            effective_threshold = self.config.digest.edition_limits.thresholds.get(section)
+            limits = self.config.digest.edition_limits
+            band = limits.score_bands.get(section)
+            # Include eligible reserves in the same topic and history checks.
+            if band:
+                return band.reserve
+            effective_threshold = limits.thresholds.get(section)
         if effective_threshold is None and settings is not None:
             effective_threshold = settings.threshold
+        if effective_threshold is not None and item.metadata.get("edition_policy"):
+            return effective_threshold * 10
         return effective_threshold
 
     def apply_balanced_digest(

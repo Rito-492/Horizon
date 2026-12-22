@@ -11,10 +11,10 @@ import time
 from cryptography.fernet import Fernet, InvalidToken
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError
 
 from .._file_utils import _atomic_write_text
-from ..models import AIConfig, ContentAnalysis
+from ..models import AIConfig, EditionAnalysis
 
 logger = logging.getLogger(__name__)
 TTL = 24 * 3600
@@ -24,7 +24,7 @@ MAX_BYTES = 8 * 1024 * 1024
 
 class _Entry(BaseModel):
     created: int
-    result: ContentAnalysis
+    result: EditionAnalysis
 
 
 class ScoreCache:
@@ -55,7 +55,7 @@ class ScoreCache:
         payload = json.dumps([self.namespace, profile, system, user], ensure_ascii=False)
         return hashlib.sha256(payload.encode()).hexdigest()
 
-    def get(self, key: str) -> ContentAnalysis | None:
+    def get(self, key: str) -> EditionAnalysis | None:
         entry = self.entries.get(key)
         if entry and 0 <= time.time() - entry.created < TTL:
             self.hits += 1
@@ -63,7 +63,7 @@ class ScoreCache:
         self.misses += 1
         return None
 
-    def put(self, key: str, result: ContentAnalysis) -> None:
+    def put(self, key: str, result: EditionAnalysis) -> None:
         if result.score is None or not result.section or not result.reading:
             return
         self.entries[key] = _Entry(created=int(time.time()), result=result.model_copy(deep=True))
@@ -80,7 +80,12 @@ class ScoreCache:
                 raise ValueError("invalid cache")
             now = time.time()
             for key, raw in payload.items():
-                entry = _Entry.model_validate(raw)
+                # Earlier prompts cached ten-point floats. Never interpret
+                # those entries as integer edition scores.
+                try:
+                    entry = _Entry.model_validate(raw)
+                except ValidationError:
+                    continue
                 score = entry.result
                 if (0 <= now - entry.created < TTL and score.score is not None
                         and score.section and score.reading):

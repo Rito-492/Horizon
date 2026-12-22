@@ -9,7 +9,7 @@ from pathlib import Path
 import re
 from zoneinfo import ZoneInfo
 
-from ..models import ContentItem, EditionLimits, SelectionLimits
+from ..models import ContentItem, EditionAnalysis, EditionLimits, ScoreBand, SelectionLimits
 from ..scrapers.base import URL_IS_FALLBACK_KEY
 from ..storage.identity import linkless_id
 from .profiles import LoadedProfile, ProfileBlock
@@ -45,10 +45,16 @@ For this personal edition ALSO return two JSON string fields:
 - domestic: other public-interest reporting in mainland China.
 - world: major international public affairs with substantial consequences.
 - drop: noise or insufficient evidence.
-Use half-point scores. Useful, verified everyday updates and consumer changes
-can earn 6 without being breakthroughs. Clear public-interest facts and practical
-software improvements can earn 6.5. A blog needs original evidence or insight.
-Do not reward length, popularity, or technical complexity alone. Use drop and score 0 for games, finance, fundraising,
+The edition score object replaces all numeric profile scales. Supply five integers:
+new information value (0-30), reader relevance (0-25), practical impact (0-20),
+evidence credibility (0-15), timeliness (0-10). The application sums these to 100.
+Reserve 85+ for exceptional insights, 75+ for significant developments, 65+
+for useful reporting. A concrete verified change can merit a short brief at 50-64
+without being a breakthrough. Under 10 credibility or 14 value is ineligible.
+Require original evidence or insight for blogs. Reject routine meetings, forwarded
+claims without evidence, hearsay and announcements without a concrete change.
+Do not reward length, popularity, or technical complexity alone. Use drop and all
+zero components for games, finance, fundraising,
 earnings, celebrity news, shopping, sponsored posts, PR, unverified rumors,
 routine Linux/kernel/driver news, and low-information rewrites. The only Linux
 news exception is an official Arch Linux notice requiring manual intervention.
@@ -173,7 +179,7 @@ def prioritize(items: list[ContentItem]) -> list[ContentItem]:
         section = analysis.section
         if item.metadata.get("category") == "arch":
             section = "arch"
-            analysis.score = 10
+            analysis.score = 100 if isinstance(analysis, EditionAnalysis) else 10
         elif required(item):
             section = ISSUES[item.metadata["priority"]][0]
         elif analysis.score is None:
@@ -217,13 +223,16 @@ def rank(items):
     return result
 
 
-def _balanced_order(items: list[ContentItem], policy: SelectionLimits) -> tuple[list[ContentItem], list[ContentItem]]:
+def _balanced_order(
+    items: list[ContentItem], policy: SelectionLimits, bands: dict[str, ScoreBand],
+) -> tuple[list[ContentItem], list[ContentItem]]:
     """Limit each source by score, then share scarce reading slots across sections."""
     sections = Counter()
     sources = Counter()
     blogs = Counter()
     ordered = []
     overflow = []
+    standby = []
 
     def reserve_source(item: ContentItem) -> bool:
         source = item.metadata.get("feed_name") or item.source_type.value
@@ -241,15 +250,26 @@ def _balanced_order(items: list[ContentItem], policy: SelectionLimits) -> tuple[
             blogs[blog] += 1
         return True
 
-    for item in sorted(items, key=lambda i: (priority(i), i.processing.analysis.score or 0), reverse=True):
+    def points(item):
+        return item.processing.analysis.points or 0
+
+    for item in sorted(items, key=lambda i: (priority(i), points(i)), reverse=True):
+        item.metadata.pop("selection_pass", None)
         section = item.metadata["section"]
         if section == "arch":
             ordered.append((-1, item))
             continue
         quota = policy.sections.get(section, 0)
+        band = bands.get(section)
+        if quota and band and not required(item) and points(item) < band.normal:
+            if points(item) >= band.reserve:
+                standby.append(item)
+            else:
+                item.metadata["decision"] = "评分：低于候补线"
+            continue
         if sections[section] >= quota:
             item.metadata["decision"] = "配额：栏目已满"
-            if quota and policy.extra_briefs.get(section):
+            if quota and (band or policy.extra_briefs.get(section)):
                 overflow.append(item)
             continue
         if not reserve_source(item):
@@ -258,7 +278,18 @@ def _balanced_order(items: list[ContentItem], policy: SelectionLimits) -> tuple[
         ordered.append((-0.5 if required(item) else sections[section] / quota, item))
         sections[section] += 1
 
-    # Reserve sources for regular selections before considering extra briefs.
+    first = [item for _, item in sorted(ordered, key=lambda pair: pair[0])]
+    if bands:
+        # Only compete for vacancies after every section has had its top K.
+        # Source and blog counters are shared across all three passes.
+        for label, pool in (("跨栏补位", overflow), ("候补快讯", standby)):
+            for item in sorted(pool, key=points, reverse=True):
+                if reserve_source(item):
+                    item.metadata["selection_pass"] = label
+                    first.append(item)
+        return first, []
+
+    # Older configurations use fixed limits on extra briefs.
     remaining = Counter(policy.extra_briefs)
     reserves = []
     for item in overflow:
@@ -268,7 +299,7 @@ def _balanced_order(items: list[ContentItem], policy: SelectionLimits) -> tuple[
             item.metadata["decision"] = "配额：无简讯补位"
             reserves.append(item)
 
-    return [item for _, item in sorted(ordered, key=lambda pair: pair[0])], reserves
+    return first, reserves
 
 
 def compact_tags(rows: list[tuple[str, list[str]]]) -> list[list[str]]:
@@ -301,22 +332,33 @@ def assign_reading(items: list[ContentItem], slot: str, limits: EditionLimits) -
     policy = limits.selection.get(slot)
     reserves = []
     if policy:
-        items, reserves = _balanced_order(items, policy)
+        items, reserves = _balanced_order(items, policy, limits.score_bands)
     result = []
     levels = tuple(READING)
     domestic = 0
     world = 0
     waiting = []
 
+    elastic = bool(policy and limits.score_bands)
+    capacity = sum(remaining.values())
+
     def assign(item):
+        if len(result) >= capacity:
+            item.metadata["decision"] = "配额：本期已满"
+            return False
         target = item.processing.analysis.reading or "brief"
         if item.metadata["section"] == "arch":
             target = "focus"
         elif required(item):
             target = ISSUES[item.metadata["priority"]][1]
+        elif item.metadata.get("selection_pass") == "候补快讯":
+            target = "brief"
         for level in levels[levels.index(target):]:
-            if remaining[level]:
-                remaining[level] -= 1
+            # Spare deep/focus capacity can carry briefs. Never inflate their
+            # reading tier or consume a deep slot before a later deep article.
+            if remaining[level] or (elastic and level == "brief"):
+                if remaining[level]:
+                    remaining[level] -= 1
                 item.metadata["reading"] = level
                 result.append(item)
                 return True

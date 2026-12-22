@@ -71,6 +71,29 @@ class ContentAnalysis(BaseModel):
     section: Optional[Union[EditionSection, Literal["drop"]]] = None
     reading: Optional[Literal["deep", "focus", "brief"]] = None
 
+    @property
+    def points(self) -> int | None:
+        return None if self.score is None else round(self.score * 10)
+
+    @property
+    def display_score(self) -> float | None:
+        return self.score
+
+
+class EditionAnalysis(ContentAnalysis):
+    """Twice-daily scoring and caching use integer points throughout."""
+
+    score_scale: Literal[100]
+    score: int = Field(ge=0, le=100, strict=True)
+
+    @property
+    def points(self) -> int:
+        return self.score
+
+    @property
+    def display_score(self) -> float:
+        return self.score / 10
+
 
 class ArtifactSource(BaseModel):
     """External source used while producing an artifact."""
@@ -104,7 +127,7 @@ class ProcessingResult(BaseModel):
     """All AI processing state for a content item."""
 
     classification: ClassificationResult
-    analysis: Optional[ContentAnalysis] = None
+    analysis: Optional[Union[EditionAnalysis, ContentAnalysis]] = None
     artifacts: Dict[str, ContentArtifact] = Field(default_factory=dict)
 
 
@@ -563,9 +586,24 @@ class SelectionLimits(BaseModel):
     per_blog: int = Field(ge=1, strict=True)
 
 
+class ScoreBand(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    normal: int = Field(ge=1, le=100)
+    reserve: int = Field(ge=1, le=100)
+
+    @field_validator("reserve")
+    @classmethod
+    def check_floor(cls, value, info):
+        if value > info.data.get("normal", 100):
+            raise ValueError("Reserve floor cannot exceed the normal threshold")
+        return value
+
+
 class EditionLimits(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
+    score_bands: Dict[EditionSection, ScoreBand] = Field(default_factory=dict)
     thresholds: Dict[EditionSection, Annotated[float, Field(ge=0, le=10)]] = Field(default_factory=dict)
     selection: Dict[Literal["am", "pm"], SelectionLimits] = Field(default_factory=dict)
     am: ReadingLimits = Field(default_factory=lambda: ReadingLimits(deep=3, focus=5, brief=7))

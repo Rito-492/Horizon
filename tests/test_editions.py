@@ -83,12 +83,12 @@ def test_limits():
     assert counts == {"deep": 5, "focus": 12, "brief": 33}
 
 
-def test_briefs_do_not_expand_to_fill_other_tiers():
+def test_spare_capacity_accepts_briefs_without_promoting_them():
     items = editions.prioritize([item(f"{s}-{i}", section=s, reading="brief")
                                  for s in ("ai", "software", "consumer", "life", "domestic")
                                  for i in range(10)])
     selected = editions.assign_reading(items, "pm", config().digest.edition_limits)
-    assert len(selected) == 13
+    assert len(selected) == 20
     assert all(i.metadata["reading"] == "brief" for i in selected)
     assert {"life", "domestic"} <= {i.metadata["section"] for i in selected}
 
@@ -122,7 +122,8 @@ def test_chinese_runs_keep_both_editions(tmp_path, monkeypatch):
             assert "at most 2 reusable topic tags" in kwargs["system"]
             return json.dumps({"section": "ai", "reading": "brief", "summary": "news",
                                "tags": ["Mistral", "AI", "AI", "models"],
-                               "reason": "original", "score": 8})
+                               "reason": "original", "score": dict(value=24, relevance=20,
+                               impact=15, credibility=13, timeliness=8)})
         assert "one sentence" in kwargs["system"]
         return json.dumps({"title": "News", "blocks": [
             {"id": "summary", "title": "Summary", "content": "One fact."}
@@ -158,6 +159,7 @@ def test_chinese_runs_keep_both_editions(tmp_path, monkeypatch):
         assert f"date: 2026-12-15 {timestamp}:00 +0800" in post.read_text()
         assert article["group"] == "AI Frontiers"
         assert article["tags"] == ["Mistral", "AI"]
+        assert article["score"] == 8 and "8.0/10" in post.read_text()
         assert "## AI Frontiers" in post.read_text()
         assert "**标签**: `#Mistral`, `#AI`\n" in post.read_text()
         assert ("早报" if entry["edition"] == "am" else "晚报") in post.read_text()
@@ -213,13 +215,13 @@ def test_world_stays_secondary_in_morning(n, expected):
 
 def test_thresholds_are_per_section_only_in_editions(tmp_path):
     runner = HorizonOrchestrator(config(), StorageManager(str(tmp_path)))
-    for name, threshold in config().digest.edition_limits.thresholds.items():
+    for name, band in config().digest.edition_limits.score_bands.items():
         article, = editions.prioritize([item(1, section=name, edition_policy=True)])
-        article.processing.analysis.score = threshold
+        article.processing.analysis.score = band.reserve / 10
         assert runner.passes_profile_filter(article)
-        article.processing.analysis.score -= 0.5
+        article.processing.analysis.score -= 0.1
         assert not runner.passes_profile_filter(article)
-        assert runner.passes_profile_filter(article, threshold=5)
+        assert runner.passes_profile_filter(article, threshold=4)
     article = item(1, section="life")
     article.processing.analysis.score = 6
     assert not runner.passes_profile_filter(article)
@@ -292,7 +294,9 @@ def test_linkless_feed_entries_survive_selection_archive_and_api(tmp_path):
 @pytest.mark.parametrize("slot", ["am", "pm"])
 def test_extra_briefs_only_use_spare_capacity(slot):
     limits = config().digest.edition_limits
+    limits.score_bands.clear()
     policy = limits.selection[slot]
+    policy.extra_briefs = {"software": 1, "life": 1, "domestic": 1}
     batch = [item(f"{name}-{i}", section=name) for name in policy.extra_briefs
              for i in range(policy.sections[name] + 3)]
     selected = editions.assign_reading(editions.prioritize(batch), slot, limits)
@@ -306,6 +310,8 @@ def test_extra_briefs_only_use_spare_capacity(slot):
 
 def test_extra_briefs_respect_regular_source_slots_and_score():
     limits = config().digest.edition_limits
+    limits.score_bands.clear()
+    limits.selection["pm"].extra_briefs = {"life": 1}
     limits.pm.brief = 1
     batch = [item(i, section="life") for i in range(6)]
     batch[3].metadata["feed_name"] = "中国天气网"
@@ -361,7 +367,7 @@ def test_preferred_still_needs_score_and_counts_toward_quota(tmp_path):
     cfg = config()
     runner = HorizonOrchestrator(cfg, StorageManager(str(tmp_path)))
     preferred = item("preferred", feed_name="Last Week in AI", edition_policy=True)
-    preferred.processing.analysis.score = 6
+    preferred.processing.analysis.score = 5.4
     batch = [item(i) for i in range(8)] + [preferred]
     mark_subscriptions(batch, cfg.sources.rss)
     editions.prioritize(batch)
@@ -369,8 +375,9 @@ def test_preferred_still_needs_score_and_counts_toward_quota(tmp_path):
     preferred.processing.analysis.score = 6.5
     assert runner.passes_profile_filter(preferred)
     selected = editions.assign_reading(batch, "pm", cfg.digest.edition_limits)
-    assert len(selected) == 4 and selected[0] is preferred
-    assert "栏目已满" in batch[-2].metadata["decision"]
+    assert selected[0] is preferred
+    assert len(selected) == 9
+    assert all(i.metadata.get("selection_pass") == "跨栏补位" for i in selected[4:])
 
 
 def test_required_periodicals_survive_drop_dedup_and_summary_failure(tmp_path, monkeypatch):
@@ -393,7 +400,9 @@ def test_required_periodicals_survive_drop_dedup_and_summary_failure(tmp_path, m
     async def complete(system, user, **kwargs):
         if "content curator" in system:
             low = "Low priority" in user
-            return json.dumps(dict(score=5 if low else 0, section="blog" if low else "drop",
+            rating = dict(value=15, relevance=12, impact=8, credibility=10, timeliness=5)
+            return json.dumps(dict(score=rating if low else dict.fromkeys(rating, 0),
+                                   section="blog" if low else "drop",
                                    reading="brief", reason="sensitive model output", summary="test"))
         if "deduplication assistant" in system:
             return json.dumps({"duplicates": [[0, 1]]})
@@ -411,8 +420,9 @@ def test_required_periodicals_survive_drop_dedup_and_summary_failure(tmp_path, m
     assert all(i["url"] and "请点击标题" in i["summary"] for i in digest["items"])
     stats = (tmp_path / "stats").read_text()
     assert weekly.title in stats and "保留原刊链接" in stats
-    assert "Low priority | blog | 5.0 | 评分：未达 7.5 分" in stats
+    assert "Low priority | blog | 50 | 评分：未达 60 分" in stats
     assert "初筛：标题命中噪声规则" in stats and "合并同链接来源" in stats
+    assert "候选 3，评分失败 0，过线 2，去重后 2，尝试生成 2，摘要失败 0" in stats
     assert "sensitive model output" not in stats
     assert "decision" not in str(digest) and "Low priority" not in str(digest)
 
@@ -434,8 +444,9 @@ def test_issue_slots_precede_higher_scores_and_do_not_expand_budget():
     selected = editions.assign_reading(editions.prioritize(batch), "pm", cfg.digest.edition_limits)
     assert weekly in selected and weekly.metadata["reading"] == "deep"
     assert monthly in selected and monthly.metadata["reading"] == "focus"
-    assert Counter(i.metadata["section"] for i in selected) == {"blog": 2, "software": 4, "ai": 4}
-    assert Counter(i.metadata["reading"] for i in selected) == {"deep": 2, "focus": 5, "brief": 3}
+    assert len(selected) == 20
+    assert sum("selection_pass" in i.metadata for i in selected) == 11
+    assert Counter(i.metadata["reading"] for i in selected) == {"deep": 2, "focus": 5, "brief": 13}
 
 
 def test_selection_summary_escapes_untrusted_titles_and_excludes_body():
@@ -447,3 +458,60 @@ def test_selection_summary_escapes_untrusted_titles_and_excludes_body():
     text = "\n".join(_selection_rows([story]))
     assert "headline" in text and "评分失败" in text
     assert all(value not in text for value in ("private body", "<b>", "secret", "[x]"))
+
+
+def test_top_k_then_overflow_then_reserves_without_filling_below_floor():
+    limits = config().digest.edition_limits
+    limits.selection["pm"].sections = {"ai": 1, "software": 1, "blog": 1}
+    batch = []
+    for section, points in [("ai", 55), ("ai", 78), ("software", 60), ("ai", 90),
+                            ("blog", 62), ("ai", 54), ("software", 59)]:
+        story = item(points, section=section)
+        story.processing.analysis.score = points / 10
+        batch.append(story)
+    selected = editions.assign_reading(editions.prioritize(batch), "pm", limits)
+    assert [i.id for i in selected] == ["90", "60", "78", "62", "59", "55"]
+    assert selected[2].metadata["selection_pass"] == "跨栏补位"
+    assert all(i.metadata["selection_pass"] == "候补快讯" and i.metadata["reading"] == "brief"
+               for i in selected[3:])
+    limits.pm.deep = limits.pm.focus = 0
+    limits.pm.brief = 3
+    assert editions.assign_reading(batch, "pm", limits) == selected[:3]
+
+
+def test_source_limits_shared_with_reserves_and_overflow():
+    limits = config().digest.edition_limits
+    limits.selection["pm"].sections["ai"] = 1
+    batch = [item(i, feed_name="IT之家") for i in range(5)]
+    batch[-1].processing.analysis.score = 5.6
+    result = editions.assign_reading(editions.prioritize(batch), "pm", limits)
+    assert len(result) == 4
+    assert batch[-1].metadata["decision"] == "配额：单一来源已满"
+
+
+def test_reserves_follow_same_topic_and_publication_dedup(tmp_path):
+    runner = HorizonOrchestrator(config(), StorageManager(str(tmp_path)))
+    runner.ai_client = AsyncMock()
+    runner.ai_client.complete.return_value = json.dumps({
+        "duplicates": [[0, 1]], "published_matches": [[2, "P0"]],
+    })
+    batch = [item(i, edition_policy=True) for i in range(4)]
+    for story, score in zip(batch, (8, 6, 5.9, 5.4)):
+        story.processing.analysis.score = score
+    result = asyncio.run(runner.select_digest_items(
+        editions.prioritize(batch), previous_titles=("已刊登",),
+    ))
+    assert result.threshold_count == 3 and result.items == batch[:1]
+
+
+def test_score_statistics_distinguish_selected_from_attempted():
+    from src.run_metrics import _score_summary
+
+    batch = [item(i, edition_policy=True) for i in range(4)]
+    for story, decision, route in zip(batch, ("入选：deep", "入选：brief", "入选：brief", "摘要：生成或校验失败"),
+                                     ("首轮", "跨栏补位", "候补快讯", "候补快讯")):
+        story.metadata.update(decision=decision, selection_pass=route)
+    stats = "\n".join(_score_summary(batch, None, editions.prioritize(batch[:3])))
+    assert "有效评分 4，发布 3" in stats
+    assert "首轮 1 · 跨栏补位 1 · 候补快讯 1" in stats
+    assert "| 0 | 4 | 0 | 0 | 0 | 0 |" in stats

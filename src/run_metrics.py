@@ -1,5 +1,6 @@
 """Actions-only diagnostics. Keep operational details out of the public digest."""
 
+from collections import Counter
 from contextlib import contextmanager
 from html import escape
 import logging
@@ -28,24 +29,65 @@ def _label(value: str, limit: int) -> str:
 
 
 def _selection_rows(items):
-    yield "| 来源 | 标题 | 模型分类 | 评分 | 处理结果 |"
+    yield "| 来源 | 标题 | 模型分类 | 评分 / 100 | 处理结果 |"
     yield "|---|---|---|---:|---|"
     for item in sorted(items, key=lambda i: not (i.metadata.get("priority") or i.metadata.get("category") == "arch")):
         meta = item.metadata
         source = meta.get("feed_name") or item.source_type.value
         analysis = item.processing.analysis if item.processing else None
         section = analysis.section if analysis and analysis.section else "—"
-        score = analysis.score if analysis and analysis.score is not None else "—"
+        score = analysis.points if analysis and analysis.score is not None else "—"
         decision = meta.get("decision", "未完成")
         if decision.startswith("入选：") and meta.get("section"):
-            decision += " · " + meta["section"]
+            decision += " · " + meta["section"] + " · " + meta.get("selection_pass", "首轮")
         yield f"| {_label(source, 48)} | {_label(item.title, 100)} | {section} | {score} | {decision} |"
+
+
+def _score_summary(items, run, stories):
+    buckets = (85, 75, 65, 55, 45, 0)
+    labels = ("85–100", "75–84", "65–74", "55–64", "45–54", "0–44")
+    scores = Counter()
+    published = Counter(i.metadata.get("selection_pass", "首轮") for i in stories)
+    by_section = Counter(i.metadata["section"] for i in stories)
+    outcomes = Counter()
+    for item in items:
+        meta = item.metadata
+        decision = meta.get("decision", "未完成")
+        outcomes[decision.split("：", 1)[0]] += 1
+        analysis = item.processing.analysis if item.processing else None
+        if meta.get("edition_policy") and analysis and analysis.points is not None:
+            scores[next(b for b in buckets if analysis.points >= b)] += 1
+
+    yield "### 百分制评分与选稿"
+    yield ""
+    yield "| " + " | ".join(labels) + " |"
+    yield "|" + "---:|" * len(labels)
+    yield "| " + " | ".join(str(scores[b]) for b in buckets) + " |"
+    yield ""
+    yield f"采集 {len(items)}，有效评分 {sum(scores.values())}，发布 {sum(published.values())}"
+    yield ""
+    yield " · ".join(f"{k} {published[k]}" for k in ("首轮", "跨栏补位", "候补快讯"))
+    yield ""
+    yield " · ".join(f"{_label(k, 20)} {n}" for k, n in sorted(outcomes.items()))
+    yield ""
+    if run:
+        yield (f"候选 {run['candidates']}，评分失败 {run['analysis_failures']}，"
+               f"过线 {run['passed']}，去重后 {run['deduplicated']}，"
+               f"尝试生成 {run['attempted']}，摘要失败 {run['failed']}")
+        yield ""
+        yield "| 栏目 | 分类通过 | 达到候补线（含必选） | 发布 |"
+        yield "|---|---:|---:|---:|"
+        for section, count in sorted(run["by_section"].items()):
+            passed = run["passed_by_section"].get(section, 0)
+            yield f"| {_label(section, 20)} | {count} | {passed} | {by_section[section]} |"
 
 
 class RunMetrics:
     def __init__(self):
         self.stages = []
         self.selection: list["ContentItem"] = []
+        self.run = None
+        self.stories: list["ContentItem"] = []
 
     @contextmanager
     def stage(self, name: str):
@@ -83,6 +125,7 @@ class RunMetrics:
                     name = re.sub(r"[^\w ./·—（）'-]", " ", label)[:96]
                     lines.append(f"| {outcome.source_name} | {name} | {status} | {count} |")
         if self.selection:
+            lines.extend(["", *_score_summary(self.selection, self.run, self.stories)])
             lines.extend(["", "<details><summary>逐条选稿记录（重点订阅在前）</summary>", ""])
             size = 0
             for row in _selection_rows(self.selection):

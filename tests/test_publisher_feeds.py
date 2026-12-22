@@ -72,3 +72,18 @@ def test_paper_skips_old_stories_and_uses_article_metadata(monkeypatch):
 def test_invalid_publisher_list_surfaces_failure(monkeypatch, kind):
     result = asyncio.run(fetch(monkeypatch, kind, "<html>Unavailable</html>", {}))
     assert result.status == "failure"
+
+
+def test_paper_external_syndication_does_not_consume_article_budget(monkeypatch):
+    rows = [dict(contId=str(i), pubTimeLong=1735776000000, name="转载",
+                 link="https://news.cctv.com/news") for i in range(16)]
+    rows.append(dict(contId="100", pubTimeLong=1735776000000, name="报道", link=""))
+    data = {"props": {"pageProps": {"data": {"list": rows}}}}
+    index = '<script id="__NEXT_DATA__">' + json.dumps(data) + "</script>"
+    result = asyncio.run(fetch(monkeypatch, "thepaper", index, {
+        "https://www.thepaper.cn/newsDetail_forward_100":
+            '<meta property="article:published_time" content="2025-01-02T00:00:00Z">'
+            '<div class="contentWrap_hash"><p>正文</p></div>',
+    }))
+    assert [i.title for i in result.items] == ["报道"]
+    assert not result.failures

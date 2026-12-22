@@ -6,11 +6,37 @@ title: Scoring System
 # Scoring System
 
 A release announcement and an engineering deep dive earn their place for
-different reasons. Horizon routes each item to one profile and scores it from
-0 to 10 using that profile's rubric. You choose the threshold for each profile
-in the runtime configuration.
+different reasons. Horizon routes each item to one profile. Standard runs
+use the profile's 0–10 rubric. Morning and evening editions use the scoring
+rules below and publish the same 0–10 scale.
 
-## Pipeline
+## Morning and evening editions
+
+The model rates new information (30 points), reader relevance (25), practical
+impact (20), credibility (15) and timeliness (10). Horizon validates integer
+components and adds them locally. Ordinary candidates need at least 14 points
+for new information and 10 for credibility. The existing exclusions, official
+periodical subscriptions and manual Arch intervention rules still apply.
+
+In `data/config.github.json`, each `digest.edition_limits.score_bands` entry
+sets a normal threshold and a reserve floor out of 100. All eligible stories,
+including reserves, go through the same topic and previous-edition checks.
+The public run counts include reserves that met the floor.
+
+1. Take the top K qualifying stories per section using the slot's section
+   targets and subscription priorities.
+2. Offer spare capacity to remaining normal stories in descending score order.
+3. Fill remaining slots with eligible reserves as briefs only. Leave vacancies
+   if none qualify. Spare deep and focus slots can carry briefs without
+   changing their reading level.
+
+Source and blog limits apply across all passes. International coverage remains
+secondary to domestic coverage. The morning and evening limits are ceilings.
+Actions summaries report score buckets, section counts and selection passes.
+JSON and Markdown divide edition points by ten, so 81 points appears as 8.1/10.
+The score cache is specific to the analysis prompt and score scale.
+
+## Standard pipeline
 
 1. **Profile resolution** — An explicit source profile is used directly. A
    missing profile or `"auto"` is matched by AI using all loaded `match.md`

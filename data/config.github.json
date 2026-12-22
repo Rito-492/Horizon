@@ -298,20 +298,23 @@
     "edition_limits": {
       "am": {"deep": 3, "focus": 7, "brief": 20},
       "pm": {"deep": 2, "focus": 5, "brief": 13},
-      "thresholds": {
-        "ai": 6.5, "software": 6, "consumer": 5.5, "blog": 7.5,
-        "life": 6, "domestic": 6, "world": 6.5
+      "score_bands": {
+        "ai": {"normal": 62, "reserve": 55},
+        "software": {"normal": 60, "reserve": 55},
+        "consumer": {"normal": 55, "reserve": 50},
+        "blog": {"normal": 65, "reserve": 60},
+        "life": {"normal": 60, "reserve": 55},
+        "domestic": {"normal": 55, "reserve": 50},
+        "world": {"normal": 65, "reserve": 60}
       },
       "selection": {
         "am": {
           "sections": {"ai": 7, "software": 5, "consumer": 5, "blog": 3, "life": 5, "domestic": 3, "world": 2},
-          "extra_briefs": {"software": 1, "life": 1, "domestic": 1},
           "sources": {"hackernews": 5, "IT之家": 4, "中国天气网": 1},
           "per_blog": 2
         },
         "pm": {
           "sections": {"ai": 4, "software": 3, "consumer": 4, "blog": 2, "life": 3, "domestic": 3, "world": 1},
-          "extra_briefs": {"software": 1, "life": 1, "domestic": 1},
           "sources": {"hackernews": 4, "IT之家": 4, "中国天气网": 1},
           "per_blog": 1
         }

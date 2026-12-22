@@ -59,7 +59,7 @@ def _news(entry: SummaryItemView, profile: str, group: str, language: str) -> di
         "profile": profile,
         "group": group,
         "title": entry.title,
-        "score": analysis.score if analysis else None,
+        "score": analysis.display_score if analysis else None,
         "category": meta.get("category") if isinstance(meta.get("category"), str) else None,
         "tags": [localized(tag) for tag in analysis.tags] if analysis else [],
         "source_type": item.source_type.value,

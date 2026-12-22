@@ -37,6 +37,10 @@ def _links(kind: str, response: httpx.Response, since: datetime) -> list[tuple[s
                 raise ValueError("Missing The Paper index")
             rows = json.loads(data.text)["props"]["pageProps"]["data"]["list"]
             for row in rows:
+                # Outbound syndication (CCTV, People etc.) redirects to a
+                # different publisher. Skip before spending the article budget.
+                if row.get("link"):
+                    continue
                 if int(row["pubTimeLong"]) < since.timestamp() * 1000:
                     continue
                 if str(row["contId"]).isdigit():
@@ -59,6 +63,8 @@ def _article(kind: str, html: str) -> tuple[datetime, str]:
     page = BeautifulSoup(html, "html.parser")
     if kind == "thepaper":
         stamp = page.select_one('meta[property="article:published_time"]')
+        if not stamp or not stamp.get("content"):
+            raise ValueError("Missing The Paper publication time")
         published = datetime.fromisoformat(stamp["content"])
         selector = 'div[class*="cententWrap"] p, div[class*="contentWrap"] p'
     elif kind == "gov_policy":
@@ -87,6 +93,8 @@ async def publisher_entries(
         try:
             article = await safe_request(client, "GET", url, max_bytes=DEFAULT_MAX_ARTICLE_BYTES)
             article.raise_for_status()
+            if source.feed_format == "thepaper" and article.url.host != "www.thepaper.cn":
+                continue
             published, content = _article(source.feed_format, article.text)
             if since <= published <= datetime.now(timezone.utc):
                 entries.append(dict(link=url, title=title, published=format_datetime(published),
