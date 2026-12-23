@@ -1,0 +1,728 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-24",
+  "edition": "am",
+  "language": "zh",
+  "run": {
+    "generated_at": "2026-12-23T22:41:05.871687+00:00",
+    "candidates": 106,
+    "analysis_failures": 0,
+    "by_section": {
+      "blog": 5,
+      "domestic": 12,
+      "ai": 6,
+      "life": 7,
+      "software": 8,
+      "consumer": 2,
+      "world": 2
+    },
+    "passed_by_section": {
+      "blog": 3,
+      "domestic": 10,
+      "ai": 6,
+      "life": 6,
+      "software": 4,
+      "consumer": 2,
+      "world": 1
+    },
+    "attempted_by_section": {
+      "ai": 5,
+      "domestic": 8,
+      "blog": 3,
+      "life": 4,
+      "software": 4,
+      "consumer": 2,
+      "world": 1
+    },
+    "passed": 32,
+    "deduplicated": 29,
+    "attempted": 27,
+    "failed": 1,
+    "collectors": [
+      {
+        "name": "GitHub",
+        "status": "empty",
+        "fetched": 0
+      },
+      {
+        "name": "Hacker News",
+        "status": "success",
+        "fetched": 9
+      },
+      {
+        "name": "RSS Feeds",
+        "status": "success",
+        "fetched": 264
+      },
+      {
+        "name": "Reddit",
+        "status": "failure",
+        "fetched": 0
+      },
+      {
+        "name": "Telegram",
+        "status": "success",
+        "fetched": 20
+      }
+    ]
+  },
+  "total": 293,
+  "selected": 26,
+  "items": [
+    {
+      "id": "8b31346302beda2b174fc5e7",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-1",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "Claude Opus 5.6被指过度拒答科研问题",
+      "score": 7.9,
+      "category": "tech-flash",
+      "tags": [
+        "Claude Opus 5.6",
+        "AI safety"
+      ],
+      "source_type": "rss",
+      "source": "IT之家",
+      "published_at": "2026-12-23T15:45:09+00:00",
+      "url": "https://www.ithome.com/1/046/602.htm",
+      "discussion_url": null,
+      "summary": "IT之家12月23日援引The Verge称，Anthropic本周发布Claude Opus 5.6与Sonnet 5.6，并限制密码学、数论、量子算法等能力，部分代数几何与组合数学研究受波及。多名高校研究者称科研问题遭拒答，一次MathArena测试超半数问题被拒。Anthropic承认或阻碍有价值研究，但称宁可初期严格限制。相关说法为二手报道。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "85b0c3336aa7590001e64651",
+      "section": "ai",
+      "reading": "brief",
+      "anchor": "item-ai-2",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "Google开源GNM参数化人体模型生态",
+      "score": 6.6,
+      "category": "github-trending",
+      "tags": [
+        "parametric human models",
+        "open source"
+      ],
+      "source_type": "rss",
+      "source": "GitHub Trending - Daily",
+      "published_at": "2026-12-23T06:46:52+00:00",
+      "url": "https://github.com/google/GNM",
+      "discussion_url": null,
+      "summary": "据README，Google开源GNM参数化人体模型与感知栈，含GNM Head、Body预览与单目推理工具，采Apache 2.0许可；愿景性说法未附基准。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "1d6eda0278c9948b15c78b84",
+      "section": "ai",
+      "reading": "brief",
+      "anchor": "item-ai-3",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "引用Boris Cherny称Anthropic代码几乎全由Claude编写",
+      "score": 5.9,
+      "category": "ai-tools",
+      "tags": [
+        "Claude Code",
+        "AI coding assistants"
+      ],
+      "source_type": "rss",
+      "source": "Simon Willison",
+      "published_at": "2026-12-23T10:29:47+00:00",
+      "url": "https://simonwillison.net/2026/Dec/23/boris-cherny/",
+      "discussion_url": null,
+      "summary": "Claude Code创造者Cherny称，Anthropic合并代码中Claude占比已近100%，并放弃长期路线图；系其单方面自述，未经独立验证。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "15cadb0fc13d6b005e39ffc0",
+      "section": "ai",
+      "reading": "brief",
+      "anchor": "item-ai-4",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "转述称Claude 5.6不再保证JSON模式输出且失败照常计费",
+      "score": 5.6,
+      "category": null,
+      "tags": [
+        "Claude",
+        "structured outputs"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-23T06:15:20+00:00",
+      "url": "https://www.notebookcheck.net/Anthropic-announced-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
+      "discussion_url": null,
+      "summary": "转述称Anthropic更新文档，Claude 5.6不再保证按模式输出JSON，失败响应仍计费且SDK不重试；该说法未经官方证实。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "8d4d908e5cbb987f2e294bf6",
+      "section": "software",
+      "reading": "brief",
+      "anchor": "item-software-1",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "Google开源Agent Skills仓库",
+      "score": 6.2,
+      "category": "github-trending",
+      "tags": [
+        "agent skills",
+        "Google"
+      ],
+      "source_type": "rss",
+      "source": "GitHub Trending - Daily",
+      "published_at": "2026-12-23T06:46:52+00:00",
+      "url": "https://github.com/google/skills",
+      "discussion_url": null,
+      "summary": "Google开源google/skills，收录其产品与Cloud的Agent Skills，可用npx skills add安装；仓库仅列技能，未见实测。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "df1832913fa284d776af28c5",
+      "section": "software",
+      "reading": "brief",
+      "anchor": "item-software-2",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "Cinetic v3：由编程代理导演的代码动效短片工具",
+      "score": 5.8,
+      "category": "github-trending",
+      "tags": [
+        "cinetic",
+        "coding agents"
+      ],
+      "source_type": "rss",
+      "source": "GitHub Trending - Daily",
+      "published_at": "2026-12-23T06:46:52+00:00",
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "discussion_url": null,
+      "summary": "Cinetic v3 称可让编程代理从代码生成电影感发布短片，附60秒演示；但所给为宣传型README，无技术细节、基准与采用证据。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "31b43f7eb265d7d73bc54e0a",
+      "section": "software",
+      "reading": "brief",
+      "anchor": "item-software-3",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "NVIDIA garak 登上 GitHub Trending",
+      "score": 5.7,
+      "category": "github-trending",
+      "tags": [
+        "garak",
+        "LLM security"
+      ],
+      "source_type": "rss",
+      "source": "GitHub Trending - Daily",
+      "published_at": "2026-12-23T06:46:52+00:00",
+      "url": "https://github.com/NVIDIA/garak",
+      "discussion_url": null,
+      "summary": "GitHub Trending于2026-12-23收录NVIDIA的garak，其自述含190余项LLM漏洞探测；此次仅为仓库介绍上榜，未见新版本或更新。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "0fb9b8fed22e9d3dc66a4a7c",
+      "section": "software",
+      "reading": "brief",
+      "anchor": "item-software-4",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "datasette-export-database 0.3a3修复代码执行漏洞",
+      "score": 5.5,
+      "category": "ai-tools",
+      "tags": [
+        "datasette",
+        "security"
+      ],
+      "source_type": "rss",
+      "source": "Simon Willison",
+      "published_at": "2026-12-22T23:57:20+00:00",
+      "url": "https://simonwillison.net/2026/Dec/22/datasette-export-database/",
+      "discussion_url": null,
+      "summary": "Datasette插件0.3a3修复恶意文件名可触发代码执行漏洞，作者称Claude Opus 5.6在集成时发现。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "2c5b8e4adc6a484c01ca2fac",
+      "section": "blog",
+      "reading": "deep",
+      "anchor": "item-blog-1",
+      "profile": "tech-news",
+      "group": "Tech Blogs",
+      "title": "SemiAnalysis：国会涉华芯片管制或已过头",
+      "score": 8.3,
+      "category": "semiconductors",
+      "tags": [
+        "semiconductor export controls",
+        "AI chips"
+      ],
+      "source_type": "rss",
+      "source": "Semianalysis",
+      "published_at": "2026-12-23T14:03:11+00:00",
+      "url": "https://newsletter.semianalysis.com/p/congress-is-sleepwalking-into-war",
+      "discussion_url": null,
+      "summary": "SemiAnalysis认为美国国会对华芯片出口管制升级过猛：BIS在11月19日发布远程访问IFR，关闭远程访问漏洞、合规期限为2月17日，并对马来西亚、新加坡、泰国、印尼、巴西的芯片出货新增许可要求；11月23日与12月18日又分两批将Megaspeed等约54家实体列入实体清单。12月20日NDAA在参议院以56-42未过终结辩论后，MATCH、BLADE、Super RASA、AI OVERWATCH等条款被拆为S.6088，以一致同意通过，众议院12月21日以331-0通过并送交总统。这是作者的观点与倡导，而非已验证结果，其核心担忧是BIS缺乏预算和技术人员来执行这些新规。",
+      "sections": [
+        {
+          "title": "背景",
+          "content": "美国对华先进芯片出口管制长期由商务部工业与安全局（BIS）以行政规则形式执行，手段包括在《联邦公报》发布规则将特定实体列入实体清单、对芯片出口设许可证要求，以及封堵远程访问等规避渠道；此前特朗普政府的对华关税（2018 年 301 条款、2025 年 4 月所谓“解放日”关税）属于可调整甚至可被司法推翻的行政行动，其中后者于 2026 年 2 月被最高法院以 6-3 裁定违宪。S.6088 的特殊之处在于把这些管制写入法律，且据其他报道，该法案是在 NDAA 在参议院以 56-42 未能通过终结辩论后被拆出、以独立法案形式闯关的（tool-2-1）。"
+        },
+        {
+          "title": "反制风险",
+          "content": "美方管制升级已引发具体的对等反制风险：据路透社 12 月 23 日报道（《卫报》与 EU Observer 同日转述），中国正考虑限制乃至全面禁止稀土出口，以报复美国新立法对先进 AI 芯片及芯片制造设备的限制，北京方面并警告欧洲不要参与其中（tool-3-1、tool-3-2）。这意味着同时依赖稀土材料、芯片零部件与 GPU 云服务的硬件供应链和 AI 算力用户，可能在 2 月 17 日远程访问合规期限前后面临供应与执法的双重收紧（tool-3-3）。"
+        }
+      ],
+      "references": [
+        {
+          "title": "Congress passes S. 6088 export controls after NDAA stalls at ...",
+          "url": "https://news.lavx.hu/article/congress-passes-s-6088-export-controls-after-ndaa-stalls-at-4-a-m"
+        },
+        {
+          "title": "AI Chip Export Bill 2026: House Passes S. 6088 331-0, Trump Next",
+          "url": "https://valueaddvc.com/blog/senate-ai-chip-export-bills-2026-overwatch-chip-security-match-act"
+        },
+        {
+          "title": "Senate approves AI chip export control bills amid Nvidia ...",
+          "url": "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html"
+        },
+        {
+          "title": "China reportedly considering rare earth export ban... | The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/23/china-rare-earth-exports-us-curbs-ai-chips"
+        },
+        {
+          "title": "China considers rare earth export ban in response to US chip curbs...",
+          "url": "https://euobserver.com/261572/china-considers-rare-earth-export-ban-in-response-to-us-chip-curbs-after-warning-europe-not-to-join-in/"
+        },
+        {
+          "title": "US AI chip bill tightens squeeze as rare earth truce nears... - Asia Times",
+          "url": "https://asiatimes.com/2026/12/us-ai-chip-bill-tightens-squeeze-as-rare-earth-truce-nears-end/"
+        }
+      ]
+    },
+    {
+      "id": "5288eaecdfd00c2030c11ed5",
+      "section": "blog",
+      "reading": "deep",
+      "anchor": "item-blog-2",
+      "profile": "tech-news",
+      "group": "Tech Blogs",
+      "title": "普通 Rust 用可移植 SIMD 在特定负载上比肩优化 CUDA",
+      "score": 7.6,
+      "category": null,
+      "tags": [
+        "GPU computing",
+        "Rust",
+        "SIMD"
+      ],
+      "source_type": "hackernews",
+      "source": "solaarphunk",
+      "published_at": "2026-12-23T16:29:20+00:00",
+      "url": "https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust/",
+      "discussion_url": "https://news.ycombinator.com/item?id=51025260",
+      "summary": "一篇工程博客以具体基准演示：手工调优、使用可移植 SIMD 的普通 Rust 代码，在某个特定负载上可与优化过的 CUDA 内核打平甚至更快，并提出一种概念重构——把 GPU 的 warp 看作 CPU 向量单元，比 CUDA 的\"线程即 SIMT 通道\"模型更易理解。HN 讨论对该思路予以认可，并补充了对照实验：有评论者（说明结果来自 Claude）将其移植到 C++26 std::simd，两者校验和一致（66468411924），速度接近（C++ 约 5.0–5.2 秒，Rust 约 5.2–5.8 秒）。需注意这只是单一实现研究而非普遍结论：Rust 版依赖 nightly 专属的 #![feature(portable_simd)]，而 std::simd 已进入 C++26 标准。原文正文未提供，以上细节来自分析摘要与评论。",
+      "sections": [
+        {
+          "title": "背景",
+          "content": "文章对比的基线是序列比对常用的 Smith-Waterman 算法及其手调 CUDA 实现 CUDASW++ 4.0。理解其核心视角需要知道：GPU 的一个 warp 可以等价看作 CPU 的一个向量单元，而非若干独立的 SIMT 线程，因此针对 CPU portable SIMD 手工调优的 Rust 代码也有可能映射到 GPU 上高效执行。VectorWare 团队此前已在介绍让 GPU 代码使用 Rust portable SIMD 实现路线的博文中铺垫了这一思路，本篇是该路线的首批性能结果。"
+        },
+        {
+          "title": "影响",
+          "content": "需要在 CPU 后端做高性能计算的 Rust 开发者需留意：该方案用到的 portable_simd 目前只能在 nightly 编译器使用，若追求标准化可移植性，C++26 的 std::simd 是现成的稳定选项；据评论者实测，两者的性能与结果一致。"
+        },
+        {
+          "title": "社区讨论",
+          "content": "评论者 JonChesterfield 认为本文最大的价值是意识到\"GPU warp 本质上就是 CPU 向量单元\"；npalli 称用 C++26 std::simd 移植后得到相同校验和且速度相当，并指出 Rust 版仍是 nightly 特性。tikimcfee 则从 CPU↔GPU 行为校验的经验出发印证了这种对应关系，作者 solaarphunk 也在评论区接受提问。"
+        }
+      ],
+      "references": [
+        {
+          "title": "Rust SIMD on the GPU - VectorWare",
+          "url": "https://www.vectorware.com/blog/simd-on-gpu/"
+        },
+        {
+          "title": "VectorWare beats hand-tuned CUDA Smith-Waterman by 18% with ...",
+          "url": "https://news.lavx.hu/article/vectorware-beats-hand-tuned-cuda-smith-waterman-by-18-with-ordinary-rust"
+        }
+      ]
+    },
+    {
+      "id": "72e1c0c1fa93026c14b5fed5",
+      "section": "blog",
+      "reading": "brief",
+      "anchor": "item-blog-3",
+      "profile": "tech-news",
+      "group": "Tech Blogs",
+      "title": "Hacker News未记载端点整理",
+      "score": 6.0,
+      "category": null,
+      "tags": [
+        "Hacker News",
+        "developer resources"
+      ],
+      "source_type": "hackernews",
+      "source": "matheusmoreira",
+      "published_at": "2026-12-23T13:18:34+00:00",
+      "url": "https://github.com/minimaxir/hacker-news-undocumented",
+      "discussion_url": "https://news.ycombinator.com/item?id=51022690",
+      "summary": "GitHub仓库整理Hacker News鲜为人知的端点，如二次机会池/pool与/active，并邀网友补充；有评论者称此前多年已有讨论。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "5184ac5048b15f36b0828785",
+      "section": "consumer",
+      "reading": "brief",
+      "anchor": "item-consumer-1",
+      "profile": "tech-news",
+      "group": "Consumer Tech",
+      "title": "首批吉利银河E5抵达温哥华，为6.1%关税配额下首款到港中国品牌电动车",
+      "score": 6.1,
+      "category": "tech-flash",
+      "tags": [
+        "吉利银河E5",
+        "加拿大电动汽车关税"
+      ],
+      "source_type": "rss",
+      "source": "IT之家",
+      "published_at": "2026-12-23T12:50:37+00:00",
+      "url": "https://www.ithome.com/1/046/565.htm",
+      "discussion_url": null,
+      "summary": "吉利加拿大公司12月22日称首批2027款银河E5已抵温哥华港，为加拿大改按6.1%配额关税后首款到港中国品牌电动车；规格定价未公布，计划2027年商业上市。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "ab847697d9576685f390597c",
+      "section": "consumer",
+      "reading": "brief",
+      "anchor": "item-consumer-2",
+      "profile": "tech-news",
+      "group": "Consumer Tech",
+      "title": "腾讯QClaw于12月24日停运，仅保留数据备份与迁移",
+      "score": 5.8,
+      "category": "tech-flash",
+      "tags": [
+        "QClaw",
+        "AI 助手"
+      ],
+      "source_type": "rss",
+      "source": "IT之家",
+      "published_at": "2026-12-23T16:25:56+00:00",
+      "url": "https://www.ithome.com/1/046/607.htm",
+      "discussion_url": null,
+      "summary": "IT之家12月24日消息：腾讯电脑管家团队基于OpenClaw的QClaw今日00:00停运，仅保留数据备份与迁移；9月24日已公告停新注册及订阅购买、续费。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "fb02b4fe68e7725f0d7f38d6",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-1",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "寒潮将影响中东部 多地气温创新低",
+      "score": 6.9,
+      "category": "weather",
+      "tags": [
+        "寒潮",
+        "天气预警"
+      ],
+      "source_type": "rss",
+      "source": "中国天气网",
+      "published_at": "2026-12-23T07:56:08+08:00",
+      "url": "https://news.weather.com.cn/2026/12/4905950.shtml",
+      "discussion_url": null,
+      "summary": "中央气象台预报，12月23日寒潮先影响新疆，24-26日席卷中东部，多地气温创下半年新低，北方降雪、南方阴雨。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "c7c6ba90af19a3065bb06224",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-2",
+      "profile": "tech-news",
+      "group": "Everyday Life",
+      "title": "华为提醒随行WiFi 5 eSIM用户：移动物联卡实名入口今日关闭",
+      "score": 6.5,
+      "category": "tech-flash",
+      "tags": [
+        "华为随行WiFi",
+        "物联卡实名认证"
+      ],
+      "source_type": "rss",
+      "source": "IT之家",
+      "published_at": "2026-12-23T13:16:56+00:00",
+      "url": "https://www.ithome.com/1/046/570.htm",
+      "discussion_url": null,
+      "summary": "IT之家转述华为智慧生活通知：中国移动物联卡实名入口12月23日21:40关闭，未实名卡无法激活，已实名及联通卡不受影响，结果以运营商为准。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "686414fa7a480bd539e3e8cf",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-3",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "古宁高速先行建设段通车 丽江外环快速闭环",
+      "score": 6.4,
+      "category": "domestic",
+      "tags": [
+        "古宁高速",
+        "丽江交通"
+      ],
+      "source_type": "rss",
+      "source": "中国新闻网 · 社会",
+      "published_at": "2026-12-23T14:18:45+00:00",
+      "url": "https://www.chinanews.com.cn/sh/2026/12-23/10753781.shtml",
+      "discussion_url": null,
+      "summary": "云南丽江古城至宁蒗高速公路先行建设段12月23日举行通车仪式，将于24日24时起正式通车，丽江城区外环快速通道由此闭环成型。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "4699a1530ef1330ea748f15d",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-4",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "法官称AI带货标注“AI生成”不能免责",
+      "score": 5.9,
+      "category": null,
+      "tags": [
+        "AI生成内容",
+        "消费者权益"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-23T09:50:38+00:00",
+      "url": "https://finance.sina.com.cn/china/2026-12-23/doc-inkfcifa7694218.shtml",
+      "discussion_url": null,
+      "summary": "北京互联网法院法官称，AI带货标注“AI生成”不能替代肖像声音授权，也不免质量与售后责任；该院一AI伪造声音案商家未尽审查连带赔12万元，此为专访说法。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "afe9742744b812baab491e66",
+      "section": "domestic",
+      "reading": "brief",
+      "anchor": "item-domestic-1",
+      "profile": "society",
+      "group": "China",
+      "title": "胡衡华被开除党籍并移送起诉",
+      "score": 8.5,
+      "category": null,
+      "tags": [
+        "胡衡华",
+        "反腐"
+      ],
+      "source_type": "telegram",
+      "source": "tnews365",
+      "published_at": "2026-12-23T13:25:06+00:00",
+      "url": "https://www.ccdi.gov.cn/toutiaon/202612/t20261223_529281.html",
+      "discussion_url": null,
+      "summary": "中纪委通报重庆市长胡衡华涉违纪违法被审查，中央政治局决定开除其党籍并移送检察机关审查起诉；通报称其搞家族式腐败、受贿并滥用职权致特别重大损失，细节以官方为准。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "f59fc9fdfb2407537e1514dd",
+      "section": "domestic",
+      "reading": "brief",
+      "anchor": "item-domestic-2",
+      "profile": "society",
+      "group": "China",
+      "title": "山西新绛一化工厂爆炸 已救出9人",
+      "score": 6.9,
+      "category": "domestic",
+      "tags": [
+        "化工厂爆炸",
+        "山西"
+      ],
+      "source_type": "rss",
+      "source": "中国新闻网 · 社会",
+      "published_at": "2026-12-23T15:58:15+00:00",
+      "url": "https://www.chinanews.com.cn/sh/2026/12-23/10753842.shtml",
+      "discussion_url": null,
+      "summary": "据新绛县宣传部，运城新绛县德鑫化工公司23日22时06分许爆炸；据相关部门，当班15人已救出9人，救援进行中，伤亡及影响待核实。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "4d86c2a5d18556e9ecbb58f3",
+      "section": "domestic",
+      "reading": "brief",
+      "anchor": "item-domestic-3",
+      "profile": "society",
+      "group": "China",
+      "title": "国家发改委就虚拟货币“挖矿”释义公开征求意见",
+      "score": 6.7,
+      "category": null,
+      "tags": [
+        "虚拟货币挖矿",
+        "发改委监管"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-23T11:20:38+00:00",
+      "url": "https://finance.sina.com.cn/jjxw/2026-12-23/doc-inkfcaxh4239217.shtml",
+      "discussion_url": null,
+      "summary": "国家发改委2026年12月22日至2027年1月21日就虚拟货币“挖矿”释义征求意见，拟涵盖矿机产销维修与矿池运营，尚未生效。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "59a0471fb9f5772bc3bfe099",
+      "section": "domestic",
+      "reading": "brief",
+      "anchor": "item-domestic-4",
+      "profile": "society",
+      "group": "China",
+      "title": "上海拟向AI初创微企业发词元补贴，每家最高5万元",
+      "score": 6.3,
+      "category": null,
+      "tags": [
+        "上海AI政策",
+        "词元补贴"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-23T13:11:33+00:00",
+      "url": "https://finance.sina.com.cn/roll/2026-12-23/doc-inkfawrh7743151.shtml",
+      "discussion_url": null,
+      "summary": "上海称拟向AI驱动初创微企业发词元补贴，月最高5000元、每家最高5万元，并支持社区奖励和1天办结注册；据新浪财经简讯，未见官方文件或细则。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "4f08dec2d3bb5da4f5ee3df4",
+      "section": "domestic",
+      "reading": "brief",
+      "anchor": "item-domestic-5",
+      "profile": "society",
+      "group": "China",
+      "title": "重庆市政府党组会议拥护对胡衡华处分决定",
+      "score": 5.9,
+      "category": "domestic",
+      "tags": [
+        "胡衡华",
+        "反腐"
+      ],
+      "source_type": "rss",
+      "source": "澎湃新闻 · 中国政库",
+      "published_at": "2026-12-23T15:01:50+00:00",
+      "url": "https://www.thepaper.cn/newsDetail_forward_34772032",
+      "discussion_url": null,
+      "summary": "重庆市政府党组近日召开会议，通报并表示拥护中央纪委国家监委对胡衡华开除党籍、开除公职的处分决定，要求以案为戒推进全面从严治党；报道未披露其具体违纪违法事实。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "10dbf2400a24f71bed8cbba5",
+      "section": "domestic",
+      "reading": "brief",
+      "anchor": "item-domestic-6",
+      "profile": "society",
+      "group": "China",
+      "title": "重庆市委常委会表态拥护胡衡华“双开”决定",
+      "score": 5.8,
+      "category": "domestic",
+      "tags": [
+        "胡衡华",
+        "反腐"
+      ],
+      "source_type": "rss",
+      "source": "澎湃新闻 · 中国政库",
+      "published_at": "2026-12-23T13:07:10+00:00",
+      "url": "https://www.thepaper.cn/newsDetail_forward_34771479",
+      "discussion_url": null,
+      "summary": "重庆市委常委会近日召开会议，通报中央纪委国家监委对胡衡华开除党籍、开除公职的处分决定，与会者表示坚决拥护，并要求以案为鉴推进全面从严治党。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "c2529a783bbf57ba6452f794",
+      "section": "domestic",
+      "reading": "brief",
+      "anchor": "item-domestic-7",
+      "profile": "society",
+      "group": "China",
+      "title": "上海出租汽车新规施行初期运行平稳",
+      "score": 5.6,
+      "category": "domestic",
+      "tags": [
+        "上海出租汽车条例",
+        "出租车监管"
+      ],
+      "source_type": "rss",
+      "source": "中国新闻网 · 社会",
+      "published_at": "2026-12-23T14:02:58+00:00",
+      "url": "https://www.chinanews.com.cn/sh/2026/12-23/10753792.shtml",
+      "discussion_url": null,
+      "summary": "上海市交通委等部门23日通报：新修订《上海市出租汽车条例》20日施行后运行平稳，运力总体充足，三项合规指标连续三日保持90%以上。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "11fb7fa196a732bcbaad5940",
+      "section": "domestic",
+      "reading": "brief",
+      "anchor": "item-domestic-8",
+      "profile": "society",
+      "group": "China",
+      "title": "首位进驻中国空间站外籍航天员在国新办讲述任务经历",
+      "score": 5.3,
+      "category": "domestic",
+      "tags": [
+        "中国空间站",
+        "中巴航天合作"
+      ],
+      "source_type": "rss",
+      "source": "澎湃新闻 · 中国政库",
+      "published_at": "2026-12-23T12:44:17+00:00",
+      "url": "https://www.thepaper.cn/newsDetail_forward_34771211",
+      "discussion_url": null,
+      "summary": "2026年12月23日国新办见面会上，首位进驻中国空间站的外籍航天员、巴基斯坦人阿里称已完成首飞，参与生命科学等联合实验并带回蓝藻样本，并强调中巴航天合作。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "00cd2e4821ef2ce90a5393b8",
+      "section": "world",
+      "reading": "brief",
+      "anchor": "item-world-1",
+      "profile": "society",
+      "group": "World",
+      "title": "基辅居民楼与幼儿园遇袭受损，发生于预计停火前",
+      "score": 6.3,
+      "category": "world",
+      "tags": [
+        "Russia-Ukraine war",
+        "Kyiv"
+      ],
+      "source_type": "rss",
+      "source": "BBC World",
+      "published_at": "2026-12-23T14:08:12+00:00",
+      "url": "https://www.bbc.co.uk/news/videos/cwlyylmzlme2o?at_medium=RSS&at_campaign=rss",
+      "discussion_url": null,
+      "summary": "据BBC现场视频报道，基辅居民楼及附近幼儿园遭俄方导弹袭击受损；报道未提供经核实的伤亡数字，事发于预计停火前。",
+      "sections": [],
+      "references": []
+    }
+  ]
+}
