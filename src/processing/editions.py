@@ -12,6 +12,7 @@ from zoneinfo import ZoneInfo
 from ..models import ContentItem, EditionAnalysis, EditionLimits, ScoreBand, SelectionLimits
 from ..scrapers.base import URL_IS_FALLBACK_KEY
 from ..storage.identity import linkless_id
+from . import storylines
 from .profiles import LoadedProfile, ProfileBlock
 from .subscriptions import ISSUES, issue_id, priority, required
 
@@ -53,6 +54,11 @@ for useful reporting. A concrete verified change can merit a short brief at 50-6
 without being a breakthrough. Under 10 credibility or 14 value is ineligible.
 Require original evidence or insight for blogs. Reject routine meetings, forwarded
 claims without evidence, hearsay and announcements without a concrete change.
+Drop ceremonial endorsements, expressions of support, routine visits and
+meeting recaps without a concrete new decision. The importance of the original
+event gives no credit to a reaction. Drop headline-only claims lacking evidence.
+Preserve new measures, implementation dates, indictments, judgments, corrections
+and other independently consequential facts. Identify that change in the summary.
 Do not reward length, popularity, or technical complexity alone. Use drop and all
 zero components for games, finance, fundraising,
 earnings, celebrity news, shopping, sponsored posts, PR, unverified rumors,
@@ -188,6 +194,9 @@ def prioritize(items: list[ContentItem]) -> list[ContentItem]:
         elif section not in SECTIONS:
             item.metadata["decision"] = "分类：模型排除" if section == "drop" else "分类：无有效栏目"
             continue
+        elif reason := storylines.rejection(item):
+            item.metadata["decision"] = reason
+            continue
         elif item.processing.classification.profile == "society":
             if section not in {"world", "domestic", "life"}:
                 item.metadata["decision"] = "分类：与社会新闻规则不符"
@@ -233,10 +242,23 @@ def _balanced_order(
     ordered = []
     overflow = []
     standby = []
+    diversity = storylines.Diversity()
+    admitted = Counter()
 
     def reserve_source(item: ContentItem) -> bool:
-        source = item.metadata.get("feed_name") or item.source_type.value
-        if source in policy.sources and sources[source] >= policy.sources[source]:
+        section = item.metadata["section"]
+        if section == "domestic" and policy.domestic_max and admitted[section] >= policy.domestic_max:
+            item.metadata["decision"] = "配额：国内新闻已满"
+            return False
+        key = item.metadata.get("storyline")
+        if key is not None and diversity.counts[key] >= 2 and not required(item):
+            item.metadata["decision"] = "配额：同一主线已有两条进展"
+            return False
+        publisher = (item.metadata.get("feed_name") or item.metadata.get("source_name")
+                     or item.metadata.get("channel") or item.metadata.get("repo"))
+        source = publisher or item.source_type.value
+        cap = policy.sources.get(source, policy.per_source if publisher else None)
+        if cap is not None and sources[source] >= cap:
             item.metadata["decision"] = "配额：单一来源已满"
             return False
         # Count the same blog even if linked via a different aggregator.
@@ -245,6 +267,8 @@ def _balanced_order(
         if is_blog and blogs[blog] >= policy.per_blog:
             item.metadata["decision"] = "配额：博客域名已满"
             return False
+        admitted[section] += 1
+        diversity.add(item)
         sources[source] += 1
         if is_blog:
             blogs[blog] += 1
@@ -253,7 +277,9 @@ def _balanced_order(
     def points(item):
         return item.processing.analysis.points or 0
 
-    for item in sorted(items, key=lambda i: (priority(i), points(i)), reverse=True):
+    ranked = (diversity.ranked(items, first=True) if bands else
+              sorted(items, key=lambda i: (priority(i), points(i)), reverse=True))
+    for item in ranked:
         item.metadata.pop("selection_pass", None)
         section = item.metadata["section"]
         if section == "arch":
@@ -283,7 +309,7 @@ def _balanced_order(
         # Only compete for vacancies after every section has had its top K.
         # Source and blog counters are shared across all three passes.
         for label, pool in (("跨栏补位", overflow), ("候补快讯", standby)):
-            for item in sorted(pool, key=points, reverse=True):
+            for item in diversity.ranked(pool):
                 if reserve_source(item):
                     item.metadata["selection_pass"] = label
                     first.append(item)

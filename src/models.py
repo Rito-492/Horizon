@@ -584,6 +584,8 @@ class SelectionLimits(BaseModel):
     sections: Dict[EditionSection, Annotated[int, Field(ge=0, strict=True)]]
     sources: Dict[str, Annotated[int, Field(ge=0, strict=True)]] = Field(default_factory=dict)
     per_blog: int = Field(ge=1, strict=True)
+    per_source: int | None = Field(default=None, ge=1, strict=True)
+    domestic_max: int | None = Field(default=None, ge=1, strict=True)
 
 
 class ScoreBand(BaseModel):

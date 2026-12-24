@@ -515,3 +515,126 @@ def test_score_statistics_distinguish_selected_from_attempted():
     assert "有效评分 4，发布 3" in stats
     assert "首轮 1 · 跨栏补位 1 · 候补快讯 1" in stats
     assert "| 0 | 4 | 0 | 0 | 0 | 0 |" in stats
+
+
+def test_dec24_hu_henghua_only_original_survives_even_if_model_misses_group(tmp_path):
+    # digest-history 2026-12-24-am.zh.json items 17, 21 and 22
+    rows = [
+        ("胡衡华被开除党籍并移送起诉", 85, "tnews365",
+         "https://www.ccdi.gov.cn/toutiaon/202612/t20261223_529281.html",
+         "中纪委通报重庆市长胡衡华涉违纪违法被审查，中央政治局决定开除其党籍并移送检察机关审查起诉。"),
+        ("重庆市政府党组会议拥护对胡衡华处分决定", 59, "澎湃新闻 · 中国政库",
+         "https://www.thepaper.cn/newsDetail_forward_34772032",
+         "重庆市政府党组近日召开会议，通报并表示拥护中央纪委国家监委对胡衡华开除党籍、开除公职的处分决定。"),
+        ("重庆市委常委会表态拥护胡衡华“双开”决定", 58, "澎湃新闻 · 中国政库",
+         "https://www.thepaper.cn/newsDetail_forward_34771479",
+         "重庆市委常委会近日召开会议，与会者表示坚决拥护，并要求以案为鉴推进全面从严治党。"),
+    ]
+    batch = []
+    for idx, (title, points, source, url, summary) in enumerate(rows):
+        story = item(idx, title, section="domestic", edition_policy=True, feed_name=source)
+        story.url = HttpUrl(url)
+        story.processing.analysis.score = points / 10
+        story.processing.analysis.summary = summary
+        batch.append(story)
+    runner = HorizonOrchestrator(config(), StorageManager(str(tmp_path)))
+    runner.ai_client = AsyncMock()
+    runner.ai_client.complete.return_value = '{"duplicates":[],"storylines":[]}'
+    eligible = asyncio.run(runner.select_digest_items(
+        editions.prioritize(batch), previous_titles=("昨日其他新闻",),
+    ))
+    assert editions.assign_reading(eligible.items, "am", config().digest.edition_limits) == batch[:1]
+    assert all("仅表态" in story.metadata["decision"] for story in batch[1:])
+
+
+@pytest.mark.parametrize("title", [
+    "某市常委会传达学习会议精神，审议通过公交补贴办法",
+    "某市政府党组表态支持改革，新规自1月1日起生效",
+    "某市政府坚决拥护处分决定，同时公布整改方案",
+])
+def test_meeting_with_concrete_decision_survives(title):
+    story = item(1, title, section="domestic", edition_policy=True)
+    assert editions.prioritize([story]) == [story]
+
+
+def test_distinct_case_stages_survive_bad_duplicate_and_history_matches(tmp_path):
+    runner = HorizonOrchestrator(config(), StorageManager(str(tmp_path)))
+    runner.ai_client = AsyncMock()
+    runner.ai_client.complete.return_value = json.dumps({
+        "duplicates": [[0, 1]], "published_matches": [[0, "P0"], [1, "P0"]],
+        "storylines": [[0, 1]],
+    })
+    batch = [item(i, title, section="domestic", edition_policy=True) for i, title in enumerate(
+        ["检察机关对某案提起公诉", "法院对某案一审宣判"])]
+    result = asyncio.run(runner.select_digest_items(
+        editions.prioritize(batch), previous_titles=("当事人被开除党籍并移送审查起诉",),
+    ))
+    assert result.items == batch
+    assert "storylines" in runner.ai_client.complete.call_args.kwargs["system"]
+
+
+def test_diversity_across_sections_and_backfill(tmp_path):
+    limits = config().digest.edition_limits
+    limits.selection["pm"].sections = {"software": 1, "consumer": 1}
+    runner = HorizonOrchestrator(config(), StorageManager(str(tmp_path)))
+    runner.ai_client = AsyncMock()
+    runner.ai_client.complete.return_value = json.dumps({
+        "duplicates": [], "storylines": [[0, 1, 3], [False, 2], [2, 999]],
+    })
+    batch = []
+    for i, (title, section, points) in enumerate([
+        ("产品发布", "software", 90), ("同一产品首批发货", "consumer", 85),
+        ("独立硬件评测", "consumer", 80), ("同一产品供货范围扩大", "consumer", 54),
+    ]):
+        story = item(i, title, section=section, edition_policy=True)
+        story.processing.analysis.score = points / 10
+        batch.append(story)
+    pool = asyncio.run(runner.select_digest_items(editions.prioritize(batch))).items
+    assert editions.assign_reading(pool, "pm", limits) == [batch[0], batch[2], batch[1]]
+    assert "同一主线" in batch[3].metadata["decision"]
+
+
+def test_soft_similarity_penalty_never_bans_shared_names():
+    limits = config().digest.edition_limits
+    limits.selection["pm"].sections = {"software": 2}
+    batch = []
+    for i, title in enumerate(["Acme Studio 新增字幕编辑功能", "Acme Studio 新增字幕导出功能", "数据库查询优化"]):
+        story = item(i, title, section="software")
+        story.processing.analysis.score = 9 - i / 10
+        batch.append(story)
+    assert editions.assign_reading(editions.prioritize(batch), "pm", limits) == [
+        batch[0], batch[2], batch[1],
+    ]
+
+
+@pytest.mark.parametrize("slot,cap", [("am", 5), ("pm", 4)])
+def test_domestic_and_publisher_limits_include_reserves(slot, cap):
+    batch = [item(i, section="domestic", feed_name="甲" if i < 5 else "乙") for i in range(8)]
+    for story in batch[5:]:
+        story.processing.analysis.score = 5.3
+    selected = editions.assign_reading(editions.prioritize(batch), slot, config().digest.edition_limits)
+    assert len(selected) == cap
+    assert sum(i.metadata["feed_name"] == "甲" for i in selected) == 3
+
+
+def test_thin_aggregate_and_only_headline_claims_are_filtered():
+    story = item(1, "快递业务量创新高 - 新华网", section="domestic")
+    story.url = HttpUrl("https://news.google.com/rss/articles/1")
+    story.content = "<a>快递业务量创新高</a> 新华网"
+    second = item(2, "统计数据", section="domestic")
+    second.processing.analysis.summary = "报道仅提供标题，未披露统计口径。"
+    assert not editions.prioritize([story, second])
+
+
+def test_overlapping_groups_merge_rewrites_without_losing_new_legal_stage(tmp_path):
+    runner = HorizonOrchestrator(config(), StorageManager(str(tmp_path)))
+    runner.ai_client = AsyncMock()
+    runner.ai_client.complete.return_value = json.dumps({
+        "duplicates": [[0, 1], [1, 2]], "storylines": [[0, 2]],
+    })
+    batch = [item(i, title, section="domestic", edition_policy=True) for i, title in enumerate(
+        ["检察机关对某案提起公诉", "某案被正式起诉", "某案一审宣判"])]
+    batch[1].url = HttpUrl("https://www.spp.gov.cn/example")
+    selected = asyncio.run(runner.merge_topic_duplicates(batch))
+    assert selected == batch[1:]
+    assert selected[0].metadata["storyline"] == selected[1].metadata["storyline"]

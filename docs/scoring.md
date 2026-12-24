@@ -25,12 +25,22 @@ The public run counts include reserves that met the floor.
 
 1. Take the top K qualifying stories per section using the slot's section
    targets and subscription priorities.
-2. Offer spare capacity to remaining normal stories in descending score order.
+2. Offer spare capacity to the remaining normal stories using the same diversity ranking.
 3. Fill remaining slots with eligible reserves as briefs only. Leave vacancies
    if none qualify. Spare deep and focus slots can carry briefs without
    changing their reading level.
 
-Source and blog limits apply across all passes. International coverage remains
+Each pass ranks eligible items by points adjusted for overlap with selections.
+Title and tag similarity can subtract up to 12 ranking points. A second
+substantial development on the same storyline receives a 15-point penalty.
+Only the larger penalty applies. Neither changes the recorded score. Rewrites,
+ceremonial responses and unsupported headline claims are excluded. Shared names
+alone do not establish a duplicate. A new decision or legal stage can qualify
+independently, with up to two developments per identified storyline.
+
+Source and blog limits apply across all passes. The default for a named source
+is three items unless overridden. Domestic coverage has a ceiling of five items
+in the morning and four in the evening. International coverage remains
 secondary to domestic coverage. The morning and evening limits are ceilings.
 Actions summaries report score buckets, section counts and selection passes.
 JSON and Markdown divide edition points by ten, so 81 points appears as 8.1/10.

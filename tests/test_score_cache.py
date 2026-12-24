@@ -150,6 +150,7 @@ def test_edition_reuses_rejected_scores_and_rechecks_new_items(config, tmp_path,
 
 def test_cached_overflow_can_be_published_in_next_edition(config, tmp_path, monkeypatch):
     """A full seven-story edition leaves one cached story for the evening."""
+    config.digest.edition_limits.selection["am"].sources["Example"] = 7
     config.digest.edition_limits.am.deep = 0
     config.digest.edition_limits.am.focus = 0
     config.digest.edition_limits.am.brief = 7

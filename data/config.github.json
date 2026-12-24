@@ -311,12 +311,16 @@
         "am": {
           "sections": {"ai": 7, "software": 5, "consumer": 5, "blog": 3, "life": 5, "domestic": 3, "world": 2},
           "sources": {"hackernews": 5, "IT之家": 4, "中国天气网": 1},
-          "per_blog": 2
+          "per_blog": 2,
+          "per_source": 3,
+          "domestic_max": 5
         },
         "pm": {
           "sections": {"ai": 4, "software": 3, "consumer": 4, "blog": 2, "life": 3, "domestic": 3, "world": 1},
           "sources": {"hackernews": 4, "IT之家": 4, "中国天气网": 1},
-          "per_blog": 1
+          "per_blog": 1,
+          "per_source": 3,
+          "domestic_max": 4
         }
       }
     },
