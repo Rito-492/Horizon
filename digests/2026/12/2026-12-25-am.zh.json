@@ -1,0 +1,583 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-25",
+  "edition": "am",
+  "language": "zh",
+  "run": {
+    "generated_at": "2026-12-24T21:42:00.650841+00:00",
+    "candidates": 89,
+    "analysis_failures": 0,
+    "by_section": {
+      "ai": 7,
+      "consumer": 8,
+      "blog": 1,
+      "software": 5,
+      "world": 6,
+      "life": 7,
+      "domestic": 8
+    },
+    "passed_by_section": {
+      "ai": 7,
+      "consumer": 8,
+      "blog": 1,
+      "software": 5,
+      "world": 2,
+      "life": 6,
+      "domestic": 8
+    },
+    "attempted_by_section": {
+      "software": 5,
+      "blog": 1,
+      "ai": 4,
+      "consumer": 4,
+      "life": 2,
+      "domestic": 5,
+      "world": 1
+    },
+    "passed": 37,
+    "deduplicated": 34,
+    "attempted": 22,
+    "failed": 1,
+    "collectors": [
+      {
+        "name": "GitHub",
+        "status": "empty",
+        "fetched": 0
+      },
+      {
+        "name": "Hacker News",
+        "status": "success",
+        "fetched": 7
+      },
+      {
+        "name": "RSS Feeds",
+        "status": "success",
+        "fetched": 250
+      },
+      {
+        "name": "Reddit",
+        "status": "failure",
+        "fetched": 0
+      },
+      {
+        "name": "Telegram",
+        "status": "success",
+        "fetched": 22
+      }
+    ]
+  },
+  "total": 279,
+  "selected": 21,
+  "items": [
+    {
+      "id": "80e37ccdbf3530ae22a2a6de",
+      "section": "ai",
+      "reading": "brief",
+      "anchor": "item-ai-1",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "腾讯混元发布并开源 Hy4.1 flash，日常办公与电脑操作能力提升",
+      "score": 7.5,
+      "category": null,
+      "tags": [
+        "Hunyuan",
+        "open source LLM"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-24T07:34:32+00:00",
+      "url": "https://mp.weixin.qq.com/s?src=11&amp;timestamp=1798096080&amp;ver=7167&amp;signature=MaeB1Lm*NsHIONrjx0odosrgFnXSCctkWTL68FPNWgX2w*ZB6aSSiBAEoshe8fzK-BGJpYN90u2r3bWixE25RqcUQiHplk2peY3hsnK6*pIZ7USzto7ei6sFSIaDIsH4&amp;new=1&amp;poc_token=HN3ELGujhgsgIcDa4snq06FfJnSwH8w_cgv5Ho_c",
+      "discussion_url": null,
+      "summary": "12月24日混元开源Hy4.1 flash：2200亿参数、100万token上下文，OSWorld 2.1达74.9%，较Hy4 flash升6.8个百分点",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "aea7ea7c01bde7c945111c97",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-2",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "黄仁勋称英伟达将转型为前沿AI模型公司",
+      "score": 7.4,
+      "category": null,
+      "tags": [
+        "Nvidia",
+        "frontier models",
+        "AI industry"
+      ],
+      "source_type": "hackernews",
+      "source": "theanonymousone",
+      "published_at": "2026-12-24T11:33:09+00:00",
+      "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+      "discussion_url": "https://news.ycombinator.com/item?id=51036170",
+      "summary": "据发布于2026年12月24日、未显示原始出处日期的聚合报道，黄仁勋表示英伟达将成为前沿AI模型公司，并在存在终端用途疑问处由销售芯片转向出租，全程保留技术所有权，可能与现有客户竞争。评论者担忧人才与合规等；该表态是意向而非已实施措施，报道可信度和时效性存疑。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "2c33035fb3a48d00a048815b",
+      "section": "ai",
+      "reading": "brief",
+      "anchor": "item-ai-3",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "Fireworks AI 12月23日评测：DeepSeek V4.1 Flash 编程得分比肩 GPT-6.3 Astra，单次成本约 1/44",
+      "score": 6.3,
+      "category": null,
+      "tags": [
+        "DeepSeek",
+        "推理成本"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-24T03:00:32+00:00",
+      "url": "https://fireworks.ai/blog/open-models-are-rapidly-changing-the-economics-of-building-ai-agents",
+      "discussion_url": null,
+      "summary": "Fireworks AI称 DeepSeek V4.1 Flash 编程80%、GPT-6.3 Astra 77.8%，单次成本约1/44，稳定性仍落后。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "745156baefa6b1ee1929c72d",
+      "section": "ai",
+      "reading": "brief",
+      "anchor": "item-ai-4",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "Codex拒绝通过MIDI、乐谱与代码创作原创音乐",
+      "score": 6.0,
+      "category": null,
+      "tags": [
+        "Codex",
+        "AI refusals"
+      ],
+      "source_type": "hackernews",
+      "source": "zacalot",
+      "published_at": "2026-12-24T20:02:13+00:00",
+      "url": "https://github.com/openai/codex/issues/70477",
+      "discussion_url": "https://news.ycombinator.com/item?id=51042083",
+      "summary": "2026年12月24日，GitHub issue显示OpenAI Codex拒绝用MIDI、乐谱或代码写原创音乐；员工称系有意为之，社区讨论绕行方法。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "275bb775f4e94d3cd3a03376",
+      "section": "software",
+      "reading": "focus",
+      "anchor": "item-software-1",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "谷歌开源用 CPU 渲染的 Vulkan 驱动 VROOOM",
+      "score": 7.8,
+      "category": "tech-flash",
+      "tags": [
+        "Vulkan",
+        "Rust",
+        "open source"
+      ],
+      "source_type": "rss",
+      "source": "IT之家",
+      "published_at": "2026-12-24T13:32:38+00:00",
+      "url": "https://www.ithome.com/1/047/200.htm",
+      "discussion_url": null,
+      "summary": "12月24日，谷歌开源VROOOM：Rust编写的Vulkan 1.4软件驱动，按Apache 2.0发布，支持Linux与Android的x86_64、ARM64。它用Cranelift即时编译SPIR-V着色器，靠CPU多核与SIMD渲染且不依赖Mesa；已实现4×MSAA与光线追踪扩展，但Khronos CTS一致性测试尚未完成认证，尚无公开实测数据。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "f9559178f04e0b71c8c28c21",
+      "section": "software",
+      "reading": "brief",
+      "anchor": "item-software-2",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "微软确认 Win11 存在尚未修复的 SMB 漏洞",
+      "score": 7.5,
+      "category": "tech-flash",
+      "tags": [
+        "Windows",
+        "SMB漏洞"
+      ],
+      "source_type": "rss",
+      "source": "IT之家",
+      "published_at": "2026-12-24T11:21:33+00:00",
+      "url": "https://www.ithome.com/1/047/175.htm",
+      "discussion_url": null,
+      "summary": "微软确认Win11等存在未修复SMB 3.1.1漏洞CVE-2026-126983，评级重要，补丁开发中，提供三项缓解措施；尚无被利用证据。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "3f340f2f9e4625124aa55491",
+      "section": "software",
+      "reading": "focus",
+      "anchor": "item-software-3",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "安卓 QQ 9.5.5 灰度版接入金标联盟 VoIP 框架",
+      "score": 6.5,
+      "category": null,
+      "tags": [
+        "安卓 VoIP 通话",
+        "QQ",
+        "金标联盟"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-24T02:16:32+00:00",
+      "url": "https://www.ithome.com/0/876/314.htm",
+      "discussion_url": null,
+      "summary": "据IT之家报道，LibChecker快照显示，腾讯QQ安卓端9.5.5灰度版接入金标联盟VoIP Service Kit；QQ后台被清理后，系统仍可在来电时拉起进程并显示通话界面，应用无需常驻后台。报道称该能力预计随后续正式版逐步向全量用户开放；目前为单一来源报道，尚无腾讯或金标联盟官方确认。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "2b3a1c5fbe520b49e3d718c9",
+      "section": "software",
+      "reading": "brief",
+      "anchor": "item-software-4",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "柏林墙3D重建项目引发历史准确性争议",
+      "score": 5.9,
+      "category": null,
+      "tags": [
+        "3D reconstruction",
+        "web graphics"
+      ],
+      "source_type": "hackernews",
+      "source": "mektrik",
+      "published_at": "2026-12-24T11:07:04+00:00",
+      "url": "https://mackgrenfell.com/berlin-wall",
+      "discussion_url": "https://news.ycombinator.com/item?id=51035998",
+      "summary": "HN用户分享5.3公里柏林墙1984年涂鸦的3D重建，77条评论争议其历史准确性与伦理。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "a2a18f8dc905b67d1180a980",
+      "section": "blog",
+      "reading": "deep",
+      "anchor": "item-blog-1",
+      "profile": "tech-news",
+      "group": "Tech Blogs",
+      "title": "ARM 版 Hackintosh 跑通自研 AMD RDNA3 Metal 驱动",
+      "score": 7.7,
+      "category": null,
+      "tags": [
+        "hackintosh",
+        "Metal graphics driver",
+        "AMD RDNA3"
+      ],
+      "source_type": "hackernews",
+      "source": "trollied",
+      "published_at": "2026-12-24T15:42:51+00:00",
+      "url": "https://www.jeffgeerling.com/blog/2026/thelio-astra-hackintosh-with-amd-gpu/",
+      "discussion_url": "https://news.ycombinator.com/item?id=51039008",
+      "summary": "Jeff Geerling 在一篇博客中记录了他为 ARM 架构 Hackintosh 硬件自行编写 AMD RDNA3 GPU 的 Metal 图形驱动、并让 macOS 成功运行的过程，这是可工作的成果而非计划公告。苹果并不为驱动作者公开 Metal GPU 驱动的完整规范，因此该工作需要自行逆向补齐大量未文档化内容。相关讨论在 Hacker News 获得 338 分、153 条评论，其中开发者 steelbrain 表示其 metal2vulkan 项目包含较完整的 Metal 一致性测试套件，建议用它验证该驱动。",
+      "sections": [
+        {
+          "title": "背景",
+          "content": "Metal 是 Apple 的 GPU 编程接口，而 Apple 并未面向驱动作者公开其规范，第三方要在非苹果显卡上实现 Metal 加速基本依赖逆向工程。Jeff Geerling 此前已在 System76 Thelio Astra 平台上发布过 Metal GPU 计算的预告（使用 RX 6700 XT 跑分），并表示正与 Pectin、Project Malum 的维护者合作让 Xcode 与 iPhone 模拟器在其 126 核可用的机器上运行。本次成果是一套覆盖 AMD Polaris、RDNA2 与 RDNA3 独立显卡的 Metal 驱动，开发过程中借助 AI 调试渲染异常。"
+        },
+        {
+          "title": "对驱动开发者与 Hackintosh 用户的影响",
+          "content": "想复现或评估该方案的工程师应先用独立的 Metal 一致性测试套件（如评论中提到的 metal2vulkan）验证驱动行为，因为苹果缺少官方驱动规范，兼容性问题只能靠实测暴露；同时该成果仅面向小众 Hackintosh 场景，尚无证据表明它可用于非 Hackintosh 环境。"
+        },
+        {
+          "title": "社区讨论：技术认可与实用性分歧",
+          "content": "评论者普遍认可这项工程的难度，steelbrain 指出 Metal 规范复杂且不向驱动作者公开文档，并主动提出用自己维护的 metal2vulkan 一致性套件帮助验证。也有人持不同看法，georgeburdell 认为这类折腾方向与多数用户需求相反，问题在于 macOS 而非苹果硬件。"
+        }
+      ],
+      "references": [
+        {
+          "title": "An Arm Hackintosh with a Metal driver for AMD ... - Jeff Geerling",
+          "url": "https://www.jeffgeerling.com/blog/2026/thelio-astra-hackintosh-with-amd-gpu/"
+        },
+        {
+          "title": "ARM Hackintosh with 128 cores shows Mac Pro's lost potential",
+          "url": "https://appleinsider.com/articles/26/12/24/arm-hackintosh-with-128-cores-hints-at-what-mac-pro-could-have-been"
+        }
+      ]
+    },
+    {
+      "id": "293cd38b1e3a9bdfab416e6c",
+      "section": "consumer",
+      "reading": "focus",
+      "anchor": "item-consumer-1",
+      "profile": "tech-news",
+      "group": "Consumer Tech",
+      "title": "荷兰法院责令Meta在荷兰停售智能眼镜",
+      "score": 7.4,
+      "category": null,
+      "tags": [
+        "smart glasses",
+        "Meta",
+        "privacy law"
+      ],
+      "source_type": "hackernews",
+      "source": "jacquesm",
+      "published_at": "2026-12-24T11:23:22+00:00",
+      "url": "https://www.reuters.com/world/dutch-court-orders-meta-halt-sales-smart-glasses-netherlands-2026-12-24/",
+      "discussion_url": "https://news.ycombinator.com/item?id=51036098",
+      "summary": "2026年12月24日，据报道，荷兰法院下令Meta在荷兰停售其智能眼镜，理由是旁观者难以分辨看似普通的眼镜是否正在录像。该裁决被视为可穿戴相机设备与隐私法的先例问题，但影响仅限单一国家，且所附来源链接部分缺失，细节待核实。社区有观点质疑该规则是否同样适用于商店监控或口袋手机拍摄，属个人意见。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "4dffb93ad3c6552318f295d8",
+      "section": "consumer",
+      "reading": "brief",
+      "anchor": "item-consumer-2",
+      "profile": "tech-news",
+      "group": "Consumer Tech",
+      "title": "苹果日本子公司曾无证发布天气预报后获许可",
+      "score": 6.1,
+      "category": "apple",
+      "tags": [
+        "Apple",
+        "weather data licensing"
+      ],
+      "source_type": "rss",
+      "source": "MacRumors",
+      "published_at": "2026-12-24T12:52:44+00:00",
+      "url": "https://www.macrumors.com/2026/12/24/apple-weather-forecasts-in-japan-without-license/",
+      "discussion_url": null,
+      "summary": "据MacRumors援引共同通信，苹果日本子公司曾未经许可向日本iPhone用户提供天气预报，2026年12月24日获气象厅258号许可；违规起始时间不明。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "d35fa5cd28e2db6c56276fb4",
+      "section": "consumer",
+      "reading": "brief",
+      "anchor": "item-consumer-3",
+      "profile": "tech-news",
+      "group": "Consumer Tech",
+      "title": "任天堂收购PUX股份",
+      "score": 5.7,
+      "category": "tech-flash",
+      "tags": [
+        "任天堂",
+        "图像识别"
+      ],
+      "source_type": "rss",
+      "source": "IT之家",
+      "published_at": "2026-12-24T13:14:04+00:00",
+      "url": "https://www.ithome.com/1/047/196.htm",
+      "discussion_url": null,
+      "summary": "任天堂宣布以2.1亿日元收购Morpho所持PUX股份，预计2027年4月1日完成，持股由49.22%升至70%，松下保留30%。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "48cc78c4239cd02071599f12",
+      "section": "consumer",
+      "reading": "brief",
+      "anchor": "item-consumer-4",
+      "profile": "tech-news",
+      "group": "Consumer Tech",
+      "title": "iOS 27.3 新增 Apple Music 自拍演唱录歌功能",
+      "score": 5.1,
+      "category": "apple",
+      "tags": [
+        "Apple Music",
+        "iOS features"
+      ],
+      "source_type": "rss",
+      "source": "MacRumors",
+      "published_at": "2026-12-24T16:45:06+00:00",
+      "url": "https://www.macrumors.com/how-to/record-karaoke-video-iphone/",
+      "discussion_url": null,
+      "summary": "MacRumors 称，iOS 27.3 的 Apple Music 自拍演唱可用前置摄像头录卡拉OK视频，需订阅及指定机型，且仅限支持曲目。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "c6344bf1080d6f8e7ba08d66",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-1",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "寒潮蓝色预警（2026年12月24日）",
+      "score": 7.2,
+      "category": "weather",
+      "tags": [
+        "寒潮",
+        "天气预警"
+      ],
+      "source_type": "rss",
+      "source": "中国天气网",
+      "published_at": "2026-12-24T18:05:09+08:00",
+      "url": "https://news.weather.com.cn/2026/12/4908602.shtml",
+      "discussion_url": null,
+      "summary": "中央气象台12月24日18时继续发布寒潮蓝色预警，预计24日20时至27日08时中东部降温6～8℃、局地14℃以上，27日早晨0℃线南压至贵州南部至华南北部。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "970273cae25920a3446da0c7",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-2",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "多所高校考研初试后办招聘会，呼吁就业备考并行",
+      "score": 6.0,
+      "category": "domestic",
+      "tags": [
+        "校园招聘",
+        "考研就业"
+      ],
+      "source_type": "rss",
+      "source": "澎湃新闻 · 中国政库",
+      "published_at": "2026-12-24T13:11:32+00:00",
+      "url": "https://www.thepaper.cn/newsDetail_forward_34779579",
+      "discussion_url": null,
+      "summary": "2026年12月，德州学院、江南大学等高校在考研初试后举办专场招聘会，东北农业大学等倡议学生备考与求职并行、避免“一条路走到黑”。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "b3be8a64f81b555a43a4deb0",
+      "section": "domestic",
+      "reading": "brief",
+      "anchor": "item-domestic-1",
+      "profile": "society",
+      "group": "China",
+      "title": "西藏帕孜水利枢纽下闸蓄水",
+      "score": 6.7,
+      "category": "domestic",
+      "tags": [
+        "帕孜水利枢纽",
+        "西藏水利"
+      ],
+      "source_type": "rss",
+      "source": "中国新闻网 · 社会",
+      "published_at": "2026-12-24T13:30:42+00:00",
+      "url": "https://www.chinanews.com.cn/sh/2026/12-24/10754366.shtml",
+      "discussion_url": null,
+      "summary": "据中新网报道，西藏日喀则昂仁县帕孜水利枢纽12月24日下闸蓄水，转入蓄水运行阶段；设计灌溉面积4.28万亩，为世界海拔最高的超百米级沥青混凝土心墙砂砾石坝。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "5f1011175a9cf14d969277dc",
+      "section": "domestic",
+      "reading": "brief",
+      "anchor": "item-domestic-2",
+      "profile": "society",
+      "group": "China",
+      "title": "十四届全国人大常委会第二十六次会议法律案审议前瞻",
+      "score": 6.7,
+      "category": "domestic",
+      "tags": [
+        "全国人大常委会",
+        "法律草案审议"
+      ],
+      "source_type": "rss",
+      "source": "澎湃新闻 · 中国政库",
+      "published_at": "2026-12-24T13:50:38+00:00",
+      "url": "https://www.thepaper.cn/newsDetail_forward_34779891",
+      "discussion_url": null,
+      "summary": "全国人大常委会法工委预告12月28日至31日会议将审议刑诉法、托育服务法、招标投标法等草案二审稿及消防救援人员法三审稿，均属待审议草案，落地效果待定。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "2ba00d2fba383dcf5bde3629",
+      "section": "domestic",
+      "reading": "brief",
+      "anchor": "item-domestic-3",
+      "profile": "society",
+      "group": "China",
+      "title": "中办、国办印发2027年元旦春节期间工作通知",
+      "score": 6.2,
+      "category": "public-service",
+      "tags": [
+        "元旦春节",
+        "民生保障"
+      ],
+      "source_type": "rss",
+      "source": "中国政府网 · 最新政策",
+      "published_at": "2026-12-24T18:23:00+08:00",
+      "url": "https://www.gov.cn/zhengce/202612/content_7089648.htm",
+      "discussion_url": null,
+      "summary": "中办、国办印发2027年元旦春节期间工作通知，要求按时足额发放养老金、失业保险金，深化欠薪治理，落实小型客车免通行费等春运保障。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "15f3804312b9632bc391ff8c",
+      "section": "domestic",
+      "reading": "brief",
+      "anchor": "item-domestic-4",
+      "profile": "society",
+      "group": "China",
+      "title": "四川应急管理“十五五”规划着眼“防”字",
+      "score": 5.9,
+      "category": "domestic",
+      "tags": [
+        "应急管理",
+        "十五五规划"
+      ],
+      "source_type": "rss",
+      "source": "中国新闻网 · 社会",
+      "published_at": "2026-12-24T14:21:58+00:00",
+      "url": "https://www.chinanews.com.cn/sh/2026/12-24/10754396.shtml",
+      "discussion_url": null,
+      "summary": "12月24日，四川省应急管理厅厅长刘襄渝解读《四川省应急管理“十五五”规划》称，“十五五”期间四川将着眼“防”，推动应急管理从“治已病”向“治未病”转变。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "7d1f12df14c20804512e186a",
+      "section": "domestic",
+      "reading": "brief",
+      "anchor": "item-domestic-5",
+      "profile": "society",
+      "group": "China",
+      "title": "广台高速开台段全面开工，将打通广州至台山“断头路”",
+      "score": 5.8,
+      "category": "domestic",
+      "tags": [
+        "广台高速",
+        "江门交通"
+      ],
+      "source_type": "rss",
+      "source": "中国新闻网 · 社会",
+      "published_at": "2026-12-24T14:13:43+00:00",
+      "url": "https://www.chinanews.com.cn/sh/2026/12-24/10754385.shtml",
+      "discussion_url": null,
+      "summary": "据广东交通集团12月24日消息，广台高速开平至台山段土建施工合同签约并正式进入全面建设阶段，建成后将打通广州至台山的“断头路”。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "f14cfefd3437fe5cdff81710",
+      "section": "world",
+      "reading": "brief",
+      "anchor": "item-world-1",
+      "profile": "society",
+      "group": "World",
+      "title": "中美同意将贸易休战协议延长六个月",
+      "score": 7.8,
+      "category": "world",
+      "tags": [
+        "US-China trade",
+        "trade truce"
+      ],
+      "source_type": "rss",
+      "source": "BBC World",
+      "published_at": "2026-12-24T14:25:11+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
+      "discussion_url": null,
+      "summary": "美国宣布将中美贸易休战协议延长六个月至2027年7月10日，中方暂未证实，特朗普同时权衡收紧对华芯片出口限制。",
+      "sections": [],
+      "references": []
+    }
+  ]
+}
