@@ -34,18 +34,18 @@ def test_missing(tmp_path, cron):
 @pytest.mark.parametrize("ids", [[], ["a", "b"]])
 def test_duplicate_and_force(tmp_path, ids):
     now = datetime.fromisoformat(DAY + "T10:00")
-    assert plan(tmp_path, now, "6 23 * * *") == "am"
+    assert plan(tmp_path, now, "0 22 * * *") == "am"
     write(tmp_path, "zh", ids)
-    for cron in ("36 22 * * *", "6 23 * * *", "36 23 * * *", ""):
+    for cron in ("30 21 * * *", "0 22 * * *", "30 22 * * *", ""):
         assert plan(tmp_path, now, cron) is None
     assert plan(tmp_path, now, "", force=True) == "am"
-    assert plan(tmp_path, now, "6 23 * * *", force=True) is None
+    assert plan(tmp_path, now, "0 22 * * *", force=True) is None
     assert plan(tmp_path, now.replace(hour=19), "") == "pm"
 
 
 def test_expired(tmp_path):
-    assert plan(tmp_path, datetime.fromisoformat(DAY + "T18:36"), "6 23 * * *") is None
-    assert plan(tmp_path, datetime.fromisoformat(DAY + "T00:01"), "36 10 * * *") is None
+    assert plan(tmp_path, datetime.fromisoformat(DAY + "T17:30"), "0 22 * * *") is None
+    assert plan(tmp_path, datetime.fromisoformat(DAY + "T00:01"), "30 9 * * *") is None
 
 
 def test_invalid_archive(tmp_path):

@@ -93,9 +93,9 @@ def test_spare_capacity_accepts_briefs_without_promoting_them():
     assert {"life", "domestic"} <= {i.metadata["section"] for i in selected}
 
 
-@pytest.mark.parametrize("minute, expected", [(35, "am"), (36, "pm")])
+@pytest.mark.parametrize("minute, expected", [(29, "am"), (30, "pm")])
 def test_manual_edition_boundary(monkeypatch, minute, expected):
-    now = editions.datetime(2026, 12, 16, 18, minute)
+    now = editions.datetime(2026, 12, 16, 17, minute)
     monkeypatch.delenv("HORIZON_EDITION", raising=False)
     with patch.object(editions, "datetime") as clock:
         clock.now.return_value = now
@@ -155,7 +155,7 @@ def test_chinese_runs_keep_both_editions(tmp_path, monkeypatch):
         assert article["profile"] == "tech-news"
         assert article["reading"] == "brief" and article["section"] == "ai"
         post = tmp_path / f"docs/_posts/2026-12-15-summary-{entry['edition']}-{entry['language']}.md"
-        timestamp = "06:36" if entry["edition"] == "am" else "18:36"
+        timestamp = "05:30" if entry["edition"] == "am" else "17:30"
         assert f"date: 2026-12-15 {timestamp}:00 +0800" in post.read_text()
         assert article["group"] == "AI Frontiers"
         assert article["tags"] == ["Mistral", "AI"]

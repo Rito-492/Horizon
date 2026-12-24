@@ -7,12 +7,12 @@ from zoneinfo import ZoneInfo
 
 # GitHub supplies the original UTC cron string even when the job starts late.
 SCHEDULES = {
-    "36 22 * * *": ("am", time(6, 36), "primary"),
-    "6 23 * * *": ("am", time(7, 6), "retry"),
-    "36 23 * * *": ("am", time(7, 36), "audit"),
-    "36 10 * * *": ("pm", time(18, 36), "primary"),
-    "6 11 * * *": ("pm", time(19, 6), "retry"),
-    "36 11 * * *": ("pm", time(19, 36), "audit"),
+    "30 21 * * *": ("am", time(5, 30), "primary"),
+    "0 22 * * *": ("am", time(6, 0), "retry"),
+    "30 22 * * *": ("am", time(6, 30), "audit"),
+    "30 9 * * *": ("pm", time(17, 30), "primary"),
+    "0 10 * * *": ("pm", time(18, 0), "retry"),
+    "30 10 * * *": ("pm", time(18, 30), "audit"),
 }
 
 
@@ -50,11 +50,11 @@ def plan(root, now, cron, force=False):
     day = now.date().isoformat()
     if cron:
         slot, start, mode = SCHEDULES[cron]
-        if now.time() < start or (slot == "am" and now.time() >= time(18, 36)):
+        if now.time() < start or (slot == "am" and now.time() >= time(17, 30)):
             print(f"Skipping expired schedule {cron} at {now.isoformat()}")
             return None
     else:
-        slot = "am" if now.time() < time(18, 36) else "pm"
+        slot = "am" if now.time() < time(17, 30) else "pm"
         mode = "manual"
     print(f"{mode} check for {day} {slot}")
     if not cron and force:

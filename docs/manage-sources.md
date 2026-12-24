@@ -113,7 +113,7 @@ git push origin main
 
 ## 从配置到发布
 
-1. [工作流](https://github.com/Rito-492/Horizon/blob/main/.github/workflows/deploy-docs.yml) 由 VPS 在北京时间 06:36 和 18:36 触发。实际时间受运行队列影响。它恢复归档，把配置复制为临时的 `data/config.json`，再运行 Horizon。日常维护只改 `data/config.github.json`。
+1. [工作流](https://github.com/Rito-492/Horizon/blob/main/.github/workflows/deploy-docs.yml) 由 VPS 在北京时间 05:30 和 17:30 触发。实际时间受运行队列影响。它恢复归档，把配置复制为临时的 `data/config.json`，再运行 Horizon。日常维护只改 `data/config.github.json`。
    - VPS 在每期开始后的两小时内检查归档，缺报且没有任务在运行时补发，两次生成请求至少间隔 30 分钟。
    - 同一并发组内先恢复最新的 `digest-history`，再按日期、版次和语言检查索引、JSON 路径、数量与条目 ID。中文归档完整（含有效的空日报）就跳过。缺少中文才生成当期，归档损坏则报错，先检查 Actions 日志。
    - 手动运行默认也会去重。需要重做当期时勾选 `force`，保持 `replace_history` 关闭。后者会替换整个历史。博客另行检查发布状态，无需给 Horizon 配置博客的写权限。
