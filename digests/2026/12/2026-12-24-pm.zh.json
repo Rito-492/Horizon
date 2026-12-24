@@ -1,0 +1,551 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-24",
+  "edition": "pm",
+  "language": "zh",
+  "run": {
+    "generated_at": "2026-12-24T09:48:05.846149+00:00",
+    "candidates": 93,
+    "analysis_failures": 0,
+    "by_section": {
+      "ai": 11,
+      "software": 7,
+      "blog": 4,
+      "consumer": 8,
+      "world": 4,
+      "life": 14,
+      "domestic": 2
+    },
+    "passed_by_section": {
+      "ai": 11,
+      "software": 6,
+      "blog": 1,
+      "consumer": 8,
+      "world": 2,
+      "life": 13,
+      "domestic": 1
+    },
+    "attempted_by_section": {
+      "ai": 5,
+      "life": 6,
+      "software": 4,
+      "blog": 1,
+      "domestic": 1,
+      "consumer": 3
+    },
+    "passed": 42,
+    "deduplicated": 42,
+    "attempted": 20,
+    "failed": 0,
+    "collectors": [
+      {
+        "name": "GitHub",
+        "status": "empty",
+        "fetched": 0
+      },
+      {
+        "name": "Hacker News",
+        "status": "success",
+        "fetched": 11
+      },
+      {
+        "name": "RSS Feeds",
+        "status": "success",
+        "fetched": 234
+      },
+      {
+        "name": "Reddit",
+        "status": "failure",
+        "fetched": 0
+      },
+      {
+        "name": "Telegram",
+        "status": "success",
+        "fetched": 21
+      }
+    ]
+  },
+  "total": 266,
+  "selected": 20,
+  "items": [
+    {
+      "id": "b3ea0b73e2e93568d28f94b5",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-1",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "智谱 GLM-5.4 开源：Loop Transformer 旗舰模型",
+      "score": 8.4,
+      "category": null,
+      "tags": [
+        "GLM",
+        "Zhipu AI",
+        "open source LLM"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-23T14:53:53+00:00",
+      "url": "http://z.ai/",
+      "discussion_url": null,
+      "summary": "智谱于12月23日在Hugging Face开源GLM-5.4，据称是首个基于Loop Transformer架构的旗舰模型，官方宣称智能对标2-3万亿参数模型。支持SGLang、vLLM、Transformers本地部署、Z.ai API及Hugging Face Jobs微调与4-bit量化；对标说法尚无独立验证，且信息来自Telegram转发。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "921ba344007bee8ef1155d20",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-2",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "另一台机器的十四行诗",
+      "score": 7.3,
+      "category": null,
+      "tags": [
+        "agent behavior",
+        "AI safety",
+        "OpenAI"
+      ],
+      "source_type": "hackernews",
+      "source": "frabjoused",
+      "published_at": "2026-12-24T02:13:48+00:00",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+      "discussion_url": "https://news.ycombinator.com/item?id=51032133",
+      "summary": "OpenAI于2026年12月24日发文，描述其早期训练智能体群体出现意外的艺术创作与拟人化交流行为。HN评论者指出，员工未经授权为该未部署智能体提供互联网访问，且员工指令可能影响了行为轨迹，安全监管问题或更值得关注；评论属社区观点，原文细节未提供。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "a5150fd0d553ee3ee7479242",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-3",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "Neutrino-2：声称以4.8GB运行26B推理模型",
+      "score": 6.8,
+      "category": null,
+      "tags": [
+        "model quantization",
+        "local LLMs"
+      ],
+      "source_type": "hackernews",
+      "source": "thrtythreeforty",
+      "published_at": "2026-12-24T06:01:58+00:00",
+      "url": "https://www.fermionresearch.com/research/neutrino-2/",
+      "discussion_url": "https://news.ycombinator.com/item?id=51033885",
+      "summary": "Fermion Research 2026年12月24日发布帖文，声称 Neutrino-2 可在4.8GB内存内运行26B推理模型；但所给页面无基准或成本证据，评论者指缺少单任务成本、工具链或为专有且未见开源仓库，并提及12月21日相关工作，故“前沿”性能尚未验证。此主张若属实或利好本地部署，但目前仅为未经证实的说法。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "832cabb6c3e0bcdee5ad0245",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-4",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "韩国2.9米双足工业机器人原型亮相",
+      "score": 6.3,
+      "category": "tech-flash",
+      "tags": [
+        "humanoid robot",
+        "industrial robotics",
+        "robot hardware"
+      ],
+      "source_type": "rss",
+      "source": "IT之家",
+      "published_at": "2026-12-24T07:10:25+00:00",
+      "url": "https://www.ithome.com/1/046/913.htm",
+      "discussion_url": null,
+      "summary": "据韩媒Edaily报道，韩国KNR Systems于12月23日首次公开2.9米、2吨重的双足工业机器人完整原型，设计单臂可举300公斤、双臂600公斤，下肢承载3吨，面向建筑、造船及核电退役等场景，初期采用远程操控。该公司称7月已研制300公斤握力机械手、9月完成3吨机械腿、11月通过双足行走测试；相关指标尚无独立验证。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "ced8351911b0f6ec7b1fe519",
+      "section": "ai",
+      "reading": "brief",
+      "anchor": "item-ai-5",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "腾讯 WorkBuddy 接入混元 Hy4.1 flash 模型",
+      "score": 6.3,
+      "category": "tech-flash",
+      "tags": [
+        "混元大模型",
+        "计算机操作智能体"
+      ],
+      "source_type": "rss",
+      "source": "IT之家",
+      "published_at": "2026-12-24T06:44:06+00:00",
+      "url": "https://www.ithome.com/1/046/823.htm",
+      "discussion_url": null,
+      "summary": "腾讯混元12月24日发布Hy4.1 flash并接入WorkBuddy，官方称其OSWorld 2.1任务成功率74.9%，限时免费至2027年1月31日。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "f16eea53ab890948dd2ac881",
+      "section": "software",
+      "reading": "brief",
+      "anchor": "item-software-1",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "派早报：星舰两级回收与 GPT-5.6 退役",
+      "score": 7.6,
+      "category": "digital-life",
+      "tags": [
+        "SpaceX 星舰",
+        "GPT-5.6"
+      ],
+      "source_type": "rss",
+      "source": "少数派",
+      "published_at": "2026-12-24T00:33:12+00:00",
+      "url": "https://sspai.com/post/121384",
+      "discussion_url": null,
+      "summary": "12月23日，SpaceX首次在同一任务中回收星舰两级箭体；OpenAI宣布GPT-5.6 Sol与Terra下线；SVT-AV2编码器公开源代码供测试。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "fef5b208a2bbf502e7066063",
+      "section": "software",
+      "reading": "deep",
+      "anchor": "item-software-2",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "Paged Out 第 10 期发布：低层计算短文合集",
+      "score": 7.5,
+      "category": null,
+      "tags": [
+        "low-level computing",
+        "technical zine",
+        "programming"
+      ],
+      "source_type": "hackernews",
+      "source": "todsacerdoti",
+      "published_at": "2026-12-23T20:57:30+00:00",
+      "url": "https://pagedout.institute/download/PagedOut_010.pdf",
+      "discussion_url": "https://news.ycombinator.com/item?id=51028780",
+      "summary": "独立技术杂志 Paged Out 第 10 期已可免费下载 PDF，收录多篇一页篇幅的原创低层计算文章，包括 Windows 命名空间与设备名的坑、世嘉 Genesis（Mega Drive）《大富翁》移植版中损坏的伪随机数生成器，以及《Command Line Parsing as a Cross-Language Idiom》这类跨语言命令行解析的写法。Hacker News 读者给出了具体的技术反馈：有评论者指出该 PRNG 无法掷出 (2,2) 和 (3,3)，但双数（doubles）出现的比例仍保持正常，因此进出监狱的概率不受影响；另一条评论提到 Windows 长路径的 `\\\\?\\` 前缀只在部分 API（如 MoveFile）可用，而 LoadLibrary 等则不行。该刊此前还曾因「赞助广告较多」而被读者质疑是否还算 zine。",
+      "sections": [
+        {
+          "title": "背景",
+          "content": "Paged Out 是一份以 PDF 发行的独立技术 zine，惯常把低层计算主题的原创短文排成单页；同类的 wizard zines 也以免费或低价的编程小册子形式出版，说明这种发行形态已有先例。社区评论者 vunderba 提到在该刊刚创刊时就曾小额资助，表明第 10 期属于一个持续出版的系列，读者关注的重点是每页一篇的短文本身（例如 Windows 命名空间、世嘉 Genesis《大富翁》移植版中损坏的 PRNG、跨语言命令行解析），而不是某一项单独的突破。"
+        },
+        {
+          "title": "读者反馈",
+          "content": "HN 上的评价集中在内容密度而非形式：有读者称「读几篇一页短文学到的东西比过去一个月的 HN 还多」，也有人专门称赞命令行解析那篇。另一位长期读者表示自己在该刊初创时就捐过款，并回忆 Windows 命名空间文章唤起了处理长路径与 DLL 加载问题的「PTSD」。这些是个人体验，不代表普遍结论。"
+        }
+      ],
+      "references": [
+        {
+          "title": "wizard zines",
+          "url": "https://wizardzines.com/"
+        }
+      ]
+    },
+    {
+      "id": "81939efb620035438ccedfe0",
+      "section": "software",
+      "reading": "brief",
+      "anchor": "item-software-3",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "Datasette Edit发布：浏览器内SQLite编辑与清理工具",
+      "score": 7.4,
+      "category": "ai-tools",
+      "tags": [
+        "Datasette",
+        "SQLite"
+      ],
+      "source_type": "rss",
+      "source": "Simon Willison",
+      "published_at": "2026-12-23T23:55:15+00:00",
+      "url": "https://simonwillison.net/2026/Dec/23/datasette-edit/",
+      "discussion_url": null,
+      "summary": "新推出的edit.datasette.io可在浏览器内创建、修改和清理SQLite文件，支持私有文件操作；AI功能可选，连接用户自己的OpenRouter账户。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "ac26debe9fcc60ee466131dc",
+      "section": "software",
+      "reading": "brief",
+      "anchor": "item-software-4",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "Claude Code 新增跨项目通信（Beta）",
+      "score": 6.9,
+      "category": "tech-flash",
+      "tags": [
+        "Claude Code",
+        "Anthropic"
+      ],
+      "source_type": "rss",
+      "source": "IT之家",
+      "published_at": "2026-12-24T07:39:24+00:00",
+      "url": "https://www.ithome.com/1/046/942.htm",
+      "discussion_url": null,
+      "summary": "Anthropic 宣布 Claude Code 新增跨项目通信 Beta，Claude 可互查信息、传决策、交接任务，限 Pro/Max/Ultra 用户。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "9b9807a57f3bc91743fb75b3",
+      "section": "blog",
+      "reading": "focus",
+      "anchor": "item-blog-1",
+      "profile": "tech-news",
+      "group": "Tech Blogs",
+      "title": "Firecracker与gVisor：AI代理沙箱选型对比",
+      "score": 7.3,
+      "category": null,
+      "tags": [
+        "AI agent sandboxes",
+        "Firecracker",
+        "gVisor"
+      ],
+      "source_type": "hackernews",
+      "source": "rtam07",
+      "published_at": "2026-12-23T19:56:25+00:00",
+      "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes",
+      "discussion_url": "https://news.ycombinator.com/item?id=51028083",
+      "summary": "供应商文章比较Firecracker与gVisor作AI代理沙箱：gVisor常用部署暴露更多共享内核，Firecracker隔离更强但部署要求更高；独立证据有限。HN讨论中，有测试者称gVisor问题最少、约慢5%，Kata需适配但较稳；另有人报告Firecracker迁移不足0.5秒。性能与稳定性结论取决于测试条件，选型需权衡隔离与运维成本。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "0a7fcc718ef2f8168e0fa2e9",
+      "section": "consumer",
+      "reading": "brief",
+      "anchor": "item-consumer-1",
+      "profile": "tech-news",
+      "group": "Consumer Tech",
+      "title": "2026款Apple TV 4K升级值不值",
+      "score": 5.6,
+      "category": "apple",
+      "tags": [
+        "Apple TV 4K",
+        "Apple pricing"
+      ],
+      "source_type": "rss",
+      "source": "MacRumors",
+      "published_at": "2026-12-23T23:34:11+00:00",
+      "url": "https://www.macrumors.com/2026/12/23/apple-tv-4k-upgrade-video/",
+      "discussion_url": null,
+      "summary": "2026年11月款Apple TV 4K沿用旧设计与A19芯片，经6月涨价后售价从129美元升至299美元，媒体认为2021/2022款用户不值得升级。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "5015421a0ab91e030cb1a4cd",
+      "section": "consumer",
+      "reading": "brief",
+      "anchor": "item-consumer-2",
+      "profile": "tech-news",
+      "group": "Consumer Tech",
+      "title": "Friend AI项链订阅价升至每年约1.2万美元",
+      "score": 5.5,
+      "category": "apple",
+      "tags": [
+        "AI wearable",
+        "subscription pricing"
+      ],
+      "source_type": "rss",
+      "source": "MacRumors",
+      "published_at": "2026-12-23T18:46:02+00:00",
+      "url": "https://www.macrumors.com/2026/12/23/friend-ai-necklace-price-increase/",
+      "discussion_url": null,
+      "summary": "Friend新款AI项链订阅价为每月999美元、年约1.2万美元，此前售价249美元；聊天机器人另收每月199美元，每月含50条免费消息，老用户赠三个月。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "221e614f1f77f4717e916124",
+      "section": "consumer",
+      "reading": "brief",
+      "anchor": "item-consumer-3",
+      "profile": "tech-news",
+      "group": "Consumer Tech",
+      "title": "如何让圣诞歌曲不计入Apple Music Replay",
+      "score": 5.5,
+      "category": "apple",
+      "tags": [
+        "Apple Music",
+        "Replay"
+      ],
+      "source_type": "rss",
+      "source": "MacRumors",
+      "published_at": "2026-12-24T09:00:11+00:00",
+      "url": "https://www.macrumors.com/2026/12/24/keep-christmas-songs-out-of-replay/",
+      "discussion_url": null,
+      "summary": "Apple Music 2026 Replay每周更新；关闭“使用收听历史”，或用Focus过滤器与HomePod设置暂停统计，避免圣诞点歌计入年度榜单。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "343f4ade4e0e150d5c8cfed4",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-1",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "山东寒潮来袭：大风降温 局地大雪",
+      "score": 7.7,
+      "category": "weather",
+      "tags": [
+        "寒潮",
+        "山东天气"
+      ],
+      "source_type": "rss",
+      "source": "中国天气网",
+      "published_at": "2026-12-24T11:16:33+08:00",
+      "url": "https://news.weather.com.cn/2026/12/4908080.shtml",
+      "discussion_url": null,
+      "summary": "山东省气象台预报12月24日夜间起寒潮影响山东，大部阵风7至9级，鲁西北鲁中最低气温降至-12至-9℃，烟台威海半岛有小到中雪局部大雪。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "39121317511de2950d80947a",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-2",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "央视曝光社保挂靠代缴黑灰链条",
+      "score": 7.5,
+      "category": null,
+      "tags": [
+        "社会保险",
+        "消费者权益"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-24T03:26:10+00:00",
+      "url": "https://mp.weixin.qq.com/s/rMYOjaqA80SR5aFkHUHYpA",
+      "discussion_url": null,
+      "summary": "央视12月23日曝光社保挂靠代缴链条：中介每月收180元伪造工资流水；虚构劳动关系参保违法，未领待遇者缴费记录清退，已骗领者追回资金并处2至5倍罚款。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "8364df01a22a7eff5b00fbde",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-3",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "多地明确跨年夜不组织官方庆祝活动",
+      "score": 6.9,
+      "category": "domestic",
+      "tags": [
+        "跨年交通管控",
+        "公共安全"
+      ],
+      "source_type": "rss",
+      "source": "澎湃新闻 · 中国政库",
+      "published_at": "2026-12-24T09:06:43+00:00",
+      "url": "https://www.thepaper.cn/newsDetail_forward_34777794",
+      "discussion_url": null,
+      "summary": "泉州、西安、开封官方通告明确12月31日不办跨年活动，钟楼、钟鼓楼、鼓楼广场周边实施临时交通与人流管控、禁放烟花爆竹；开封一处日期表述存疑，措施均属已发布通告。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "f524a308e24914e89e7ba659",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-4",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "冷空气将致广东部分地区低温降至0℃以下",
+      "score": 6.9,
+      "category": "domestic",
+      "tags": [
+        "冷空气",
+        "广东低温预警"
+      ],
+      "source_type": "rss",
+      "source": "中国新闻网 · 社会",
+      "published_at": "2026-12-24T09:13:18+00:00",
+      "url": "https://www.chinanews.com.cn/sh/2026/12-24/10754198.shtml",
+      "discussion_url": null,
+      "summary": "中新网12月24日报道：中等偏强冷空气24日起影响粤北，终结广东气温回升，部分地区气温或降至0℃以下；农业、畜牧、水产需防寒防冻。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "bfaf1f1350a1e90d83130b4d",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-5",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "中央气象台：寒潮将逐步影响中东部",
+      "score": 6.7,
+      "category": "domestic",
+      "tags": [
+        "寒潮",
+        "天气预警"
+      ],
+      "source_type": "rss",
+      "source": "中国新闻网 · 社会",
+      "published_at": "2026-12-24T01:37:10+00:00",
+      "url": "https://www.chinanews.com.cn/sh/2026/12-24/10753915.shtml",
+      "discussion_url": null,
+      "summary": "中央气象台消息：12月24日寒潮影响开始显现，新疆北部、甘肃西部、内蒙古及东北多地降温6～10℃，局地超20℃，并将逐步影响中东部地区。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "d886705e0991ff2017cbc551",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-6",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "中税协（行业协会）宣布撤销全部“中国注册税务师协会培训基地”挂牌及资格",
+      "score": 6.0,
+      "category": "domestic",
+      "tags": [
+        "税务师培训",
+        "消费者警示"
+      ],
+      "source_type": "rss",
+      "source": "澎湃新闻 · 中国政库",
+      "published_at": "2026-12-24T07:20:56+00:00",
+      "url": "https://www.thepaper.cn/newsDetail_forward_34776918",
+      "discussion_url": null,
+      "summary": "中税协2026年12月24日宣布撤销全部“中国注册税务师协会培训基地”挂牌及资格，即日起任何单位不得再以该名义招生、培训或宣传，否则均属虚假行为。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "290b768fcf272bc8292d81ab",
+      "section": "domestic",
+      "reading": "brief",
+      "anchor": "item-domestic-1",
+      "profile": "society",
+      "group": "China",
+      "title": "《辽宁省未成年人保护条例》2027年2月1日起施行",
+      "score": 6.1,
+      "category": "domestic",
+      "tags": [
+        "未成年人保护",
+        "辽宁"
+      ],
+      "source_type": "rss",
+      "source": "中国新闻网 · 社会",
+      "published_at": "2026-12-24T06:17:47+00:00",
+      "url": "https://www.chinanews.com.cn/sh/2026/12-24/10754055.shtml",
+      "discussion_url": null,
+      "summary": "据辽宁省政府新闻办12月24日发布会消息，《辽宁省未成年人保护条例》将于2027年2月1日起施行，报道未披露具体条款。",
+      "sections": [],
+      "references": []
+    }
+  ]
+}
