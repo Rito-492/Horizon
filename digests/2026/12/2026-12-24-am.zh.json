@@ -27,7 +27,7 @@
     },
     "attempted_by_section": {
       "ai": 5,
-      "domestic": 8,
+      "domestic": 6,
       "blog": 3,
       "life": 4,
       "software": 4,
@@ -36,7 +36,7 @@
     },
     "passed": 32,
     "deduplicated": 29,
-    "attempted": 27,
+    "attempted": 25,
     "failed": 1,
     "collectors": [
       {
@@ -67,7 +67,7 @@
     ]
   },
   "total": 293,
-  "selected": 26,
+  "selected": 24,
   "items": [
     {
       "id": "8b31346302beda2b174fc5e7",
@@ -610,56 +610,10 @@
       "references": []
     },
     {
-      "id": "4f08dec2d3bb5da4f5ee3df4",
-      "section": "domestic",
-      "reading": "brief",
-      "anchor": "item-domestic-5",
-      "profile": "society",
-      "group": "China",
-      "title": "重庆市政府党组会议拥护对胡衡华处分决定",
-      "score": 5.9,
-      "category": "domestic",
-      "tags": [
-        "胡衡华",
-        "反腐"
-      ],
-      "source_type": "rss",
-      "source": "澎湃新闻 · 中国政库",
-      "published_at": "2026-12-23T15:01:50+00:00",
-      "url": "https://www.thepaper.cn/newsDetail_forward_34772032",
-      "discussion_url": null,
-      "summary": "重庆市政府党组近日召开会议，通报并表示拥护中央纪委国家监委对胡衡华开除党籍、开除公职的处分决定，要求以案为戒推进全面从严治党；报道未披露其具体违纪违法事实。",
-      "sections": [],
-      "references": []
-    },
-    {
-      "id": "10dbf2400a24f71bed8cbba5",
-      "section": "domestic",
-      "reading": "brief",
-      "anchor": "item-domestic-6",
-      "profile": "society",
-      "group": "China",
-      "title": "重庆市委常委会表态拥护胡衡华“双开”决定",
-      "score": 5.8,
-      "category": "domestic",
-      "tags": [
-        "胡衡华",
-        "反腐"
-      ],
-      "source_type": "rss",
-      "source": "澎湃新闻 · 中国政库",
-      "published_at": "2026-12-23T13:07:10+00:00",
-      "url": "https://www.thepaper.cn/newsDetail_forward_34771479",
-      "discussion_url": null,
-      "summary": "重庆市委常委会近日召开会议，通报中央纪委国家监委对胡衡华开除党籍、开除公职的处分决定，与会者表示坚决拥护，并要求以案为鉴推进全面从严治党。",
-      "sections": [],
-      "references": []
-    },
-    {
       "id": "c2529a783bbf57ba6452f794",
       "section": "domestic",
       "reading": "brief",
-      "anchor": "item-domestic-7",
+      "anchor": "item-domestic-5",
       "profile": "society",
       "group": "China",
       "title": "上海出租汽车新规施行初期运行平稳",
@@ -682,7 +636,7 @@
       "id": "11fb7fa196a732bcbaad5940",
       "section": "domestic",
       "reading": "brief",
-      "anchor": "item-domestic-8",
+      "anchor": "item-domestic-6",
       "profile": "society",
       "group": "China",
       "title": "首位进驻中国空间站外籍航天员在国新办讲述任务经历",
