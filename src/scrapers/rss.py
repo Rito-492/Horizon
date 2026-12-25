@@ -15,7 +15,7 @@ import httpx
 import feedparser
 
 from .base import URL_IS_FALLBACK_KEY, BaseScraper, FetchResult
-from .publisher_feeds import publisher_entries
+from .publisher_feeds import juya_stories, publisher_entries
 from ..links import public_url
 from ..extractors import ExtractorRegistry
 from ..models import ContentItem, SourceType, RSSSourceConfig
@@ -190,7 +190,7 @@ class RSSScraper(BaseScraper):
             await asyncio.sleep(delay)
         response.raise_for_status()
         feed_info = {}
-        if source.feed_format == "rss":
+        if source.feed_format in {"rss", "juya"}:
             feed = feedparser.parse(response.content, response_headers=dict(response.headers))
             if feed.bozo and not feed.entries and not isinstance(
                 feed.bozo_exception, feedparser.NonXMLContentType
@@ -199,6 +199,17 @@ class RSSScraper(BaseScraper):
 
             entries = feed.entries
             feed_info = feed.feed
+            if source.feed_format == "juya":
+                entries = []
+                for index, issue in enumerate(feed.entries, 1):
+                    try:
+                        published = self._parse_date(issue)
+                        if not published:
+                            raise ValueError("Missing Juya publication date")
+                        if since <= published <= datetime.now(timezone.utc):
+                            entries.extend(juya_stories(issue))
+                    except (KeyError, IndexError, TypeError, ValueError) as exc:
+                        result.failures[f"{source.name}/issue:{index}"] = str(exc)
         else:
             entries = await publisher_entries(source, response, since, self.client, result.failures)
 

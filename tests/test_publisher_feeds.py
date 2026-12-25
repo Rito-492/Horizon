@@ -105,3 +105,23 @@ def test_lmsys_index_uses_publication_date_and_only_local_slugs(monkeypatch):
     assert entry.content == "Inference"
     assert entry.published_at == datetime(2025, 1, 2, tzinfo=timezone.utc)
     assert len(result.failures) == 1
+
+
+def test_juya_splits_only_current_story_bodies(monkeypatch):
+    body = """<h3>概览</h3><ul><li><a href="https://example.com/a">重复</a></li></ul>
+    <h3><a href="https://example.com/a">模型发布</a> <code>#1</code></h3>
+    <blockquote>摘要</blockquote><p>详情</p><p>相关链接：</p>
+    <h3><a href="https://example.com/b">工具更新</a></h3><p>新功能</p>
+    <hr><p>查看网页全文</p>"""
+    index = f"""<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+    <channel><item><pubDate>Thu, 02 Jan 2025 01:00:00 GMT</pubDate>
+    <content:encoded><![CDATA[{body}]]></content:encoded></item>
+    <item><pubDate>Wed, 01 Jan 2025 01:00:00 GMT</pubDate>
+    <content:encoded><![CDATA[{body}]]></content:encoded></item>
+    </channel></rss>"""
+    result = asyncio.run(fetch(monkeypatch, "juya", index, {}))
+    first, second = result.items
+    assert not result.failures and first.id != second.id
+    assert first.title == "模型发布" and str(first.url) == "https://example.com/a"
+    assert first.content == "摘要\n详情"
+    assert second.content == "新功能"

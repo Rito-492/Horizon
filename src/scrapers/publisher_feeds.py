@@ -81,6 +81,31 @@ def _article(kind: str, html: str) -> tuple[datetime, str]:
     return published, text
 
 
+def juya_stories(issue: dict) -> list[dict]:
+    """Split a Juya issue at linked story headings, ignoring the overview and footer."""
+    page = BeautifulSoup(issue["content"][0]["value"], "html.parser")
+    stories = []
+    for heading in page.select("h3"):
+        link = heading.select_one("a[href]")
+        if not link or not link.get_text(strip=True):
+            continue
+        paragraphs = []
+        for block in heading.find_next_siblings():
+            if block.name in {"h1", "h2", "h3", "hr"}:
+                break
+            if block.name in {"blockquote", "p"}:
+                text = block.get_text(strip=True)
+                if text.startswith("相关链接"):
+                    break
+                if text:
+                    paragraphs.append(text)
+        stories.append(dict(title=link.get_text(strip=True), link=link["href"],
+                            summary="\n".join(paragraphs), published=issue["published"]))
+    if not stories:
+        raise ValueError("Missing Juya story headings")
+    return stories
+
+
 def _lmsys_entries(html: str, since: datetime, failures: dict[str, str]) -> list[dict]:
     """Read the Next.js post list without executing publisher scripts."""
     chunks = []

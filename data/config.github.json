@@ -76,6 +76,14 @@
         "profile": "tech-news"
       },
       {
+        "name": "橘鸦AI早报",
+        "url": "https://daily.juya.uk/rss.xml",
+        "feed_format": "juya",
+        "enabled": true,
+        "category": "ai-tools",
+        "profile": "tech-news"
+      },
+      {
         "name": "LMSYS Blog",
         "url": "https://www.lmsys.org/blog/",
         "feed_format": "lmsys",
