@@ -76,6 +76,15 @@
         "profile": "tech-news"
       },
       {
+        "name": "LMSYS Blog",
+        "url": "https://www.lmsys.org/blog/",
+        "feed_format": "lmsys",
+        "enabled": true,
+        "category": "llm-inference",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
         "name": "vLLM Blog",
         "url": "https://vllm.ai/blog/rss.xml",
         "enabled": true,

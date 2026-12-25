@@ -87,3 +87,21 @@ def test_paper_external_syndication_does_not_consume_article_budget(monkeypatch)
     }))
     assert [i.title for i in result.items] == ["报道"]
     assert not result.failures
+
+
+def test_lmsys_index_uses_publication_date_and_only_local_slugs(monkeypatch):
+    post = dict(slug="2025-01-01-sglang", title="SGLang", date="Jan 2, 2025", excerpt="Inference")
+    data = json.dumps({"posts": [
+        post, post, dict(post, slug="../elsewhere"),
+        dict(post, slug="old", date="January 1, 2025 (Updated on January 2)"),
+    ]})
+    index = "".join(
+        f"<script>self.__next_f.push({json.dumps([1, chunk])})</script>"
+        for chunk in (data[:24], data[24:])
+    )
+    result = asyncio.run(fetch(monkeypatch, "lmsys", index, {}))
+    entry, = result.items
+    assert str(entry.url) == "https://www.lmsys.org/blog/2025-01-01-sglang/"
+    assert entry.content == "Inference"
+    assert entry.published_at == datetime(2025, 1, 2, tzinfo=timezone.utc)
+    assert len(result.failures) == 1

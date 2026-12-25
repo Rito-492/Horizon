@@ -81,10 +81,47 @@ def _article(kind: str, html: str) -> tuple[datetime, str]:
     return published, text
 
 
+def _lmsys_entries(html: str, since: datetime, failures: dict[str, str]) -> list[dict]:
+    """Read the Next.js post list without executing publisher scripts."""
+    chunks = []
+    prefix = "self.__next_f.push("
+    for script in BeautifulSoup(html, "html.parser").select("script"):
+        if script.text.startswith(prefix + "[1,"):
+            payload, _ = json.JSONDecoder().raw_decode(script.text[len(prefix):])
+            chunks.append(payload[1])
+    _, marker, data = "".join(chunks).partition('"posts":')
+    if not marker:
+        raise ValueError("Missing LMSYS post index")
+    posts, _ = json.JSONDecoder().raw_decode(data.lstrip())
+    if not isinstance(posts, list) or not posts:
+        raise ValueError("Invalid LMSYS post index")
+
+    entries = {}
+    now = datetime.now(timezone.utc)
+    for index, post in enumerate(posts, 1):
+        try:
+            slug = post["slug"]
+            if not re.fullmatch(r"[A-Za-z0-9_.-]+", slug) or slug in {".", ".."}:
+                raise ValueError("Invalid LMSYS slug")
+            # The publisher supplies a calendar date only, sometimes different from the slug.
+            date = post["date"].split(" (Updated")[0].strip()
+            pattern = "%b %d, %Y" if len(date.partition(" ")[0]) == 3 else "%B %d, %Y"
+            published = datetime.strptime(date, pattern).replace(tzinfo=timezone.utc)
+            if since <= published <= now:
+                entries[slug] = dict(link=f"https://www.lmsys.org/blog/{slug}/",
+                                     title=post["title"], published=format_datetime(published),
+                                     summary=post.get("excerpt") or "")
+        except (KeyError, TypeError, ValueError) as exc:
+            failures[f"LMSYS Blog/entry:{index}"] = str(exc)
+    return list(entries.values())
+
+
 async def publisher_entries(
     source: RSSSourceConfig, response: httpx.Response, since: datetime,
     client: httpx.AsyncClient, failures: dict[str, str],
 ) -> list[dict]:
+    if source.feed_format == "lmsys":
+        return _lmsys_entries(response.text, since, failures)
     links = _links(source.feed_format, response, since)
     entries = []
     limit = source.candidate_limit or 10

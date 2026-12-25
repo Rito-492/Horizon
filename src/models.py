@@ -313,7 +313,7 @@ class RSSSourceConfig(BaseModel):
     enabled: bool = True
     category: Optional[str] = None
     content_extractor: Optional[str] = None
-    feed_format: Literal["rss", "gov_policy", "china_weather", "thepaper"] = "rss"
+    feed_format: Literal["rss", "gov_policy", "china_weather", "thepaper", "lmsys"] = "rss"
     edition_priority: Literal["normal", "weekly", "monthly", "preferred"] = "normal"
     candidate_limit: Optional[int] = Field(default=None, gt=0)
     use_feed_date: bool = False
