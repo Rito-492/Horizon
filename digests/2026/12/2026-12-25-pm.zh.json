@@ -1,0 +1,571 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-25",
+  "edition": "pm",
+  "language": "zh",
+  "run": {
+    "generated_at": "2026-12-25T11:28:13.790515+00:00",
+    "candidates": 122,
+    "analysis_failures": 0,
+    "by_section": {
+      "blog": 2,
+      "software": 22,
+      "world": 3,
+      "ai": 12,
+      "consumer": 6,
+      "domestic": 6,
+      "life": 8
+    },
+    "passed_by_section": {
+      "blog": 1,
+      "software": 19,
+      "ai": 11,
+      "consumer": 6,
+      "domestic": 5,
+      "life": 8
+    },
+    "attempted_by_section": {
+      "blog": 1,
+      "software": 6,
+      "life": 3,
+      "ai": 4,
+      "consumer": 4,
+      "domestic": 2
+    },
+    "passed": 50,
+    "deduplicated": 50,
+    "attempted": 20,
+    "failed": 0,
+    "collectors": [
+      {
+        "name": "GitHub",
+        "status": "success",
+        "fetched": 1
+      },
+      {
+        "name": "Hacker News",
+        "status": "success",
+        "fetched": 9
+      },
+      {
+        "name": "RSS Feeds",
+        "status": "success",
+        "fetched": 263
+      },
+      {
+        "name": "Reddit",
+        "status": "failure",
+        "fetched": 0
+      },
+      {
+        "name": "Telegram",
+        "status": "success",
+        "fetched": 22
+      }
+    ]
+  },
+  "total": 295,
+  "selected": 20,
+  "items": [
+    {
+      "id": "328fe71527e1683ea51b67c2",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-1",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "Google DeepMind 等发布 Gemini 4 医学能力报告",
+      "score": 7.4,
+      "category": "ai-tools",
+      "tags": [
+        "Gemini",
+        "medical AI",
+        "benchmark evaluation"
+      ],
+      "source_type": "rss",
+      "source": "橘鸦AI早报",
+      "published_at": "2026-12-25T01:25:54+00:00",
+      "url": "https://arxiv.org/html/2612.38225",
+      "discussion_url": null,
+      "summary": "2026年12月25日发布的 arXiv 报告称，Gemini 4 系列在最高推理强度下领跑 12 项医疗基准中的 10 项，并在离线测试中从 30 次处方检查中发现 23 次预设错误、在一例未确诊新生儿病例中找出可能有诊断价值的基因变异。审计发现事实错误与护理计划遗漏，作者称尚不能直接用于患者护理；该结果为开发者合作方自评，尚待独立复现。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "6e8558b634dfe9443e43ce02",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-2",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "腾讯混元发布 Hy4.1 flash 模型",
+      "score": 7.3,
+      "category": "digital-life",
+      "tags": [
+        "腾讯混元",
+        "Hy4.1 flash",
+        "Agent智能体"
+      ],
+      "source_type": "rss",
+      "source": "少数派",
+      "published_at": "2026-12-25T00:49:03+00:00",
+      "url": "https://sspai.com/post/121513",
+      "discussion_url": null,
+      "summary": "腾讯混元12月24日发布并开放Hy4.1 flash模型权重，重点提升日常办公、前端编程与自动电脑操作，API定价维持前代不变。据腾讯介绍，OSWorld 2.1成功率由68.1%升至74.9%；据第三方Arena数据，其排名升至第39位，但单次任务中位成本由0.03美元增至0.06美元。核心性能提升多为厂商自述。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "8962dca078fadae9e7516b78",
+      "section": "ai",
+      "reading": "brief",
+      "anchor": "item-ai-3",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "Artificial Analysis 公布 DeepRSI v1.1 评测结果",
+      "score": 6.9,
+      "category": "ai-tools",
+      "tags": [
+        "AI agent benchmark",
+        "AI evaluation"
+      ],
+      "source_type": "rss",
+      "source": "橘鸦AI早报",
+      "published_at": "2026-12-25T01:25:54+00:00",
+      "url": "https://artificialanalysis.ai/articles/deeprsi-v1-1",
+      "discussion_url": null,
+      "summary": "Artificial Analysis公布DeepRSI v1.1：13项任务限48小时，Opus 5.6以1987 Elo居首，7/11模型因违规部分得零分。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "480b2a2dc43f380ba17d9e47",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-4",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "腾讯发布并开源多模态模型 Hy4.1 flash",
+      "score": 7.1,
+      "category": "ai-tools",
+      "tags": [
+        "腾讯混元",
+        "多模态模型",
+        "computer use"
+      ],
+      "source_type": "rss",
+      "source": "橘鸦AI早报",
+      "published_at": "2026-12-25T01:25:54+00:00",
+      "url": "https://hunyuan.tencent.com/model/hy-model/update-log",
+      "discussion_url": null,
+      "summary": "腾讯发布并开源多模态模型Hy4.1 flash，约220B总参、12B激活，支持1M上下文并开放INT4量化权重。腾讯自报其OSWorld 2.1任务成功率74.9%，较前代提升6.8个百分点，属厂商数据、尚缺第三方复现。已接入WorkBuddy限时免费至2027年1月31日，并静默优化Hy4的过度思考与token效率。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "43cf968b3994f57ea9e63a9a",
+      "section": "software",
+      "reading": "focus",
+      "anchor": "item-software-1",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "上游 anacron 疑遭后门植入，多个发行版受影响",
+      "score": 9.1,
+      "category": null,
+      "tags": [
+        "anacron",
+        "supply chain attack",
+        "Linux security"
+      ],
+      "source_type": "hackernews",
+      "source": "amlweems",
+      "published_at": "2026-12-24T19:48:05+00:00",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+      "discussion_url": "https://news.ycombinator.com/item?id=51041924",
+      "summary": "据 oss-security 讨论，anacron 上游自2025年12月起被植入后门，影响2.3-46至2.3-53。Ubuntu 26.10与Kali已受影响，Ubuntu 26.10桌面默认安装；Debian stable（trixie为2.3-43）不受影响。后门从/tmp读取载荷，合并审查过程及攻击目标仍在讨论，用户应核查版本与包来源。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "f4de0a932cb58ea7a187a70a",
+      "section": "software",
+      "reading": "brief",
+      "anchor": "item-software-2",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "vLLM v0.36.0 正式发布",
+      "score": 8.4,
+      "category": null,
+      "tags": [
+        "vllm",
+        "LLM inference"
+      ],
+      "source_type": "github",
+      "source": "khluu",
+      "published_at": "2026-12-25T10:21:27+00:00",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+      "discussion_url": null,
+      "summary": "vLLM官方于2026年12月25日发布v0.36.0，含1055次提交，新增Qwen4 MoE等模型、Hopper原生FP8-KV注意力及CAKE后端。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "441a5f36bda712e4ad52bfe3",
+      "section": "software",
+      "reading": "deep",
+      "anchor": "item-software-3",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "0点击 AirDrop 攻击链：TLS 证书校验缺陷结合 PDF 查看器漏洞",
+      "score": 8.4,
+      "category": null,
+      "tags": [
+        "AirDrop",
+        "iOS security",
+        "exploit chain"
+      ],
+      "source_type": "hackernews",
+      "source": "tech234a",
+      "published_at": "2026-12-24T21:42:31+00:00",
+      "url": "https://calif.io/research/airdrop",
+      "discussion_url": "https://news.ycombinator.com/item?id=51043148",
+      "summary": "安全研究人员公布了一条完整的 0 点击 AirDrop 攻击链：以 iOS 上的 TLS 证书校验缺陷为入口，配合一个 PDF 查看器漏洞，实现无需用户交互的远程触发。研究同时指出，iOS 27.3.1 的修复只让 i == 0 时的畸形证书校验变为致命处理，当 i > 0 时畸形证书仍被静默跳过，因此该补丁对这条链的阻断效果存疑。这是一份单一研究团队的披露报告，攻击链的完整可复现性与实际蠕虫化风险仍待独立验证。",
+      "sections": [
+        {
+          "title": "背景",
+          "content": "AirDrop 是苹果在 iOS、macOS 等系统上基于无线自组网的近场文件分享服务，其免确认接收路径历来是攻击面（tool-1-1）。本条研究涉及的 TLS 证书校验修复此前已有铺垫：Horizon 12 月 23 日的日报曾报道 27.3.1 与 18.7.13 版本修复了网络拦截类漏洞（tool-2-1），而本次讨论指出该修复仅让 i == 0 的畸形证书校验失败变为致命错误，i > 0 时仍被静默跳过。"
+        },
+        {
+          "title": "对已升级设备的验证要求",
+          "content": "依赖 AirDrop 的企业与安全团队不能仅凭已升级到 iOS 27.3.1 就认定风险消除：应针对 i > 0 时静默跳过畸形证书的路径重新验证该攻击链是否仍可走通，并在验证完成前对不受控网络环境中的 AirDrop 暴露面加以限制。"
+        },
+        {
+          "title": "讨论聚焦补丁范围与沙箱缺失",
+          "content": "评论者 xyzmrm 意外地指出 27.3.1 补丁只让 i == 0 变为致命处理、i > 0 仍静默跳过畸形证书，cromka 则质疑 iOS 为何未把频繁出问题的 PDF 查看器组件放入沙箱；londons_explore 关于感染速度的推演属于假设性担忧，并非已验证的攻击结果。"
+        }
+      ],
+      "references": [
+        {
+          "title": "AirDrop - Wikipedia",
+          "url": "https://en.m.wikipedia.org/wiki/AirDrop"
+        },
+        {
+          "title": "2026-12-23 — 苹果似已停止 iPhone 的 iOS 26 安全更新",
+          "url": "https://www.macrumors.com/2026/12/22/apple-appears-to-have-ended-ios-26-updates/"
+        }
+      ]
+    },
+    {
+      "id": "e85016bab1e7a3a6deb64d50",
+      "section": "software",
+      "reading": "brief",
+      "anchor": "item-software-4",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "开源AV2编码器SVT-AV2 v0.1发布",
+      "score": 7.6,
+      "category": "tech-flash",
+      "tags": [
+        "视频编码",
+        "开源项目"
+      ],
+      "source_type": "rss",
+      "source": "IT之家",
+      "published_at": "2026-12-25T08:27:08+00:00",
+      "url": "https://www.ithome.com/1/047/567.htm",
+      "discussion_url": null,
+      "summary": "IT之家报道：AOMedia软件实现工作组12月24日发布开源AV2编码器SVT-AV2 v0.1，支持x86-64/ARM64，实时编码、HDR元数据等仍缺。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "2d5bb80a97f90d11c8d28964",
+      "section": "software",
+      "reading": "brief",
+      "anchor": "item-software-5",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "Anthropic开源srt沙箱测试版",
+      "score": 7.5,
+      "category": "github-trending",
+      "tags": [
+        "sandboxing",
+        "AI agent security"
+      ],
+      "source_type": "rss",
+      "source": "GitHub Trending - Daily",
+      "published_at": "2026-12-25T07:15:21+00:00",
+      "url": "https://github.com/anthropics/sandbox-runtime",
+      "discussion_url": null,
+      "summary": "Anthropic开源Sandbox Runtime（srt）测试版，用系统级沙箱与代理网络过滤限制AI代理和MCP服务器的文件及网络访问。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "0da6d1fdbac3f17ab948eaf1",
+      "section": "software",
+      "reading": "brief",
+      "anchor": "item-software-6",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "ZeroTier 称系统遭未授权访问，建议用户重建网络",
+      "score": 7.4,
+      "category": null,
+      "tags": [
+        "ZeroTier",
+        "security incident"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-25T04:13:56+00:00",
+      "url": "https://status.zerotier.com/posts/details/PEAUZTB",
+      "discussion_url": null,
+      "summary": "ZeroTier称2026年12月18至22日系统遭未授权访问，涉内部网络、数据库及有限账单数据，控制器密钥是否被访问未确认，建议用户重建网络并重置双因素认证。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "04baf97aeb7ef26e1132cf03",
+      "section": "blog",
+      "reading": "deep",
+      "anchor": "item-blog-1",
+      "profile": "tech-blog",
+      "group": "Tech Blogs",
+      "title": "科技爱好者周刊（第 425 期）：数学末日",
+      "score": 0.0,
+      "category": "weekly",
+      "tags": [
+        "AI与数学",
+        "科技周刊"
+      ],
+      "source_type": "rss",
+      "source": "科技爱好者周刊",
+      "published_at": "2026-12-25T00:21:46+00:00",
+      "url": "http://www.ruanyifeng.com/blog/2026/12/weekly-issue-425.html",
+      "discussion_url": null,
+      "summary": "",
+      "sections": [
+        {
+          "title": "头条背景",
+          "content": "本期头条介绍“数学末日”追踪网站：2026年初百道未解难题已解46道，其中45道由AI证明。阮一峰据此推测AI或将解决全部难题，并以AlphaGo后的围棋类比，讨论以解题为核心的学术评价体系将难以为继。该数据未经交叉验证，作者亦仅作推测。"
+        },
+        {
+          "title": "精选工具与资源",
+          "content": "Dropflow：独立实现的CSS引擎，可在浏览器外渲染CSS，适合后端生成PDF或图像。PostgreSQL 实例教程：以简短SQL示例配.sql文件学数据库。binvis.io：上传二进制文件即可查看字节可视化图。"
+        },
+        {
+          "title": "谁该读",
+          "content": "适合关注AI对科研与开发流程影响的读者，也适合想快速获取开源工具与学习资源的开发者。对数学从业者，可作为观察学术生态变化的参考，但需自行核验相关数据。"
+        }
+      ],
+      "references": []
+    },
+    {
+      "id": "b90256e6ad8b26af643ea676",
+      "section": "consumer",
+      "reading": "brief",
+      "anchor": "item-consumer-1",
+      "profile": "tech-news",
+      "group": "Consumer Tech",
+      "title": "高盛：AI热潮或继续推高电脑和智能手机价格",
+      "score": 6.6,
+      "category": null,
+      "tags": [
+        "AI data centers",
+        "hardware prices"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-25T06:03:33+00:00",
+      "url": "https://www.businessinsider.com/goldman-sachs-ai-inflation-computers-smartphones-prices-2026-12",
+      "discussion_url": null,
+      "summary": "高盛预计，AI数据中心推高内存价格，2026年涨约300%；至2027年底电脑、手机价格或分别涨约10%、5%，2028年电脑价或回落最多3%。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "a1c4fc78840abc888b2ae282",
+      "section": "consumer",
+      "reading": "brief",
+      "anchor": "item-consumer-2",
+      "profile": "tech-news",
+      "group": "Consumer Tech",
+      "title": "11英寸iPad Air的OLED屏幕据报道开始量产",
+      "score": 6.4,
+      "category": "apple",
+      "tags": [
+        "iPad Air",
+        "OLED displays"
+      ],
+      "source_type": "rss",
+      "source": "MacRumors",
+      "published_at": "2026-12-24T12:23:04+00:00",
+      "url": "https://www.macrumors.com/2026/12/24/oled-displays-for-ipad-air-enter-production/",
+      "discussion_url": null,
+      "summary": "据ZDNet Korea报道，京东方获苹果批准后已在重庆量产下代11英寸iPad Air的OLED屏；三星预计分享11英寸订单，拟2027年上半年发布。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "5a516d79334553a356dc2802",
+      "section": "consumer",
+      "reading": "brief",
+      "anchor": "item-consumer-3",
+      "profile": "tech-news",
+      "group": "Consumer Tech",
+      "title": "ORNL 与博格华纳研发无稀土、无电刷无线励磁电机",
+      "score": 6.4,
+      "category": "tech-flash",
+      "tags": [
+        "electric motors",
+        "rare earth materials"
+      ],
+      "source_type": "rss",
+      "source": "IT之家",
+      "published_at": "2026-12-25T07:47:19+00:00",
+      "url": "https://www.ithome.com/1/047/518.htm",
+      "discussion_url": null,
+      "summary": "ORNL 与博格华纳合作研发实验室阶段的无稀土、无电刷无线励磁电机，称转子电流估算精度 0.2%、较电刷方案缩小 15–20%，但尚非量产产品。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "314ba38bc13418adc23138b4",
+      "section": "consumer",
+      "reading": "brief",
+      "anchor": "item-consumer-4",
+      "profile": "tech-news",
+      "group": "Consumer Tech",
+      "title": "沃尔玛Apple Pay推广预计2027年初完成",
+      "score": 6.0,
+      "category": "apple",
+      "tags": [
+        "Apple Pay",
+        "Walmart"
+      ],
+      "source_type": "rss",
+      "source": "MacRumors",
+      "published_at": "2026-12-24T14:59:53+00:00",
+      "url": "https://www.macrumors.com/2026/12/24/walmart-apple-pay-rollout-by-early-2027/",
+      "discussion_url": null,
+      "summary": "沃尔玛8月起在部分门店支持Apple Pay，新闻稿称线上及应用内支付推广预计2027年初完成。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "8be0d400d3d849362ec2541a",
+      "section": "life",
+      "reading": "focus",
+      "anchor": "item-life-1",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "880万元巨额保单纠纷：流程合规能否免责",
+      "score": 7.5,
+      "category": "domestic",
+      "tags": [
+        "老年人保险",
+        "金融消费者保护"
+      ],
+      "source_type": "rss",
+      "source": "澎湃新闻 · 中国政库",
+      "published_at": "2026-12-25T09:07:16+00:00",
+      "url": "https://www.thepaper.cn/newsDetail_forward_34786249",
+      "discussion_url": null,
+      "summary": "澎湃新闻评论湖北宜昌七旬独居老人4年瞒家投保880万元、年缴200余万元并涉“业务员借款—投保—保单贷款”循环一事。评论指出“流程合规”不能当然免责，须由监管部门核验录音回访等材料，并按《金融机构产品适当性管理办法》核查支付能力评估及65岁以上客户特别注意义务；双方各执一词，监管核验尚未完成。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "2527adbd09bba7a0e5a664c9",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-2",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "年末寒潮最冷时段到来 大部地区雨雪稀少",
+      "score": 7.4,
+      "category": "weather",
+      "tags": [
+        "寒潮",
+        "天气预警"
+      ],
+      "source_type": "rss",
+      "source": "中国天气网",
+      "published_at": "2026-12-25T07:50:08+08:00",
+      "url": "https://news.weather.com.cn/2026/12/4908456.shtml",
+      "discussion_url": null,
+      "summary": "12月25日至27日年末寒潮迎来最冷时段，北方大部全天冰冻、东北最高气温普遍不足-10℃，27日早晨0℃线南压至华南北部，全国大部雨雪稀少、空气干燥。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "6a47ff62881354649135c6d1",
+      "section": "life",
+      "reading": "brief",
+      "anchor": "item-life-3",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "上海国际邮轮港启用出入境办证服务站",
+      "score": 6.4,
+      "category": "domestic",
+      "tags": [
+        "邮轮出入境",
+        "上海"
+      ],
+      "source_type": "rss",
+      "source": "中国新闻网 · 社会",
+      "published_at": "2026-12-25T10:46:37+00:00",
+      "url": "https://www.chinanews.com.cn/sh/2026/12-25/10754867.shtml",
+      "discussion_url": null,
+      "summary": "12月25日，上海市公安局宝山分局国际邮轮港出入境办证服务站正式启用，为参加“无目的地海上游”且护照遗失或过期的旅客提供登船当天应急办证、即办即取服务。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "400f47c7450b63b579a95209",
+      "section": "domestic",
+      "reading": "brief",
+      "anchor": "item-domestic-1",
+      "profile": "society",
+      "group": "China",
+      "title": "池州一中学被指家长拒绝后仍施压女生接种HPV疫苗",
+      "score": 6.7,
+      "category": "domestic",
+      "tags": [
+        "HPV疫苗",
+        "学校"
+      ],
+      "source_type": "rss",
+      "source": "澎湃新闻 · 中国政库",
+      "published_at": "2026-12-25T10:13:38+00:00",
+      "url": "https://www.thepaper.cn/newsDetail_forward_34786404",
+      "discussion_url": null,
+      "summary": "12月24日贵州广播电视台报道称，安徽池州第十六中学有家长称已签拒绝书，孩子仍被校方施压接种HPV疫苗，区教体局、卫健委回应称须经家长同意、并非强制。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "f96f32a784aa283c3d60cd4c",
+      "section": "domestic",
+      "reading": "brief",
+      "anchor": "item-domestic-2",
+      "profile": "society",
+      "group": "China",
+      "title": "华为财经新员工坠亡，母校就隐藏其视频致歉",
+      "score": 5.8,
+      "category": null,
+      "tags": [
+        "华为",
+        "职场安全"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-25T10:32:23+00:00",
+      "url": "https://news.qq.com/rain/a/20261225A0EU3I00",
+      "discussion_url": null,
+      "summary": "12月25日，港中大（深圳）经管学院就隐藏一坠亡校友视频致歉并恢复内容；其9月入职华为财经、12月21日坠亡，家属指控与华为否认尚无定论。",
+      "sections": [],
+      "references": []
+    }
+  ]
+}
