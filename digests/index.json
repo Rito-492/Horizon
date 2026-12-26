@@ -4,6 +4,12 @@
     {
       "date": "2026-12-26",
       "language": "zh",
+      "edition": "pm",
+      "path": "2026/12/2026-12-26-pm.zh.json"
+    },
+    {
+      "date": "2026-12-26",
+      "language": "zh",
       "edition": "am",
       "path": "2026/12/2026-12-26-am.zh.json"
     },
