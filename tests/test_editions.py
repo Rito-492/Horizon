@@ -158,7 +158,7 @@ def test_cross_edition_dedup_requires_a_valid_pair_for_all_sources(tmp_path):
     result = asyncio.run(runner.merge_topic_duplicates(batch, previous_titles=("昨天的公告",)))
     assert [i.id for i in result] == ["2"]
     assert "昨天的公告" in runner.ai_client.complete.call_args.kwargs["user"]
-    runner.ai_client.complete.return_value = json.dumps({"published_matches": [[0, "P0"]]})
+    runner.ai_client.complete.return_value = json.dumps({"duplicates": [], "published_matches": [[0, "P0"]]})
     assert not asyncio.run(runner.merge_topic_duplicates(batch[:1], previous_titles=("昨天的公告",)))
 
 
@@ -225,7 +225,7 @@ def test_global_floor_and_editor_rank(tmp_path, minimum, expected):
     cfg.digest.minimum_grade = minimum
     runner = HorizonOrchestrator(cfg, StorageManager(str(tmp_path)))
     runner.ai_client = AsyncMock()
-    runner.ai_client.complete.return_value = json.dumps({"priority": [2, True, -1, 1, 0]})
+    runner.ai_client.complete.return_value = json.dumps({"duplicates": [], "priority": [2, True, -1, 1, 0]})
     batch = editions.graded([item(i, grade=g) for i, g in enumerate("BACS")])
     result = asyncio.run(runner.filter_items(batch))
     assert [i.id for i in result.items] == expected
@@ -303,3 +303,41 @@ def test_same_link_across_profiles_prefers_full_text(tmp_path):
     assert len(runner.merge_cross_source_duplicates([tech, news])) == 2
     merged = runner.merge_cross_source_duplicates([tech, news], across_profiles=True)
     assert len(merged) == 1 and merged[0].content == news.content
+
+
+def test_large_edition_compares_across_batches_and_splits_truncated_response(tmp_path):
+    runner = HorizonOrchestrator(config(), StorageManager(str(tmp_path)))
+    runner.ai_client = AsyncMock()
+    windows = []
+
+    async def complete(system, user):
+        context = json.loads(user.split("Input follows.\n")[1])
+        active = list(map(int, context["active"]))
+        windows.append((active[0], len(active)))
+        assert len(active) <= 20
+        if active[0] == 0 and len(active) == 20:
+            return '{"duplicates": [['
+        if active[0] == 10:
+            assert context["earlier"]["0"] == "Story 0"
+            return json.dumps({"duplicates": [[0, 10]]})
+        if active[0] == 140:
+            assert "10" in context["earlier"] and context["published"]["P0"] == "Old"
+            return json.dumps({"duplicates": [[10, 140], [1, 2]], "published_matches": [[144, "P0"]]})
+        return '{"duplicates": []}'
+
+    runner.ai_client.complete = complete
+    pool = editions.graded([item(i, title=f"Story {i}") for i in range(145)])
+    results = asyncio.run(runner.merge_topic_duplicates(pool, previous_titles=("Old",)))
+    assert len(windows) == 10 and (0, 10) in windows and (10, 10) in windows
+    assert [i.id for i in results] == [str(i) for i in range(145) if i not in {10, 140, 144}]
+    assert len(results[0].metadata["coverage"]) == 2
+
+
+def test_unrecoverable_comparison_never_publishes_unchecked_candidates(tmp_path):
+    runner = HorizonOrchestrator(config(), StorageManager(str(tmp_path)))
+    runner.ai_client = AsyncMock()
+    runner.ai_client.complete.return_value = '{"duplicates": ['
+    batch = editions.graded([item(1), item(2)])
+    with pytest.raises(RuntimeError, match="Edition deduplication failed"):
+        asyncio.run(runner.merge_topic_duplicates(batch))
+    assert runner.ai_client.complete.await_count == 3
