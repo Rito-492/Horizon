@@ -7,7 +7,7 @@ title: Horizon 静态数据 API
 
 [读取最新一期](api/v1/latest.json) · [版本清单](api/v1/manifest.json) · [版次 JSON Schema](api/v1/edition.schema.json) · [TypeScript 类型](assets/horizon-api.d.ts)
 
-根地址是 `https://rito-492.github.io/Horizon/api/v1/`。使用 HTTP GET 读取公开中文数据，无需模型密钥。每次发布从同一份已索引归档构建。博客仍可在构建时直接检出 [digest-history](https://github.com/Rito-492/Horizon/tree/digest-history/digests)，接入细节见 [Astro 文档](astro-integration)。
+根地址是 `https://rito-492.github.io/Horizon/api/v1/`。使用 HTTP GET 读取公开中文数据，无需模型密钥。每次发布从同一份已索引归档构建。博客仍可在构建时直接检出 [digest-history](https://github.com/Rito-492/Horizon/tree/digest-history/digests)，接入细节见 [Astro 文档](astro-integration.md)。
 
 | 相对路径 | 用途 |
 | --- | --- |
@@ -50,5 +50,5 @@ const edition: Edition = JSON.parse(bytes.toString('utf8'))
 - `source_type` 是采集渠道，`source` 可能是提交者、频道或订阅名，`source_id` 取原文链接主机名。中转链接可能指向聚合服务。缺少链接时使用采集类型。发布次数不能代表某个源的可用率。
 - 个人早晚报的 S、A、B 通过 `reading` 的 deep、focus、brief 表示，`score` 保留为 `null`。历史归档不重算。摘要失败时补位，`run.attempted` 可以超过本期目标，`selected = run.attempted - run.failed`。
 - `section` 用于主题分组，`reading` 对应 deep、focus、brief。旧数据可为空。部分深度文章只有 `sections`，卡片可回退显示首段。`total` 是去重前采集总数，`selected` 等于最终发布数量。
-- 新版次的 `run` 包含初筛候选、分析失败、达标、去重后、送入生成和生成失败的数量。三个按板块统计的字段分别记录分类后、评分达标后和送入生成时的数量。`collectors` 只记录采集器级别的状态和条数。旧版次缺少这些数据时返回 null。
+- 新版次的 `run` 包含初筛候选、分析失败、达标、去重后、送入生成和生成失败的数量。三个按板块统计的字段分别记录分类后、达到最低阅读等级后和送入生成时的数量。`collectors` 只记录采集器级别的状态和条数。旧版次缺少这些数据时返回 null。
 - 本地可用 `uv run --locked python -m src.storage.public_api data/digests /tmp/horizon-api-v1` 生成文件。输出目录需为空，防止旧文章残留。已有样例可将输入目录改为 `examples/digests`。该操作不联网调用模型。

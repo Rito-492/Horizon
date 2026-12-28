@@ -21,6 +21,10 @@ endpoints inside that coroutine, so a recovered request counts as successful.
 Consumers that previously used the scraper's return value as a list should now
 read `result.items` and inspect `result.status` / `result.failures`.
 
+The examples below use inline `sources` objects. For this deployment, edit
+`data/sources.json` directly. Its root contains the source keys. For example,
+add a feed to `rss` and omit the outer `sources` wrapper.
+
 ## Hacker News
 
 **File**: `src/scrapers/hackernews.py`
@@ -101,6 +105,12 @@ reject the HTTP client default. This header is scoped to feed requests and does
 not change the shared client or full-article extractor requests. HTTP errors such
 as 403 and 410 remain source failures; retired feed URLs must be updated in the
 source configuration.
+
+For 36氪 use [the www feed](https://www.36kr.com/feed). The bare domain
+can return an HTML verification page with HTTP 200. The subscription uses the
+feed description directly because requesting each linked page can replace a
+valid excerpt with verification text. Check the response format and entry dates
+before changing the feed or adding an extractor.
 
 **Config** (`sources.rss`, list of entries):
 

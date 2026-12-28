@@ -11,11 +11,12 @@ from .utils import gather_ai_tasks, parse_json_response
 
 logger = logging.getLogger(__name__)
 BATCH_SIZE = 20
+MAX_CONCURRENCY = 4
 
 
 async def compare_edition(client, items, published, concurrency):
     """Compare each pair in the batch of the later article, across languages."""
-    semaphore = asyncio.Semaphore(max(1, min(concurrency, 3)))
+    semaphore = asyncio.Semaphore(max(1, min(concurrency, MAX_CONCURRENCY)))
     articles = []
     for item in items:
         analysis = item.processing.analysis

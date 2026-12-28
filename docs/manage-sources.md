@@ -10,7 +10,9 @@
 | 关注和忽略的内容 | [data/preferences.md](https://github.com/Rito-492/Horizon/edit/main/data/preferences.md) | 用自然语言描述兴趣、判断依据和例外 |
 | 每期数量、最低等级、时间窗口 | [data/config.github.json](https://github.com/Rito-492/Horizon/edit/main/data/config.github.json) | 改 `digest.morning_limit`、`evening_limit`、`minimum_grade` 或 `collection.time_window_hours` |
 
-修改合并到 main 后，[Actions](https://github.com/Rito-492/Horizon/actions/workflows/deploy-docs.yml) 校验配置并更新清单，下一次生成使用新配置。无需手动重发已有版次。仓库和历史公开，偏好会发给模型，请勿填写密钥、私人订阅地址或敏感信息。
+修改合并到 main 后，[Actions](https://github.com/Rito-492/Horizon/actions/workflows/deploy-docs.yml) 校验配置并更新清单，下一次生成使用新配置。无需手动重发已有版次。外部 VPS 每天北京时间 05:30、17:30 触发工作流。手动触发时按北京时间当天选版，17:30 前选早报，17:30 起选晚报。已有完整归档时默认跳过生成。
+
+仓库和历史公开，偏好会发给模型，请勿填写密钥、私人订阅地址或敏感信息。
 
 ## 选稿方式
 
@@ -47,12 +49,34 @@
 - 名称保持唯一。使用 RSS 或 Atom 地址，普通首页通常不能直接订阅。正文过短且网站允许读取时，可加 `"content_extractor": "trafilatura"`。普通订阅省略 `feed_format`。GitHub Trending 使用 `use_feed_date` 回退到榜单日期。
 - 已有的 `category` 和 `profile` 保留来源标签和归档兼容性，不决定早晚报评级。普通单次运行仍支持独立 Profile。
 - GitHub 项目在 `github` 数组复制一项修改 `owner` 和 `repo`。Reddit 在 `reddit.subreddits` 修改。Telegram 在 `telegram.channels` 添加频道用户名，省略 @。社区和频道还要打开上层开关。
+- 36氪使用 `https://www.36kr.com/feed`，直接读取订阅正文或摘要。排查时检查响应类型和实际内容。裸域名曾返回 HTTP 200 和 HTML 页面，文章页也可能返回安全检测提示，开启网页提取会把这段提示当成正文。
 
 ## 检查选稿与补位
 
 在一次生成任务的 Actions Summary 展开「逐条选稿记录」，查看每条的等级和处理结果。先检查采集器是否为空或报错，再看过线、去重、尝试生成及摘要失败数。比如尝试 27 条、失败 2 条、最终发布 25 条，说明补位成功。公开接口中对应 `run.attempted`、`run.failed` 和 `selected`。
 
-评级缓存有效期为 24 小时，最多 500 条，包含未入选内容。偏好、模型配置或输入变化后重新评级。事件去重和摘要每期重新执行。手动运行时 `force` 会重做当期，`replace_history` 会替换全部历史，请勿用它刷新缓存。
+工作流默认复用评级缓存，有效期 24 小时，最多 500 条，包含未入选内容。偏好、模型配置或输入变化后重新评级。事件去重和摘要每期重新执行。仓库变量 `HORIZON_SCORE_CACHE=off` 可关闭缓存。运行时需要缓存路径、模型 API 密钥和明确的 `base_url`，使用提供商链或 Azure 端点环境变量时禁用。
+
+手动运行时 `force` 会重做当期，`replace_history` 会替换全部历史。两者都会跳过缓存的读取和写入。重发某一期只选 `force`。
+
+## 如何分析生成耗时
+
+[2026-12-28 晚报强制重跑](https://github.com/Rito-492/Horizon/actions/runs/52320912406) 从触发到部署完成共 20 分 14 秒，含启动前等待约 72 秒。生成命令用时 18 分 11 秒，Jekyll 构建约 2.6 秒。以下按日志时间取整，Token 统计不含模型预检。
+
+| 生成阶段 | 处理量 | 耗时 | Token |
+| --- | --- | ---: | ---: |
+| 采集与清洗 | 310 条，留下 267 条候选 | 约 16 秒 | 0 |
+| 评级 | 267 条中 144 条达标 | 11 分 50 秒 | 261,673 |
+| 事件去重 | 144 条合并为 115 条 | 4 分 40 秒 | 80,538 |
+| 摘要与输出 | 发布 15 条 | 1 分 26 秒 | 56,323 |
+
+评级和去重占本次生成时间约 91%。这次运行时评级并发为 5，去重并发为 3。当前配置将 `ai.analysis_concurrency` 提至 8，去重并发取该值和 `src/ai/edition_dedup.py` 中 `MAX_CONCURRENCY`（4）的较小值。摘要并发保持 5。
+
+按这期的候选量估算，假设每批耗时相同，45 批评级可从 9 轮降至 6 轮，8 批去重可从 3 轮降至 2 轮。后面的去重批次需要比较更多上下文，实际耗时以运行记录为准。
+
+修改并发会让旧评级缓存失效。对比至少两次连续的常规生成，在 Actions Summary 的「Horizon 运行统计」中核对候选量、评分缓存命中率、分阶段耗时和 Token。在日志中检查 HTTP 429、评级重试和去重拆批。每次模型请求默认最多输出 8192 Token，只有反复出现输出截断时才考虑提高对应阶段的上限。
+
+## 本地检查
 
 下列命令在项目根目录执行。前两条离线，第三条联网检查 RSS 和官网栏目，均不调用模型。
 

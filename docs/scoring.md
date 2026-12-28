@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Scoring System
+title: Edition selection and standard scoring
 ---
 
-# Scoring System
+# Edition selection and standard scoring
 
 ## Morning and evening editions
 
@@ -24,7 +24,12 @@ editor's highlights and recency within each grade. The morning target is 25
 and the evening target is 15. Failed summaries leave vacancies for the next
 eligible stories. The edition can be shorter when the queue runs out.
 
-See the [subscription guide](subscriptions) for configuration and diagnostics.
+Each rating request covers up to six uncached articles. Deduplication compares
+up to 20 active candidates with earlier candidate summaries and recent published
+headlines. Invalid comparisons trigger smaller retries. If retries fail,
+generation stops before publishing an unchecked edition.
+
+See the [subscription guide](https://rito-492.github.io/Horizon/subscriptions) for configuration and diagnostics.
 
 ## Standard pipeline
 

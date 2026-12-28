@@ -5,7 +5,37 @@ title: Configuration Guide
 
 # Configuration Guide
 
-Horizon is configured through a `.env` file for secrets, a JSON file for runtime settings, and processing profiles for analysis and enrichment prompts. The JSON file defaults to `data/config.json`; profiles default to `profiles/`.
+## Personal morning and evening editions
+
+The deployed CLI runs with `digest.twice_daily` enabled. Keep these files together.
+The CLI resolves references relative to the chosen configuration file.
+
+| File in `data/` | Purpose |
+| --- | --- |
+| `config.github.json` | Model, rolling 24-hour window, `digest.morning_limit` (25), `evening_limit` (15) and `minimum_grade` (B) |
+| `sources.json` | The source object itself, with `rss`, `github`, `hackernews`, `reddit` and `telegram` keys |
+| `preferences.md` | One shared editorial policy for all sources |
+
+The top-level `sources` value can be `"sources.json"`. The optional
+`digest.preferences_file` value is `"preferences.md"`. These filenames are fixed. Inline source objects remain
+supported. Keep credentials in environment variables. Reading preferences go to
+the model as literal text.
+
+To validate offline from the repository root, run
+
+```bash
+uv run --locked python skills/horizon/scripts/horizon_ops.py validate_config --params '{"config_path":"data/config.github.json","check_env":false}'
+uv run --locked python scripts/subscriptions.py
+```
+
+To generate an edition with real model calls, use `uv run horizon --config data/config.github.json`.
+The Shanghai date determines the filename. The slot changes at 17:30.
+`HORIZON_EDITION=am` or `pm` overrides the slot for that day. Local runs use
+local history. The workflow restores published history before generating.
+
+See [edition selection](scoring.md) and the [live source directory](https://rito-492.github.io/Horizon/subscriptions).
+The standard profile, score threshold and category quota examples below apply
+to the single-run pipeline. The standard CLI defaults to `data/config.json`.
 
 ## Configuration Paths
 
@@ -289,7 +319,13 @@ If your model has a strict per-minute request cap, you can slow the scorer down 
 
 ### AI Concurrency
 
-By default, AI scoring and enrichment run one item at a time. If your API endpoint supports concurrent requests, you can increase throughput:
+The deployed configuration allows 8 concurrent rating requests, each with up to
+6 uncached articles. Deduplication uses batches of 20 and limits concurrent
+requests to the smaller of `ai.analysis_concurrency` and 4. Summaries run 5 at a time. The analysis delay is 1 second per
+completed batch except the last. Changing concurrency or other model settings
+changes the rating cache fingerprint.
+
+In standard mode, AI scoring and enrichment default to one item at a time. For example:
 
 ```json
 {
@@ -640,7 +676,7 @@ configured profile thresholds still apply.
 
 ## Environment Variable Substitution
 
-Any string value in the active config file supports `${VAR_NAME}` syntax. Variables are expanded at runtime from the environment (including values loaded from `.env`). This lets you keep secrets, tenant-specific endpoints, and private URLs out of the checked-in JSON file.
+String values in the configuration JSON and the referenced sources JSON support `${VAR_NAME}` syntax. The Markdown preferences file is read literally. JSON variables are expanded at runtime from the environment (including values loaded from `.env`). This lets you keep secrets, tenant-specific endpoints, and private URLs out of the checked-in JSON file.
 
 Example:
 
@@ -926,11 +962,20 @@ uv run horizon-webhook --dry-run
 
 The [Horizon Daily Pages workflow](https://github.com/Rito-492/Horizon/actions/workflows/deploy-docs.yml) builds this site with Jekyll and deploys it directly to GitHub Pages. In the repository settings, select **GitHub Actions** as the Pages source.
 
-An external VPS dispatches the workflow at 05:30 and 17:30 Shanghai time. Forks need their own scheduler. Add `DEEPSEEK_API_KEY` as a repository Actions secret to enable generation, then wait for the next scheduled run or choose **Run workflow** on `main`. The optional `LWN_KEY` secret enables the LWN subscriber feed. This deployment generates Chinese digests only. Documentation pushes publish existing content. A missing model key fails a requested generation. The VPS checks for missing editions for two hours and retries generation at least 30 minutes apart. Manual runs skip complete editions unless you select `force`. Leave `replace_history` off to preserve the archive.
+An external VPS dispatches the workflow at 05:30 and 17:30 Shanghai time.
+Forks need their own scheduler. Use **Run workflow** on `main` for manual
+generation. Matching pushes publish existing content without calling a model.
+The deployment generates Chinese editions only. Email and webhooks are disabled.
 
-The CLI uses `data/config.github.json` as its base configuration. The public `digest-history` branch stores the Markdown from `data/summaries/` and `docs/_posts/` plus [versioned JSON for Astro](astro-integration) from `data/digests/`. The workflow restores all three directories before generation. It dates editions in `Asia/Shanghai` via `HORIZON_TIMEZONE` while retaining the rolling 24-hour collection window. Without that setting, local runs use UTC. Email and webhook delivery are disabled.
+The workflow restores `posts/`, `summaries/` and `digests/` from the public
+`digest-history` branch. It copies `data/config.github.json` to `data/config.json`
+before running the CLI. The default skips a complete edition. Use `force` to
+replace the current edition only. `replace_history` replaces all published history.
+Both bypass the encrypted rating cache. See [Astro integration](astro-integration.md)
+for the archive format.
 
-For a manual model override, set `AI_PROVIDER` and `AI_MODEL` together in Actions Variables or a local `.env`. Include `AI_BASE_URL` for a custom API and `AI_API_KEY_ENV` for the name of the matching secret (defaults to `AI_API_KEY`). For example, Xiaomi MiMo uses the `openai` protocol, a model such as `mimo-v2.6-flash`, `https://api.xiaomimimo.com/v1` and the secret name `MIMO_API_KEY`. Keep the value in Actions Secrets or your local environment. Removing all four overrides restores the JSON settings. A manual run makes a small JSON request before starting the batch.
+The checked-in configuration uses `DEEPSEEK_API_KEY` unless overridden.
+Set the selected secret in Actions Secrets. For a model override, set `AI_PROVIDER` and `AI_MODEL` together in Actions Variables or a local `.env`. Include `AI_BASE_URL` for a custom API and `AI_API_KEY_ENV` for the name of the matching secret (defaults to `AI_API_KEY`). For example, Xiaomi MiMo uses the `openai` protocol, a model such as `mimo-v2.6-flash`, `https://api.xiaomimimo.com/v1` and the secret name `MIMO_API_KEY`. Keep the value in Actions Secrets or your local environment. Removing all four overrides restores the JSON settings. A dispatch that generates an edition first makes a small JSON test request.
 
 ## MCP Server
 

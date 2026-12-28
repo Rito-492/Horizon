@@ -41,7 +41,7 @@ installation.
    using their official platform-specific instructions where the environment
    permits it. If network or shell access is unavailable, report that concrete
    blocker and the next step the user needs to take.
-3. Clone `https://github.com/Thysrael/Horizon.git` into the chosen directory when
+3. Clone `https://github.com/Rito-492/Horizon.git` into the chosen directory when
    needed. Read its repository instructions and README Quick Start, then follow
    those installation steps in a project-local environment. Use the checked-out
    documentation as the source of truth for dependencies and optional extras.
@@ -65,6 +65,7 @@ owns configuration and extension details; inspect current schemas when uncertain
 | Task | Read in the checkout | Complete when |
 | --- | --- | --- |
 | Set up a news radar | `README.md` Quick Start; `docs/configuration.md` | Config is valid and a first run or exact missing prerequisite is reported |
+| Maintain this fork’s personal editions | `docs/manage-sources.md`, `data/config.github.json` | Check `data/sources.json` and `data/preferences.md` alongside the config. Use the native CLI for edition generation. |
 | Choose/add sources | `docs/scrapers.md`; `src/setup/presets.py` | Actual feed/API entries and their credentials/dependencies are identified |
 | Tune or create a Profile | `docs/profiles.md`; a matching `profiles/<id>/` | Four-file contract, routing, and representative output are checked |
 | Understand scoring or quotas | `docs/scoring.md`; `docs/configuration.md` Filtering | The right rubric, threshold, category, or cap is adjusted |

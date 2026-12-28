@@ -305,6 +305,28 @@ def test_same_link_across_profiles_prefers_full_text(tmp_path):
     assert len(merged) == 1 and merged[0].content == news.content
 
 
+@pytest.mark.parametrize("concurrency, expected_peak", [(8, 4), (2, 2)])
+def test_edition_dedup_respects_both_concurrency_limits(tmp_path, concurrency, expected_peak):
+    cfg = config()
+    cfg.ai.analysis_concurrency = concurrency
+    runner = HorizonOrchestrator(cfg, StorageManager(str(tmp_path)))
+    active = peak = 0
+
+    async def complete(system, user):
+        nonlocal active, peak
+        active += 1
+        peak = max(peak, active)
+        await asyncio.sleep(0)
+        active -= 1
+        return '{"duplicates": []}'
+
+    runner.ai_client = AsyncMock()
+    runner.ai_client.complete = complete
+    pool = editions.graded([item(i, title=f"Story {i}") for i in range(100)])
+    asyncio.run(runner.merge_topic_duplicates(pool))
+    assert peak == expected_peak
+
+
 def test_large_edition_compares_across_batches_and_splits_truncated_response(tmp_path):
     runner = HorizonOrchestrator(config(), StorageManager(str(tmp_path)))
     runner.ai_client = AsyncMock()

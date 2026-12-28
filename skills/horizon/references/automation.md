@@ -34,8 +34,9 @@ of the user-facing transcript.
 
 ## GitHub Actions
 
-This fork uses `.github/workflows/deploy-docs.yml` for scheduled generation,
-manual runs, and Pages deployment. Keep the upstream
+An external VPS dispatches `.github/workflows/deploy-docs.yml` on main at
+05:30 and 17:30 Asia/Shanghai. The workflow has no active cron trigger.
+Matching pushes republish archived content without generating an edition. Keep the upstream
 `.github/workflows/daily-summary.yml.disabled` template disabled to avoid
 duplicate runs. The `digest-history` branch holds the archived Markdown and versioned JSON.
 
@@ -43,12 +44,11 @@ duplicate runs. The `digest-history` branch holds the archived Markdown and vers
   before relying on `data/config.github.json`. Keep keys in Actions Secrets.
 - On a new fork, enable repository Actions first, then check the workflow state
   for `disabled_fork`. Verify a qualifying push as well as a manual run.
-- Use the default branch for scheduled events and keep `workflow_dispatch` for a
-  one-off check. Set a concurrency group so two runs do not publish simultaneously.
-- Interpret the cron expression itself, not an old comment. With no timezone
-  field, GitHub uses UTC. For example, `0 0 * * *` means 08:00 Asia/Shanghai.
-  Check current GitHub syntax if using its timezone field. Scheduled execution
-  can be delayed; describe the configured trigger separately from actual arrival.
+- Use `workflow_dispatch` for generation. The default skips a complete edition.
+  `force` regenerates the current slot. `replace_history` replaces the whole archive.
+  Both disable grade cache reuse.
+- Keep `data/sources.json` and `data/preferences.md` next to the configuration.
+  Use the native CLI for personal editions. Staged operations use standard profiles.
 - Restore `docs/_posts`, `data/summaries` and `data/digests` before generation.
   Keep the public JSON contract in `docs/astro-integration.md` in sync.
 - Verify a dispatched run's logs and output, then the requested Pages URL or

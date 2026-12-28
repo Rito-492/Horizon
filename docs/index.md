@@ -41,7 +41,7 @@ title: Horizon Daily
   <ul>
     <li><a href="{{ '/configuration' | relative_url }}">配置指南 · Configuration</a></li>
     <li><a href="{{ '/scrapers' | relative_url }}">信息源采集 · Scrapers</a></li>
-    <li><a href="{{ '/scoring' | relative_url }}">评分系统 · Scoring</a></li>
+    <li><a href="{{ '/scoring' | relative_url }}">选稿与评级 · Edition selection</a></li>
     <li><a href="https://github.com/Rito-492/Horizon">GitHub</a></li>
   </ul>
 </details>
