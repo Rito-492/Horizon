@@ -34,12 +34,6 @@
   "sources": {
     "github": [
       {
-        "type": "user_events",
-        "username": "karpathy",
-        "enabled": true,
-        "profile": "tech-news"
-      },
-      {
         "type": "repo_releases",
         "owner": "vllm-project",
         "repo": "vllm",
@@ -50,13 +44,6 @@
         "type": "repo_releases",
         "owner": "sgl-project",
         "repo": "sglang",
-        "enabled": true,
-        "profile": "tech-news"
-      },
-      {
-        "type": "repo_releases",
-        "owner": "triton-lang",
-        "repo": "triton",
         "enabled": true,
         "profile": "tech-news"
       }
@@ -132,7 +119,6 @@
       },
       {
         "name": "Last Week in AI",
-        "edition_priority": "preferred",
         "url": "https://lastweekin.ai/feed",
         "enabled": true,
         "category": "ai",
@@ -146,27 +132,11 @@
         "profile": "tech-blog"
       },
       {
-        "name": "科技爱好者周刊",
-        "edition_priority": "weekly",
-        "url": "https://www.ruanyifeng.com/blog/atom.xml",
-        "enabled": true,
-        "category": "weekly",
-        "profile": "tech-blog"
-      },
-      {
         "name": "Julia Evans",
         "url": "https://jvns.ca/atom.xml",
         "enabled": true,
         "category": "engineering",
         "profile": "tech-blog"
-      },
-      {
-        "name": "HelloGitHub 月刊",
-        "edition_priority": "monthly",
-        "url": "https://hellogithub.com/rss.xml",
-        "enabled": true,
-        "category": "open-source",
-        "profile": "tech-news"
       },
       {
         "name": "MacRumors",
@@ -186,7 +156,7 @@
       },
       {
         "name": "36氪",
-        "url": "https://www.36kr.com/feed",
+        "url": "https://36kr.com/feed",
         "enabled": true,
         "category": "tech-report",
         "profile": "tech-news",
@@ -209,14 +179,6 @@
         "candidate_limit": 8
       },
       {
-        "name": "新华社 · 新华网（Google News）",
-        "url": "https://news.google.com/rss/search?q=site%3Anews.cn%2Fpolitics%2F%20when%3A1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
-        "enabled": true,
-        "category": "domestic",
-        "profile": "society",
-        "candidate_limit": 8
-      },
-      {
         "name": "少数派",
         "url": "https://sspai.com/feed",
         "enabled": true,
@@ -224,15 +186,6 @@
         "content_extractor": "trafilatura",
         "profile": ["tech-news", "society"],
         "candidate_limit": 6
-      },
-      {
-        "name": "中国天气网",
-        "url": "https://news.weather.com.cn/",
-        "feed_format": "china_weather",
-        "enabled": true,
-        "category": "weather",
-        "profile": "society",
-        "candidate_limit": 5
       },
       {
         "name": "中国政府网 · 最新政策",
