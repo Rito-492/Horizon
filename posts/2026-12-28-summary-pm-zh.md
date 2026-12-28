@@ -11,203 +11,253 @@ lang: zh
 
 ---
 
-**本期概览** [美国对古巴哈瓦那发动打击：已知信息](#item-world-1) · [美国对古巴军事设施发动打击](#item-world-2) · [美军空袭哈瓦那港口附近军事设施，古巴否认美方理由](#item-world-3)
+**本期概览** [美军空袭哈瓦那港军事设施 古巴称将自卫](#item-world-1) · [OpenSSH 10.7 发布：大量修复与默认密钥类型变更](#item-software-1) · [特朗普社交媒体称台湾为中国的一部分](#item-world-2)
 
 **AI Frontiers**
-1. 【深度阅读】[特朗普拒绝签署 AI 芯片出口收紧法案，但允许其不经签字生效](#item-ai-1)
-2. 【深度阅读】[特朗普拒签芯片出口管制法案但不否决，法案 1 月 1 日自动生效](#item-ai-2)
-3. 【重点关注】[英伟达研发约 2 万亿参数 Nemotron 旗舰模型，预计 2027 年发布](#item-ai-3)
-4. 【重点关注】[月之暗面 Kimi K3.2 Flash 模型 API 上线，支持 5 档推理强度](#item-ai-4)
-5. 【重点关注】[SK 海力士拟明年推出 sHBM 样品](#item-ai-5)
+1. 【重点关注】[AI 能力集中与未来锁定的讨论](#item-ai-1)
+2. 【重点关注】[中国发现针对 AI 开发环境的木马：窃取凭据并盗用算力](#item-ai-2)
+3. 【重点关注】[Claude Desktop 设备检查模块被曝采集硬件信息，官方称测试已关闭](#item-ai-3)
+4. 【重点关注】[特朗普拒签芯片出口管制法案但不否决，法案将于 1 月 1 日成法](#item-ai-4)
+5. 【重点关注】[OpenAI 被曝拟明年对外销售自研芯片](#item-ai-5)
 
 **Code &amp; Open Source**
-1. 【重点关注】[Cacti 严重漏洞：特定配置下可免登录创建管理员账户](#item-software-1)
-2. 【重点关注】[OpenSSH 10.7 发布](#item-software-2)
+1. 【深度阅读】[OpenSSH 10.7 发布：大量修复与默认密钥类型变更](#item-software-1)
+2. 【重点关注】[GPU 上解析 JSON：pleasant 算法与对标 simdjson](#item-software-2)
 
 **China**
-1. 【重点关注】[十四届全国人大常委会第二十六次会议在京举行](#item-domestic-1)
+1. 【重点关注】[黑客借 AI 入侵 50 多家支付机构银企直联账户](#item-domestic-1)
+2. 【重点关注】[全国人大常委会会议审议人工智能法草案等多部法律案](#item-domestic-2)
 
 **World**
-1. 【深度阅读】[美国对古巴哈瓦那发动打击：已知信息](#item-world-1)
-2. 【深度阅读】[美国对古巴军事设施发动打击](#item-world-2)
-3. 【深度阅读】[美军空袭哈瓦那港口附近军事设施，古巴否认美方理由](#item-world-3)
-4. 【深度阅读】[特朗普宣布对古巴实施“精确打击”，记者称此举并非无迹可寻](#item-world-4)
-5. 【深度阅读】[美军凌晨空袭古巴哈瓦那，系 1961 年以来首次对古巴动武](#item-world-5)
-6. 【重点关注】[日本教育部长关芳弘涉金丑闻辞职 高市内阁再受挫](#item-world-6)
-7. 【重点关注】[古巴称美国袭击规模有限、致 1 人受伤](#item-world-7)
+1. 【深度阅读】[美军空袭哈瓦那港军事设施 古巴称将自卫](#item-world-1)
+2. 【深度阅读】[特朗普社交媒体称台湾为中国的一部分](#item-world-2)
+3. 【重点关注】[特朗普拟禁止美国向索马里汇款](#item-world-3)
+4. 【重点关注】[真主党参谋长在以军空袭中死亡](#item-world-4)
+5. 【重点关注】[新加坡首次起诉英伟达风波核心公司 Megaspeed](#item-world-5)
+6. 【重点关注】[塞尔维亚总统选举投票结束](#item-world-6)
 
 ---
 
 ## AI Frontiers
 
 <a id="item-ai-1"></a>
-### [特朗普拒绝签署 AI 芯片出口收紧法案，但允许其不经签字生效](https://www.bbc.com/news/articles/cr4ggw79p2qvo)
+### [AI 能力集中与未来锁定的讨论](https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/)
 
-特朗普在 Truth Social 宣布不会签署国会一致通过的《出口管制现代化法案》，但允许法案不经签字生效，与其本周早前表示将签署的立场相反。法案 12 月 20 日经参议院一致通过，21 日众议院以 331:0 通过，被视为足以推翻否决。法案将收紧 AI 芯片出口，并要求企业追踪产品以防芯片被走私至受限国家。特朗普称该法
+文章论证 AI 能力与资源正集中于少数公司、未来被锁定。有评论以陶哲轩向开放模型提问数学为例，担忧未来仅少数公司雇员可从事研究；另一评论认为平等目标不现实，独立性更可行，关键是随时可切换模型。作者回应称已删减关于前沿模型应属公共领域的章节，或另文讨论。
 
-rss · BBC News · 12月28日 08:29
+hackernews · joshstrange · 12月27日 15:02 · [社区讨论](https://news.ycombinator.com/item?id=51074546)
 
-**标签**: `#AI芯片`, `#出口管制`, `#中美关系`
+**标签**: `#AI 治理`, `#开放性`, `#产业格局`
 
 ---
 
 <a id="item-ai-2"></a>
-### [特朗普拒签芯片出口管制法案但不否决，法案 1 月 1 日自动生效](https://apnews.com/article/trump-china-chips-nvidia-controls-c71d4ef00d5decd2a4ab04734edd265d)
+### [中国发现针对 AI 开发环境的木马：窃取凭据并盗用算力](https://www.chinanews.com.cn/gn/2026/12-28/10755870.shtml)
 
-特朗普称该法案“没有必要”且损害美中关系，拒绝签署但不否决，《2026 年出口管制现代化法案》将于 2027 年 1 月 1 日自动生效。法案把 TPP 等性能门槛写入法律，封堵远程算力租赁，规定同型号芯片对华及澳门出货不超在美交付量 50%，并将关键设备维护、模型蒸馏纳入管制；欧盟与荷兰反对其域外条款，三星、SK 海力士在华工厂获豁免。
+国家计算机病毒应急处理中心等机构称发现针对 Windows 的 AI 开发环境木马：伪装系统服务、延时休眠反调试，长期后台用 CPU/GPU 挖矿（7 款程序、30 余币种），窃取 Claude Code、Cursor 等 AI 工具及 18 款浏览器登录凭据，或致信息泄露与损失。
 
-telegram · zaihuapd · 12月28日 01:01
+telegram · zaihuapd · 12月28日 06:00
 
-**标签**: `#芯片出口管制`, `#AI算力`, `#中美科技战`
+**标签**: `#安全`, `#恶意软件`, `#AI工具`
 
 ---
 
 <a id="item-ai-3"></a>
-### [英伟达研发约 2 万亿参数 Nemotron 旗舰模型，预计 2027 年发布](https://www.ithome.com/1/048/780.htm)
+### [Claude Desktop 设备检查模块被曝采集硬件信息，官方称测试已关闭](https://x.com/WildVariable01/status/2137028909870858703)
 
-英伟达研究员透露，公司正研发旗舰 Nemotron 模型：总参数约 2 万亿、每 token 激活约 1000 亿，采用稀疏 MoE 架构，预计 2027 年发布并针对 Vera Rubin 优化推理吞吐；同时以剪枝量化推出更稠密小模型供 DGX Spark 本地使用。黄仁勋称英伟达将成为前沿 AI 模型公司。
+Claude Desktop 被曝内置 Umber Finch 设备检查模块：Windows 离线测试执行 153 次系统查询、生成 136 字段报告，采集硬件标识、键鼠、TPM 与虚拟机特征等。Addy Osmani 称该测试针对部分账号、用于识别账号农场与转售、未读聊天且已关闭；社区批评加密回传难审查。
 
-rss · IT之家 · 12月28日 14:07
+telegram · zaihuapd · 12月28日 03:28
 
-**标签**: `#英伟达`, `#大模型`, `#Nemotron`
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://twitter.com/addyosmani/status/2137276318526148657">Anthropic engineer confirms putting a trojan in Claude Desktop</a></li>
+<li><a href="https://x.com/addyosmani/status/2137276318526148657">Anthropic 成员称 Claude Desktop 设备检查测试已关闭</a></li>
+
+</ul>
+</details>
+
+**标签**: `#Claude`, `#隐私安全`, `#Anthropic`
 
 ---
 
 <a id="item-ai-4"></a>
-### [月之暗面 Kimi K3.2 Flash 模型 API 上线，支持 5 档推理强度](https://www.ithome.com/1/048/778.htm)
+### [特朗普拒签芯片出口管制法案但不否决，法案将于 1 月 1 日成法](https://apnews.com/article/trump-china-chips-nvidia-controls-c71d4ef00d5decd2a4ab04734edd265d)
 
-月之暗面 12 月 28 日宣布 Kimi K3.2 Flash 模型 API 上线 Kimi 开放平台，支持 low 至 max 五档推理强度；官方建议默认用 medium 或 high，max 可能过度思考，仅用于最难任务。价格为每百万 token 输入 2 元、输出 8 元，缓存命中输入 0.04 元。
+特朗普 12 月 27 日表示不签署两院全票通过的《2026 年出口管制现代化法案》（较本周早些时候表态反转），但不否决，法案将于 2027 年 1 月 1 日自动生效。法案将 Blackwell 级芯片对华禁令、芯片位置验证、远程算力许可及模型蒸馏纳入法律；中方称将坚决反制，欧盟反对域外条款。
 
-rss · IT之家 · 12月28日 13:56
+telegram · zaihuapd · 12月28日 01:01
 
-**标签**: `#Kimi`, `#模型API`
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://www.bbc.com/news/articles/cr4ggw79p2qvo">Trump says he will not sign bill that puts tight limits on AI chip exports</a></li>
+
+</ul>
+</details>
+
+**标签**: `#芯片出口管制`, `#AI芯片`, `#中美科技`
 
 ---
 
 <a id="item-ai-5"></a>
-### [SK 海力士拟明年推出 sHBM 样品](https://www.ithome.com/1/048/777.htm)
+### [OpenAI 被曝拟明年对外销售自研芯片](https://www.ithome.com/1/048/782.htm)
 
-据韩国经济新闻 12 月 28 日报道，SK 海力士正安装设备验证将 DRAM 直接堆叠在 GPU 上的 sHBM，计划明年推出样品；三星 zHBM、美光 vHBM 同类技术预计 2030 年前后商业化。
+据《金融时报》12 月 28 日报道，OpenAI 拟 2027 年上半年上市，年化营收达 500 亿美元后增速放缓，上季度现金消耗 135 亿美元；公司计划通过扩大广告、向第三方销售与博通合作开发的自研芯片增收，并预计 2027 年广告收入可覆盖全部免费用户成本。
 
-rss · IT之家 · 12月28日 13:49
+rss · IT之家 · 12月28日 14:25
 
-**标签**: `#SK海力士`, `#HBM`, `#半导体`
+**标签**: `#芯片`, `#OpenAI`, `#AI产业`
 
 ---
 
 ## Code &amp; Open Source
 
 <a id="item-software-1"></a>
-### [Cacti 严重漏洞：特定配置下可免登录创建管理员账户](https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html)
+### [OpenSSH 10.7 发布：大量修复与默认密钥类型变更](https://www.openssh.org/releasenotes.html)
 
-安全公告称，Cacti 1.2.0–1.2.31 在特定 nginx+PHP-FPM 配置下存在 9.8 分漏洞，可免登录创建管理员账户，PoC 已公开、暂无修复版本；无确认攻击、无 CVE，编号 GHSA-qpc4-4j9q-wc9g，建议加文件存在检查。
+OpenSSH 10.7 发布。发布说明称其修复数量史无前例，部分涉安全影响；10.6 到 10.7 仅 2.5 个月的提交量已超过 2025 全年。该项目还称这是对经典密码学（有限域、256 位素数域椭圆曲线）不确定性增长的初步应对。默认密钥类型改为 ECDSA P-384，依赖 id\_ed25519 的脚本须显式传入 -t ed25519。社区亦关注 ECDSA nonce 复用等运行时风险（意见，未有结论）。
 
-telegram · zaihuapd · 12月28日 13:57
+hackernews · hellcow · 12月28日 13:41 · [社区讨论](https://news.ycombinator.com/item?id=51087429)
 
-**标签**: `#安全漏洞`, `#开源软件`, `#运维`
+**标签**: `#security`, `#openssh`, `#cryptography`
 
 ---
 
 <a id="item-software-2"></a>
-### [OpenSSH 10.7 发布](https://www.openssh.org/releasenotes.html)
+### [GPU 上解析 JSON：pleasant 算法与对标 simdjson](http://chunkofcoal.com/posts/gpu-json/)
 
-OpenSSH 10.7 发布，修复量空前且含安全修复，2.5 个月内提交量超 2025 全年；ssh-keygen 默认密钥改为 ECDSA P-384，裸调用脚本需加 -t ed25519。项目称此为应对经典密码学不确定性的初步举措。请检查依赖 id\_ed25519 的自动化。
+文章介绍 GPU 解析 JSON 的算法（pleasant 项目），作者称正用 graph.profile\(\)优化，以对标 simdjson 的吞吐与能效。评论提醒：显存带宽、PCIe 传输与调度延迟是瓶颈，小文档收益有限，未计入传输开销的测量仍不完整。
 
-hackernews · hellcow · 12月28日 13:41 · [社区讨论](https://news.ycombinator.com/item?id=51087429)
+hackernews · matthewmatthew · 12月27日 16:51 · [社区讨论](https://news.ycombinator.com/item?id=51075712)
 
-**标签**: `#openssh`, `#安全更新`, `#加密`
+**标签**: `#GPU`, `#性能优化`, `#开源项目`
 
 ---
 
 ## China
 
 <a id="item-domestic-1"></a>
-### [十四届全国人大常委会第二十六次会议在京举行](https://www.thepaper.cn/newsDetail_forward_34804272)
+### [黑客借 AI 入侵 50 多家支付机构银企直联账户](https://finance.caixin.com/2026-12-26/102519369.html)
 
-十四届全国人大常委会第二十六次会议 12 月 28 日在北京举行，151 人出席。国有资产法、刑事诉讼法草案经审议后拟提请十四届全国人大五次会议审议；人工智能法草案首次提请审议，另审议价格法修正、教师法修订、产业工人队伍建设法等草案，意在整治低价无序竞争、防范人工智能安全风险。
+据财新报道，50 多家第三方支付机构银企直联端口及结算账户遭黑客借 AI 工具入侵，个别企业被盗划数百万元，最近一波攻击在 12 月 24 日夜间。攻击者利用 ERP、OA 漏洞篡改代码下发伪造划款指令。12 月 25 日央行等发出风险提示，金蝶、用友建议关闭银企直联或启用网银二次审核。汇付天下否认涉事，称已升级验证机制。
+
+rss · 橘鸦AI早报 · 12月28日 01:21
+
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://sspai.com/post/121734">派早报：国补带动销售超 2.4 万亿，将优化实施机制</a></li>
+
+</ul>
+</details>
+
+**标签**: `#security`, `#payment`, `#fraud`
+
+---
+
+<a id="item-domestic-2"></a>
+### [全国人大常委会会议审议人工智能法草案等多部法律案](https://www.thepaper.cn/newsDetail_forward_34804272)
+
+十四届全国人大常委会第二十六次会议 12 月 28 日在北京举行。国务院首次提请审议人工智能法草案，还提请审议价格法修正草案（整治低价无序竞争）、教师法修订草案等；国有资产法草案三审稿、刑诉法修正草案二审稿经审议后拟提请十四届全国人大五次会议审议。
 
 rss · 澎湃新闻 · 中国政库 · 12月28日 14:20
 
-**标签**: `#立法`, `#人工智能`, `#政策`
+**标签**: `#人工智能立法`, `#全国人大常委会`, `#立法动态`
 
 ---
 
 ## World
 
 <a id="item-world-1"></a>
-### [美国对古巴哈瓦那发动打击：已知信息](https://www.bbc.com/news/articles/ckz66p2x3lzeo)
+### [美军空袭哈瓦那港军事设施 古巴称将自卫](https://www.zaobao.com/news/world/story20261228-10215428)
 
-特朗普称美军于 12 月 28 日凌晨对古巴哈瓦那港实施“精确打击”，摧毁一处军事设施和海军造船厂，以消除其无人机与导弹项目，并称行动“完全成功”、美方“严阵以待”。防长赫格塞斯称行动由南方司令部以 F-35 战机执行，目标为无人机与导弹，并警告任何报复将遭“压倒性力量”回击。据 CBS 报道，行动始于美东时间 02:00，自古巴领空外发起，目前无伤亡报告，古巴官方尚未置信。背景方面，美方长期指责古巴威胁国家安全，18 日特朗普曾暗示该国局势将“剧变”；古巴此前斥美方发动“心理战”，总统迪亚斯-卡内尔警告入侵者将面临“人间地狱”。古媒承认美方军力占优，但认为取胜未必带来“胜利”。信息仍在核实中。
+特朗普 12 月 28 日凌晨下令美军以 F-35 空袭哈瓦那港军事设施和海军造船厂，称摧毁进攻性无人机与导弹项目、投下 32 枚炸弹，警告古巴勿报复否则更严厉打击；系 1961 年以来美国首次对古巴动武。古巴主席迪亚斯-卡内尔称袭击有限但毫无正当理由，仅一人受伤，否认拥有攻美武器，军队已进入战备并保留自卫权。白宫称情报监控古巴军备数月，但前情报官员阿姆斯特朗称无证据。FAA 禁止 12 月 28 日 14 时前进入古巴空域，欧洲航空安全局建议避开至 2027 年 1 月 4 日。中、俄等国谴责，美两党议员质疑未获国会授权。
 
-rss · BBC News · 12月28日 14:23
+rss · 联合早报 · 最新国际 · 12月28日 14:25
 
-**标签**: `#美古冲突`, `#军事行动`, `#国际安全`
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://www.bbc.com/news/articles/ckz66p2x3lzeo">What we know so far about US attack on Cuba</a></li>
+<li><a href="https://www.reuters.com/world/americas/trump-says-us-military-launched-precision-strike-against-cuba-2026-12-28/">US launches long-threatened attack on Cuban military targets</a></li>
+<li><a href="https://www.reuters.com/world/americas/cubans-jolted-out-bed-by-us-military-strikes-havana-port-2026-12-28/">Cubans jolted out of bed by US military strikes on Havana port</a></li>
+<li><a href="https://www.zaobao.com/news/world/story20261228-10215683">特朗普谈古巴前景：总得有人接手治理</a></li>
+<li><a href="https://www.zaobao.com/news/world/story20261228-10216141">美对古巴动武惹众怒 欧洲盟友与中俄齐斥违国际法</a></li>
+<li><a href="https://www.zaobao.com/news/world/story20261228-10216441">空袭古巴引发共和党内部分歧 民主党议员促切断军费</a></li>
+<li><a href="https://www.zaobao.com/news/world/story20261228-10216390">古巴主席：军队进入战备状态 将回击任何侵略</a></li>
+<li><a href="https://www.zaobao.com/news/world/story20261228-10216398">美监控古巴军备数月 前情报官员质疑无人机威胁</a></li>
+<li><a href="https://www.reuters.com/live/live-trump-says-us-has-launched-military-strike-against-cuba-2026-12-28/">古巴国家主席迪亚斯-卡内尔称，美国当天对古巴的袭击规模有限，造成一人受伤。</a></li>
+<li><a href="https://h.xinhuaxmt.com/vh512/app/13440291">外交部发言人就美国对古巴发动打击答记者问</a></li>
+<li><a href="https://www.bbc.com/news/videos/cm0llzyw4p6wo">Frank Gardner: Cuba strike &#x27;hasn&#x27;t come out of nowhere&#x27;</a></li>
+<li><a href="https://truthsocial.com/@realDonaldTrump/posts/117862674195337436">美国12月28日凌晨袭击古巴，首都哈瓦那能够听到爆炸声。</a></li>
+<li><a href="https://www.bbc.com/news/articles/cm1wweylqrpvo">UK &#x27;concerned&#x27; after US military strike on Cuba</a></li>
+<li><a href="https://www.reuters.com/world/americas/miamis-little-havana-erupts-celebration-after-us-strikes-cuba-2026-12-28/">Miami&#x27;s Little Havana erupts in celebration after US strikes on Cuba</a></li>
+<li><a href="https://www.zaobao.com/news/world/story20261228-10215482">俄罗斯谴责美国侵略古巴 警告美俄关系或受影响</a></li>
+
+</ul>
+</details>
+
+**标签**: `#军事冲突`, `#美古关系`, `#航空安全`
 
 ---
 
 <a id="item-world-2"></a>
-### [美国对古巴军事设施发动打击](https://www.reuters.com/world/americas/trump-says-us-military-launched-precision-strike-against-cuba-2026-12-28/)
+### [特朗普社交媒体称台湾为中国的一部分](https://www.reuters.com/world/china/trump-calls-taiwan-part-china-social-media-post-2026-12-28/)
 
-据路透社 12 月 28 日报道，美国总统特朗普当天在 Truth Social 发文称，美军对古巴发动“精准打击”，摧毁首都哈瓦那的一处军事设施和海军船厂，行动“完全成功”，并消灭了全部进攻性武器。特朗普警告，若古巴对美国采取任何进攻性举动，美方将发动“更强大、更严厉”的打击。目前上述说法仅来自特朗普本人，尚无古巴方面或独立渠道证实打击细节与战果，损害情况不明。
+12 月 27 日，特朗普在 Truth Social 发文批评一项阻止先进 AI 芯片流入中国的法案，称
 
-rss · Reuters World · 12月28日 13:05
+rss · Reuters World · 12月28日 12:40
 
-**标签**: `#美国`, `#军事`, `#古巴`
+**标签**: `#芯片`, `#台湾`, `#中美关系`
 
 ---
 
 <a id="item-world-3"></a>
-### [美军空袭哈瓦那港口附近军事设施，古巴否认美方理由](https://www.reuters.com/world/americas/cubans-jolted-out-bed-by-us-military-strikes-havana-port-2026-12-28/)
+### [特朗普拟禁止美国向索马里汇款](https://www.bbc.com/news/articles/cqm223kp3py8o)
 
-12 月 28 日凌晨约 3 时（格林尼治时间 7 时），美军 F-35 战机空袭哈瓦那港附近、位于卡萨布兰卡的古巴军事设施，距居民区约 100 米，爆炸将数百名居民震醒，碎片击中民宅，古巴当局称设施受损、一人受伤，当地停电、网络不稳，官方电视台约两小时后才确认并谴责袭击。特朗普称该设施生产进攻性武器、美方摧毁了进攻性无人机；古巴领导人迪亚斯-卡内尔拒绝这一理由，称古巴没有、今后也不会有打击美国领土的进攻性武器，并表示军队已准备好回应。袭击前数周古巴社会已因美可能动武的报道而紧张。古巴方面伤亡与美方战果说法均未获独立核实。
+特朗普 12 月 27 日称将签署行政令禁止美国向索马里汇款，称资金流入恐怖分子手中；生效时间与豁免不明。侨汇每年约 20 亿美元、占 GDP 约 25%（美国务院 2025 年报告），是家庭主要收入。索马里使馆警告将影响数百万家庭；索政府已加强反洗钱合规。
 
-rss · Reuters World · 12月28日 13:03
+rss · BBC News · 12月27日 21:44
 
-**标签**: `#美古关系`, `#军事冲突`
+**标签**: `#美国政策`, `#索马里`, `#侨汇`
 
 ---
 
 <a id="item-world-4"></a>
-### [特朗普宣布对古巴实施“精确打击”，记者称此举并非无迹可寻](https://www.bbc.com/news/videos/cm0llzyw4p6wo)
+### [真主党参谋长在以军空袭中死亡](https://www.bbc.com/news/articles/cw5yy4l24873o)
 
-特朗普在 Truth Social 宣布，美军于周一（12 月 28 日）凌晨在古巴实施“精确打击”，摧毁哈瓦那港的军事设施和海军船厂，并称“所有进攻性武器”已被摧毁。BBC 安全事务记者 Frank Gardner 认为此举“并非凭空而来”：袭击前数小时，古巴已指责美国“危险地”将其描绘为军事威胁，且特朗普政府此前已多次释放相关信号。目前尚无独立来源核实打击范围与效果，伤亡与后续反应不明。
+以色列军方称 12 月 26 日晚空袭黎巴嫩山省，击毙真主党参谋长阿布·伊萨；若证实，他将是 2023 年 10 月以来第三名被以军击杀的真主党军事负责人。黎卫生部称 3 月以来至少 4390 人死于以方袭击。
 
-rss · BBC News · 12月28日 09:35
+rss · BBC News · 12月27日 17:51
 
-**标签**: `#US foreign policy`, `#Cuba`, `#military strike`
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://www.news.cn/20261227/b68b960b9fb849788d5240879dac9a66/c.html">以色列军队12月26日晚对黎巴嫩山省多海特霍斯地区一处住宅公寓发动空袭，造成3人死亡、多人受伤。真主党高级军事指挥官阿布·伊萨在袭击中死亡。 （新华社）</a></li>
+
+</ul>
+</details>
+
+**标签**: `#军事冲突`, `#中东局势`, `#以色列`
 
 ---
 
 <a id="item-world-5"></a>
-### [美军凌晨空袭古巴哈瓦那，系 1961 年以来首次对古巴动武](https://truthsocial.com/@realDonaldTrump/posts/117862674195337436)
+### [新加坡首次起诉英伟达风波核心公司 Megaspeed](https://www.bbc.com/news/articles/c6wyy9080x2mo)
 
-12 月 28 日凌晨，美军对古巴哈瓦那发动空袭，首都可闻爆炸声。美方称打击于美东时间 2 时开始，从古巴领空外袭击 4 个存放水下和空中无人机的仓库，称摧毁哈瓦那港军事设施及海军造船厂内的攻击无人机相关目标；特朗普宣称打击“完全成功”，并威胁古巴若采取进攻性行动将遭更严厉打击。美国官员称行动有限、局部，尚无进一步打击计划。这是 1961 年猪湾入侵以来美国首次对古巴动武，属重大地缘升级；古巴方面回应及伤亡情况在本条中未见，具体战果亦无法独立核实。
+新加坡对英伟达芯片风波核心公司 Megaspeed 提起两项洗钱相关刑事指控，成为全球首个起诉该公司的国家；法庭同意延期八周。黄仁勋称无证据显示该公司参与芯片走私，美检方持不同看法，美国另案调查其对华出口管制违规。
 
-telegram · tnews365 · 12月28日 07:21
+rss · BBC News · 12月28日 03:37
 
-**标签**: `#美古关系`, `#军事冲突`, `#地缘政治`
+**标签**: `#semiconductors`, `#export controls`, `#US-China`
 
 ---
 
 <a id="item-world-6"></a>
-### [日本教育部长关芳弘涉金丑闻辞职 高市内阁再受挫](https://www.zaobao.com/news/world/story20261228-10216212)
+### [塞尔维亚总统选举投票结束](https://www.bbc.com/news/articles/cw2447qzr0vro)
 
-教育部长关芳弘 12 月 28 日因政治资金派对丑闻辞职，为高市 9 月组阁后第二位离职阁僚，继任者为高阶惠美子。他称辞职是为避免争议延至明年例行国会，但否认违法；高市称将郑重对待任命责任。分析指防长小泉进次郎亦因自卫队员死亡事件及防卫费言论陷入困局，高市政权新年执政压力加大。
+塞尔维亚 27 日总统选举投票结束，据 BBC，学生名单候选人、65 岁化学教授萨伊契奇领跑，投票率低于 10 月议会选举。武契奇因学生运动在议会选举中被推翻辞职参选，其政党未推候选人。本月工厂爆炸致 20 死 1800 伤笼罩选情，学生名单推举的总理什斯基奇仍需议会批准。
 
-rss · 联合早报 · 最新国际 · 12月28日 13:46
+rss · BBC News · 12月28日 03:10
 
-**标签**: `#日本政局`
-
----
-
-<a id="item-world-7"></a>
-### [古巴称美国袭击规模有限、致 1 人受伤](https://www.reuters.com/live/live-trump-says-us-has-launched-military-strike-against-cuba-2026-12-28/)
-
-古巴国家主席迪亚斯-卡内尔称，美国 28 日对古巴的袭击规模有限，造成 1 人受伤，美方借口纯属诽谤；古巴称将依据国际法行使自卫权，武装力量已进入全面战备。多国谴责美方行动，迈阿密古巴裔聚集庆祝，美众议员希门尼斯公开支持空袭。事件或加剧地区升级风险，各方反应仍有不确定性。（路透社、新华社）
-
-telegram · tnews365 · 12月28日 13:14
-
-**标签**: `#美古关系`, `#军事冲突`, `#地缘政治`
+**标签**: `#塞尔维亚`, `#选举`, `#欧洲政治`
 
 ---
 {% endraw %}

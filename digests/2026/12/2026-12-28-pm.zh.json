@@ -4,33 +4,33 @@
   "edition": "pm",
   "language": "zh",
   "run": {
-    "generated_at": "2026-12-28T14:56:32.818728+00:00",
-    "candidates": 266,
+    "generated_at": "2026-12-28T15:19:48.968990+00:00",
+    "candidates": 267,
     "analysis_failures": 0,
     "by_section": {
-      "software": 23,
-      "ai": 41,
-      "life": 38,
-      "consumer": 41,
-      "world": 59,
-      "domestic": 64
+      "software": 18,
+      "ai": 42,
+      "consumer": 43,
+      "life": 44,
+      "world": 54,
+      "domestic": 66
     },
     "passed_by_section": {
-      "software": 14,
-      "ai": 30,
-      "life": 11,
-      "consumer": 12,
-      "world": 46,
+      "software": 10,
+      "ai": 32,
+      "life": 13,
+      "consumer": 9,
+      "world": 48,
       "domestic": 32
     },
     "attempted_by_section": {
-      "world": 7,
-      "ai": 5,
-      "domestic": 1,
-      "software": 2
+      "world": 6,
+      "software": 2,
+      "domestic": 2,
+      "ai": 5
     },
-    "passed": 145,
-    "deduplicated": 145,
+    "passed": 144,
+    "deduplicated": 115,
     "attempted": 15,
     "failed": 0,
     "collectors": [
@@ -42,12 +42,12 @@
       {
         "name": "Hacker News",
         "status": "success",
-        "fetched": 24
+        "fetched": 25
       },
       {
         "name": "RSS Feeds",
         "status": "partial_failure",
-        "fetched": 261
+        "fetched": 260
       },
       {
         "name": "Reddit",
@@ -65,358 +65,447 @@
   "selected": 15,
   "items": [
     {
-      "id": "c93bb6aef194e309333771f2",
+      "id": "5ca560da6a59a6423dcf75dc",
       "section": "ai",
-      "reading": "deep",
+      "reading": "focus",
       "anchor": "item-ai-1",
-      "profile": "society",
+      "profile": "tech-news",
       "group": "AI Frontiers",
-      "title": "特朗普拒绝签署AI芯片出口收紧法案，但允许其不经签字生效",
+      "title": "AI能力集中与未来锁定的讨论",
       "score": null,
-      "category": "world",
+      "category": null,
       "tags": [
-        "AI芯片",
-        "出口管制",
-        "中美关系"
+        "AI 治理",
+        "开放性",
+        "产业格局"
       ],
-      "source_type": "rss",
-      "source": "BBC News",
-      "published_at": "2026-12-28T08:29:23+00:00",
-      "url": "https://www.bbc.com/news/articles/cr4ggw79p2qvo",
-      "discussion_url": null,
-      "summary": "特朗普在Truth Social宣布不会签署国会一致通过的《出口管制现代化法案》，但允许法案不经签字生效，与其本周早前表示将签署的立场相反。法案12月20日经参议院一致通过，21日众议院以331:0通过，被视为足以推翻否决。法案将收紧AI芯片出口，并要求企业追踪产品以防芯片被走私至受限国家。特朗普称该法",
+      "source_type": "hackernews",
+      "source": "joshstrange",
+      "published_at": "2026-12-27T15:02:38+00:00",
+      "url": "https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/",
+      "discussion_url": "https://news.ycombinator.com/item?id=51074546",
+      "summary": "文章论证AI能力与资源正集中于少数公司、未来被锁定。有评论以陶哲轩向开放模型提问数学为例，担忧未来仅少数公司雇员可从事研究；另一评论认为平等目标不现实，独立性更可行，关键是随时可切换模型。作者回应称已删减关于前沿模型应属公共领域的章节，或另文讨论。",
       "sections": [],
       "references": []
     },
     {
-      "id": "f85382671374f08ba25a8640",
+      "id": "3bbb7f27e8cab7d79d97aa11",
       "section": "ai",
-      "reading": "deep",
+      "reading": "focus",
       "anchor": "item-ai-2",
       "profile": "tech-news",
       "group": "AI Frontiers",
-      "title": "特朗普拒签芯片出口管制法案但不否决，法案1月1日自动生效",
+      "title": "中国发现针对AI开发环境的木马：窃取凭据并盗用算力",
+      "score": null,
+      "category": null,
+      "tags": [
+        "安全",
+        "恶意软件",
+        "AI工具"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-28T06:00:04+00:00",
+      "url": "https://www.chinanews.com.cn/gn/2026/12-28/10755870.shtml",
+      "discussion_url": null,
+      "summary": "国家计算机病毒应急处理中心等机构称发现针对Windows的AI开发环境木马：伪装系统服务、延时休眠反调试，长期后台用CPU/GPU挖矿（7款程序、30余币种），窃取Claude Code、Cursor等AI工具及18款浏览器登录凭据，或致信息泄露与损失。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "7b4c276f5b75c1350e111a56",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-3",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "Claude Desktop 设备检查模块被曝采集硬件信息，官方称测试已关闭",
+      "score": null,
+      "category": null,
+      "tags": [
+        "Claude",
+        "隐私安全",
+        "Anthropic"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-28T03:28:19+00:00",
+      "url": "https://x.com/WildVariable01/status/2137028909870858703",
+      "discussion_url": null,
+      "summary": "Claude Desktop 被曝内置 Umber Finch 设备检查模块：Windows 离线测试执行153次系统查询、生成136字段报告，采集硬件标识、键鼠、TPM与虚拟机特征等。Addy Osmani 称该测试针对部分账号、用于识别账号农场与转售、未读聊天且已关闭；社区批评加密回传难审查。",
+      "sections": [],
+      "references": [
+        {
+          "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+          "url": "https://twitter.com/addyosmani/status/2137276318526148657"
+        },
+        {
+          "title": "Anthropic 成员称 Claude Desktop 设备检查测试已关闭",
+          "url": "https://x.com/addyosmani/status/2137276318526148657"
+        }
+      ]
+    },
+    {
+      "id": "f85382671374f08ba25a8640",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-4",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "特朗普拒签芯片出口管制法案但不否决，法案将于1月1日成法",
       "score": null,
       "category": null,
       "tags": [
         "芯片出口管制",
-        "AI算力",
-        "中美科技战"
+        "AI芯片",
+        "中美科技"
       ],
       "source_type": "telegram",
       "source": "zaihuapd",
       "published_at": "2026-12-28T01:01:12+00:00",
       "url": "https://apnews.com/article/trump-china-chips-nvidia-controls-c71d4ef00d5decd2a4ab04734edd265d",
       "discussion_url": null,
-      "summary": "特朗普称该法案“没有必要”且损害美中关系，拒绝签署但不否决，《2026年出口管制现代化法案》将于2027年1月1日自动生效。法案把TPP等性能门槛写入法律，封堵远程算力租赁，规定同型号芯片对华及澳门出货不超在美交付量50%，并将关键设备维护、模型蒸馏纳入管制；欧盟与荷兰反对其域外条款，三星、SK海力士在华工厂获豁免。",
+      "summary": "特朗普12月27日表示不签署两院全票通过的《2026年出口管制现代化法案》（较本周早些时候表态反转），但不否决，法案将于2027年1月1日自动生效。法案将Blackwell级芯片对华禁令、芯片位置验证、远程算力许可及模型蒸馏纳入法律；中方称将坚决反制，欧盟反对域外条款。",
       "sections": [],
-      "references": []
+      "references": [
+        {
+          "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+          "url": "https://www.bbc.com/news/articles/cr4ggw79p2qvo"
+        }
+      ]
     },
     {
-      "id": "b06d0f73888299873d575f76",
-      "section": "ai",
-      "reading": "focus",
-      "anchor": "item-ai-3",
-      "profile": "tech-news",
-      "group": "AI Frontiers",
-      "title": "英伟达研发约2万亿参数Nemotron旗舰模型，预计2027年发布",
-      "score": null,
-      "category": "tech-flash",
-      "tags": [
-        "英伟达",
-        "大模型",
-        "Nemotron"
-      ],
-      "source_type": "rss",
-      "source": "IT之家",
-      "published_at": "2026-12-28T14:07:19+00:00",
-      "url": "https://www.ithome.com/1/048/780.htm",
-      "discussion_url": null,
-      "summary": "英伟达研究员透露，公司正研发旗舰Nemotron模型：总参数约2万亿、每token激活约1000亿，采用稀疏MoE架构，预计2027年发布并针对Vera Rubin优化推理吞吐；同时以剪枝量化推出更稠密小模型供DGX Spark本地使用。黄仁勋称英伟达将成为前沿AI模型公司。",
-      "sections": [],
-      "references": []
-    },
-    {
-      "id": "28169c9d6badfe364d48a92b",
-      "section": "ai",
-      "reading": "focus",
-      "anchor": "item-ai-4",
-      "profile": "tech-news",
-      "group": "AI Frontiers",
-      "title": "月之暗面 Kimi K3.2 Flash 模型 API 上线，支持 5 档推理强度",
-      "score": null,
-      "category": "tech-flash",
-      "tags": [
-        "Kimi",
-        "模型API"
-      ],
-      "source_type": "rss",
-      "source": "IT之家",
-      "published_at": "2026-12-28T13:56:39+00:00",
-      "url": "https://www.ithome.com/1/048/778.htm",
-      "discussion_url": null,
-      "summary": "月之暗面12月28日宣布Kimi K3.2 Flash模型API上线Kimi开放平台，支持low至max五档推理强度；官方建议默认用medium或high，max可能过度思考，仅用于最难任务。价格为每百万token输入2元、输出8元，缓存命中输入0.04元。",
-      "sections": [],
-      "references": []
-    },
-    {
-      "id": "16065f6b56d94c7b3fc1b34a",
+      "id": "d5fff06ea361cc15d38c789a",
       "section": "ai",
       "reading": "focus",
       "anchor": "item-ai-5",
       "profile": "tech-news",
       "group": "AI Frontiers",
-      "title": "SK 海力士拟明年推出 sHBM 样品",
+      "title": "OpenAI 被曝拟明年对外销售自研芯片",
       "score": null,
       "category": "tech-flash",
       "tags": [
-        "SK海力士",
-        "HBM",
-        "半导体"
+        "芯片",
+        "OpenAI",
+        "AI产业"
       ],
       "source_type": "rss",
       "source": "IT之家",
-      "published_at": "2026-12-28T13:49:33+00:00",
-      "url": "https://www.ithome.com/1/048/777.htm",
+      "published_at": "2026-12-28T14:25:36+00:00",
+      "url": "https://www.ithome.com/1/048/782.htm",
       "discussion_url": null,
-      "summary": "据韩国经济新闻12月28日报道，SK海力士正安装设备验证将DRAM直接堆叠在GPU上的sHBM，计划明年推出样品；三星zHBM、美光vHBM同类技术预计2030年前后商业化。",
-      "sections": [],
-      "references": []
-    },
-    {
-      "id": "35f117b0e2baac1521f5d8dc",
-      "section": "software",
-      "reading": "focus",
-      "anchor": "item-software-1",
-      "profile": "tech-news",
-      "group": "Code & Open Source",
-      "title": "Cacti 严重漏洞：特定配置下可免登录创建管理员账户",
-      "score": null,
-      "category": null,
-      "tags": [
-        "安全漏洞",
-        "开源软件",
-        "运维"
-      ],
-      "source_type": "telegram",
-      "source": "zaihuapd",
-      "published_at": "2026-12-28T13:57:05+00:00",
-      "url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html",
-      "discussion_url": null,
-      "summary": "安全公告称，Cacti 1.2.0–1.2.31 在特定 nginx+PHP-FPM 配置下存在9.8分漏洞，可免登录创建管理员账户，PoC 已公开、暂无修复版本；无确认攻击、无 CVE，编号 GHSA-qpc4-4j9q-wc9g，建议加文件存在检查。",
+      "summary": "据《金融时报》12月28日报道，OpenAI拟2027年上半年上市，年化营收达500亿美元后增速放缓，上季度现金消耗135亿美元；公司计划通过扩大广告、向第三方销售与博通合作开发的自研芯片增收，并预计2027年广告收入可覆盖全部免费用户成本。",
       "sections": [],
       "references": []
     },
     {
       "id": "620ba7e22b9dfedadc5f25bf",
       "section": "software",
-      "reading": "focus",
-      "anchor": "item-software-2",
+      "reading": "deep",
+      "anchor": "item-software-1",
       "profile": "tech-news",
       "group": "Code & Open Source",
-      "title": "OpenSSH 10.7 发布",
+      "title": "OpenSSH 10.7 发布：大量修复与默认密钥类型变更",
       "score": null,
       "category": null,
       "tags": [
+        "security",
         "openssh",
-        "安全更新",
-        "加密"
+        "cryptography"
       ],
       "source_type": "hackernews",
       "source": "hellcow",
       "published_at": "2026-12-28T13:41:43+00:00",
       "url": "https://www.openssh.org/releasenotes.html",
       "discussion_url": "https://news.ycombinator.com/item?id=51087429",
-      "summary": "OpenSSH 10.7 发布，修复量空前且含安全修复，2.5个月内提交量超2025全年；ssh-keygen 默认密钥改为 ECDSA P-384，裸调用脚本需加 -t ed25519。项目称此为应对经典密码学不确定性的初步举措。请检查依赖 id_ed25519 的自动化。",
+      "summary": "OpenSSH 10.7 发布。发布说明称其修复数量史无前例，部分涉安全影响；10.6 到 10.7 仅 2.5 个月的提交量已超过 2025 全年。该项目还称这是对经典密码学（有限域、256 位素数域椭圆曲线）不确定性增长的初步应对。默认密钥类型改为 ECDSA P-384，依赖 id_ed25519 的脚本须显式传入 -t ed25519。社区亦关注 ECDSA nonce 复用等运行时风险（意见，未有结论）。",
       "sections": [],
       "references": []
+    },
+    {
+      "id": "af947dd771b0c5646623c764",
+      "section": "software",
+      "reading": "focus",
+      "anchor": "item-software-2",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "GPU 上解析 JSON：pleasant 算法与对标 simdjson",
+      "score": null,
+      "category": null,
+      "tags": [
+        "GPU",
+        "性能优化",
+        "开源项目"
+      ],
+      "source_type": "hackernews",
+      "source": "matthewmatthew",
+      "published_at": "2026-12-27T16:51:00+00:00",
+      "url": "http://chunkofcoal.com/posts/gpu-json/",
+      "discussion_url": "https://news.ycombinator.com/item?id=51075712",
+      "summary": "文章介绍GPU解析JSON的算法（pleasant项目），作者称正用graph.profile()优化，以对标simdjson的吞吐与能效。评论提醒：显存带宽、PCIe传输与调度延迟是瓶颈，小文档收益有限，未计入传输开销的测量仍不完整。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "8441ed6904b16b8fb0b5f11a",
+      "section": "domestic",
+      "reading": "focus",
+      "anchor": "item-domestic-1",
+      "profile": "tech-news",
+      "group": "China",
+      "title": "黑客借AI入侵50多家支付机构银企直联账户",
+      "score": null,
+      "category": "ai-tools",
+      "tags": [
+        "security",
+        "payment",
+        "fraud"
+      ],
+      "source_type": "rss",
+      "source": "橘鸦AI早报",
+      "published_at": "2026-12-28T01:21:27+00:00",
+      "url": "https://finance.caixin.com/2026-12-26/102519369.html",
+      "discussion_url": null,
+      "summary": "据财新报道，50多家第三方支付机构银企直联端口及结算账户遭黑客借AI工具入侵，个别企业被盗划数百万元，最近一波攻击在12月24日夜间。攻击者利用ERP、OA漏洞篡改代码下发伪造划款指令。12月25日央行等发出风险提示，金蝶、用友建议关闭银企直联或启用网银二次审核。汇付天下否认涉事，称已升级验证机制。",
+      "sections": [],
+      "references": [
+        {
+          "title": "派早报：国补带动销售超 2.4 万亿，将优化实施机制",
+          "url": "https://sspai.com/post/121734"
+        }
+      ]
     },
     {
       "id": "6efe48219c6fc4ab80494566",
       "section": "domestic",
       "reading": "focus",
-      "anchor": "item-domestic-1",
+      "anchor": "item-domestic-2",
       "profile": "society",
       "group": "China",
-      "title": "十四届全国人大常委会第二十六次会议在京举行",
+      "title": "全国人大常委会会议审议人工智能法草案等多部法律案",
       "score": null,
       "category": "domestic",
       "tags": [
-        "立法",
-        "人工智能",
-        "政策"
+        "人工智能立法",
+        "全国人大常委会",
+        "立法动态"
       ],
       "source_type": "rss",
       "source": "澎湃新闻 · 中国政库",
       "published_at": "2026-12-28T14:20:28+00:00",
       "url": "https://www.thepaper.cn/newsDetail_forward_34804272",
       "discussion_url": null,
-      "summary": "十四届全国人大常委会第二十六次会议12月28日在北京举行，151人出席。国有资产法、刑事诉讼法草案经审议后拟提请十四届全国人大五次会议审议；人工智能法草案首次提请审议，另审议价格法修正、教师法修订、产业工人队伍建设法等草案，意在整治低价无序竞争、防范人工智能安全风险。",
+      "summary": "十四届全国人大常委会第二十六次会议12月28日在北京举行。国务院首次提请审议人工智能法草案，还提请审议价格法修正草案（整治低价无序竞争）、教师法修订草案等；国有资产法草案三审稿、刑诉法修正草案二审稿经审议后拟提请十四届全国人大五次会议审议。",
       "sections": [],
       "references": []
     },
     {
-      "id": "8e340d61cf3cb9ccaa829e61",
+      "id": "a18ce0e6561872fcadefe533",
       "section": "world",
       "reading": "deep",
       "anchor": "item-world-1",
       "profile": "society",
       "group": "World",
-      "title": "美国对古巴哈瓦那发动打击：已知信息",
+      "title": "美军空袭哈瓦那港军事设施 古巴称将自卫",
       "score": null,
       "category": "world",
       "tags": [
-        "美古冲突",
-        "军事行动",
-        "国际安全"
+        "军事冲突",
+        "美古关系",
+        "航空安全"
       ],
       "source_type": "rss",
-      "source": "BBC News",
-      "published_at": "2026-12-28T14:23:43+00:00",
-      "url": "https://www.bbc.com/news/articles/ckz66p2x3lzeo",
+      "source": "联合早报 · 最新国际",
+      "published_at": "2026-12-28T14:25:14+00:00",
+      "url": "https://www.zaobao.com/news/world/story20261228-10215428",
       "discussion_url": null,
-      "summary": "特朗普称美军于12月28日凌晨对古巴哈瓦那港实施“精确打击”，摧毁一处军事设施和海军造船厂，以消除其无人机与导弹项目，并称行动“完全成功”、美方“严阵以待”。防长赫格塞斯称行动由南方司令部以F-35战机执行，目标为无人机与导弹，并警告任何报复将遭“压倒性力量”回击。据CBS报道，行动始于美东时间02:00，自古巴领空外发起，目前无伤亡报告，古巴官方尚未置信。背景方面，美方长期指责古巴威胁国家安全，18日特朗普曾暗示该国局势将“剧变”；古巴此前斥美方发动“心理战”，总统迪亚斯-卡内尔警告入侵者将面临“人间地狱”。古媒承认美方军力占优，但认为取胜未必带来“胜利”。信息仍在核实中。",
+      "summary": "特朗普12月28日凌晨下令美军以F-35空袭哈瓦那港军事设施和海军造船厂，称摧毁进攻性无人机与导弹项目、投下32枚炸弹，警告古巴勿报复否则更严厉打击；系1961年以来美国首次对古巴动武。古巴主席迪亚斯-卡内尔称袭击有限但毫无正当理由，仅一人受伤，否认拥有攻美武器，军队已进入战备并保留自卫权。白宫称情报监控古巴军备数月，但前情报官员阿姆斯特朗称无证据。FAA禁止12月28日14时前进入古巴空域，欧洲航空安全局建议避开至2027年1月4日。中、俄等国谴责，美两党议员质疑未获国会授权。",
       "sections": [],
-      "references": []
+      "references": [
+        {
+          "title": "What we know so far about US attack on Cuba",
+          "url": "https://www.bbc.com/news/articles/ckz66p2x3lzeo"
+        },
+        {
+          "title": "US launches long-threatened attack on Cuban military targets",
+          "url": "https://www.reuters.com/world/americas/trump-says-us-military-launched-precision-strike-against-cuba-2026-12-28/"
+        },
+        {
+          "title": "Cubans jolted out of bed by US military strikes on Havana port",
+          "url": "https://www.reuters.com/world/americas/cubans-jolted-out-bed-by-us-military-strikes-havana-port-2026-12-28/"
+        },
+        {
+          "title": "特朗普谈古巴前景：总得有人接手治理",
+          "url": "https://www.zaobao.com/news/world/story20261228-10215683"
+        },
+        {
+          "title": "美对古巴动武惹众怒 欧洲盟友与中俄齐斥违国际法",
+          "url": "https://www.zaobao.com/news/world/story20261228-10216141"
+        },
+        {
+          "title": "空袭古巴引发共和党内部分歧 民主党议员促切断军费",
+          "url": "https://www.zaobao.com/news/world/story20261228-10216441"
+        },
+        {
+          "title": "古巴主席：军队进入战备状态 将回击任何侵略",
+          "url": "https://www.zaobao.com/news/world/story20261228-10216390"
+        },
+        {
+          "title": "美监控古巴军备数月 前情报官员质疑无人机威胁",
+          "url": "https://www.zaobao.com/news/world/story20261228-10216398"
+        },
+        {
+          "title": "古巴国家主席迪亚斯-卡内尔称，美国当天对古巴的袭击规模有限，造成一人受伤。",
+          "url": "https://www.reuters.com/live/live-trump-says-us-has-launched-military-strike-against-cuba-2026-12-28/"
+        },
+        {
+          "title": "外交部发言人就美国对古巴发动打击答记者问",
+          "url": "https://h.xinhuaxmt.com/vh512/app/13440291"
+        },
+        {
+          "title": "Frank Gardner: Cuba strike 'hasn't come out of nowhere'",
+          "url": "https://www.bbc.com/news/videos/cm0llzyw4p6wo"
+        },
+        {
+          "title": "美国12月28日凌晨袭击古巴，首都哈瓦那能够听到爆炸声。",
+          "url": "https://truthsocial.com/@realDonaldTrump/posts/117862674195337436"
+        },
+        {
+          "title": "UK 'concerned' after US military strike on Cuba",
+          "url": "https://www.bbc.com/news/articles/cm1wweylqrpvo"
+        },
+        {
+          "title": "Miami's Little Havana erupts in celebration after US strikes on Cuba",
+          "url": "https://www.reuters.com/world/americas/miamis-little-havana-erupts-celebration-after-us-strikes-cuba-2026-12-28/"
+        },
+        {
+          "title": "俄罗斯谴责美国侵略古巴 警告美俄关系或受影响",
+          "url": "https://www.zaobao.com/news/world/story20261228-10215482"
+        }
+      ]
     },
     {
-      "id": "d9c3e4112540d3848720e48c",
+      "id": "dd4461e6eba2e2ef7a871d78",
       "section": "world",
       "reading": "deep",
       "anchor": "item-world-2",
       "profile": "society",
       "group": "World",
-      "title": "美国对古巴军事设施发动打击",
+      "title": "特朗普社交媒体称台湾为中国的一部分",
       "score": null,
       "category": "world",
       "tags": [
-        "美国",
-        "军事",
-        "古巴"
+        "芯片",
+        "台湾",
+        "中美关系"
       ],
       "source_type": "rss",
       "source": "Reuters World",
-      "published_at": "2026-12-28T13:05:15+00:00",
-      "url": "https://www.reuters.com/world/americas/trump-says-us-military-launched-precision-strike-against-cuba-2026-12-28/",
+      "published_at": "2026-12-28T12:40:32+00:00",
+      "url": "https://www.reuters.com/world/china/trump-calls-taiwan-part-china-social-media-post-2026-12-28/",
       "discussion_url": null,
-      "summary": "据路透社12月28日报道，美国总统特朗普当天在Truth Social发文称，美军对古巴发动“精准打击”，摧毁首都哈瓦那的一处军事设施和海军船厂，行动“完全成功”，并消灭了全部进攻性武器。特朗普警告，若古巴对美国采取任何进攻性举动，美方将发动“更强大、更严厉”的打击。目前上述说法仅来自特朗普本人，尚无古巴方面或独立渠道证实打击细节与战果，损害情况不明。",
+      "summary": "12月27日，特朗普在Truth Social发文批评一项阻止先进AI芯片流入中国的法案，称",
       "sections": [],
       "references": []
     },
     {
-      "id": "1f18d3d7e5b75bdc79473c02",
+      "id": "f4a96b8918c5e21ea41e13a7",
       "section": "world",
-      "reading": "deep",
+      "reading": "focus",
       "anchor": "item-world-3",
       "profile": "society",
       "group": "World",
-      "title": "美军空袭哈瓦那港口附近军事设施，古巴否认美方理由",
+      "title": "特朗普拟禁止美国向索马里汇款",
       "score": null,
       "category": "world",
       "tags": [
-        "美古关系",
-        "军事冲突"
-      ],
-      "source_type": "rss",
-      "source": "Reuters World",
-      "published_at": "2026-12-28T13:03:21+00:00",
-      "url": "https://www.reuters.com/world/americas/cubans-jolted-out-bed-by-us-military-strikes-havana-port-2026-12-28/",
-      "discussion_url": null,
-      "summary": "12月28日凌晨约3时（格林尼治时间7时），美军F-35战机空袭哈瓦那港附近、位于卡萨布兰卡的古巴军事设施，距居民区约100米，爆炸将数百名居民震醒，碎片击中民宅，古巴当局称设施受损、一人受伤，当地停电、网络不稳，官方电视台约两小时后才确认并谴责袭击。特朗普称该设施生产进攻性武器、美方摧毁了进攻性无人机；古巴领导人迪亚斯-卡内尔拒绝这一理由，称古巴没有、今后也不会有打击美国领土的进攻性武器，并表示军队已准备好回应。袭击前数周古巴社会已因美可能动武的报道而紧张。古巴方面伤亡与美方战果说法均未获独立核实。",
-      "sections": [],
-      "references": []
-    },
-    {
-      "id": "fd706f729c295d04c98551bd",
-      "section": "world",
-      "reading": "deep",
-      "anchor": "item-world-4",
-      "profile": "society",
-      "group": "World",
-      "title": "特朗普宣布对古巴实施“精确打击”，记者称此举并非无迹可寻",
-      "score": null,
-      "category": "world",
-      "tags": [
-        "US foreign policy",
-        "Cuba",
-        "military strike"
+        "美国政策",
+        "索马里",
+        "侨汇"
       ],
       "source_type": "rss",
       "source": "BBC News",
-      "published_at": "2026-12-28T09:35:35+00:00",
-      "url": "https://www.bbc.com/news/videos/cm0llzyw4p6wo",
+      "published_at": "2026-12-27T21:44:15+00:00",
+      "url": "https://www.bbc.com/news/articles/cqm223kp3py8o",
       "discussion_url": null,
-      "summary": "特朗普在Truth Social宣布，美军于周一（12月28日）凌晨在古巴实施“精确打击”，摧毁哈瓦那港的军事设施和海军船厂，并称“所有进攻性武器”已被摧毁。BBC安全事务记者Frank Gardner认为此举“并非凭空而来”：袭击前数小时，古巴已指责美国“危险地”将其描绘为军事威胁，且特朗普政府此前已多次释放相关信号。目前尚无独立来源核实打击范围与效果，伤亡与后续反应不明。",
+      "summary": "特朗普12月27日称将签署行政令禁止美国向索马里汇款，称资金流入恐怖分子手中；生效时间与豁免不明。侨汇每年约20亿美元、占GDP约25%（美国务院2025年报告），是家庭主要收入。索马里使馆警告将影响数百万家庭；索政府已加强反洗钱合规。",
       "sections": [],
       "references": []
     },
     {
-      "id": "343c683cd8921caeb4265ab6",
+      "id": "9e46b45ee7ac7a9b0efb218c",
       "section": "world",
-      "reading": "deep",
+      "reading": "focus",
+      "anchor": "item-world-4",
+      "profile": "society",
+      "group": "World",
+      "title": "真主党参谋长在以军空袭中死亡",
+      "score": null,
+      "category": "world",
+      "tags": [
+        "军事冲突",
+        "中东局势",
+        "以色列"
+      ],
+      "source_type": "rss",
+      "source": "BBC News",
+      "published_at": "2026-12-27T17:51:10+00:00",
+      "url": "https://www.bbc.com/news/articles/cw5yy4l24873o",
+      "discussion_url": null,
+      "summary": "以色列军方称12月26日晚空袭黎巴嫩山省，击毙真主党参谋长阿布·伊萨；若证实，他将是2023年10月以来第三名被以军击杀的真主党军事负责人。黎卫生部称3月以来至少4390人死于以方袭击。",
+      "sections": [],
+      "references": [
+        {
+          "title": "以色列军队12月26日晚对黎巴嫩山省多海特霍斯地区一处住宅公寓发动空袭，造成3人死亡、多人受伤。真主党高级军事指挥官阿布·伊萨在袭击中死亡。 （新华社）",
+          "url": "https://www.news.cn/20261227/b68b960b9fb849788d5240879dac9a66/c.html"
+        }
+      ]
+    },
+    {
+      "id": "a314ee39031634e0f45c8856",
+      "section": "world",
+      "reading": "focus",
       "anchor": "item-world-5",
       "profile": "society",
       "group": "World",
-      "title": "美军凌晨空袭古巴哈瓦那，系1961年以来首次对古巴动武",
+      "title": "新加坡首次起诉英伟达风波核心公司Megaspeed",
       "score": null,
-      "category": null,
+      "category": "world",
       "tags": [
-        "美古关系",
-        "军事冲突",
-        "地缘政治"
+        "semiconductors",
+        "export controls",
+        "US-China"
       ],
-      "source_type": "telegram",
-      "source": "tnews365",
-      "published_at": "2026-12-28T07:21:40+00:00",
-      "url": "https://truthsocial.com/@realDonaldTrump/posts/117862674195337436",
+      "source_type": "rss",
+      "source": "BBC News",
+      "published_at": "2026-12-28T03:37:58+00:00",
+      "url": "https://www.bbc.com/news/articles/c6wyy9080x2mo",
       "discussion_url": null,
-      "summary": "12月28日凌晨，美军对古巴哈瓦那发动空袭，首都可闻爆炸声。美方称打击于美东时间2时开始，从古巴领空外袭击4个存放水下和空中无人机的仓库，称摧毁哈瓦那港军事设施及海军造船厂内的攻击无人机相关目标；特朗普宣称打击“完全成功”，并威胁古巴若采取进攻性行动将遭更严厉打击。美国官员称行动有限、局部，尚无进一步打击计划。这是1961年猪湾入侵以来美国首次对古巴动武，属重大地缘升级；古巴方面回应及伤亡情况在本条中未见，具体战果亦无法独立核实。",
+      "summary": "新加坡对英伟达芯片风波核心公司Megaspeed提起两项洗钱相关刑事指控，成为全球首个起诉该公司的国家；法庭同意延期八周。黄仁勋称无证据显示该公司参与芯片走私，美检方持不同看法，美国另案调查其对华出口管制违规。",
       "sections": [],
       "references": []
     },
     {
-      "id": "f23b297af9b9b45e7fb473aa",
+      "id": "c673857ca00eed318724176d",
       "section": "world",
       "reading": "focus",
       "anchor": "item-world-6",
       "profile": "society",
       "group": "World",
-      "title": "日本教育部长关芳弘涉金丑闻辞职 高市内阁再受挫",
+      "title": "塞尔维亚总统选举投票结束",
       "score": null,
       "category": "world",
       "tags": [
-        "日本政局"
+        "塞尔维亚",
+        "选举",
+        "欧洲政治"
       ],
       "source_type": "rss",
-      "source": "联合早报 · 最新国际",
-      "published_at": "2026-12-28T13:46:41+00:00",
-      "url": "https://www.zaobao.com/news/world/story20261228-10216212",
+      "source": "BBC News",
+      "published_at": "2026-12-28T03:10:33+00:00",
+      "url": "https://www.bbc.com/news/articles/cw2447qzr0vro",
       "discussion_url": null,
-      "summary": "教育部长关芳弘12月28日因政治资金派对丑闻辞职，为高市9月组阁后第二位离职阁僚，继任者为高阶惠美子。他称辞职是为避免争议延至明年例行国会，但否认违法；高市称将郑重对待任命责任。分析指防长小泉进次郎亦因自卫队员死亡事件及防卫费言论陷入困局，高市政权新年执政压力加大。",
-      "sections": [],
-      "references": []
-    },
-    {
-      "id": "aa090cfb913c6e33feba435d",
-      "section": "world",
-      "reading": "focus",
-      "anchor": "item-world-7",
-      "profile": "society",
-      "group": "World",
-      "title": "古巴称美国袭击规模有限、致1人受伤",
-      "score": null,
-      "category": null,
-      "tags": [
-        "美古关系",
-        "军事冲突",
-        "地缘政治"
-      ],
-      "source_type": "telegram",
-      "source": "tnews365",
-      "published_at": "2026-12-28T13:14:39+00:00",
-      "url": "https://www.reuters.com/live/live-trump-says-us-has-launched-military-strike-against-cuba-2026-12-28/",
-      "discussion_url": null,
-      "summary": "古巴国家主席迪亚斯-卡内尔称，美国28日对古巴的袭击规模有限，造成1人受伤，美方借口纯属诽谤；古巴称将依据国际法行使自卫权，武装力量已进入全面战备。多国谴责美方行动，迈阿密古巴裔聚集庆祝，美众议员希门尼斯公开支持空袭。事件或加剧地区升级风险，各方反应仍有不确定性。（路透社、新华社）",
+      "summary": "塞尔维亚27日总统选举投票结束，据BBC，学生名单候选人、65岁化学教授萨伊契奇领跑，投票率低于10月议会选举。武契奇因学生运动在议会选举中被推翻辞职参选，其政党未推候选人。本月工厂爆炸致20死1800伤笼罩选情，学生名单推举的总理什斯基奇仍需议会批准。",
       "sections": [],
       "references": []
     }
