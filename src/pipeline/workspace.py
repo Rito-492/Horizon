@@ -11,7 +11,7 @@ from typing import Any
 from dotenv import load_dotenv
 
 from ..models import Config, ContentItem, SOURCE_REGISTRY
-from ..storage.manager import ConfigError, StorageManager, load_runtime_config
+from ..storage.manager import ConfigError, StorageManager, load_runtime_config, read_config_data
 from .errors import PipelineError
 
 
@@ -87,7 +87,7 @@ def load_config(config_path: Path) -> Config:
     """Load Horizon config using native pydantic model."""
 
     try:
-        return load_runtime_config(json.loads(config_path.read_text(encoding="utf-8")))
+        return load_runtime_config(read_config_data(config_path))
     except Exception as exc:
         raise PipelineError(
             code="HZ_CONFIG_INVALID",

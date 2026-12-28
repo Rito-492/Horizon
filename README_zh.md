@@ -101,7 +101,9 @@
 
 [OmniGraffle 可编辑图源](docs/assets/architecture.graffle)
 
-**Profile 定义处理规则，运行配置掌握阅读偏好。** 每条内容路由到一个 Profile，完成分析、筛选和去重后，再为入选内容生成区块，按 Profile 分组渲染成日报。
+**个人早晚报** 使用 [统一阅读偏好](data/preferences.md)，按 S、A、B、C 评级。默认早报 25 条、晚报 15 条，详见[订阅和选稿指南](docs/manage-sources.md)。
+
+**普通单次运行** 使用 Profile 定义处理规则。 每条内容路由到一个 Profile，完成分析、筛选和去重后，再为入选内容生成区块，按 Profile 分组渲染成日报。
 
 通过 CLI 运行完整流程，也可通过 [MCP](src/mcp/README.md) 让 AI 助手调用采集、分析和生成等阶段。
 

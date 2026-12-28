@@ -14,14 +14,12 @@ from src.models import Config, ContentItem
 from src.orchestrator import HorizonOrchestrator
 from src.processing import ProfileRegistry
 from src.processing.editions import Edition
-from src.storage.manager import StorageManager
+from src.storage.manager import StorageManager, read_config_data
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILES = ProfileRegistry.load(ROOT / "profiles", "tech-news")
-LOW = dict(value=14, relevance=10, impact=4, credibility=10, timeliness=2)
-HIGH = dict(value=24, relevance=21, impact=15, credibility=13, timeliness=8)
-VALID = dict(score=LOW, reason="not relevant", summary="private scoring summary",
-             tags=["one", "two", "three"], section="ai", reading="brief")
+VALID = dict(grade="C", reason="not relevant", summary="private scoring summary",
+             tags=["one", "two", "three"], section="ai")
 
 
 def article(title="Example", content="Original text", slug="story"):
@@ -32,7 +30,7 @@ def article(title="Example", content="Original text", slug="story"):
 
 @pytest.fixture
 def config(tmp_path, monkeypatch):
-    config = Config.model_validate_json((ROOT / "data/config.github.json").read_text())
+    config = Config.model_validate(read_config_data(ROOT / "data/config.github.json"))
     config.processing.profiles_dir = str(ROOT / "profiles")
     config.ai.throttle_sec = 0
     monkeypatch.setenv(config.ai.api_key_env, "test-key")
@@ -93,14 +91,14 @@ def test_changed_inputs_and_unusable_cache_rescore(config, monkeypatch, change):
     assert score(config, item)[1] == 1
 
 
-def test_invalid_scores_never_reused_and_zero_is_valid(config):
+def test_invalid_grades_never_reused_and_c_is_valid(config):
     cache, calls = score(config, article(), {"score": 2})
     assert calls == 2 and not cache.path.exists()
-    cache, calls = score(config, article(), dict(VALID, section="drop", score=dict.fromkeys(LOW, 0)))
+    cache, calls = score(config, article(), VALID)
     assert calls == 1
     item = article()
     assert score(config, item)[1] == 0
-    assert item.processing.analysis.score == 0
+    assert item.processing.analysis.grade == "C" and item.processing.analysis.score is None
 
 
 def test_cache_disabled_or_unwritable(config, monkeypatch, tmp_path):
@@ -150,17 +148,15 @@ def test_edition_reuses_rejected_scores_and_rechecks_new_items(config, tmp_path,
 
 def test_cached_overflow_can_be_published_in_next_edition(config, tmp_path, monkeypatch):
     """A full seven-story edition leaves one cached story for the evening."""
-    config.digest.edition_limits.selection["am"].sources["Example"] = 7
-    config.digest.edition_limits.am.deep = 0
-    config.digest.edition_limits.am.focus = 0
-    config.digest.edition_limits.am.brief = 7
+    config.digest.morning_limit = 7
     monkeypatch.chdir(tmp_path)
     stats = {"score": 0, "enrich": 0}
 
     async def complete(system, user, **kwargs):
         if "content curator" in system:
             stats["score"] += 1
-            return json.dumps(dict(VALID, score=HIGH))
+            rating = dict(VALID, grade="A")
+            return json.dumps({key: rating for key in json.loads(user)} if user.startswith("{") else rating)
         if "deduplication assistant" in system:
             return json.dumps({"duplicates": [], "published_matches": []})
         stats["enrich"] += 1
@@ -180,31 +176,44 @@ def test_cached_overflow_can_be_published_in_next_edition(config, tmp_path, monk
         path = root / f"digests/2026/12/2026-12-18-{slot}.zh.json"
         digest = json.loads(path.read_text())
         assert digest["selected"] == expected
-        assert all(i["score"] == 8.1 for i in digest["items"])
-        assert stats["score"] == 8
+        assert all(i["score"] is None for i in digest["items"])
+        assert stats["score"] == 2
     assert digest["items"][0]["url"] == "https://example.com/7"
     assert stats["enrich"] == 8
 
 
-@pytest.mark.parametrize("bad", [8, 80, dict(HIGH, impact=21), dict(HIGH, value=True),
-                                  dict(HIGH, credibility=9.5), dict(HIGH, relevance=-1)])
-def test_edition_rejects_wrong_units_or_invalid_components(bad):
+@pytest.mark.parametrize("bad", [8, 80, "D", "a", None, {"value": 20}])
+def test_edition_requires_a_valid_grade(bad):
     result, failure = ContentAnalyzer._validate_analysis_response(
-        json.dumps(dict(VALID, score=bad)), edition=True)
+        json.dumps(dict(VALID, grade=bad)), edition=True)
     assert result is None and failure
 
 
-@pytest.mark.parametrize("weak", [dict(HIGH, credibility=9), dict(HIGH, value=13)])
-def test_high_totals_cannot_bypass_evidence_or_information_floor(weak):
-    result, failure = ContentAnalyzer._validate_analysis_response(
-        json.dumps(dict(VALID, score=weak)), edition=True)
-    assert not failure and result.section == "drop" and result.score == 0
+def test_cache_invalidates_after_preferences_change(config):
+    score(config, article())
+    cache = ScoreCache.from_env(config.ai)
+    client = AsyncMock()
+    client.complete.return_value = json.dumps(dict(VALID, grade="S"))
+    analyzer = ContentAnalyzer(client, PROFILES, score_cache=cache, preferences="关注自托管")
+    new = article()
+    asyncio.run(analyzer.analyze_batch([new]))
+    assert cache.hits == 0 and client.complete.await_count == 1
+    assert new.processing.analysis.grade == "S"
+    assert "关注自托管" in client.complete.call_args.kwargs["system"]
 
 
-def test_cached_points_keep_integer_scale(config):
-    score(config, article(), dict(VALID, score=HIGH))
-    restored = article()
-    assert score(config, restored)[1] == 0
-    analysis = restored.processing.analysis
-    assert analysis.score == 81 and analysis.display_score == 8.1
-    assert ContentItem.model_validate_json(restored.model_dump_json()).processing.analysis == analysis
+def test_batch_repairs_only_missing_item_and_keeps_order(config):
+    cache = ScoreCache.from_env(config.ai)
+    client = AsyncMock()
+    client.complete.side_effect = [
+        json.dumps({"i2": VALID, "i0": dict(VALID, grade="A")}),
+        json.dumps(dict(VALID, grade="B")),
+    ]
+    analyzer = ContentAnalyzer(client, PROFILES, score_cache=cache)
+    batch = [article(f"Doc {i}", slug=str(i)) for i in range(3)]
+    asyncio.run(analyzer.analyze_batch(batch))
+    assert [i.processing.analysis.grade for i in batch] == ["A", "B", "C"]
+    assert "Title: Doc 1" in client.complete.call_args.kwargs["user"]
+    assert client.complete.await_count == 2 and cache.writes == 3
+    asyncio.run(analyzer.analyze_batch(list(reversed(batch))))
+    assert client.complete.await_count == 2 and cache.hits == 3

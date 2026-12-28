@@ -82,3 +82,15 @@ def test_mimo_uses_openai_transport_and_selected_key(storage, monkeypatch):
                                 lambda **kw: openai.AsyncOpenAI(http_client=client, **kw))
             await check_model(CONFIG)
     asyncio.run(exercise())
+
+
+def test_preferences_resolve_next_to_config_without_env_expansion(tmp_path, monkeypatch):
+    monkeypatch.setenv("TEST_PRIVATE", "sensitive")
+    path = tmp_path / "config.json"
+    path.write_text(CONFIG.read_text())
+    (tmp_path / "sources.json").write_text('{"rss": []}')
+    (tmp_path / "preferences.md").write_text("Read about ${TEST_PRIVATE}")
+    assert load_config(path).digest.preferences == "Read about ${TEST_PRIVATE}"
+    (tmp_path / "preferences.md").write_text(" ")
+    with pytest.raises(ConfigError, match="non-empty"):
+        StorageManager(str(tmp_path)).load_config()

@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from enum import Enum
 import re
 from typing import Annotated, Literal, Optional, List, Dict, Any, NamedTuple, Union
-from pydantic import BaseModel, ConfigDict, HttpUrl, Field, field_validator
+from pydantic import BaseModel, ConfigDict, HttpUrl, Field, field_validator, model_validator
 
 
 class SourceType(str, Enum):
@@ -58,7 +58,9 @@ class ClassificationResult(BaseModel):
     reason: Optional[str] = None
 
 
-EditionSection = Literal["ai", "software", "consumer", "blog", "life", "domestic", "world"]
+EditionSection = Literal["ai", "software", "consumer", "life", "domestic", "world"]
+GRADE_ORDER = ("S", "A", "B", "C")
+GRADE_READING = {"S": "deep", "A": "focus", "B": "brief"}
 
 
 class ContentAnalysis(BaseModel):
@@ -68,12 +70,8 @@ class ContentAnalysis(BaseModel):
     reason: str
     summary: str
     tags: List[str] = Field(default_factory=list)
-    section: Optional[Union[EditionSection, Literal["drop"]]] = None
+    section: Optional[Union[EditionSection, Literal["blog", "drop"]]] = None
     reading: Optional[Literal["deep", "focus", "brief"]] = None
-
-    @property
-    def points(self) -> int | None:
-        return None if self.score is None else round(self.score * 10)
 
     @property
     def display_score(self) -> float | None:
@@ -81,18 +79,17 @@ class ContentAnalysis(BaseModel):
 
 
 class EditionAnalysis(ContentAnalysis):
-    """Twice-daily scoring and caching use integer points throughout."""
+    """One editorial judgment, with stable legacy display fields."""
 
-    score_scale: Literal[100]
-    score: int = Field(ge=0, le=100, strict=True)
+    grade: Literal["S", "A", "B", "C"]
+    section: EditionSection
+    summary: str = Field(min_length=1)
 
-    @property
-    def points(self) -> int:
-        return self.score
-
-    @property
-    def display_score(self) -> float:
-        return self.score / 10
+    @model_validator(mode="after")
+    def derive_display_fields(self):
+        self.score = None
+        self.reading = GRADE_READING.get(self.grade)
+        return self
 
 
 class ArtifactSource(BaseModel):
@@ -314,8 +311,6 @@ class RSSSourceConfig(BaseModel):
     category: Optional[str] = None
     content_extractor: Optional[str] = None
     feed_format: Literal["rss", "gov_policy", "china_weather", "thepaper", "lmsys", "juya"] = "rss"
-    edition_priority: Literal["normal", "weekly", "monthly", "preferred"] = "normal"
-    candidate_limit: Optional[int] = Field(default=None, gt=0)
     use_feed_date: bool = False
     profile: ProfileRoute = None
 
@@ -569,49 +564,6 @@ class CollectionConfig(BaseModel):
         return value
 
 
-class ReadingLimits(BaseModel):
-    model_config = ConfigDict(extra="forbid", strict=True)
-
-    deep: int = Field(ge=0)
-    focus: int = Field(ge=0)
-    brief: int = Field(ge=0)
-
-
-class SelectionLimits(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    extra_briefs: Dict[Literal["software", "life", "domestic"], Annotated[int, Field(ge=0, strict=True)]] = Field(default_factory=dict)
-    sections: Dict[EditionSection, Annotated[int, Field(ge=0, strict=True)]]
-    sources: Dict[str, Annotated[int, Field(ge=0, strict=True)]] = Field(default_factory=dict)
-    per_blog: int = Field(ge=1, strict=True)
-    per_source: int | None = Field(default=None, ge=1, strict=True)
-    domestic_max: int | None = Field(default=None, ge=1, strict=True)
-
-
-class ScoreBand(BaseModel):
-    model_config = ConfigDict(extra="forbid", strict=True)
-
-    normal: int = Field(ge=1, le=100)
-    reserve: int = Field(ge=1, le=100)
-
-    @field_validator("reserve")
-    @classmethod
-    def check_floor(cls, value, info):
-        if value > info.data.get("normal", 100):
-            raise ValueError("Reserve floor cannot exceed the normal threshold")
-        return value
-
-
-class EditionLimits(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    score_bands: Dict[EditionSection, ScoreBand] = Field(default_factory=dict)
-    thresholds: Dict[EditionSection, Annotated[float, Field(ge=0, le=10)]] = Field(default_factory=dict)
-    selection: Dict[Literal["am", "pm"], SelectionLimits] = Field(default_factory=dict)
-    am: ReadingLimits = Field(default_factory=lambda: ReadingLimits(deep=3, focus=5, brief=7))
-    pm: ReadingLimits = Field(default_factory=lambda: ReadingLimits(deep=2, focus=5, brief=8))
-
-
 class DigestConfig(BaseModel):
     """Controls grouping and limits in the final digest."""
 
@@ -619,7 +571,10 @@ class DigestConfig(BaseModel):
 
     max_items: Optional[int] = Field(default=None, gt=0)
     twice_daily: bool = False
-    edition_limits: EditionLimits = Field(default_factory=EditionLimits)
+    morning_limit: int = Field(default=25, gt=0, strict=True)
+    evening_limit: int = Field(default=15, gt=0, strict=True)
+    minimum_grade: Literal["S", "A", "B"] = "B"
+    preferences: str = ""
     category_groups: Dict[str, CategoryGroupConfig] = Field(default_factory=dict)
     group_by: Literal["category", "profile"] = "category"
     default_group: str = "other"

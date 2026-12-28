@@ -209,6 +209,7 @@ class DailySummarizer:
 
         toc_sections = []
         body_sections = []
+        highlights = []
         for group in view.groups:
             profile_name = _escape_markdown(group.name)
             if language == "zh":
@@ -220,10 +221,12 @@ class DailySummarizer:
                     title = _pangu(title)
                 tier = READING.get(view_item.item.metadata.get("reading"))
                 badge = f"【{tier[language != 'zh']}】" if tier else ""
-                toc_entries.append(
-                    f"{view_item.index}. {badge}[{title}](#{view_item.anchor_id}) "
-                    f"\u2b50\ufe0f {view_item.score}/10"
-                )
+                link = f"[{title}](#{view_item.anchor_id})"
+                rank = view_item.item.metadata.get("edition_rank")
+                if rank is not None and rank < 3:
+                    highlights.append((rank, link))
+                rating = "" if tier else f" ⭐️ {view_item.score}/10"
+                toc_entries.append(f"{view_item.index}. {badge}{link}{rating}")
             toc_sections.append("\n".join(toc_entries))
             body_sections.append(f"## {profile_name}\n\n")
             body_sections.extend(
@@ -240,6 +243,9 @@ class DailySummarizer:
                 for view_item in group.items
             )
 
+        if highlights:
+            label = "本期概览" if language == "zh" else "Highlights"
+            header += f"**{label}** " + " · ".join(link for _, link in sorted(highlights)) + "\n\n"
         toc = "\n\n".join(toc_sections) + "\n\n---\n\n"
         return normalize_language(header + toc + "".join(body_sections), language)
 
@@ -274,10 +280,8 @@ class DailySummarizer:
                     title = _pangu(title)
                 url = _article_url(view_item.item)
                 title_link = f"[{title}]({url})" if url else title
-                entries.append(
-                    f"{view_item.index}. {title_link} "
-                    f"\u2b50\ufe0f {view_item.score}/10"
-                )
+                rating = "" if view_item.item.metadata.get("edition_policy") else f" ⭐️ {view_item.score}/10"
+                entries.append(f"{view_item.index}. {title_link}{rating}")
             sections.append("\n".join(entries))
 
         return normalize_language(header + "\n\n".join(sections), language)
@@ -377,7 +381,9 @@ class DailySummarizer:
 
         lines = [
             f'<a id="{anchor_id or f"item-{index}"}"></a>',
-            f"{'#' * heading_level} {title_link} \u2b50\ufe0f {score}/10",  # ⭐️
+            f"{'#' * heading_level} {title_link}"
+            if meta.get("edition_policy")
+            else f"{'#' * heading_level} {title_link} ⭐️ {score}/10",
         ]
         if summary.strip():
             lines.extend(["", summary])

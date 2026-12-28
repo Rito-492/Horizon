@@ -656,7 +656,7 @@ def test_invalid_refs_and_missing_text_are_never_invented():
     assert not item.processing.artifacts
 
 
-@pytest.mark.parametrize("level,limit", [("brief", 80), ("focus", 180)])
+@pytest.mark.parametrize("level,limit", [("brief", 60), ("focus", 150), ("deep", 300)])
 def test_chinese_summary_length_repair_preserves_complete_facts(level, limit):
     item = make_item()
     item.metadata["reading"] = level

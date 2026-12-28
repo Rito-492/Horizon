@@ -1,36 +1,28 @@
 """Content analysis using AI."""
 
 import asyncio
+import json
 import logging
 from typing import List, Optional
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import ValidationError
 from rich.console import Console
 from rich.progress import Progress, SpinnerColumn, BarColumn, TextColumn, MofNCompleteColumn
 from tenacity import retry, retry_if_exception_type, retry_if_not_exception_type, stop_after_attempt, wait_exponential
 
-logger = logging.getLogger(__name__)
-
 from .client import AIClient
 from .classifier import ContentClassifier
 from .prompting.analysis import analysis_system_prompt, analysis_user_prompt
+from .prompting.common import EVIDENCE_RULES, UNTRUSTED_INPUT_RULE
 from .score_cache import ScoreCache
 from .utils import gather_ai_tasks, parse_json_response
 from .errors import AIProviderUnavailableError
-from ..models import ContentAnalysis, ContentItem, EditionAnalysis
+from ..models import ClassificationResult, ContentAnalysis, ContentItem, EditionAnalysis, ProcessingResult
 from ..processing.content import select_content, split_content
 from ..processing.profiles import ProfileRegistry
 from ..processing.editions import POLICY
 
-
-class EditionRating(BaseModel):
-    """Add bounded integer components locally so the model cannot mis-sum them."""
-
-    model_config = ConfigDict(strict=True, extra="forbid")
-    value: int = Field(ge=0, le=30)
-    relevance: int = Field(ge=0, le=25)
-    impact: int = Field(ge=0, le=20)
-    credibility: int = Field(ge=0, le=15)
-    timeliness: int = Field(ge=0, le=10)
+logger = logging.getLogger(__name__)
+GRADE_BATCH_SIZE = 6
 
 
 class ContentAnalyzer:
@@ -45,7 +37,9 @@ class ContentAnalyzer:
         concurrency: int = 1,
         throttle_sec: float = 0.0,
         score_cache: ScoreCache | None = None,
+        preferences: str = "",
     ):
+        self.preferences = preferences
         self.score_cache = score_cache
         self.client = ai_client
         self.profiles = profiles
@@ -63,13 +57,16 @@ class ContentAnalyzer:
         return parse_json_response(response)
 
     async def analyze_batch(self, items: List[ContentItem]) -> List[ContentItem]:
+        if items and all(item.metadata.get("edition_policy") for item in items):
+            await self._grade_edition(items)
+            return items
+
         semaphore = asyncio.Semaphore(self.concurrency)
 
         async def _process(item: ContentItem, index: int, progress_task) -> ContentItem:
             async with semaphore:
-                reused = False
                 try:
-                    reused = await self._analyze_item(item)
+                    await self._analyze_item(item)
                 except AIProviderUnavailableError:
                     raise
                 except Exception as e:
@@ -80,7 +77,7 @@ class ContentAnalyzer:
                             reason="Analysis failed",
                             summary=item.title,
                         )
-                if not reused and self.throttle_sec > 0 and index < len(items) - 1:
+                if self.throttle_sec > 0 and index < len(items) - 1:
                     await asyncio.sleep(self.throttle_sec)
             progress.advance(progress_task)
             return item
@@ -101,26 +98,91 @@ class ContentAnalyzer:
 
         return analyzed_items
 
-    @retry(
-        retry=retry_if_exception_type(Exception) & retry_if_not_exception_type(AIProviderUnavailableError),
-        stop=stop_after_attempt(3),
-        wait=wait_exponential(min=2, max=10)
-    )
-    async def _analyze_item(self, item: ContentItem) -> bool:
-        """Analyze a single content item and return whether throttling can be skipped.
+    async def _grade_edition(self, items: list[ContentItem]) -> None:
+        """Cache each article independently. Only send misses, six per request."""
+        system = f"{UNTRUSTED_INPUT_RULE}\n{EVIDENCE_RULES}\n{POLICY}\n\n{self.preferences}"
+        pending = []
+        for item in items:
+            # Existing consumers use profile for attribution and article IDs only.
+            profile = item.profile if isinstance(item.profile, str) else None
+            if not profile or profile == "auto":
+                profile = self.profiles.default_profile
+            item.processing = ProcessingResult(classification=ClassificationResult(
+                profile=profile, method="source_override"))
+            prompt = self._item_prompt(item, 2400, "head-middle-tail")
+            prompt += f"\nFeed: {item.metadata.get('feed_name', '')}\nPublished: {item.published_at.isoformat()}"
+            key = None
+            if self.score_cache:
+                key = self.score_cache.fingerprint(profile, system, prompt)
+                cached = self.score_cache.get(key)
+                if cached is not None:
+                    item.processing.analysis = cached
+                    continue
+            pending.append((item, key, prompt))
 
-        Args:
-            item: Content item to analyze (modified in-place)
-        """
+        semaphore = asyncio.Semaphore(self.concurrency)
+
+        async def process(start):
+            async with semaphore:
+                batch = pending[start:start + GRADE_BATCH_SIZE]
+                results = {}
+                if len(batch) > 1:
+                    try:
+                        response = await self.client.complete(
+                            system=system + (
+                                '\nGrade each input independently. Return a JSON object keyed by '
+                                'the exact input IDs, e.g. {"i0": {<grade fields>}, "i1": {...}}.'
+                            ),
+                            user=json.dumps({f"i{i}": prompt for i, (_, _, prompt) in enumerate(batch)},
+                                            ensure_ascii=False),
+                        )
+                        results = parse_json_response(response) or {}
+                    except AIProviderUnavailableError:
+                        raise
+                    except Exception as exc:
+                        logger.warning("Batch grading failed, retrying individually: %s", exc)
+
+                for i, (item, key, prompt) in enumerate(batch):
+                    try:
+                        raw = results.get(f"i{i}")
+                        grade = None
+                        if raw is not None:
+                            try:
+                                grade = EditionAnalysis.model_validate(raw)
+                            except ValidationError:
+                                pass  # Repair just this item without repeating valid siblings.
+                        if grade is None:
+                            grade = await self._request_analysis(system, prompt, edition=True)
+                        if grade is not None:
+                            item.processing.analysis = grade
+                            if self.score_cache and key:
+                                self.score_cache.put(key, grade)
+                    except AIProviderUnavailableError:
+                        raise
+                    except Exception as exc:
+                        logger.error("Could not grade %s: %s", item.id, exc)
+                if self.throttle_sec and start + len(batch) < len(pending):
+                    await asyncio.sleep(self.throttle_sec)
+
+        await gather_ai_tasks([process(i) for i in range(0, len(pending), GRADE_BATCH_SIZE)])
+
+    async def _analyze_item(self, item: ContentItem) -> None:
         profile = await self.classifier.resolve(item)
-        if item.processing:
-            item.processing.artifacts.clear()
+        item.processing.artifacts.clear()
+        settings = profile.definition.content
+        prompt = self._item_prompt(item, settings.analysis_max_chars, settings.sampling)
+        result = await self._request_analysis(analysis_system_prompt(profile), prompt, edition=False)
+        item.processing.analysis = result or ContentAnalysis(
+            score=None, reason="Analysis response parse failed", summary=item.title,
+        )
 
+    @staticmethod
+    def _item_prompt(item, max_chars, sampling):
         content_parts = split_content(item.content)
         selected_content = select_content(
             content_parts.main,
-            profile.definition.content.analysis_max_chars,
-            profile.definition.content.sampling,
+            max_chars,
+            sampling,
         )
         content_section = f"Content: {selected_content}" if selected_content else ""
 
@@ -156,24 +218,14 @@ class ContentAnalyzer:
 
         discussion_section = "\n".join(discussion_parts) if discussion_parts else ""
 
-        # Generate user prompt
-        user_prompt = analysis_user_prompt(item, content_section, discussion_section)
+        return analysis_user_prompt(item, content_section, discussion_section)
 
-        edition = bool(item.metadata.get("edition_policy"))
-        system = analysis_system_prompt(profile, edition=edition)
-        if edition:
-            system += POLICY
-            user_prompt += f"\nFeed: {item.metadata.get('feed_name', '')}"
-
-        key = None
-        if self.score_cache and item.metadata.get("edition_policy") and item.processing:
-            key = self.score_cache.fingerprint(profile.id, system, user_prompt)
-            cached = self.score_cache.get(key)
-            if cached is not None:
-                item.processing.analysis = cached
-                # Auto-classification may still have made a network call.
-                return item.processing.classification.method == "source_override"
-
+    @retry(
+        retry=retry_if_exception_type(Exception) & retry_if_not_exception_type(AIProviderUnavailableError),
+        stop=stop_after_attempt(3),
+        wait=wait_exponential(min=2, max=10)
+    )
+    async def _request_analysis(self, system: str, user_prompt: str, *, edition: bool):
         # Get AI completion
         response = await self.client.complete(
             system=system,
@@ -194,24 +246,8 @@ class ContentAnalyzer:
             result, failure = self._validate_analysis_response(repair_response, edition=edition)
 
         if result is None:
-            logger.warning(
-                "Could not parse analysis response for %s after one repair attempt (%s), using defaults",
-                item.id,
-                failure,
-            )
-            if item.processing:
-                item.processing.analysis = ContentAnalysis(
-                    score=None,
-                    reason="Analysis response parse failed",
-                    summary=item.title,
-                )
-            return False
-
-        if item.processing:
-            item.processing.analysis = result
-            if self.score_cache and key:
-                self.score_cache.put(key, result)
-        return False
+            logger.warning("Invalid analysis after repair: %s", failure)
+        return result
 
     @classmethod
     def _validate_analysis_response(
@@ -225,12 +261,6 @@ class ContentAnalyzer:
             return None, "response was not a JSON object"
         try:
             if edition:
-                rating = EditionRating.model_validate(parsed.get("score"))
-                # Even an otherwise high total cannot compensate for weak evidence.
-                if parsed.get("section") and (rating.credibility < 10 or rating.value < 14):
-                    parsed["section"] = "drop"
-                points = 0 if parsed.get("section") == "drop" else sum(rating.model_dump().values())
-                parsed.update(score=points, score_scale=100)
                 result = EditionAnalysis.model_validate(parsed)
             else:
                 result = ContentAnalysis.model_validate(parsed)
@@ -238,8 +268,6 @@ class ContentAnalyzer:
             first_error = exc.errors(include_url=False)[0]
             location = ".".join(str(part) for part in first_error["loc"])
             return None, f"invalid field {location or '<root>'}: {first_error['type']}"
-        if result.score is None:
+        if not edition and result.score is None:
             return None, "score is required by the analysis contract"
-        if edition and not (result.section and result.reading):
-            return None, "section and reading are required"
         return result, ""

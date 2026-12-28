@@ -13,7 +13,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ['docs/**', 'src/storage/public_api.py', 'src/storage/identity.py', 'profiles/**', 'skills/horizon/**', 'LICENSE', 'data/config.github.json', '.github/workflows/deploy-docs.yml']
+    paths: ['docs/**', 'src/storage/public_api.py', 'src/storage/identity.py', 'profiles/**', 'skills/horizon/**', 'LICENSE', 'data/config.github.json', 'data/sources.json', 'data/preferences.md', '.github/workflows/deploy-docs.yml']
 
 concurrency:
   group: horizon-pages

@@ -60,9 +60,31 @@ class ConfigError(ValueError):
     pass
 
 
+def read_config_data(path: Path) -> dict:
+    """Resolve the optional sibling files before environment or model overrides."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ConfigError("Expected a JSON object for the configuration")
+    if data.get("sources") == "sources.json":
+        source_file = safe_output_path(path.parent, "sources.json")
+        data["sources"] = json.loads(source_file.read_text(encoding="utf-8"))
+    digest = data.get("digest")
+    if isinstance(digest, dict) and digest.get("preferences_file") == "preferences.md":
+        preferences = safe_output_path(path.parent, "preferences.md").read_text(encoding="utf-8").strip()
+        if not preferences or "preferences" in digest:
+            raise ConfigError("Expected one non-empty preferences.md file")
+        del digest["preferences_file"]
+        digest["preferences"] = preferences
+    return data
+
+
 def load_runtime_config(data: Any) -> Config:
     """Resolve the same model selection for the CLI and the skill, without saving it."""
+    # Editorial text is sent to the model verbatim. Never interpolate secrets into it.
+    digest = data.get("digest") if isinstance(data, dict) else None
     data = _expand_env_vars(data)
+    if isinstance(digest, dict) and "preferences" in digest:
+        data["digest"]["preferences"] = digest["preferences"]
     provider = os.getenv("AI_PROVIDER", "").strip()
     model = os.getenv("AI_MODEL", "").strip()
     endpoint = os.getenv("AI_BASE_URL", "").strip()
@@ -107,11 +129,12 @@ class StorageManager:
             )
 
         try:
-            with open(self.config_path, "r", encoding="utf-8") as f:
-                data = json.load(f)
+            data = read_config_data(self.config_path)
         except json.JSONDecodeError as e:
+            raise ConfigError(f"Invalid JSON in configuration file: {self.config_path}\nError: {e}") from e
+        except OSError as e:
             raise ConfigError(
-                f"Invalid JSON in configuration file: {self.config_path}\n" f"Error: {e}"
+                f"Cannot read configuration file: {self.config_path}\n" f"Error: {e}"
             ) from e
 
         try:

@@ -64,8 +64,6 @@ class ScoreCache:
         return None
 
     def put(self, key: str, result: EditionAnalysis) -> None:
-        if result.score is None or not result.section or not result.reading:
-            return
         self.entries[key] = _Entry(created=int(time.time()), result=result.model_copy(deep=True))
         self.writes += 1
 
@@ -80,15 +78,12 @@ class ScoreCache:
                 raise ValueError("invalid cache")
             now = time.time()
             for key, raw in payload.items():
-                # Earlier prompts cached ten-point floats. Never interpret
-                # those entries as integer edition scores.
+                # Ignore legacy entries without an editorial grade.
                 try:
                     entry = _Entry.model_validate(raw)
                 except ValidationError:
                     continue
-                score = entry.result
-                if (0 <= now - entry.created < TTL and score.score is not None
-                        and score.section and score.reading):
+                if 0 <= now - entry.created < TTL:
                     self.entries[key] = entry
         except FileNotFoundError:
             pass

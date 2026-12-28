@@ -3,7 +3,7 @@
 import asyncio
 import json
 import logging
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field
 from typing import Any, Callable, Optional, TypeVar
 
 from pydantic import BaseModel, Field, ValidationError, field_validator, model_validator
@@ -31,8 +31,7 @@ from .prompting.enrichment import (
 )
 from .utils import gather_ai_tasks, parse_json_response
 from ..models import ArtifactSource, ContentArtifact, ContentBlock, ContentItem
-from ..processing.editions import reading_profile
-from ..processing.subscriptions import required
+from ..processing.editions import SUMMARY_LENGTHS, reading_profile
 from ..processing.profiles import LoadedProfile, ProfileBlock, ProfileRegistry
 from ..processing.tools import ToolRegistry, ToolResult
 
@@ -250,19 +249,6 @@ class ContentEnricher:
             raise ValueError("Item must be analyzed before enrichment")
         profile = self.profiles.get(item.processing.classification.profile)
         profile = reading_profile(profile, item.metadata.get("reading", ""))
-        if required(item):
-            if item.metadata["reading"] == "deep":
-                profile = replace(profile, enrichment_prompt=(
-                    "Write a guide to this curated issue. In background, introduce the lead essay. "
-                    "In solution, select two or three specific tools, resources or ideas from the issue "
-                    "and say what each offers. In takeaway, explain who would benefit from reading it. "
-                    "Use short descriptive block titles. Attribute opinions and never invent details. "
-                    "For Chinese use at most 400 characters in total."
-                ))
-            else:
-                profile = replace(profile, enrichment_prompt=profile.enrichment_prompt +
-                                  " Highlight the projects or resources featured in this issue. "
-                                  "Mention only details present in the source.")
         for language in self.languages:
             item.processing.artifacts.pop(language, None)
         tool_results = await self._plan_and_execute_tools(item, profile)
@@ -403,9 +389,8 @@ class ContentEnricher:
 
                 if language == "zh":
                     level = item.metadata.get("reading")
-                    limit = {"brief": 80, "focus": 180, "deep": 400}.get(level)
+                    limit = SUMMARY_LENGTHS.get(level, (0, 0))[1]
                     if limit:
-                        # A deep blog has several base sections and no primary summary.
                         summary = next((b.content for b in generated.blocks if b.id == "summary"), None)
                         text = summary or "".join(b.content for b in generated.blocks)
                         if len(text.strip()) > limit:

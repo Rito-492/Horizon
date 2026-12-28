@@ -57,7 +57,10 @@ assert not unexpected, unexpected
 
 @pytest.mark.parametrize("field", ["source", "settings", "order"])
 def test_preflight_rejects_unresolved_profiles(tmp_path, field):
-    config = json.loads((ROOT / "data/config.github.json").read_text())
+    from src.storage.manager import read_config_data
+    config = read_config_data(ROOT / "data/config.github.json")
+    config["processing"] = {"profile_settings": {}}
+    config["digest"]["profile_order"] = []
     if field == "source":
         config["sources"]["rss"][0]["profile"] = "missing"
     elif field == "settings":

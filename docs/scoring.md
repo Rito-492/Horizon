@@ -5,46 +5,26 @@ title: Scoring System
 
 # Scoring System
 
-A release announcement and an engineering deep dive earn their place for
-different reasons. Horizon routes each item to one profile. Standard runs
-use the profile's 0–10 rubric. Morning and evening editions use the scoring
-rules below and publish the same 0–10 scale.
-
 ## Morning and evening editions
 
-The model rates new information (30 points), reader relevance (25), practical
-impact (20), credibility (15) and timeliness (10). Horizon validates integer
-components and adds them locally. Ordinary candidates need at least 14 points
-for new information and 10 for credibility. The existing exclusions, official
-periodical subscriptions and manual Arch intervention rules still apply.
+Edit `data/preferences.md` to describe what deserves attention. All sources
+share these preferences. Each article receives a grade and a topical section.
+The section controls display only. The v1 score field is null. Readers see only the reading level.
 
-In `data/config.github.json`, each `digest.edition_limits.score_bands` entry
-sets a normal threshold and a reserve floor out of 100. All eligible stories,
-including reserves, go through the same topic and previous-edition checks.
-The public run counts include reserves that met the floor.
+| Grade | Meaning | Reading |
+| --- | --- | --- |
+| S | Essential | deep |
+| A | Worth reading | focus |
+| B | Useful in one sentence | brief |
+| C | Skip | — |
 
-1. Take the top K qualifying stories per section using the slot's section
-   targets and subscription priorities.
-2. Offer spare capacity to the remaining normal stories using the same diversity ranking.
-3. Fill remaining slots with eligible reserves as briefs only. Leave vacancies
-   if none qualify. Spare deep and focus slots can carry briefs without
-   changing their reading level.
+The default minimum grade is B. Horizon merges coverage of the same event,
+checks earlier editions, and orders eligible stories by grade. It uses the
+editor's highlights and recency within each grade. The morning target is 25
+and the evening target is 15. Failed summaries leave vacancies for the next
+eligible stories. The edition can be shorter when the queue runs out.
 
-Each pass ranks eligible items by points adjusted for overlap with selections.
-Title and tag similarity can subtract up to 12 ranking points. A second
-substantial development on the same storyline receives a 15-point penalty.
-Only the larger penalty applies. Neither changes the recorded score. Rewrites,
-ceremonial responses and unsupported headline claims are excluded. Shared names
-alone do not establish a duplicate. A new decision or legal stage can qualify
-independently, with up to two developments per identified storyline.
-
-Source and blog limits apply across all passes. The default for a named source
-is three items unless overridden. Domestic coverage has a ceiling of five items
-in the morning and four in the evening. International coverage remains
-secondary to domestic coverage. The morning and evening limits are ceilings.
-Actions summaries report score buckets, section counts and selection passes.
-JSON and Markdown divide edition points by ten, so 81 points appears as 8.1/10.
-The score cache is specific to the analysis prompt and score scale.
+See the [subscription guide](subscriptions) for configuration and diagnostics.
 
 ## Standard pipeline
 

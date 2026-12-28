@@ -38,7 +38,7 @@ def _links(kind: str, response: httpx.Response, since: datetime) -> list[tuple[s
             rows = json.loads(data.text)["props"]["pageProps"]["data"]["list"]
             for row in rows:
                 # Outbound syndication (CCTV, People etc.) redirects to a
-                # different publisher. Skip before spending the article budget.
+                # different publisher. Skip before fetching.
                 if row.get("link"):
                     continue
                 if int(row["pubTimeLong"]) < since.timestamp() * 1000:
@@ -149,9 +149,7 @@ async def publisher_entries(
         return _lmsys_entries(response.text, since, failures)
     links = _links(source.feed_format, response, since)
     entries = []
-    limit = source.candidate_limit or 10
-    # Bounded requests per publisher, including a few spare links for stale headlines.
-    for index, (url, title) in enumerate(links[:limit + 3], 1):
+    for index, (url, title) in enumerate(links, 1):
         try:
             article = await safe_request(client, "GET", url, max_bytes=DEFAULT_MAX_ARTICLE_BYTES)
             article.raise_for_status()
@@ -161,8 +159,6 @@ async def publisher_entries(
             if since <= published <= datetime.now(timezone.utc):
                 entries.append(dict(link=url, title=title, published=format_datetime(published),
                                     summary=content))
-                if len(entries) >= limit:
-                    break
         except (httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError) as exc:
             failures[f"{source.name}/article:{index}"] = type(exc).__name__
     return entries

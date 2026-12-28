@@ -8,7 +8,7 @@
 
 博客的 `src/lib/horizon/schema.ts` 已保留 `reading`。简讯最多 2 个标签，重点和深读各最多 3 个，允许无标签。旧归档保持原有 `id`，新增的 `article_id`、`edition_id` 和 `revision` 位于 API 的版次文件内。跨版收藏使用 `article_id`，当前版次内跳转可继续使用原来的 `id`。
 
-栏目使用英文显示名，标题和正文仍为中文。按稳定的 `section` 分组并直接显示 `group`（如 Consumer Tech 和 Everyday Life），生成目录时允许新栏目。每期可能有栏目缺席。早晚报最多分别有 20、13 条 `brief`，适合默认以标题和一句话摘要展示。
+栏目使用英文显示名，标题和正文仍为中文。按稳定的 `section` 分组并直接显示 `group`（如 Consumer Tech 和 Everyday Life），生成目录时允许新栏目。每期可能有栏目缺席。早晚报目标各 25、15 条，阅读层级不限数量。新归档用 deep、focus、brief 对应 S、A、B，仅显示阅读层级，`score` 为 `null`。历史分数保持原值。
 
 ## 先获取数据
 
