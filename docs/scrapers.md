@@ -106,6 +106,12 @@ not change the shared client or full-article extractor requests. HTTP errors suc
 as 403 and 410 remain source failures; retired feed URLs must be updated in the
 source configuration.
 
+For 澎湃新闻 · 要闻 use [the XML feed](https://feed.quanwenrss.com/feed/thepaper-latest.xml)
+with the default RSS parser. The `thepaper` format expects a publisher HTML
+listing. Remove it when switching to RSS. The `juya` format reads RSS but
+splits each newsletter into individual stories. The `lmsys` and `gov_policy`
+formats handle publisher indexes.
+
 For 36氪 use [the www feed](https://www.36kr.com/feed). The bare domain
 can return an HTML verification page with HTTP 200. The subscription uses the
 feed description directly because requesting each linked page can replace a

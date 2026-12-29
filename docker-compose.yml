@@ -11,6 +11,6 @@ services:
     environment:
       - TZ=UTC
     restart: "no"
-    # Run daily at 8:00 AM UTC (adjust as needed)
-    # For one-time run, use: docker compose run --rm horizon
+    # One run per invocation. Schedule externally for recurring runs.
+    # Personal edition: docker compose run --rm horizon --config data/config.github.json
     command: ["--hours", "24"]

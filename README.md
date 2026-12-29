@@ -252,7 +252,7 @@ itself. Put the real secret in `.env`:
 OPENAI_API_KEY=sk-your-key
 ```
 
-Any string value in `data/config.json` can reference environment variables with `${VAR_NAME}`. This is useful for values such as `ai.base_url`, private RSS feed URLs, webhook endpoints, or custom header templates.
+JSON settings in the config and referenced `sources.json` support `${VAR_NAME}`. Reading preferences remain literal. This is useful for values such as `ai.base_url`, private RSS feed URLs, webhook endpoints, or custom header templates.
 
 For the full reference, see the [Configuration Guide](docs/configuration.md).
 

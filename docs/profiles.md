@@ -7,7 +7,7 @@ title: Processing Profiles
 
 This guide covers standard runs. Personal morning and evening editions use
 `data/preferences.md` for all sources. They retain profile identifiers for
-archive compatibility. See [edition selection](scoring.md).
+archive compatibility and use the `tech-blog` profile for longer excerpts. See [edition selection](scoring.md).
 
 News needs context. An engineering deep dive needs an explanation of the solution.
 A profile tells Horizon what to look for, how to judge it, and what to write—using

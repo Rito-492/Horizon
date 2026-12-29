@@ -1,7 +1,7 @@
 timezone: Asia/Shanghai
 theme: jekyll-theme-cayman
 title: Horizon Daily
-description: AI-curated daily digest of tech and research news
+description: 每天两期中文简报，涵盖 AI、开发与开源、消费科技、生活、国内和国际资讯
 baseurl: "/Horizon" # the subpath of your site, e.g. /blog
 url: "https://rito-492.github.io" # the base hostname & protocol for your site, e.g. http://example.com
 

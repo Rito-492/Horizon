@@ -247,7 +247,7 @@ cp data/config.example.json data/config.json  # 情報源をカスタマイズ
 OPENAI_API_KEY=sk-your-key
 ```
 
-`data/config.json`内の任意の文字列値は、`${VAR_NAME}`で環境変数を参照できます。これは`ai.base_url`、非公開のRSSフィードURL、webhookエンドポイント、カスタムヘッダーテンプレートなどの値に便利です。
+設定ファイルと参照先の `sources.json` では `${VAR_NAME}` で環境変数を参照できます。読書設定はそのまま読み込まれます。これは`ai.base_url`、非公開のRSSフィードURL、webhookエンドポイント、カスタムヘッダーテンプレートなどの値に便利です。
 
 完全なリファレンスについては、[設定ガイド](docs/configuration.md)を参照してください。
 

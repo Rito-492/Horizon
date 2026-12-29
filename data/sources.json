@@ -160,9 +160,8 @@
       "profile": "society"
     },
     {
-      "name": "澎湃新闻 · 中国政库",
-      "url": "https://www.thepaper.cn/list_25462",
-      "feed_format": "thepaper",
+      "name": "澎湃新闻 · 要闻",
+      "url": "https://feed.quanwenrss.com/feed/thepaper-latest.xml",
       "enabled": true,
       "category": "domestic",
       "profile": "society"

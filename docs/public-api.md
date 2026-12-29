@@ -49,6 +49,6 @@ const edition: Edition = JSON.parse(bytes.toString('utf8'))
 - `edition_id` 使用北京日期和 am 或 pm，旧日报仅有日期。版内的 `id` 与博客旧归档一致。`revision` 标记标题、摘要、段落或引用的变化。标识用于匹配，文件完整性使用完整 SHA-256 校验。
 - `source_type` 是采集渠道，`source` 可能是提交者、频道或订阅名，`source_id` 取原文链接主机名。中转链接可能指向聚合服务。缺少链接时使用采集类型。发布次数不能代表某个源的可用率。
 - 个人早晚报的 S、A、B 通过 `reading` 的 deep、focus、brief 表示，`score` 保留为 `null`。历史归档不重算。摘要失败时补位，`run.attempted` 可以超过本期目标，`selected = run.attempted - run.failed`。
-- `section` 用于主题分组，`reading` 对应 deep、focus、brief。旧数据可为空。部分深度文章只有 `sections`，卡片可回退显示首段。`total` 是去重前采集总数，`selected` 等于最终发布数量。
+- `section` 用于主题分组，`reading` 对应 deep、focus、brief。旧数据可为空。新深读的主摘要放在 `summary`，背景、影响和可选的社区讨论放在 `sections`。旧深读可能只有摘要或只有分段，缺少摘要时卡片可显示首段。`total` 是去重前采集总数，`selected` 等于最终发布数量。
 - 新版次的 `run` 包含初筛候选、分析失败、达标、去重后、送入生成和生成失败的数量。三个按板块统计的字段分别记录分类后、达到最低阅读等级后和送入生成时的数量。`collectors` 只记录采集器级别的状态和条数。旧版次缺少这些数据时返回 null。
 - 本地可用 `uv run --locked python -m src.storage.public_api data/digests /tmp/horizon-api-v1` 生成文件。输出目录需为空，防止旧文章残留。已有样例可将输入目录改为 `examples/digests`。该操作不联网调用模型。

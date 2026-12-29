@@ -9,7 +9,7 @@ title: Edition selection and standard scoring
 
 Edit `data/preferences.md` to describe what deserves attention. All sources
 share these preferences. Each article receives a grade and a topical section.
-The section controls display only. The v1 score field is null. Readers see only the reading level.
+The section groups articles for display and serves as a fallback topic for untagged items. The v1 score field is null. Readers see only the reading level.
 
 | Grade | Meaning | Reading |
 | --- | --- | --- |

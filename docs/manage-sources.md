@@ -49,8 +49,9 @@
 ```
 
 - 名称保持唯一。使用 RSS 或 Atom 地址，普通首页通常不能直接订阅。正文过短且网站允许读取时，可加 `"content_extractor": "trafilatura"`。普通订阅省略 `feed_format`。GitHub Trending 使用 `use_feed_date` 回退到榜单日期。
-- 已有的 `category` 和 `profile` 保留来源标签和归档兼容性，不决定早晚报评级。普通单次运行仍支持独立 Profile。
+- 已有的 `category` 和 `profile` 保留来源标签和归档兼容性，不直接决定等级。`tech-blog` 会提高正文采样上限。普通单次运行仍支持独立 Profile。
 - GitHub 项目在 `github` 数组复制一项修改 `owner` 和 `repo`。Reddit 在 `reddit.subreddits` 修改。Telegram 在 `telegram.channels` 添加频道用户名，省略 @。社区和频道还要打开上层开关。
+- 从官网栏目换到普通 RSS 时，同时更新 `name`、`url` 并删除旧的 `feed_format`。例如「澎湃新闻 · 要闻」使用 [全文 RSS](https://feed.quanwenrss.com/feed/thepaper-latest.xml)，保留 `thepaper` 会让采集器按官网栏目页解析 XML。橘鸦AI早报使用 `juya` 将一期 RSS 拆成多条新闻，需要保留。
 - 36氪使用 `https://www.36kr.com/feed`，直接读取订阅正文或摘要。排查时检查响应类型和实际内容。裸域名曾返回 HTTP 200 和 HTML 页面，文章页也可能返回安全检测提示，开启网页提取会把这段提示当成正文。
 
 ## 检查选稿与补位

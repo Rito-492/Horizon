@@ -377,7 +377,8 @@ otherwise return reasoning text instead of the requested JSON:
   "ai": {
     "provider": "openai",
     "base_url": "https://your-proxy.com/v1",
-    ...
+    "model": "gpt-4",
+    "api_key_env": "OPENAI_API_KEY"
   }
 }
 ```
@@ -386,8 +387,10 @@ For OpenAI-compatible gateways, Horizon sends `temperature` by default. If a new
 
 ## Information Sources
 
-All sources are configured under the top-level `sources` key in `config.json`.
-Source entries also accept `profile`:
+For the personal editions, edit the arrays in `data/sources.json` directly.
+The examples below show an inline `sources` object for a standalone config.
+Both layouts support `profile`. The table describes standard single-run routing.
+Personal editions use shared preferences without a profile matching call.
 
 | Value | Behavior |
 | --- | --- |
@@ -441,6 +444,11 @@ for validation and fallback rules.
 ```
 
 ### RSS Feeds
+
+For RSS or Atom, omit `feed_format` when switching from a publisher listing.
+Check the [parser guide](scrapers.md#rss) for exceptions and run
+`uv run --locked python scripts/subscriptions.py --check-rss` to test the
+deployment feeds without a model call.
 
 ```json
 {
