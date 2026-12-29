@@ -20,14 +20,21 @@ The section controls display only. The v1 score field is null. Readers see only 
 
 The default minimum grade is B. Horizon merges coverage of the same event,
 checks earlier editions, and orders eligible stories by grade. It uses the
-editor's highlights and recency within each grade. The morning target is 25
+editor's highlights and recency within each grade. Repeated topics can yield
+up to two places to new topics of the same grade. The morning target is 25
 and the evening target is 15. Failed summaries leave vacancies for the next
 eligible stories. The edition can be shorter when the queue runs out.
 
-Each rating request covers up to six uncached articles. Deduplication compares
-up to 20 active candidates with earlier candidate summaries and recent published
-headlines. Invalid comparisons trigger smaller retries. If retries fail,
+Each rating request covers up to six uncached articles, sampling up to 6,000
+characters per article or 12,000 for tech blogs. Deduplication compares up to
+20 active candidates with earlier titles and summaries and recent published
+headlines. Reports of one incident can be combined even when they disagree.
+Independent arguments and original investigations can stand on their own. Invalid comparisons trigger smaller retries. If retries fail,
 generation stops before publishing an unchecked edition.
+
+Deep reads include background and impact sections, with substantive community
+discussion when available. Only deep reads may request history or web searches
+for background. Focus and brief items keep a single summary.
 
 See the [subscription guide](https://rito-492.github.io/Horizon/subscriptions) for configuration and diagnostics.
 

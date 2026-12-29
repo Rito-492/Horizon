@@ -30,7 +30,7 @@ async def compare_edition(client, items, published, concurrency):
         # Previous candidates can supply matches, but only this batch is ranked.
         context = {
             "active": {i: articles[i] for i in active},
-            "earlier": {i: articles[i]["summary"][:90] for i in range(start)},
+            "earlier": {i: [articles[i]["title"], articles[i]["summary"]] for i in range(start)},
             "published": published,
         }
         prompt = EDITION_DEDUP_USER + json.dumps(context, ensure_ascii=False)

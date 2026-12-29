@@ -926,6 +926,7 @@ class HorizonOrchestrator:
             deduped_items.sort(key=lambda i: (
                 GRADE_ORDER.index(i.processing.analysis.grade), i.metadata.get("editor_rank", float("inf")),
             ))
+            deduped_items = editions.spread_topics(deduped_items)
         elif topic_dedup and deduped_items:
             profile_groups: Dict[str, List[ContentItem]] = defaultdict(list)
             for item in deduped_items:

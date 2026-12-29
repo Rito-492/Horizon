@@ -85,6 +85,23 @@ def _summary_shape(value: object, language: str) -> object:
     return value
 
 
+def _validate_sentences(blocks: list[ContentBlock]) -> None:
+    seen = set()
+    for block in blocks:
+        body = block.content.strip()
+        if body in seen:
+            raise ValueError("Each section must add distinct information.")
+        seen.add(body)
+        sentence = body.rstrip("”’」』）】)\"'")
+        ending = sentence.rstrip("。！？.!?")
+        if (not ending or ending == sentence or sentence.endswith("...")
+                or ending.endswith(("，称", "，表示", "，指出", "，并称", "，", "："))):
+            raise ValueError(
+                f"Rewrite {block.id} as complete sentences with final punctuation. "
+                "Do not leave a dangling clause or invent missing details."
+            )
+
+
 class GeneratedBlock(BaseModel):
     title: str = ""
     block: Optional[ContentBlock] = None
@@ -252,6 +269,8 @@ class ContentEnricher:
         for language in self.languages:
             item.processing.artifacts.pop(language, None)
         tool_results = await self._plan_and_execute_tools(item, profile)
+        if item.metadata.get("reading") == "deep":
+            tool_results = [result for result in tool_results if result.results]
         sources = self._sources_from_tool_results(tool_results)
 
         artifacts = {}
@@ -400,6 +419,8 @@ class ContentEnricher:
                                 "Keep the core fact, attribution and necessary qualifications."
                             )
 
+                        _validate_sentences(generated.blocks)
+
             generated = await self._complete_model(
                 GeneratedArtifact,
                 system=artifact_prompt(profile, language, base_blocks),
@@ -451,6 +472,8 @@ class ContentEnricher:
                     if not block.optional:
                         raise ValueError(f"missing required block: {block.id}")
                     return
+                if language == "zh" and item.metadata.get("reading") == "deep":
+                    _validate_sentences([*generated_by_id.values(), generated.block])
                 if generated.block.id != block.id:
                     raise ValueError(
                         f"block ID {generated.block.id} does not match {block.id}"

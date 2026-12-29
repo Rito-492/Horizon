@@ -627,9 +627,9 @@ def test_history_search_reuses_one_call_for_both_languages(tmp_path, monkeypatch
 
 
 @pytest.mark.parametrize("payload", [
-    {"title": "标题", "summary": "原文摘要"},
-    {"title": "标题", "block": {"content": "原文摘要"}},
-    {"title": "标题", "blocks": [{"id": "summary", "content": "原文摘要", "title": ""}]},
+    {"title": "标题", "summary": "原文摘要。"},
+    {"title": "标题", "block": {"content": "原文摘要。"}},
+    {"title": "标题", "blocks": [{"id": "summary", "content": "原文摘要。", "title": ""}]},
 ])
 def test_preserve_text_in_single_summary_responses(payload):
     item = make_item()
@@ -639,7 +639,7 @@ def test_preserve_text_in_single_summary_responses(payload):
     asyncio.run(enricher._enrich_item(item))
     assert client.complete.await_count == 1
     block, = item.processing.artifacts["zh"].blocks
-    assert block.primary and block.id == "summary" and block.content == "原文摘要"
+    assert block.primary and block.id == "summary" and block.content == "原文摘要。"
 
 
 def test_invalid_refs_and_missing_text_are_never_invented():
@@ -656,15 +656,74 @@ def test_invalid_refs_and_missing_text_are_never_invented():
     assert not item.processing.artifacts
 
 
+def edition_reply(level, text):
+    if level != "deep":
+        return json.dumps({"title": "标题", "summary": text})
+    return json.dumps({"title": "标题", "blocks": [
+        {"id": "summary", "title": "摘要", "content": text},
+        {"id": "background", "title": "背景", "content": "此前仅支持本地部署。"},
+        {"id": "impact", "title": "影响", "content": "托管用户现在也能使用此功能。"},
+    ]})
+
+
+@pytest.mark.parametrize("level", ["brief", "focus", "deep"])
+def test_incomplete_edition_sentence_requires_repair(level):
+    item = make_item()
+    item.metadata["reading"] = level
+    client = SimpleNamespace(complete=AsyncMock(side_effect=[
+        *(['{"tool_requests": []}'] if level == "deep" else []),
+        edition_reply(level, "发文批评一项法案，称"),
+        edition_reply(level, "发言人称：“法案仍在讨论中。”"),
+    ]))
+    asyncio.run(ContentEnricher(client, PROFILES, ["zh"], tools=FakeTools())._enrich_item(item))
+    assert "complete sentences" in client.complete.call_args.kwargs["user"]
+    assert item.processing.artifacts["zh"].blocks[0].content.endswith("。”")
+
+
+def test_deep_rejects_missing_analysis_and_cosmetic_sentence_repair():
+    item = make_item()
+    item.metadata["reading"] = "deep"
+    client = SimpleNamespace(complete=AsyncMock(side_effect=[
+        '{"tool_requests": []}',
+        edition_reply("focus", "缺少分析。"),
+        edition_reply("deep", "发文批评一项法案，称。"),
+    ]))
+    with pytest.raises(ValueError, match="Invalid enrichment artifact"):
+        asyncio.run(ContentEnricher(client, PROFILES, ["zh"], tools=FakeTools())._enrich_item(item))
+    assert not item.processing.artifacts
+
+
 @pytest.mark.parametrize("level,limit", [("brief", 60), ("focus", 150), ("deep", 300)])
 def test_chinese_summary_length_repair_preserves_complete_facts(level, limit):
     item = make_item()
     item.metadata["reading"] = level
     corrected = "文" * (limit - 1) + "。"
     client = SimpleNamespace(complete=AsyncMock(side_effect=[
-        json.dumps({"title": "标题", "summary": "字" * (limit + 1)}),
-        json.dumps({"title": "标题", "summary": corrected}),
+        *(['{"tool_requests": []}'] if level == "deep" else []),
+        edition_reply(level, "字" * (limit + 1)),
+        edition_reply(level, corrected),
     ]))
     asyncio.run(ContentEnricher(client, PROFILES, ["zh"], tools=FakeTools())._enrich_item(item))
     assert f"at most {limit}" in client.complete.call_args.kwargs["user"]
     assert item.processing.artifacts["zh"].blocks[0].content == corrected
+
+
+def test_deep_background_uses_requested_sources_and_checks_sentences():
+    item = make_item()
+    item.metadata["reading"] = "deep"
+    base = json.loads(edition_reply("deep", "项目发布新版。"))
+    background = base["blocks"].pop(1)
+    background["source_refs"] = ["tool-1-1"]
+    plan = {"tool_requests": [{
+        "block_id": "background", "tool": "web_search",
+        "arguments": {"query": "project architecture"}, "purpose": "Verify prior design",
+    }]}
+    client = SimpleNamespace(complete=AsyncMock(side_effect=[
+        json.dumps(plan), json.dumps(base),
+        json.dumps({"block": {**background, "content": "此前仅"}}),
+        json.dumps({"block": background}),
+    ]))
+    asyncio.run(ContentEnricher(client, PROFILES, ["zh"], tools=FakeTools())._enrich_item(item))
+    artifact = item.processing.artifacts["zh"]
+    assert artifact.blocks[1].content == background["content"]
+    assert artifact.sources[0].url == "https://docs.example.com/project"

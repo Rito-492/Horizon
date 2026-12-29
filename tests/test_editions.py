@@ -231,6 +231,14 @@ def test_global_floor_and_editor_rank(tmp_path, minimum, expected):
     assert [i.id for i in result.items] == expected
 
 
+def deep_reply():
+    return json.dumps({"title": "News", "blocks": [
+        {"id": "summary", "title": "摘要", "content": "Summary."},
+        {"id": "background", "title": "背景", "content": "Prior situation."},
+        {"id": "impact", "title": "影响", "content": "Practical impact."},
+    ]})
+
+
 @pytest.mark.parametrize("slot,limit", [("am", 25), ("pm", 15)])
 def test_fills_slot_after_dedup_and_failed_summary(tmp_path, monkeypatch, slot, limit):
     from src.storage.public_api import build
@@ -256,6 +264,11 @@ def test_fills_slot_after_dedup_and_failed_summary(tmp_path, monkeypatch, slot, 
             return json.dumps({key: rate(value) for key, value in json.loads(user).items()})
         if "deduplication assistant" in system:
             return json.dumps({"duplicates": [[0, 2], [2, 3]], "priority": [4]})
+        if "# Tool planning" in system:
+            return '{"tool_requests": []}'
+        if "Title: Report 0\n" in user:
+            assert "`background` required" in system and "`impact` required" in system
+            return deep_reply()
         if "Title: Report 5\n" in user:
             return "{}"
         return json.dumps({"title": "News", "summary": "Summary."})
@@ -270,6 +283,9 @@ def test_fills_slot_after_dedup_and_failed_summary(tmp_path, monkeypatch, slot, 
     assert run["attempted_by_section"] == {"world": limit + 1}
     stories = digest["items"]
     assert [i["reading"] for i in stories[:3]] == ["deep", "focus", "brief"]
+    assert stories[0]["summary"] == "Summary."
+    assert [s["title"] for s in stories[0]["sections"]] == ["背景", "影响"]
+    assert not stories[1]["sections"] and not stories[2]["sections"]
     assert len(stories[0]["references"]) == 2
     assert "本期概览" in next((tmp_path / "data/summaries").glob("*.md")).read_text()
     assert stories[2]["url"].endswith("/4")
@@ -285,7 +301,7 @@ def test_remaining_pool_exhausted_before_target(tmp_path):
     pool = asyncio.run(runner.filter_items(batch)).items
     assert len(pool) == 3
     runner.ai_client.complete.side_effect = [
-        '{"title":"First","summary":"News."}',
+        '{"tool_requests": []}', deep_reply(),
         '{"title":"Second","summary":"News."}',
         '{}', '{}',
     ]
@@ -340,7 +356,7 @@ def test_large_edition_compares_across_batches_and_splits_truncated_response(tmp
         if active[0] == 0 and len(active) == 20:
             return '{"duplicates": [['
         if active[0] == 10:
-            assert context["earlier"]["0"] == "Story 0"
+            assert context["earlier"]["0"] == ["Story 0", "Story 0"]
             return json.dumps({"duplicates": [[0, 10]]})
         if active[0] == 140:
             assert "10" in context["earlier"] and context["published"]["P0"] == "Old"
@@ -363,3 +379,51 @@ def test_unrecoverable_comparison_never_publishes_unchecked_candidates(tmp_path)
     with pytest.raises(RuntimeError, match="Edition deduplication failed"):
         asyncio.run(runner.merge_topic_duplicates(batch))
     assert runner.ai_client.complete.await_count == 3
+
+
+def test_nearby_new_topic_wins_without_crossing_grades():
+    pool = editions.graded([item(i, grade=g) for i, g in enumerate("SAAAAB")])
+    for story, topic in zip(pool, ["AI", "AI", "ai", "Linux", "Health", "Cloud"]):
+        story.processing.analysis.tags = [topic]
+    assert [i.id for i in editions.spread_topics(pool)] == ["0", "1", "3", "4", "2", "5"]
+
+
+def test_cross_batch_incident_keeps_both_headlines_and_independent_analysis(tmp_path):
+    runner = HorizonOrchestrator(config(), StorageManager(str(tmp_path)))
+    pool = editions.graded([item(i, title=f"Report {i}") for i in range(22)])
+    pool[0].title = "Russia acknowledges missile over Finland"
+    pool[0].processing.analysis.summary = "俄方回应12月23日芬兰领空事件。"
+    pool[20].title = "芬兰调查12月23日俄导弹进入领空事件"
+    pool[21].title = "基于雷达数据独立评估防空漏洞"
+
+    async def compare(system, user):
+        context = json.loads(user.split("Input follows.\n")[1])
+        if "20" in context["active"]:
+            assert context["earlier"]["0"] == [pool[0].title, pool[0].processing.analysis.summary]
+            return '{"duplicates": [[0, 20]]}'
+        return '{"duplicates": []}'
+
+    runner.ai_client = AsyncMock()
+    runner.ai_client.complete = compare
+    kept = asyncio.run(runner.merge_topic_duplicates(pool))
+    assert pool[21] in kept and pool[20] not in kept
+    assert pool[0].metadata["coverage"][0]["title"] == pool[20].title
+
+
+def test_long_blog_keeps_more_evidence_in_same_rating_request(tmp_path):
+    runner = HorizonOrchestrator(config(), StorageManager(str(tmp_path)))
+    runner.ai_client = AsyncMock()
+    stories = [item(1), item(2)]
+    stories[1].profile = "tech-blog"
+    for story in stories:
+        story.content = "start" + "文" * 9500 + "end"
+    runner.ai_client.complete.return_value = json.dumps({
+        key: dict(grade="A", reason="evidence", summary="news", section="software")
+        for key in ("i0", "i1")
+    })
+    asyncio.run(runner.analyze_items(stories))
+    runner.ai_client.complete.assert_awaited_once()
+    prompts = json.loads(runner.ai_client.complete.call_args.kwargs["user"])
+    assert "start" in prompts["i0"] and "end" in prompts["i0"]
+    assert 5000 < prompts["i0"].count("文") < 6000
+    assert stories[1].content in prompts["i1"]

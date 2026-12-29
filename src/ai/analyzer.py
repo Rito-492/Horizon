@@ -109,7 +109,8 @@ class ContentAnalyzer:
                 profile = self.profiles.default_profile
             item.processing = ProcessingResult(classification=ClassificationResult(
                 profile=profile, method="source_override"))
-            prompt = self._item_prompt(item, 2400, "head-middle-tail")
+            limit = 12000 if profile == "tech-blog" else 6000
+            prompt = self._item_prompt(item, limit, "head-middle-tail")
             prompt += f"\nFeed: {item.metadata.get('feed_name', '')}\nPublished: {item.published_at.isoformat()}"
             key = None
             if self.score_cache:

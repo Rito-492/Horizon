@@ -8,7 +8,7 @@ import os
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from ..models import ContentItem, EditionAnalysis
+from ..models import ContentItem, EditionAnalysis, GRADE_ORDER
 from ..scrapers.base import URL_IS_FALLBACK_KEY
 from ..storage.identity import linkless_id
 from .profiles import LoadedProfile, ProfileBlock
@@ -42,6 +42,9 @@ ai (AI), software (development, open source, Linux), consumer (tech and devices)
 life (practical daily life), domestic (mainland China), world (international affairs).
 Return JSON only. Each judgment must have this shape:
 {"grade":"B","section":"world","reason":"short rationale","summary":"one factual sentence in Chinese","tags":["topic"]}
+In that sentence name the underlying event, actors, location and incident date
+when given, even for follow-ups. For analysis capture the original finding.
+Put the most specific topic first in tags.
 Use up to three reusable topic strings. Do not disclose reader preferences.
 No numeric score or reading level."""
 
@@ -109,6 +112,20 @@ def graded(items: list[ContentItem]) -> list[ContentItem]:
     return result
 
 
+def spread_topics(ranked: list[ContentItem]) -> list[ContentItem]:
+    """Give a nearby fresh topic precedence without crossing grades or imposing quotas."""
+    seen = set()
+    order = []
+    for index, item in enumerate(ranked):
+        analysis = item.processing.analysis
+        topic = (analysis.tags[0] if analysis.tags else analysis.section).casefold()
+        key = (analysis.grade, topic)
+        # A repeat can yield at most two places within its grade.
+        order.append((GRADE_ORDER.index(analysis.grade), index + (3 if key in seen else 0), index))
+        seen.add(key)
+    return [ranked[index] for _, _, index in sorted(order)]
+
+
 def compact_tags(rows: list[tuple[str, list[str]]]) -> list[list[str]]:
     """Share spelling across one edition and favor tags useful for filtering."""
     spellings = {}
@@ -145,9 +162,28 @@ def reading_profile(profile: LoadedProfile, level: str) -> LoadedProfile:
     }
     definition = profile.definition.model_copy(deep=True)
     definition.enrichment.blocks = [ProfileBlock(id="summary", primary=True)]
+    definition.content.sampling = "head-middle-tail"
+    if level == "deep":
+        definition.enrichment.blocks.extend([
+            ProfileBlock(id="background", tools=["history_search", "web_search"]),
+            ProfileBlock(id="impact"),
+            ProfileBlock(id="community_discussion", optional=True),
+        ])
+        instructions[level] += (
+            " Make summary self-contained. In background explain the prior situation, "
+            "mechanism or problem needed to understand the change. In impact explain "
+            "who is affected, concrete consequences, evidence and limits. For technical "
+            "articles explain trade-offs or practical decisions. If evidence is sparse, "
+            "identify what the report cannot establish, without speculating. "
+            "Include community_discussion only for substantive supplied comments, "
+            "distinguishing opinion from evidence. Use specific localized headings. "
+            "Each section must add information beyond the summary. "
+            "Cite supplied result IDs for external background, ignore unrelated hits. "
+            "The following length target applies only to summary."
+        )
     return replace(profile, definition=definition, enrichment_prompt=(
         f"Write a precise short title and summary. {instructions[level]} "
         f"For Chinese aim for {low}–{high} characters (maximum {high}). "
-        "Combine related reports, attribute opinions, preserve disagreements and "
+        "End each block with a complete sentence and final punctuation. Combine related reports, attribute opinions, preserve disagreements and "
         "uncertainty. Preserve essential dates and conditions. Never pad or invent facts."
     ))
