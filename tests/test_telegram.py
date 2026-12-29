@@ -190,3 +190,15 @@ def test_emby_version_autolink_is_not_the_source(has_advisory, caplog):
     assert str(items[0].url) == (advisory if has_advisory else "https://telegram.me/zaihuapd/45901")
     assert "Emby 4.10.2.0" in items[0].content
     assert "zaihuapd/45901" in caplog.text
+
+
+def test_telegram_landing_page_fails_instead_of_looking_empty():
+    async def fetch():
+        transport = httpx.MockTransport(lambda _: httpx.Response(200, text='<div class="tgme_page">Group</div>'))
+        async with httpx.AsyncClient(transport=transport) as client:
+            config = TelegramConfig(channels=[TelegramChannelConfig(channel="group")])
+            return await TelegramScraper(config, client).fetch(datetime.now(timezone.utc))
+
+    result = asyncio.run(fetch())
+    assert result.status == "failure"
+    assert "public channel" in result.failures["group"]

@@ -315,3 +315,29 @@ def test_compatible_models_keep_temperature_without_retry(provider):
     assert len(bodies) == 2
     assert bodies[0]["temperature"] == 0.3
     assert bodies[1]["temperature"] == (0.01 if provider == "minimax" else 0)
+
+
+@pytest.mark.parametrize("provider", ["openai", "azure"])
+def test_length_stop_discards_even_valid_json_and_reports_stage(provider, caplog):
+    from src.run_metrics import RunMetrics
+
+    def handler(request):
+        payload = success(provider).json()
+        payload["choices"][0].update(finish_reason="length", message={"role": "assistant", "content": "{}"})
+        return httpx.Response(200, json=payload)
+
+    async def run():
+        async with client_for(provider, handler) as client:
+            with RunMetrics().stage("dedup"):
+                assert await client.complete("system", "user") == ""
+
+    asyncio.run(run())
+    assert "[dedup] custom-deployment reached its output token limit (4096)" in caplog.text
+
+
+@pytest.mark.parametrize("message", ["Unsupported parameter: seed. temperature is allowed",
+                                     "unsupported parameter: my_max_tokens"])
+def test_unrelated_errors_do_not_change_model_parameters(message):
+    from src.ai.client import _is_temperature_unsupported, _is_token_limit_unsupported
+    assert not _is_temperature_unsupported(message)
+    assert not _is_token_limit_unsupported(message, False)

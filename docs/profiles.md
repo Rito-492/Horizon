@@ -295,6 +295,17 @@ not make a required block optional.
 Search-backed statements cite tool results through source references. Horizon
 rejects references that were not returned by a tool call.
 
+### Search and generation
+
+Horizon validates search arguments before execution and allows one correction.
+A web search has a 25-second timeout by default. Set `HORIZON_WEB_SEARCH_TIMEOUT`
+in seconds to change it. Up to three usable HTTP(S) links are retained.
+If search times out, the article remains available for generation.
+
+After tool planning and retrieval, one model response per language supplies
+all sections. Citations are checked against the results assigned to that
+section. An invalid response gets one correction attempt.
+
 ### Historical news search
 
 `history_search` reads the existing `horizon-YYYY-MM-DD*.md` files under your
@@ -315,6 +326,7 @@ Tool arguments:
   current item's UTC publication date (and before today) are eligible.
 - Dates come from filenames and identify the **digest**, not necessarily the
   original event date.
+- Search normalizes Unicode and fullwidth text and ignores common tracking parameters when matching archived links.
 - Each item gets at most one history search, shared across output languages.
   It returns at most three candidates, each with a dated title, original URL,
   archive filename, and up to 500 characters of the main summary.

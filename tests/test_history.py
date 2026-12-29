@@ -4,6 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 
+from src.ai.localization import LABELS
 from src.ai.summarizer import DailySummarizer
 from src.models import (
     ClassificationResult,
@@ -66,6 +67,47 @@ def test_search_reads_current_renderer_and_does_not_index_background(tmp_path):
     assert search(tool, "Zephyr") == []
 
 
+def test_history_skips_google_news_source_line_without_summary(tmp_path):
+    item = ContentItem(
+        id="google_news:article:atlas",
+        source_type=SourceType.GOOGLE_NEWS,
+        title="Atlas preview",
+        url="https://example.com/atlas",
+        author="Zephyr",
+        published_at=datetime(2026, 4, 1, tzinfo=timezone.utc),
+    )
+    digest = asyncio.run(DailySummarizer().generate_summary([item], "2026-04-01", 1))
+    (tmp_path / "horizon-2026-04-01-en.md").write_text(digest, encoding="utf-8")
+    tool = HistorySearchTool(tmp_path)
+
+    assert search(tool, "Zephyr") == []
+    [result] = search(tool, "Atlas")
+    assert result["text"].endswith("Archived summary: Atlas preview")
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+        "https://en.wikipedia.org/wiki/Rust_%28programming_language%29",
+    ],
+)
+def test_excludes_current_url_that_the_renderer_percent_encodes(tmp_path, url):
+    item = ContentItem(
+        id="rss:example:rust",
+        source_type=SourceType.RSS,
+        title="Rust release",
+        url=url,
+        published_at=datetime(2026, 4, 1, tzinfo=timezone.utc),
+    )
+    digest = asyncio.run(DailySummarizer().generate_summary([item], "2026-04-01", 1))
+    (tmp_path / "horizon-2026-04-01-en.md").write_text(digest, encoding="utf-8")
+    tool = HistorySearchTool(tmp_path)
+
+    assert len(search(tool, "Rust")) == 1
+    assert search(tool, "Rust", exclude_url=str(item.url)) == []
+
+
 @pytest.mark.parametrize("level", [2, 3])
 def test_legacy_headings_and_chinese_search(tmp_path, level):
     (tmp_path / "horizon-2026-04-01-zh-model.md").write_text(
@@ -77,6 +119,62 @@ def test_legacy_headings_and_chinese_search(tmp_path, level):
     assert len(search(tool, "显存优化")) == 1
     assert len(search(tool, "VLLM")) == 1
     assert search(tool, "机器人") == []
+
+
+@pytest.mark.parametrize(
+    ("title", "summary", "query", "unrelated"),
+    [
+        ("Яндекс открыл языковую модель", "Компания опубликовала веса.", "языковую модель Яндекс", "Роскомнадзор"),
+        ("أرامكو تطلق منصة جديدة", "المنصة متاحة اليوم.", "أرامكو منصة", "النفط"),
+        ("اتفاق بين Microsoft وGoogle", "وقّعت الشركتان الاتفاق.", "Google", "OpenAI"),
+        ("トヨタがロボットを公開", "ソフトバンクと共同開発した。", "トヨタ ロボット", "ニンテンドー"),
+        ("米アップルが新工場を建設", "投資額は50億ドル。", "米", "株"),
+        ("삼성전자가 새 메모리를 공개", "전력 소모를 줄였다.", "삼성전자 메모리", "네이버"),
+        ("Universität Würzburg testet Roboter", "Der Versuch läuft bis Mai.", "Würzburg", "Tübingen"),
+        ("Cafe\u0301", "News", "Café", "Cafe"),
+        ("München", "News", "Mu\u0308nchen", "Munchen"),
+        ("한글", "News", "\u1112\u1161\u11ab\u1100\u1173\u11af", "한국"),
+        ("أول هاتف مطوَّر محليًا", "News", "مطور", "محل"),
+        ("هاتف مطور محليا", "News", "محليًا", "محل"),
+        ("生成ＡＩの普及", "News", "AI", "AI2"),
+        ("OpenAI", "News", "ＯｐｅｎＡＩ", "ＡＩ"),
+        ("Ｃ＋＋入門", "News", "C++", "C#"),
+        ("Python 3.13", "News", "３．１３", "３．１２"),
+        ("Ｘ２", "News", "X2", "X²"),
+        ("ＩＴ企業", "News", "ＩＴ", "it"),
+    ],
+    ids=[
+        "ru", "ar", "ar-latin-name", "ja", "ja-one-kanji", "ko", "de", "fr-nfd", "de-nfd", "ko-nfd",
+        "ar-marks-in-digest", "ar-marks-in-query",
+        "ja-fullwidth", "fullwidth-query", "cpp", "version", "superscript", "fullwidth-stopword",
+    ],
+)
+def test_search_in_other_languages(tmp_path, title, summary, query, unrelated):
+    (tmp_path / "horizon-2026-04-01.md").write_text(story(title, summary), encoding="utf-8")
+    tool = HistorySearchTool(tmp_path)
+
+    [result] = search(tool, query)
+    assert result["title"].endswith(title)
+    assert search(tool, unrelated) == []
+
+
+@pytest.mark.parametrize("language", LABELS)
+def test_indexes_the_localized_tags_line(tmp_path, language):
+    item = ContentItem(
+        id="rss:example:tagged",
+        source_type=SourceType.RSS,
+        title="Atlas preview",
+        url="https://example.com/atlas",
+        published_at=datetime(2026, 4, 1, tzinfo=timezone.utc),
+        processing=ProcessingResult(
+            classification=ClassificationResult(profile="tech-news", method="source_override"),
+            analysis=ContentAnalysis(score=8, reason="Release", summary="Atlas preview", tags=["inference"]),
+        ),
+    )
+    digest = asyncio.run(DailySummarizer().generate_summary([item], "2026-04-01", 1, language=language))
+    (tmp_path / f"horizon-2026-04-01-{language}.md").write_text(digest, encoding="utf-8")
+
+    assert len(search(HistorySearchTool(tmp_path), "inference")) == 1
 
 
 def test_bm25_prioritizes_specific_project_and_title(tmp_path):
@@ -141,6 +239,31 @@ def test_deduplicates_translations_and_excludes_current_url_before_limit(tmp_pat
     excluded = search(tool, "Atlas", exclude_url="https://example.com/atlas/#new")
     assert len(excluded) == 3
     assert all("/atlas" not in entry["url"] for entry in excluded)
+
+
+def test_treats_tracking_and_slash_variants_as_the_same_story(tmp_path):
+    for day, url in enumerate(
+        [
+            "https://example.com/atlas/?edition=uk",
+            "https://example.com/atlas?utm_source=feed&edition=uk",
+            "https://example.com/atlas?edition=us",
+            "https://example.com:bad/atlas",
+        ],
+        start=1,
+    ):
+        (tmp_path / f"horizon-2026-03-0{day}-en.md").write_text(
+            story("Atlas preview", "Atlas preview.", url), encoding="utf-8"
+        )
+    tool = HistorySearchTool(tmp_path)
+
+    results = search(tool, "Atlas", exclude_url="https://example.com/atlas?edition=uk")
+
+    assert {entry["url"] for entry in results} == {
+        "https://example.com/atlas?edition=us",
+        "https://example.com:bad/atlas",
+    }
+    malformed = search(tool, "Atlas", exclude_url="https://example.com:bad/atlas/#section")
+    assert "https://example.com:bad/atlas" not in {entry["url"] for entry in malformed}
 
 
 def test_bounds_returned_summary_and_handles_missing_archive(tmp_path):

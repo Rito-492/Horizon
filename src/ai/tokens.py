@@ -6,8 +6,12 @@ Horizon run, so the orchestrator can print a summary at the end.
 
 from __future__ import annotations
 
+from contextvars import ContextVar
 from dataclasses import dataclass, field, replace
 from typing import Dict
+
+
+current_stage = ContextVar("horizon_stage", default="AI")
 
 
 @dataclass

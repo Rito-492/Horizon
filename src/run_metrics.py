@@ -10,7 +10,7 @@ import re
 from time import perf_counter
 from typing import TYPE_CHECKING
 
-from .ai.tokens import get_usage_snapshot
+from .ai.tokens import current_stage, get_usage_snapshot
 
 if TYPE_CHECKING:
     from .ai.score_cache import ScoreCache
@@ -92,9 +92,11 @@ class RunMetrics:
     def stage(self, name: str):
         before = get_usage_snapshot()
         start = perf_counter()
+        token = current_stage.set(name)
         try:
             yield
         finally:
+            current_stage.reset(token)
             after = get_usage_snapshot()
             self.stages.append((name, perf_counter() - start,
                                 after.total_input_tokens - before.total_input_tokens,

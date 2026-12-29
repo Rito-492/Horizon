@@ -3,6 +3,7 @@
 import asyncio
 import calendar
 import hashlib
+import io
 import logging
 import math
 import os
@@ -10,11 +11,12 @@ import re
 from datetime import datetime, timezone
 from typing import List, Optional
 from email.utils import parsedate_to_datetime
-from urllib.parse import urlsplit, urlunsplit
+from urllib.parse import urljoin, urlsplit, urlunsplit
 import httpx
 import feedparser
 
 from .base import URL_IS_FALLBACK_KEY, BaseScraper, FetchResult
+from .feed import feed_field, feed_text, validate_feed
 from .publisher_feeds import juya_stories, publisher_entries
 from ..links import public_url
 from ..extractors import ExtractorRegistry
@@ -79,6 +81,28 @@ def _redact_feed_error(exc: Exception, raw_urls: List[str], safe_url: str) -> st
     return f"{type(exc).__name__}: {message}"
 
 
+def _link_entries(response: httpx.Response, base_url: str, entries: list) -> list:
+    """Resolve relative document bases without changing entry identity or content."""
+    location = response.headers.get("content-location", "")
+    if location:
+        # With an absolute Content-Location, feedparser already resolved xml:base.
+        if urlsplit(location).scheme:
+            return entries
+    else:
+        # Only strip padding for UTF-16/32 feeds.
+        data = response.content
+        if b"\x00" in data:
+            data = data.replace(b"\x00", b"")
+        if b"xml:base" not in data:
+            return entries
+
+    # Supply the document URL before feedparser normalizes away leading ../ segments.
+    headers = dict(response.headers)
+    headers["content-location"] = urljoin(base_url, location)
+    resolved = feedparser.parse(io.BytesIO(response.content), response_headers=headers)
+    return resolved.entries if len(resolved.entries) == len(entries) else entries
+
+
 def _rate_limit_delay(response: httpx.Response, attempt: int) -> float:
     """Seconds to wait before retry number ``attempt`` (1-based)."""
     retry_after = response.headers.get("Retry-After", "")
@@ -94,7 +118,7 @@ def _rate_limit_delay(response: httpx.Response, attempt: int) -> float:
             )
         except (TypeError, ValueError, OverflowError):
             delay = RATE_LIMIT_BACKOFF_SEC * attempt
-    return max(0.0, min(delay, RATE_LIMIT_MAX_WAIT_SEC))
+    return max(0.0, delay)
 
 
 class RSSScraper(BaseScraper):
@@ -183,6 +207,9 @@ class RSSScraper(BaseScraper):
             if response.status_code != 429 or attempt == RATE_LIMIT_RETRIES:
                 break
             delay = _rate_limit_delay(response, attempt + 1)
+            if delay > RATE_LIMIT_MAX_WAIT_SEC:
+                logger.warning("RSS feed %s requested backoff beyond the wait budget", source.name)
+                break
             logger.info(
                 "RSS feed %s rate-limited (429); retrying in %.0fs (%d/%d)",
                 source.name, delay, attempt + 1, RATE_LIMIT_RETRIES,
@@ -190,13 +217,14 @@ class RSSScraper(BaseScraper):
             await asyncio.sleep(delay)
         response.raise_for_status()
         feed_info = {}
+        link_entries = None
         if source.feed_format in {"rss", "juya"}:
-            feed = feedparser.parse(response.content, response_headers=dict(response.headers))
-            if feed.bozo and not feed.entries and not isinstance(
-                feed.bozo_exception, feedparser.NonXMLContentType
-            ):
+            feed = feedparser.parse(io.BytesIO(response.content), response_headers=dict(response.headers))
+            if not validate_feed(feed, allow_mislabeled=True):
                 raise ValueError("Invalid RSS/Atom feed")
-
+            if source.feed_format == "rss":
+                link_base = _sanitize_feed_url(str(response.url)) if response.history else safe_feed_url
+                link_entries = _link_entries(response, link_base, feed.entries)
             entries = feed.entries
             feed_info = feed.feed
             if source.feed_format == "juya":
@@ -228,9 +256,11 @@ class RSSScraper(BaseScraper):
                     # do not all share one ID.
                     entry_id = f"{entry.get('title', '')}\n{published_at.isoformat()}"
                 entry_hash = hashlib.sha256(str(entry_id).encode("utf-8")).hexdigest()[:16]
-                content = self._extract_content(entry)
+                content = None
 
-                raw_link = entry.get("link")
+                raw_link = (entry.get("link") or "").strip()
+                if raw_link and link_entries is not None:
+                    raw_link = urljoin(link_base, link_entries[ordinal - 1].get("link") or raw_link)
                 label = f"{source.name}/entry:{ordinal}"
                 link = public_url(raw_link, context=str(entry.get("title", "")),
                                   field=f"RSS link in {label}") if raw_link else None
@@ -243,6 +273,8 @@ class RSSScraper(BaseScraper):
                         if full:
                             content = full
 
+                if not content:
+                    content = await asyncio.to_thread(self._extract_content, entry)
                 metadata = {
                     "feed_name": source.name,
                     "category": source.category,
@@ -256,7 +288,7 @@ class RSSScraper(BaseScraper):
                 result.items.append(ContentItem(
                     id=self._generate_id("rss", feed_id, entry_hash),
                     source_type=SourceType.RSS,
-                    title=entry.get("title", "Untitled"),
+                    title=feed_field(entry, "title") or "Untitled",
                     url=link or safe_feed_url,
                     content=content,
                     author=entry.get("author", source.name),
@@ -330,11 +362,14 @@ class RSSScraper(BaseScraper):
                 or media_type in ("html", "xhtml", "application/xhtml+xml")
             ):
                 continue
-            candidates.append(part.get("value"))
+            candidates.append(feed_text(part.get("value"), media_type))
         # max keeps the first candidate on ties, so prefer content alternatives.
-        candidates.extend([entry.get("summary"), entry.get("description")])
+        candidates.append(feed_field(entry, "summary"))
+        # FeedParserDict aliases description to summary.
+        if entry.get("description") != entry.get("summary"):
+            candidates.append(feed_field(entry, "description"))
         return max(
-            (value for value in candidates if isinstance(value, str) and value.strip()),
+            (value for value in candidates if value.strip()),
             key=len,
             default="",
         )

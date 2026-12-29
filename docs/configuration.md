@@ -301,6 +301,13 @@ For remote Ollama servers, set `ai.base_url` in the active config file or set
 also recognized. If the value omits `/v1`, Horizon appends it automatically
 for Ollama's OpenAI-compatible endpoint.
 
+### Model output limits
+
+The personal configuration sets `ai.max_tokens` to 8192 per request.
+An explicit length stop logs the model, stage and limit, counts usage and
+discards the incomplete text. Existing stage retries handle the empty result.
+See [search timeouts and citation checks](profiles.md#search-and-generation).
+
 ### AI throttling
 
 If your model has a strict per-minute request cap, you can slow the scorer down in the active config file:

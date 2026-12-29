@@ -47,7 +47,7 @@ Using a type name directly (e.g. `"content_extractor": "trafilatura"`) also work
 
 **File**: `src/extractors/trafilatura.py`
 
-Uses the [trafilatura](https://trafilatura.readthedocs.io/) library to extract main article text from HTML. It is included in the base install for both local and Docker deployments. Enable it per RSS source with `content_extractor`; no extra dependency is needed.
+Uses the [trafilatura](https://trafilatura.readthedocs.io/) library to extract main article text from HTML. It is included in the base install for both local and Docker deployments. Version 2.4 or newer handles concurrent extraction. Page decoding uses the byte order mark, HTTP charset, HTML declaration and UTF-8 fallback in that order. Decoding and extraction run in a worker thread. Enable it per RSS source with `content_extractor`; no extra dependency is needed.
 
 **Config fields**:
 

@@ -538,3 +538,10 @@ def test_escape_markdown_keeps_line_start_markers_literal(text):
     soup = BeautifulSoup(rendered, "html.parser")
     assert soup.find(["ol", "ul"]) is None
     assert soup.get_text() == text.lstrip()
+
+
+def test_xml_output_removes_forbidden_controls_and_preserves_unicode():
+    from xml.etree import ElementTree
+    from src.ai.summarizer import _escape_markdown
+    text = _escape_markdown("中文\x00 & RSS\x0b内容\uffff🙂")
+    assert ElementTree.fromstring(f"<title>{text}</title>").text == "中文 & RSS 内容🙂"

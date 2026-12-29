@@ -4,10 +4,9 @@ import html
 import re
 from dataclasses import dataclass
 from typing import Dict, List, Optional
-from urllib.parse import quote
 
 from .localization import LABELS, get_labels, normalize_language  # noqa: F401  (LABELS re-exported)
-from ..links import public_url
+from ..links import encode_digest_url, public_url
 from ..models import ContentItem
 from ..scrapers.base import URL_IS_FALLBACK_KEY
 from ..processing.editions import READING, SECTIONS
@@ -19,12 +18,16 @@ _MARKDOWN_SPECIAL = re.compile(r"([\\`*_{}\[\]()<>#!|])")
 _MARKDOWN_BLOCK_START = re.compile(r"(?m)^( {0,3})(>|[-+] )")
 # A backslash before a digit is not an escape, so escape the dot instead.
 _MARKDOWN_ORDERED_START = re.compile(r"(?m)^( {0,3}\d+)(\. )")
-_URL_SAFE_CHARS = ":/?#[]@!$&'*,;=~%+"
+_XML_INVALID = re.compile(r"[^\t\n\r\x20-\ud7ff\ue000-\ufffd\U00010000-\U0010ffff]")
+
+
+def _xml_text(value: object) -> str:
+    return _XML_INVALID.sub(lambda match: " " if match[0].isspace() else "", str(value))
 
 
 def _escape_markdown(value: object) -> str:
     """Render untrusted text literally while retaining its readable content."""
-    escaped = html.escape(str(value), quote=True)
+    escaped = html.escape(_xml_text(value), quote=True)
     escaped = _MARKDOWN_SPECIAL.sub(r"\\\1", escaped)
     escaped = _MARKDOWN_BLOCK_START.sub(r"\1\\\2", escaped)
     return _MARKDOWN_ORDERED_START.sub(r"\1\\\2", escaped)
@@ -39,7 +42,7 @@ def _safe_url(value: object, context: str = "") -> Optional[str]:
     raw = public_url(value, context=context)
     if not raw:
         return None
-    encoded = quote(raw, safe=_URL_SAFE_CHARS)
+    encoded = encode_digest_url(raw)
     return html.escape(encoded, quote=True)
 
 
@@ -406,7 +409,7 @@ class DailySummarizer:
         if sources:
             reference_items = []
             for source in sources:
-                reference_title = html.escape(source.title, quote=True)
+                reference_title = html.escape(_xml_text(source.title), quote=True)
                 reference_url = _safe_url(source.url, f"{item.title} {source.title}")
                 if reference_url:
                     reference_items.append(f'<li><a href="{reference_url}">{reference_title}</a></li>\n')

@@ -14,7 +14,7 @@ from openai import (
 )
 
 from ..models import AIConfig, AIProvider, AI_PROVIDER_DEFAULTS
-from .tokens import record_usage
+from .tokens import current_stage, record_usage
 from .errors import AIProviderUnavailableError
 
 logger = logging.getLogger(__name__)
@@ -91,23 +91,26 @@ def _normalize_ollama_base_url(base_url: str) -> str:
 
 
 def _is_temperature_unsupported(message: str) -> bool:
-    lowered = message.lower()
-    return "temperature" in lowered and (
-        "deprecated" in lowered
-        or "not support" in lowered
-        or "unsupported" in lowered
-        or "only the default" in lowered
-        or "may only be set to 1" in lowered
-        or "only 1 is allowed" in lowered
-        or "extra inputs are not permitted" in lowered
-    )
+    for clause in re.split(r"[.;\n]", message.lower()):
+        if "temperature" in clause and (
+            "deprecated" in clause
+            or "not support" in clause
+            or "unsupported" in clause
+            or "only the default" in clause
+            or "may only be set to 1" in clause
+            or "only 1 is allowed" in clause
+            # Anthropic: "temperature: Extra inputs are not permitted"
+            or "extra inputs are not permitted" in clause
+        ):
+            return True
+    return False
 
 
 def _is_token_limit_unsupported(message: str, use_max_completion_tokens: bool) -> bool:
     """Only switch token-limit parameters when the sent parameter is rejected."""
     lowered = message.lower()
     token_param = "max_completion_tokens" if use_max_completion_tokens else "max_tokens"
-    return token_param in lowered and any(
+    return re.search(rf"\b{re.escape(token_param)}\b", lowered) is not None and any(
         marker in lowered for marker in ("unsupported", "not support", "unknown parameter")
     )
 
@@ -122,6 +125,19 @@ def _chat_extra_body(extra_body: dict, include_temperature: bool, use_max_comple
     if other_token_param in body:
         body.setdefault(token_param, body.pop(other_token_param))
     return body
+
+
+def _chat_response_text(response: Any, model: str, max_tokens: int) -> str:
+    if not response.choices:
+        return ""
+    choice = response.choices[0]
+    if getattr(choice, "finish_reason", None) in ("length", "max_tokens"):
+        logger.warning(
+            "[%s] %s reached its output token limit (%d), discarding incomplete response",
+            current_stage.get(), model, max_tokens,
+        )
+        return ""
+    return choice.message.content or ""
 
 
 class AIClient(ABC):
@@ -273,7 +289,7 @@ class OpenAIClient(AIClient):
                 input_tokens=getattr(usage, "prompt_tokens", 0),
                 output_tokens=getattr(usage, "completion_tokens", 0),
             )
-        return response.choices[0].message.content
+        return _chat_response_text(response, self.model, max_tokens)
 
     async def _do_request(
         self,
@@ -403,7 +419,7 @@ class AzureOpenAIClient(AIClient):
                 input_tokens=getattr(usage, "prompt_tokens", 0),
                 output_tokens=getattr(usage, "completion_tokens", 0),
             )
-        return response.choices[0].message.content
+        return _chat_response_text(response, self.model, max_tokens)
 
     async def _create_completion(
         self,

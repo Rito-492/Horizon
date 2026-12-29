@@ -29,6 +29,7 @@ _SINCE = datetime(2026, 4, 24, 0, 0, tzinfo=timezone.utc)
 
 def _make_feed_client(feed_text: str) -> AsyncMock:
     response = MagicMock()
+    response.history = []
     response.text = feed_text
     response.content = feed_text.encode("utf-8")
     response.headers = {}
@@ -291,7 +292,8 @@ def test_unknown_extractor_name_ignored() -> None:
     assert items[0].content == "Short summary from feed."
 
 
-_FULL_CONTENT = "<p>The full article contains more detail than the short summary.</p>"
+_FULL_TEXT = "The full article contains more detail than the short summary."
+_FULL_CONTENT = f"<p>{_FULL_TEXT}</p>"
 _FULL_RSS_FEED = _FEED.replace(
     '<rss version="2.0">',
     '<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">',
@@ -322,7 +324,7 @@ def test_full_feed_content_is_not_hidden_by_summary(feed) -> None:
 
     assert result.status == "success"
     assert len(result.items) == 1
-    assert result.items[0].content == _FULL_CONTENT
+    assert result.items[0].content == _FULL_TEXT
 
 
 def test_atom_parameterized_xhtml_content_is_not_hidden_by_summary() -> None:
@@ -351,7 +353,7 @@ def test_atom_parameterized_xhtml_content_is_not_hidden_by_summary() -> None:
 
     assert result.status == "success"
     assert len(result.items) == 1
-    assert result.items[0].content == _FULL_CONTENT
+    assert result.items[0].content == _FULL_TEXT
 
 
 def test_atom_inline_png_content_does_not_hide_summary() -> None:
@@ -458,7 +460,7 @@ def test_extractor_still_overrides_longest_feed_content(extracted) -> None:
     result = asyncio.run(scraper.fetch(_SINCE))
 
     assert result.status == "success"
-    assert result.items[0].content == (extracted if extracted is not None else _FULL_CONTENT)
+    assert result.items[0].content == (extracted if extracted is not None else _FULL_TEXT)
     extractor.extract.assert_awaited_once_with("https://example.com/item-1", client)
 
 
@@ -598,3 +600,64 @@ def test_feed_http_error_redacts_expanded_query_credentials(monkeypatch) -> None
     assert result.failures["Private"].startswith("HTTPStatusError:")
     assert "403" in result.failures["Private"]
     assert "s3cr3t-value" not in result.failures["Private"]
+
+@pytest.mark.parametrize("feed,link,expected", [
+    (_FEED, "/articles/1", "https://news.example/articles/1"),
+    (_FULL_ATOM_FEED, "posts/1", "https://news.example/daily/posts/1"),
+    (_FEED, "//blog.example/post", "https://blog.example/post"),
+    (
+        _FEED.replace("<item>", '<item xml:base="../archive/">'),
+        "posts/1",
+        "https://news.example/archive/posts/1",
+    ),
+], ids=["root-relative", "path-relative", "protocol-relative", "xml-base"])
+def test_relative_links_use_final_feed_url_for_item_and_extractor(feed, link, expected) -> None:
+    source = RSSSourceConfig(
+        name="Test", url="https://example.com/feed", content_extractor="my-ext"
+    )
+    extractor = AsyncMock()
+    extractor.extract.return_value = None
+
+    def respond(request):
+        if request.url.host == "example.com":
+            return httpx.Response(302, headers={
+                "Location": "https://user:pass@news.example/daily/feed.xml?key=secret",
+            })
+        return httpx.Response(200, text=feed.replace("https://example.com/item-1", link))
+
+    async def run():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as client:
+            scraper = RSSScraper([source], client, extractors=_make_registry("my-ext", extractor))
+            result = await scraper.fetch(_SINCE)
+            assert [str(item.url) for item in result.items] == [expected]
+            extractor.extract.assert_awaited_once_with(expected, client)
+
+    asyncio.run(run())
+
+
+@pytest.mark.parametrize("headers,expected", [
+    ({}, "https://news.example/a/b/posts/1"),
+    ({"Content-Location": "../archive/"}, "https://news.example/a/archive/posts/1"),
+    ({"Content-Location": "https://blog.example/news/"}, "https://blog.example/news/posts/1"),
+])
+def test_relative_links_without_redirect(headers, expected) -> None:
+    source = RSSSourceConfig(
+        name="Test", url="https://news.example/a/b/feed.xml", content_extractor="my-ext"
+    )
+    client = _make_feed_client(_FEED.replace("https://example.com/item-1", "posts/1"))
+    client.get.return_value.headers = httpx.Headers(headers)
+    extractor = AsyncMock()
+    extractor.extract.return_value = None
+    scraper = RSSScraper([source], client, extractors=_make_registry("my-ext", extractor))
+
+    item, = asyncio.run(scraper.fetch(_SINCE)).items
+
+    assert str(item.url) == expected
+    extractor.extract.assert_awaited_once_with(expected, client)
+
+
+@pytest.mark.parametrize("text", ["", "<html><body>Unavailable</body></html>"])
+def test_non_feed_with_http_success_is_a_failure(text):
+    source = RSSSourceConfig(name="Test", url="https://example.com/feed")
+    result = asyncio.run(RSSScraper([source], _make_feed_client(text)).fetch(_SINCE))
+    assert result.status == "failure"

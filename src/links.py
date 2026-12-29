@@ -2,7 +2,7 @@
 
 import logging
 import re
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 
 from pydantic import HttpUrl
 
@@ -43,3 +43,17 @@ def public_url(raw: object, *, context: str = "", field: str = "url") -> str | N
             pass
     logger.warning("Discarding invalid or ambiguous %s", field)
     return None
+
+
+def encode_digest_url(url: str) -> str:
+    """Encode Markdown delimiters such as parentheses, preserving existing escapes.
+
+    Square brackets are kept only in the host, where IPv6 addresses need them.
+    """
+    encoded = quote(url, safe=":/?#[]@!$&'*,;=~%+")
+    try:
+        host = urlsplit(encoded).netloc
+    except ValueError:
+        return encoded
+    before, separator, after = encoded.partition(f"//{host}")
+    return before + separator + after.replace("[", "%5B").replace("]", "%5D")

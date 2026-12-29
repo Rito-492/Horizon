@@ -759,3 +759,26 @@ def test_self_replies_use_account_handle_not_display_name():
     assert len(lines) == 1
     assert "alice" in lines[0]
     assert "Author follow-up" not in lines[0]
+
+
+def test_poll_error_warning_redacts_apify_token(monkeypatch, caplog):
+    import logging
+    from unittest.mock import AsyncMock
+    token = "synthetic-secret-token"
+    monkeypatch.setattr("src.scrapers.twitter.asyncio.sleep", AsyncMock())
+    responses = iter([
+        httpx.Response(500),
+        httpx.Response(200, json={"data": {"status": "SUCCEEDED"}}),
+    ])
+
+    def handler(request):
+        return next(responses)
+
+    async def run():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            return await TwitterScraper(_make_config(), client)._wait_for_run(token, "run1")
+
+    with caplog.at_level(logging.WARNING, logger="src.scrapers.twitter"):
+        assert asyncio.run(run()) is True
+    assert "Error polling Apify run run1: HTTP 500" in caplog.text
+    assert token not in caplog.text

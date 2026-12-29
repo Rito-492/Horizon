@@ -106,6 +106,12 @@ not change the shared client or full-article extractor requests. HTTP errors suc
 as 403 and 410 remain source failures; retired feed URLs must be updated in the
 source configuration.
 
+If Retry-After exceeds 60 seconds, the collector stops for this feed instead of retrying early.
+A recognizable feed with zero entries counts as empty. HTML landing pages
+and blank responses count as failures. Relative entry links resolve against
+the final feed URL and document base. HTML fields become readable text,
+while plain text and Markdown keep their formatting.
+
 For 澎湃新闻 · 要闻 use [the XML feed](https://feed.quanwenrss.com/feed/thepaper-latest.xml)
 with the default RSS parser. The `thepaper` format expects a publisher HTML
 listing. Remove it when switching to RSS. The `juya` format reads RSS but
