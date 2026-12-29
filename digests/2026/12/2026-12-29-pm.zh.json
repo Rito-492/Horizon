@@ -1,0 +1,448 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-29",
+  "edition": "pm",
+  "language": "zh",
+  "run": {
+    "generated_at": "2026-12-29T09:57:16.338147+00:00",
+    "candidates": 276,
+    "analysis_failures": 1,
+    "by_section": {
+      "software": 25,
+      "ai": 50,
+      "consumer": 39,
+      "life": 41,
+      "world": 53,
+      "domestic": 67
+    },
+    "passed_by_section": {
+      "ai": 34,
+      "software": 20,
+      "consumer": 15,
+      "life": 17,
+      "world": 51,
+      "domestic": 34
+    },
+    "attempted_by_section": {
+      "world": 9,
+      "ai": 2,
+      "software": 2,
+      "domestic": 4
+    },
+    "passed": 171,
+    "deduplicated": 138,
+    "attempted": 17,
+    "failed": 2,
+    "collectors": [
+      {
+        "name": "GitHub",
+        "status": "empty",
+        "fetched": 0
+      },
+      {
+        "name": "Hacker News",
+        "status": "success",
+        "fetched": 24
+      },
+      {
+        "name": "RSS Feeds",
+        "status": "success",
+        "fetched": 270
+      },
+      {
+        "name": "Reddit",
+        "status": "failure",
+        "fetched": 0
+      },
+      {
+        "name": "Telegram",
+        "status": "success",
+        "fetched": 23
+      }
+    ]
+  },
+  "total": 317,
+  "selected": 15,
+  "items": [
+    {
+      "id": "d52fa8e5d38ed5f272940cf0",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-1",
+      "profile": "tech-blog",
+      "group": "AI Frontiers",
+      "title": "SGLang Diffusion 与 Miles 为 MAGI-2 提供 Day-0 支持",
+      "score": null,
+      "category": "llm-inference",
+      "tags": [
+        "MAGI-2",
+        "SGLang",
+        "视频生成推理"
+      ],
+      "source_type": "rss",
+      "source": "LMSYS Blog",
+      "published_at": "2026-12-29T00:00:00+00:00",
+      "url": "https://www.lmsys.org/blog/2026-12-29-magi-2-day0-support/",
+      "discussion_url": null,
+      "summary": "SGLang Diffusion与Miles于2026年12月29日为482B开放权重模型MAGI-2提供NVIDIA、AMD双平台Day-0支持；8×MI355X自托管成本每视频秒$0.031–$0.044，较Seedance API低4.8–8.0倍，量化与稀疏注意力保护音频token。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "5cd3e3791f6fdb50c6444d01",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-2",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "四州起诉AI巨头，7名研究员宣誓曝光OpenAI、Anthropic安全问题",
+      "score": null,
+      "category": "tech-flash",
+      "tags": [
+        "AI安全",
+        "OpenAI",
+        "Anthropic"
+      ],
+      "source_type": "rss",
+      "source": "IT之家",
+      "published_at": "2026-12-29T06:14:01+00:00",
+      "url": "https://www.ithome.com/1/049/045.htm",
+      "discussion_url": null,
+      "summary": "路透社12月28日报道，罗德岛等四州起诉OpenAI、Anthropic，请求先评估再禁发更先进模型；7名研究员宣誓指称两公司为赶发布放宽安全审查，前OpenAI研究员称GPT-5.6 Sol是公司“最不对齐的模型”。两公司大体否认，OpenAI称该研究员10月1日已晋升，路透社无法核实。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "35f117b0e2baac1521f5d8dc",
+      "section": "software",
+      "reading": "focus",
+      "anchor": "item-software-1",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "Cacti 严重漏洞：特定 nginx 配置下可免登录创建管理员账户",
+      "score": null,
+      "category": null,
+      "tags": [
+        "网络安全",
+        "Cacti漏洞",
+        "自托管"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-28T13:57:05+00:00",
+      "url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html",
+      "discussion_url": null,
+      "summary": "Cacti 1.2.0 至 1.2.31 存在 9.8 分严重漏洞：nginx 未先检查文件存在即转交 PHP-FPM 时，攻击者可免登录创建永久管理员账户。尚无修复版本，以 GHSA-qpc4-4j9q-wc9g 跟踪，概念验证代码已公开，建议设 cgi.fix_pathinfo=0。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "48ef7d0152a07ec87a7786aa",
+      "section": "domestic",
+      "reading": "focus",
+      "anchor": "item-domestic-1",
+      "profile": "tech-news",
+      "group": "China",
+      "title": "公安部刑侦局警示：银企直联遭AI攻击",
+      "score": null,
+      "category": "tech-flash",
+      "tags": [
+        "网络安全",
+        "AI攻击",
+        "企业资金安全"
+      ],
+      "source_type": "rss",
+      "source": "IT之家",
+      "published_at": "2026-12-29T07:57:39+00:00",
+      "url": "https://www.ithome.com/1/049/169.htm",
+      "discussion_url": null,
+      "summary": "公安部刑侦局12月29日警告，黑客借AI扫描企业OA、ERP并伪造付款指令，多家支付机构银企直联端口被入侵，已有企业资金被盗。发现异常应立即断网、停用证书、拨110，并保留日志勿关机。",
+      "sections": [],
+      "references": [
+        {
+          "title": "银企直联遭AI攻击，请企事业单位立即排查安全风险",
+          "url": "https://www.chinanews.com.cn/sh/2026/12-29/10756639.shtml"
+        }
+      ]
+    },
+    {
+      "id": "20afd73e42b080345264ee36",
+      "section": "domestic",
+      "reading": "focus",
+      "anchor": "item-domestic-2",
+      "profile": "society",
+      "group": "China",
+      "title": "工行、农行、建行计划2027年网络安全预算增长约10%至15%",
+      "score": null,
+      "category": null,
+      "tags": [
+        "银行网络安全",
+        "抗量子加密",
+        "预算增长"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-28T12:09:55+00:00",
+      "url": "https://www.reuters.com/world/chinese-banks-raise-cybersecurity-spending-2027-ai-hacking-fears-mount-sources-2026-12-28/",
+      "discussion_url": null,
+      "summary": "路透社12月28日援引三名知情人士称，工行、农行、建行拟将2027年网络安全预算上调约10%至15%，投向系统升级、安全管控与抗量子加密试点；一家国有大行改用抗量子密码每年或花费逾5000万元，自10月以来至少四家银行已发布相关采购信息，该说法尚未经银行官方证实。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "80f90b9e23296463060abdd1",
+      "section": "domestic",
+      "reading": "focus",
+      "anchor": "item-domestic-3",
+      "profile": "society",
+      "group": "China",
+      "title": "2026年中国航天发射99次创新高",
+      "score": null,
+      "category": "domestic",
+      "tags": [
+        "航天发射",
+        "商业航天",
+        "产业数据"
+      ],
+      "source_type": "rss",
+      "source": "新华社 · 要闻",
+      "published_at": "2026-12-29T07:00:00+00:00",
+      "url": "https://h.xinhuaxmt.com/vh512/app/13441496",
+      "discussion_url": null,
+      "summary": "国家航天局2026年12月29日宣布，当年中国航天发射99次创历史新高，其中商业航天发射66次、占三分之二；同年完成11次海上发射，神舟二十三、二十四号成功发射并首次完成中外航天员联合飞行。局长单忠德表示将推进重复使用与重型火箭攻关，预计2027年发射次数突破100次。",
+      "sections": [],
+      "references": [
+        {
+          "title": "99 次！2026 年中国航天发射次数创历史新高",
+          "url": "https://www.ithome.com/1/049/109.htm"
+        }
+      ]
+    },
+    {
+      "id": "ac95117cb2df3e5ef52dfb3f",
+      "section": "domestic",
+      "reading": "focus",
+      "anchor": "item-domestic-4",
+      "profile": "tech-news",
+      "group": "China",
+      "title": "陈楚生遭网络“开盒”，违法人员被行政拘留10日",
+      "score": null,
+      "category": "tech-flash",
+      "tags": [
+        "网络开盒",
+        "个人信息保护",
+        "执法处罚"
+      ],
+      "source_type": "rss",
+      "source": "IT之家",
+      "published_at": "2026-12-29T07:26:09+00:00",
+      "url": "https://www.ithome.com/1/049/127.htm",
+      "discussion_url": null,
+      "summary": "2026年10月，歌手陈楚生身份证号、手机号等遭非法公开并遭骚扰，北京警方依《治安管理处罚法》第五十六条对邓某行政拘留10日。央视同批披露：成都开盒团伙非法获取个人信息1600万余条、抓取超10亿条，6人被判刑；杭州6人售卖800余人信息被判公开赔礼道歉并赔偿10万元。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "169f522ecaaacfa812981a0a",
+      "section": "world",
+      "reading": "focus",
+      "anchor": "item-world-1",
+      "profile": "society",
+      "group": "World",
+      "title": "韩情报院：朝鲜2026年盗取虚拟资产创纪录",
+      "score": null,
+      "category": "world",
+      "tags": [
+        "朝鲜网络攻击",
+        "虚拟资产盗窃",
+        "国际制裁"
+      ],
+      "source_type": "rss",
+      "source": "Reuters World",
+      "published_at": "2026-12-29T07:03:50+00:00",
+      "url": "https://www.reuters.com/legal/government/north-korea-stole-virtual-assets-worth-69-billion-2026-seoul-says-2026-12-29/",
+      "discussion_url": null,
+      "summary": "韩国国家情报院12月29日报告估计，朝鲜2026年从海外企业窃取虚拟资产9.3万亿韩元（约69.5亿美元），创历史最高，包含FBI所指10月币安被盗逾60亿美元一案。国情院称朝鲜以黑客获取外汇、规避制裁，韩国网络威胁现“转折点”，AI攻击与间谍活动增多，预计勒索软件将产业化。",
+      "sections": [],
+      "references": [
+        {
+          "title": "韩国指朝鲜窃取逾90亿新元虚拟资产",
+          "url": "https://www.zaobao.com/news/world/story20261229-10219289"
+        }
+      ]
+    },
+    {
+      "id": "9bfed04f171a87bb6094b776",
+      "section": "world",
+      "reading": "focus",
+      "anchor": "item-world-2",
+      "profile": "society",
+      "group": "World",
+      "title": "美国国防部将长鑫存储移出“中国军事企业”名单",
+      "score": null,
+      "category": null,
+      "tags": [
+        "长鑫存储",
+        "美国国防部名单",
+        "中美科技博弈"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-29T01:50:08+00:00",
+      "url": "https://public-inspection.federalregister.gov/2026-26493.pdf",
+      "discussion_url": null,
+      "summary": "美国国防部副部长决定将长鑫存储（CXMT）移出1260H“中国军事企业”名单，通知于2026年12月29日刊于《联邦公报》。国防部称此举为遵循哥伦比亚特区联邦巡回上诉法院8月18日禾赛科技诉国防部案判决，但仍可以其他或补充理由重新列入。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "a729dd4c2da53d7fd163adee",
+      "section": "world",
+      "reading": "focus",
+      "anchor": "item-world-3",
+      "profile": "society",
+      "group": "World",
+      "title": "韩国国会扩大清海部队行动范围",
+      "score": null,
+      "category": "world",
+      "tags": [
+        "韩国霍尔木兹海军部署",
+        "美伊冲突",
+        "东北亚外交"
+      ],
+      "source_type": "rss",
+      "source": "Reuters World",
+      "published_at": "2026-12-29T07:07:29+00:00",
+      "url": "https://www.reuters.com/world/asia-pacific/south-korean-parliament-approves-expanded-naval-mission-near-hormuz-2026-12-29/",
+      "discussion_url": null,
+      "summary": "韩国国会2026年12月29日以215票赞成、14票反对通过延长清海部队部署，行动范围扩至阿曼以南、更近霍尔木兹海峡，任期至2027年12月31日、限395人；附不参战等条件但无法律约束力。此前数月特朗普持续施压首尔。",
+      "sections": [],
+      "references": [
+        {
+          "title": "韩国国会批准扩大海军行动范围 靠近霍尔木兹海峡",
+          "url": "https://www.zaobao.com/news/world/story20261229-10219080"
+        }
+      ]
+    },
+    {
+      "id": "96894adaa8999322a5017694",
+      "section": "world",
+      "reading": "focus",
+      "anchor": "item-world-4",
+      "profile": "society",
+      "group": "World",
+      "title": "普京证实俄导弹误入芬兰领空",
+      "score": null,
+      "category": null,
+      "tags": [
+        "俄罗斯芬兰关系",
+        "领空侵犯",
+        "巡航导弹"
+      ],
+      "source_type": "telegram",
+      "source": "tnews365",
+      "published_at": "2026-12-29T01:57:03+00:00",
+      "url": "https://www.news.cn/20261229/efdaa680506c44d9b48fa9c2d573c638/c.html",
+      "discussion_url": null,
+      "summary": "据新华社和美联社报道，普京12月28日证实，一枚俄KH-101巡航导弹12月23日因技术故障偏离路线，误入芬兰领空并落在境内，俄方称将彻查；普京还承认俄军安-124运输机曾在芬兰领空飞行3分钟。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "397d5ce8914a4ab71c340c88",
+      "section": "world",
+      "reading": "focus",
+      "anchor": "item-world-5",
+      "profile": "society",
+      "group": "World",
+      "title": "疑涉军事机密 美空袭古巴前预测平台现大量新户押注",
+      "score": null,
+      "category": "world",
+      "tags": [
+        "预测市场内幕交易",
+        "美军空袭古巴",
+        "Polymarket"
+      ],
+      "source_type": "rss",
+      "source": "联合早报 · 最新国际",
+      "published_at": "2026-12-29T05:48:39+00:00",
+      "url": "https://www.zaobao.com/news/world/story20261229-10218686",
+      "discussion_url": null,
+      "summary": "数据分析公司BETINT称，美军12月28日凌晨空袭古巴前，Polymarket离岸平台61个新账户押注约1.7万美元，预计获赔约14.3万美元，多在注册一小时内下唯一一笔赌注，疑涉利用军事机密交易。Polymarket未回应具体交易，称依法运营并配合举报可疑账户。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "7785fbd4c19795fdf2d418d9",
+      "section": "world",
+      "reading": "focus",
+      "anchor": "item-world-6",
+      "profile": "society",
+      "group": "World",
+      "title": "马来西亚首相安瓦尔免去阿末扎希副首相职务",
+      "score": null,
+      "category": "world",
+      "tags": [
+        "马来西亚政局",
+        "马来西亚",
+        "联盟政治"
+      ],
+      "source_type": "rss",
+      "source": "Reuters World",
+      "published_at": "2026-12-29T05:04:54+00:00",
+      "url": "https://www.reuters.com/world/asia-pacific/malaysias-anwar-drops-ahmad-zahid-deputy-pm-offers-him-new-role-2026-12-29/",
+      "discussion_url": null,
+      "summary": "2026年12月29日，马来西亚首相安瓦尔宣布免去巫统主席阿末扎希的副首相职务，改任首相署部长，其余内阁成员留任。此举回应巫统12月21日撤回对政府支持所引发的一周政治危机；其间国王曾介入，劝勉联盟部长留任以维持稳定。安瓦尔称政府仍拥有多数席位，任期至2028年2月。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "907916b46250d3f4de1fb9c4",
+      "section": "world",
+      "reading": "focus",
+      "anchor": "item-world-7",
+      "profile": "society",
+      "group": "World",
+      "title": "伊朗革命卫队称3艘油轮在霍尔木兹海峡触雷",
+      "score": null,
+      "category": "domestic",
+      "tags": [
+        "霍尔木兹海峡",
+        "伊朗",
+        "航运安全"
+      ],
+      "source_type": "rss",
+      "source": "新华社 · 要闻",
+      "published_at": "2026-12-29T07:49:08+00:00",
+      "url": "https://h.xinhuaxmt.com/vh512/app/13441646",
+      "discussion_url": null,
+      "summary": "伊朗伊斯兰革命卫队海军12月29日声明称，3艘经“未经许可航线”穿越霍尔木兹海峡的油轮触雷爆炸并起火，其中一艘在阿曼海塞卜港以北触雷，另两艘在海峡西部海域触雷。声明称美军战机为油轮提供掩护，指责美方施压海峡通行，并警告航运公司遵守规定。目前该说法为伊方单方面声明，尚未见独立核实。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "faa3d4ac898053ea7dcfe9ab",
+      "section": "world",
+      "reading": "focus",
+      "anchor": "item-world-8",
+      "profile": "society",
+      "group": "World",
+      "title": "南苏丹迎独立后首次大选 基尔启动竞选",
+      "score": null,
+      "category": "world",
+      "tags": [
+        "南苏丹大选",
+        "非洲政治",
+        "饥荒预警"
+      ],
+      "source_type": "rss",
+      "source": "联合早报 · 最新国际",
+      "published_at": "2026-12-29T03:03:51+00:00",
+      "url": "https://www.zaobao.com/news/world/story20261229-10217839",
+      "discussion_url": null,
+      "summary": "南苏丹总统基尔12月28日启动2027年2月大选竞选，这是2011年独立以来首次全国大选。选举委员会27日初步批准包括基尔在内的9人参选，最终名单定于2027年1月18日公布。内战对手马沙尔自2025年3月被软禁并被控叛国，他否认指控。联合国数据称2026年以来冲突已致逾1000人死亡。",
+      "sections": [],
+      "references": []
+    }
+  ]
+}
