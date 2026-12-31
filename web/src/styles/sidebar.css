@@ -1,0 +1,168 @@
+/* 左右侧栏共用滚动、标题和导航样式。 */
+.side-panel {
+	grid-column: 3;
+	justify-self: start;
+	width: var(--rail-width);
+	box-sizing: border-box;
+	position: sticky;
+	top: 6.5rem;
+	height: fit-content;
+	max-height: calc(100vh - 8.5rem);
+	overflow-y: auto;
+	padding: 1.25rem 0.75rem 1.25rem 0;
+	/* 默认隐藏滚动条，避免与内容争视觉 */
+	scrollbar-width: none;
+}
+
+/* Layout 在 main 前输出 left 插槽，在其后输出 right 插槽。 */
+.page-shell > .side-panel:first-child {
+	grid-column: 1;
+	justify-self: end;
+	padding-inline: 0.75rem 0;
+}
+
+.side-panel::-webkit-scrollbar {
+	width: 0;
+	height: 0;
+}
+
+/* 内容溢出时：底部渐隐提示还有内容 */
+.side-panel.is-overflowing {
+	-webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2.5rem), transparent);
+	mask-image: linear-gradient(to bottom, #000 calc(100% - 2.5rem), transparent);
+}
+
+/* 悬停时取消渐隐、显示细滚动条 */
+.side-panel.is-overflowing:hover {
+	-webkit-mask-image: none;
+	mask-image: none;
+	scrollbar-width: thin;
+	scrollbar-color: var(--color-border) transparent;
+}
+
+.side-panel.is-overflowing:hover::-webkit-scrollbar {
+	width: 6px;
+}
+
+.side-panel.is-overflowing:hover::-webkit-scrollbar-thumb {
+	background: var(--color-border);
+	border-radius: 999px;
+}
+
+.side-panel.is-overflowing:hover::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+/* 侧栏单项文本过长：单行显示，右缘渐隐；悬停时向左滚动露出全文 */
+.side-panel .scroll-text {
+	display: block;
+	max-width: 100%;
+	white-space: nowrap;
+	overflow-x: auto;
+	overflow-y: hidden;
+	scrollbar-width: none;
+	scroll-behavior: smooth;
+	-webkit-overflow-scrolling: touch;
+}
+
+.side-panel .scroll-text::-webkit-scrollbar {
+	display: none;
+}
+
+.side-panel .side-panel-title .scroll-text {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.side-panel .scroll-text.is-truncated {
+	-webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
+	mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
+}
+
+.side-panel .scroll-text.is-truncated:hover {
+	-webkit-mask-image: none;
+	mask-image: none;
+}
+
+/* 分区标题：系列 / 标签 / 目录 / 排序 */
+.side-panel-title {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	color: var(--color-primary);
+	font-size: 1rem;
+	font-weight: 600;
+	margin: 0 0 0.75rem;
+	padding-left: 0.25rem;
+}
+
+/* 分区容器 */
+.side-panel-section {
+	margin-bottom: 1.5rem;
+}
+
+.side-panel-section:last-child {
+	margin-bottom: 0;
+}
+
+/* 导航项：左侧 2px 指示条 */
+.side-panel-item {
+	display: block;
+	padding: 0.35rem 0.5rem;
+	color: var(--color-text-muted);
+	text-decoration: none;
+	font-size: 0.85rem;
+	line-height: 1.5;
+	border-left: 2px solid transparent;
+	transition: all 0.15s;
+	cursor: pointer;
+}
+
+.side-panel-item:hover {
+	color: var(--color-text);
+	border-left-color: var(--color-primary);
+}
+
+.side-panel-item.active {
+	color: var(--color-primary);
+	border-left-color: var(--color-primary);
+	font-weight: 500;
+}
+
+/* 标签云（纯文字，无底色） */
+.tag-cloud {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem;
+	padding-left: 0.5rem;
+}
+
+.tag-pill {
+	color: var(--color-text-muted);
+	font-size: 0.78rem;
+	text-decoration: none;
+	cursor: pointer;
+	transition: color 0.15s;
+}
+
+.tag-pill:hover,
+.tag-pill.active {
+	color: var(--color-primary);
+}
+
+.tag-pill.active {
+	font-weight: 500;
+}
+
+@media (max-width: 1040px) {
+	.side-panel {
+		grid-column: 1;
+		justify-self: stretch;
+		width: auto;
+		position: static;
+		max-height: none;
+		border-top: 1px solid var(--color-border);
+		padding: 1.5rem 0 0;
+		margin-top: 2rem;
+	}
+}

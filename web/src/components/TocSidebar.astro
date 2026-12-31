@@ -1,0 +1,79 @@
+---
+interface Props {
+	postTitle?: string;
+	tocHeadings?: Array<{ depth: number; text: string; id: string; count?: number }>;
+}
+
+const { postTitle = '', tocHeadings = [] } = Astro.props;
+---
+
+<aside class="toc-sidebar side-panel">
+	<h3 class="side-panel-title">{postTitle || 'Contents'}</h3>
+	<nav class="toc-nav" id="tocNav">
+		<ul>
+			{tocHeadings
+				.filter((h) => h.depth >= 2 && h.depth <= 3)
+				.map((heading) => (
+					<li class={`toc-item depth-${heading.depth}`}>
+						<a href={`#${heading.id}`}>
+							{heading.text}
+							{heading.count !== undefined && (
+								<span class="toc-count">{heading.count}</span>
+							)}
+						</a>
+					</li>
+				))}
+		</ul>
+	</nav>
+</aside>
+
+<style>
+	.toc-sidebar > .side-panel-title[hidden] {
+		display: none;
+	}
+	.toc-nav ul {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+	}
+
+	.toc-item {
+		margin-bottom: 0.4rem;
+	}
+
+	.toc-item a {
+		display: block;
+		padding: 0.35rem 0.5rem;
+		color: var(--color-text-muted);
+		text-decoration: none;
+		font-size: 0.85rem;
+		line-height: 1.5;
+		transition: all var(--transition-fast);
+		border-left: 2px solid transparent;
+	}
+
+	.toc-sidebar .toc-item a:has(.toc-count) {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
+	}
+	.toc-count {
+		font-size: 0.75rem;
+	}
+	.toc-item a:hover {
+		color: var(--color-text);
+		border-left-color: var(--color-primary);
+	}
+
+	.toc-item a.active {
+		color: var(--color-primary);
+		border-left-color: var(--color-primary);
+		font-weight: 500;
+	}
+
+	.toc-item.depth-3 a {
+		padding-left: 1.25rem;
+		font-size: 0.8rem;
+	}
+</style>

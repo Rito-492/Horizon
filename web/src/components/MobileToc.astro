@@ -1,0 +1,192 @@
+---
+interface Props {
+	compact?: boolean;
+	tocHeadings: Array<{ depth: number; text: string; id: string }>;
+}
+
+const { tocHeadings, compact = false } = Astro.props;
+const items = tocHeadings.filter((h) => h.depth >= 2 && h.depth <= 3);
+---
+
+{items.length > 0 && (
+	<div class:list={['mobile-toc', { compact }]}>
+		<button
+			class="mobile-toc-btn"
+			id="mobileTocBtn"
+			type="button"
+			aria-label="目录"
+			aria-expanded="false"
+		>
+			{compact ? 'Contents' : '目录'}
+		</button>
+		<nav
+			class="mobile-toc-panel"
+			id="mobileTocPanel"
+			aria-label={compact ? '资讯目录' : '文章目录'}
+		>
+			<ul>
+				{items.map((h) => (
+					<li class={`depth-${h.depth}`}>
+						<a href={`#${h.id}`}>{h.text}</a>
+					</li>
+				))}
+			</ul>
+		</nav>
+	</div>
+)}
+
+<script>
+	// 移动端目录浮钮 + 面板（View Transitions 安全：元素级监听每次导航重绑）
+	const setPanelOpen = (open: boolean) => {
+		const btn = document.getElementById('mobileTocBtn');
+		const panel = document.getElementById('mobileTocPanel');
+		if (!btn || !panel) return;
+		panel.classList.toggle('open', open);
+		btn.setAttribute('aria-expanded', String(open));
+	};
+
+	const initMobileToc = () => {
+		const btn = document.getElementById('mobileTocBtn');
+		const panel = document.getElementById('mobileTocPanel');
+		if (!btn || !panel) return;
+
+		setPanelOpen(false);
+		if (btn.dataset.ready) return;
+		btn.dataset.ready = '1';
+		btn.addEventListener('click', (e) => {
+			e.stopPropagation();
+			setPanelOpen(!panel.classList.contains('open'));
+		});
+		// 点目录跳转后收起
+		panel.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setPanelOpen(false)));
+	};
+
+	// 点面板外 / Esc 收起（文档级，只绑一次）
+	document.addEventListener('click', (e) => {
+		const btn = document.getElementById('mobileTocBtn');
+		const panel = document.getElementById('mobileTocPanel');
+		if (!btn || !panel) return;
+		if (!panel.contains(e.target as Node) && !btn.contains(e.target as Node)) setPanelOpen(false);
+	});
+	document.addEventListener('keydown', (e) => {
+		if (e.key === 'Escape') setPanelOpen(false);
+	});
+
+	document.addEventListener('astro:page-load', initMobileToc);
+</script>
+
+<style>
+	/* 桌面端用 TocSidebar，浮钮只在窄屏出现 */
+	.mobile-toc {
+		display: none;
+	}
+
+	.mobile-toc-btn {
+		position: fixed;
+		bottom: 7.5rem;
+		right: 2rem;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0.7rem 1rem;
+		border-radius: var(--radius-full);
+		background: var(--color-card);
+		border: 1px solid var(--color-border);
+		box-shadow: 0 4px 12px var(--color-shadow);
+		color: var(--color-primary);
+		font-size: 0.85rem;
+		cursor: pointer;
+		z-index: 99;
+	}
+
+	.mobile-toc-panel {
+		position: fixed;
+		bottom: 12.5rem;
+		right: 2rem;
+		left: auto;
+		width: min(75vw, 300px);
+		max-height: 55vh;
+		overflow-y: auto;
+		background: var(--color-card);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-lg);
+		box-shadow: 0 8px 32px var(--color-shadow);
+		padding: 0.75rem 0;
+		z-index: 99;
+		display: none;
+	}
+
+	.mobile-toc-panel.open {
+		display: block;
+	}
+
+	.mobile-toc-panel ul {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+	}
+
+	.mobile-toc-panel a {
+		display: block;
+		padding: 0.5rem 1rem;
+		color: var(--color-text-muted);
+		text-decoration: none;
+		font-size: 0.85rem;
+		line-height: 1.5;
+	}
+
+	.mobile-toc-panel a:hover {
+		color: var(--color-primary);
+	}
+
+	.mobile-toc-panel li.depth-3 a {
+		padding-left: 2rem;
+		font-size: 0.8rem;
+	}
+
+	@media (max-width: 1320px) {
+		:global(.page-shell:has(> .main-content ~ .toc-sidebar)) > .mobile-toc {
+			display: contents;
+		}
+	}
+
+	@media (max-width: 1040px) {
+		.mobile-toc {
+			display: contents;
+		}
+		.compact:not([hidden]) {
+			display: block;
+			margin-left: auto;
+		}
+		.compact[hidden] {
+			display: none;
+		}
+		.compact .mobile-toc-btn {
+			position: static;
+			font: inherit;
+			background: none;
+			padding: 0.4rem 0 0.4rem 0.5rem;
+			border: none;
+			box-shadow: none;
+		}
+		.compact .mobile-toc-panel {
+			position: absolute;
+			top: 100%;
+			right: 0;
+			bottom: auto;
+		}
+	}
+
+	@media (max-width: 768px) {
+		.mobile-toc:not(.compact) .mobile-toc-btn {
+			right: 1.25rem;
+			bottom: calc(4.85rem + env(safe-area-inset-bottom));
+			padding: 0.6rem 0.9rem;
+		}
+
+		.mobile-toc:not(.compact) .mobile-toc-panel {
+			right: 1.25rem;
+			bottom: calc(8.35rem + env(safe-area-inset-bottom));
+		}
+	}
+</style>

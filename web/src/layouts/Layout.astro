@@ -1,0 +1,335 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SeoHead, { type EditionMeta } from '../components/SeoHead.astro';
+import ProfileCard from '../components/ProfileCard.astro';
+import MobileToc from '../components/MobileToc.astro';
+import ContentShell from '../components/ContentShell.astro';
+import { SITE } from '../config';
+import '../styles/variables.css';
+import '../styles/base.css';
+import '../styles/components.css';
+import '../styles/sidebar.css';
+import '../styles/layouts.css';
+
+export interface Props {
+	title: string;
+	editionMeta?: EditionMeta;
+	description?: string;
+	image?: string;
+	shareImage?: string;
+	type?: 'website' | 'article';
+	publishedTime?: string;
+	modifiedTime?: string;
+	tags?: string[];
+	jsonLd?: Record<string, unknown>;
+	licenseUrl?: string;
+	showProfile?: boolean;
+	showToc?: boolean;
+	tocHeadings?: Array<{ depth: number; text: string; id: string }>;
+}
+
+const {
+	title,
+	editionMeta,
+	description = SITE.description,
+	image = (import.meta.env.BASE_URL + 'og-image.png'),
+	shareImage = (import.meta.env.BASE_URL + 'share-icon.png'),
+	type = 'website',
+	publishedTime,
+	modifiedTime,
+	tags,
+	jsonLd,
+	licenseUrl,
+	showProfile = false,
+	showToc = false,
+	tocHeadings = [],
+} = Astro.props;
+
+const is404Page = Astro.url.pathname.replace(/\/$/, '').endsWith('/404');
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<SeoHead
+			title={title}
+			editionMeta={editionMeta}
+			description={description}
+			image={image}
+			shareImage={shareImage}
+			type={type}
+			publishedTime={publishedTime}
+			modifiedTime={modifiedTime}
+			tags={tags}
+			jsonLd={jsonLd}
+			licenseUrl={licenseUrl}
+		/>
+	</head>
+	<body>
+		<Header title={SITE.title} />
+
+		{is404Page ? (
+			<ContentShell fullWidth={true}>
+				<slot />
+			</ContentShell>
+		) : (
+			<div class="page-shell">
+				{showProfile && (
+					<aside class="page-left">
+						<ProfileCard />
+					</aside>
+				)}
+				<slot name="left" />
+
+				<ContentShell>
+					<slot />
+				</ContentShell>
+
+				<!-- 右栏：页面上下文（目录 / 筛选 / 站点信息），由页面按需提供 -->
+				<slot name="right" />
+
+				{showToc && tocHeadings.length > 0 && <MobileToc tocHeadings={tocHeadings} />}
+			</div>
+		)}
+
+		<Footer />
+
+		<!-- 鼠标点击特效容器 -->
+		<div id="click-effects"></div>
+
+		<script>
+
+			// ── 全局交互（View Transitions 安全：文档级监听只绑一次，元素每次导航后重新查询） ──
+
+			// 滚动进度条 & 返回顶部
+			const syncProgress = () => {
+				const bar = document.getElementById('scrollProgress');
+				const backToTop = document.getElementById('backToTop');
+				if (!bar || !backToTop) return;
+				const page = document.documentElement;
+				const height = page.scrollHeight - page.clientHeight;
+				const ratio = height > 0 ? Math.min(1, Math.max(0, window.scrollY / height)) : 0;
+				bar.style.transform = `scaleX(${ratio})`;
+				backToTop.classList.toggle('visible', window.scrollY > 300);
+			};
+			// 展开分析、筛选资讯也会改变页面高度。
+			document.addEventListener('horizon:filter', syncProgress);
+			document.addEventListener('toggle', (event) => {
+				if (event.target instanceof Element && event.target.closest('[data-horizon]')) syncProgress();
+			}, true);
+
+			// 返回顶部（事件委托）
+			document.addEventListener('click', (e) => {
+				const target = e.target instanceof Element ? e.target.closest('#backToTop') : null;
+				if (target) window.scrollTo({ top: 0, behavior: 'smooth' });
+			});
+
+			// 鼠标点击特效（事件委托；触屏和减少动效模式下跳过）
+			const removeAfterAnim = (el: HTMLElement) => {
+				let removed = false;
+				const cleanup = () => {
+					if (removed) return;
+					removed = true;
+					el.remove();
+				};
+				el.addEventListener('animationend', cleanup, { once: true });
+				window.setTimeout(cleanup, 800);
+			};
+
+			document.addEventListener('click', (e) => {
+				if (!(e instanceof MouseEvent)) return;
+				if (
+					window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+					window.matchMedia('(hover: none)').matches
+				) {
+					return;
+				}
+				const container = document.getElementById('click-effects');
+				if (!container) return;
+
+				const fragment = document.createDocumentFragment();
+				const ripple = document.createElement('div');
+				ripple.className = 'click-ripple';
+				ripple.style.left = e.clientX + 'px';
+				ripple.style.top = e.clientY + 'px';
+				removeAfterAnim(ripple);
+				fragment.appendChild(ripple);
+
+				for (let i = 0; i < 8; i++) {
+					const particle = document.createElement('div');
+					particle.className = 'click-particle';
+					particle.style.left = e.clientX + 'px';
+					particle.style.top = e.clientY + 'px';
+
+					const angle = (i / 8) * Math.PI * 2;
+					const velocity = 30 + Math.random() * 30;
+					particle.style.setProperty('--tx', Math.cos(angle) * velocity + 'px');
+					particle.style.setProperty('--ty', Math.sin(angle) * velocity + 'px');
+
+					removeAfterAnim(particle);
+					fragment.appendChild(particle);
+				}
+
+				container.appendChild(fragment);
+			});
+
+			// 博客 / About 目录高亮（文档级滚动监听只绑一次；导航/筛选时刷新缓存避免每帧查询）
+			// 取「已滚过顶部 120px 的最后一个标题」为当前项；触底时强制落到最后一项
+			let tocClickLocked = false;
+			let cachedTocNav: HTMLElement | null = null;
+			let cachedTocLinks: HTMLAnchorElement[] = [];
+			let cachedHeadings: HTMLElement[] = [];
+
+			const refreshTocCache = () => {
+				cachedTocNav = document.getElementById('tocNav');
+				if (!cachedTocNav) {
+					cachedTocLinks = [];
+					cachedHeadings = [];
+					return;
+				}
+				cachedTocLinks = Array.from(cachedTocNav.querySelectorAll<HTMLAnchorElement>('a'));
+				cachedHeadings = Array.from(
+					document.querySelectorAll<HTMLElement>(
+						'.post-content h2[id], .post-content h3[id], .about-content h2[id], .about-content h3[id], [data-digest-group]:not([hidden]) > h2[id]',
+					),
+				);
+			};
+
+			const clearTocCache = () => {
+				cachedTocNav = null;
+				cachedTocLinks = [];
+				cachedHeadings = [];
+			};
+
+			const syncTocHighlight = () => {
+				if (tocClickLocked || !cachedTocNav || cachedHeadings.length === 0) return;
+
+				let current = cachedHeadings[0];
+				for (const heading of cachedHeadings) {
+					if (heading.getBoundingClientRect().top <= 120) current = heading;
+					else break;
+				}
+				const atBottom =
+					window.innerHeight + window.scrollY >=
+					document.documentElement.scrollHeight - 2;
+				if (atBottom) current = cachedHeadings[cachedHeadings.length - 1];
+
+				const activeHref = `#${current.id}`;
+				cachedTocLinks.forEach((link) => {
+					link.classList.toggle('active', link.getAttribute('href') === activeHref);
+				});
+			};
+
+			// 点击目录项时锁定高亮（短页面滚不到目标位置时也不会被触底逻辑覆盖）
+			document.addEventListener('click', (e) => {
+				const target = e.target instanceof Element ? e.target : null;
+				const link = target?.closest('#tocNav a');
+				if (!link) return;
+				tocClickLocked = true;
+				cachedTocLinks.forEach((a) => a.classList.toggle('active', a === link));
+			});
+			['wheel', 'touchmove', 'mousedown'].forEach((eventName) => {
+				window.addEventListener(
+					eventName,
+					() => {
+						tocClickLocked = false;
+					},
+					{ passive: true },
+				);
+			});
+			document.addEventListener('keydown', () => {
+				tocClickLocked = false;
+			});
+
+			let scrollTicking = false;
+			const onScroll = () => {
+				if (scrollTicking) return;
+				scrollTicking = true;
+				requestAnimationFrame(() => {
+					syncProgress();
+					syncTocHighlight();
+					scrollTicking = false;
+				});
+			};
+			window.addEventListener('scroll', onScroll, { passive: true });
+			const resetToc = () => {
+				tocClickLocked = false;
+				refreshTocCache();
+				syncTocHighlight();
+				syncProgress();
+			};
+			document.addEventListener('astro:before-swap', clearTocCache);
+			document.addEventListener('astro:page-load', resetToc);
+			document.addEventListener('horizon:filter', resetToc);
+
+			// 侧栏溢出检测：竖向溢出时底部渐隐（悬停显示滚动条）
+			const markOverflowingPanels = () => {
+				document.querySelectorAll<HTMLElement>('.side-panel').forEach((panel) => {
+					panel.classList.toggle(
+						'is-overflowing',
+						panel.scrollHeight > panel.clientHeight + 2,
+					);
+				});
+			};
+
+			// 侧栏单项横向溢出：单行 + 右缘渐隐，悬停向左滚动
+			const markTruncatedItems = () => {
+				document
+					.querySelectorAll<HTMLElement>(
+						'.side-panel .side-panel-item, .side-panel .toc-item a, .side-panel .side-panel-title span, .side-panel .tag-pill',
+					)
+					.forEach((el) => {
+						el.classList.add('scroll-text');
+						el.classList.toggle(
+							'is-truncated',
+							el.scrollWidth > el.clientWidth + 1,
+						);
+					});
+			};
+
+			document.addEventListener('horizon:filter', markOverflowingPanels);
+			document.addEventListener('astro:page-load', () => {
+				markOverflowingPanels();
+				markTruncatedItems();
+			});
+			let resizeTicking = false;
+			window.addEventListener(
+				'resize',
+				() => {
+					if (resizeTicking) return;
+					resizeTicking = true;
+					requestAnimationFrame(() => {
+						markOverflowingPanels();
+						markTruncatedItems();
+						resizeTicking = false;
+					});
+				},
+				{ passive: true },
+			);
+			if (document.fonts) {
+				document.fonts.ready.then(() => {
+					markOverflowingPanels();
+					markTruncatedItems();
+				});
+			}
+
+			// 悬停：向左滚到末尾；移出：回到开头（文档级委托，只绑一次）
+			document.addEventListener('mouseover', (e) => {
+				const target = e.target instanceof Element ? e.target : null;
+				const el = target?.closest<HTMLElement>('.side-panel .scroll-text.is-truncated');
+				if (!el) return;
+				if (e.relatedTarget instanceof Node && el.contains(e.relatedTarget)) return;
+				el.scrollTo({ left: el.scrollWidth, behavior: 'smooth' });
+			});
+			document.addEventListener('mouseout', (e) => {
+				const target = e.target instanceof Element ? e.target : null;
+				const el = target?.closest<HTMLElement>('.side-panel .scroll-text.is-truncated');
+				if (!el) return;
+				if (e.relatedTarget instanceof Node && el.contains(e.relatedTarget)) return;
+				el.scrollTo({ left: 0, behavior: 'smooth' });
+			});
+
+		</script>
+	</body>
+</html>

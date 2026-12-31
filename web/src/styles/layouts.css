@@ -1,0 +1,88 @@
+/* 左右栏等宽，中栏保持居中。 */
+.page-shell {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) var(--content-width) minmax(0, 1fr);
+	column-gap: 2.5rem;
+	padding: 2rem 0;
+	position: relative;
+}
+
+/* 左栏：身份与联系（首页与 About） */
+.page-left {
+	grid-column: 1;
+	justify-self: end;
+	width: var(--rail-width);
+	box-sizing: border-box;
+	position: sticky;
+	top: 6.5rem;
+	height: fit-content;
+}
+
+/* 中栏：页面主体 */
+.main-content {
+	grid-column: 2;
+	min-width: 0;
+	padding: 0;
+}
+
+/* 单列内容页（目前仅 404）：居中定宽 */
+.full-width {
+	max-width: 900px;
+	margin: 0 auto;
+	padding: 2rem;
+}
+
+/* 1320px 及以下：先隐藏右侧栏，保留左栏与居中正文 */
+@media (max-width: 1320px) {
+	.page-shell {
+		grid-template-columns: var(--rail-width) minmax(0, var(--content-width));
+		justify-content: center;
+		column-gap: 2rem;
+		padding: 2rem 1.5rem;
+	}
+
+	/* 无左栏页面（如 Projects）直接单列居中，不留左侧空轨 */
+	.page-shell:not(:has(> .page-left, > .side-panel:first-child)) {
+		grid-template-columns: minmax(0, var(--content-width));
+	}
+
+	.page-shell:not(:has(> .page-left, > .side-panel:first-child)) > .main-content {
+		grid-column: 1;
+	}
+
+	/* 先隐藏右侧栏（main 之后的 .side-panel） */
+	.page-shell > .main-content ~ .side-panel {
+		display: none;
+	}
+}
+
+/* 1040px 及以下：再隐藏左侧栏，单栏限制正文最大宽度并居中 */
+@media (max-width: 1040px) {
+	.page-shell {
+		grid-template-columns: minmax(0, var(--content-width));
+		justify-content: center;
+		padding: 1.5rem 1rem;
+	}
+
+	/* 左栏落回正文上方，变为与正文同宽的紧凑身份条 */
+	.page-left {
+		grid-column: 1;
+		justify-self: stretch;
+		width: auto;
+		position: static;
+		margin-bottom: 1.25rem;
+	}
+
+	.main-content {
+		grid-column: 1;
+	}
+
+	/* 再隐藏左侧栏，全部改用正文内筛选与移动目录 */
+	.page-shell > .side-panel {
+		display: none;
+	}
+
+	.full-width {
+		padding: 1rem;
+	}
+}

@@ -1,0 +1,242 @@
+/* 可复用组件样式：卡片 / 项目网格 / 点击特效 / 细滚动条 / 图片灯箱
+   页面里不要再重复定义这些类，需要变体时用修饰类（如 .post-card--compact） */
+
+/* ===== 卡片：全站统一的悬停语言（上浮 2px + 主色描边 + 淡阴影） ===== */
+.post-card,
+.project-card {
+	display: block;
+	background: var(--color-card);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-lg);
+	text-decoration: none;
+	color: inherit;
+	transition: all var(--transition-fast);
+}
+
+.post-card {
+	padding: 1.25rem 1.5rem;
+}
+
+.project-card {
+	padding: 1.5rem;
+}
+
+.post-card:hover,
+.project-card:hover {
+	border-color: var(--color-primary);
+	transform: translateY(-2px);
+	box-shadow: 0 4px 16px rgba(var(--color-primary-rgb), 0.1);
+}
+
+/* ===== 文章卡片内容 ===== */
+.posts-list {
+	display: flex;
+	flex-direction: column;
+	gap: 1.25rem;
+}
+
+.post-card .post-meta {
+	font-size: 0.85rem;
+	color: var(--color-text-muted);
+	margin-bottom: 0.5rem;
+}
+
+.post-card h3 {
+	font-size: 1.15rem;
+	font-weight: 600;
+	color: var(--color-text);
+	margin-bottom: 0.5rem;
+	transition: color var(--transition-fast);
+}
+
+.post-card:hover h3 {
+	color: var(--color-primary);
+}
+
+.post-card .excerpt {
+	color: var(--color-text-muted);
+	line-height: 1.6;
+	font-size: 0.9rem;
+	margin-bottom: 0;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+/* ===== 项目网格与卡片 ===== */
+.projects-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	gap: 1.5rem;
+}
+
+.project-card h3 {
+	font-size: 1.15rem;
+	font-weight: 600;
+	color: var(--color-text);
+	margin-bottom: 0.75rem;
+}
+
+.project-card p {
+	color: var(--color-text-muted);
+	line-height: 1.6;
+	font-size: 0.9rem;
+	margin-bottom: 1rem;
+}
+
+.tech-stack {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.tech-tag {
+	background: rgba(var(--color-primary-rgb), 0.08);
+	color: var(--color-primary);
+	padding: 0.25rem 0.7rem;
+	border-radius: var(--radius-full);
+	font-size: 0.78rem;
+	font-weight: 500;
+}
+
+/* ===== 点击特效（Layout 全局委托触发） ===== */
+#click-effects {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+	z-index: 9999;
+	overflow: hidden;
+}
+
+.click-ripple {
+	position: absolute;
+	width: 120px;
+	height: 120px;
+	border-radius: 50%;
+	background: radial-gradient(circle, rgba(var(--color-primary-rgb), 0.4) 0%, transparent 70%);
+	transform: translate(-50%, -50%) scale(0.16);
+	animation: ripple-expand 0.6s ease-out forwards;
+	pointer-events: none;
+	will-change: transform, opacity;
+}
+
+@keyframes ripple-expand {
+	0% {
+		opacity: 1;
+		transform: translate(-50%, -50%) scale(0.16);
+	}
+	100% {
+		opacity: 0;
+		transform: translate(-50%, -50%) scale(1);
+	}
+}
+
+.click-particle {
+	position: absolute;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--color-primary);
+	transform: translate(-50%, -50%);
+	animation: particle-fly 0.5s ease-out forwards;
+	pointer-events: none;
+	will-change: transform, opacity;
+}
+
+@keyframes particle-fly {
+	0% {
+		opacity: 1;
+		transform: translate(-50%, -50%) scale(1);
+	}
+	100% {
+		opacity: 0;
+		transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0);
+	}
+}
+
+/* ===== 细滚动条（移动目录面板；右侧栏的按需滚动条见 sidebar.css） ===== */
+.mobile-toc-panel {
+	scrollbar-width: thin; /* Firefox */
+	scrollbar-color: var(--color-border) transparent;
+}
+
+.mobile-toc-panel::-webkit-scrollbar {
+	width: 6px;
+	height: 6px;
+}
+
+.mobile-toc-panel::-webkit-scrollbar-thumb {
+	background: var(--color-border);
+	border-radius: 999px;
+}
+
+.mobile-toc-panel::-webkit-scrollbar-thumb:hover {
+	background: var(--color-text-muted);
+}
+
+.mobile-toc-panel::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+/* ===== 图片灯箱（文章页；JS 动态挂到 <body>，避免层叠上下文限制） ===== */
+.img-lightbox {
+	position: fixed;
+	inset: 0;
+	z-index: 999;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 4vmin;
+	background: rgba(20, 20, 19, 0.88);
+	-webkit-backdrop-filter: blur(6px);
+	backdrop-filter: blur(6px);
+	cursor: zoom-out;
+	animation: lightbox-in 0.2s ease;
+}
+
+.img-lightbox[hidden] {
+	display: none;
+}
+
+.img-lightbox figure {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.75rem;
+	margin: 0;
+	max-width: 100%;
+}
+
+.img-lightbox img {
+	max-width: 100%;
+	max-height: 84vh;
+	border-radius: 8px;
+	box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5);
+}
+
+.img-lightbox figcaption {
+	color: rgba(255, 255, 255, 0.75);
+	font-size: 0.85rem;
+	text-align: center;
+	overflow-wrap: anywhere;
+}
+
+@keyframes lightbox-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 768px) {
+	.projects-grid {
+		grid-template-columns: 1fr;
+	}
+}
