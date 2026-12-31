@@ -16,9 +16,15 @@ The section groups articles for display and serves as a fallback topic for untag
 The default minimum grade is B. Horizon merges coverage of the same event,
 checks earlier editions, and orders eligible stories by grade. It uses the
 editor's highlights and recency within each grade. Repeated topics can yield
-up to two places to new topics of the same grade. The morning target is 25
+up to two places to new topics of the same grade. The morning target is 20
 and the evening target is 15. Failed summaries leave vacancies for the next
 eligible stories. The edition can be shorter when the queue runs out.
+
+The same rating call identifies news by substance, independently of publisher.
+The default soft limit is 60% of the target (12 morning, 9 evening). Higher
+ranked news beyond that stays available if eligible tutorials, projects,
+research or independent analysis cannot fill the remaining slots. AI Infra is
+a research priority in the shared preferences.
 
 Each rating request covers up to six uncached articles, sampling up to 2,000
 characters per article or 6,000 for tech blogs. DeepSeek's official endpoint

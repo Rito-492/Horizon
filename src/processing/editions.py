@@ -41,7 +41,11 @@ Use the actual subject for section, regardless of publisher, language or article
 ai (AI), software (development, open source, Linux), consumer (tech and devices),
 life (practical daily life), domestic (mainland China), world (international affairs).
 Return JSON only. Each judgment must have this shape:
-{"grade":"B","section":"world","highlight":false,"reason":"one short Chinese phrase (up to 15 characters)","summary":"one factual sentence in Chinese","tags":["topic"]}
+{"grade":"B","section":"world","highlight":false,"is_news":true,"reason":"one short Chinese phrase (up to 15 characters)","summary":"one factual sentence in Chinese","tags":["topic"]}
+Classify is_news by the main substance, independently of source, section or grade.
+Use true for event reporting, announcements and reactions, including tech launches.
+Use false for hands-on guides, useful repository walkthroughs, original research,
+benchmarks, engineering writeups, investigations and independent analysis.
 Mark highlight true only for standout value within the grade: original evidence,
 practical first-hand experience, necessary action or unusually significant consequences.
 Keep the Chinese summary within 60 characters where possible.
@@ -113,6 +117,19 @@ def graded(items: list[ContentItem]) -> list[ContentItem]:
         item.metadata.update(section=analysis.section, reading=analysis.reading)
         result.append(item)
     return result
+
+
+def defer_news(items, slots):
+    """Keep ranked order within both groups. Excess news stays available as fallback."""
+    preferred, reserve = [], []
+    for item in items:
+        if item.processing.analysis.is_news:
+            slots -= 1
+        if slots < 0 and item.processing.analysis.is_news:
+            reserve.append(item)
+        else:
+            preferred.append(item)
+    return preferred, reserve
 
 
 def spread_topics(ranked: list[ContentItem]) -> list[ContentItem]:

@@ -142,6 +142,7 @@ const stack = [
 			<p>
 				当前配置为早报目标 {policy.morningLimit} 条、晚报目标 {policy.eveningLimit} 条、回看{' '}
 				{policy.timeWindowHours} 小时、最低入选等级 {policy.minimumGrade}。
+				新闻按文章内容识别，通常不超过每期目标的 {policy.newsSoftPercent}%。优先关注 AI Infra 研究、开源项目和一手技术实践，合格的非新闻内容不足时允许新闻补位。
 			</p>
 			<ol class="pipeline-list">
 				<li>
@@ -155,7 +156,7 @@ const stack = [
 				</li>
 				<li>
 					<strong>跨来源事件去重</strong>
-					：将达标条目与已刊标题比对，同一事件保留最佳报道并合并其他参考链接，避免重复刷屏。
+					：先选取目标篇数两倍的候选并保留全部 S 级，再与已刊标题比对，同一事件保留最佳报道并合并其他参考链接，避免重复刷屏。
 				</li>
 				<li>
 					<strong>分级摘要</strong>：按空位顺序生成中文摘要；深度阅读（<code>deep</code>

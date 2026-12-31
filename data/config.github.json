@@ -20,7 +20,8 @@
   "digest": {
     "twice_daily": true,
     "preferences_file": "preferences.md",
-    "morning_limit": 25,
+    "morning_limit": 20,
+    "news_soft_percent": 60,
     "evening_limit": 15,
     "minimum_grade": "B"
   },

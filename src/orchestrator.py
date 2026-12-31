@@ -1229,31 +1229,43 @@ class HorizonOrchestrator:
         window = max(2 * limit, sum(i.processing.analysis.grade == "S" for i in ranked))
         if len(ranked) > window:
             ranked = editions.spread_topics(ranked)
-        published, pool = [], []
-        cursor = offset = 0
+        percent = self.config.digest.news_soft_percent
+        news_slots = limit * percent // 100
+        preferred, reserve = editions.defer_news(ranked, window * percent // 100)
+        ranked = preferred + reserve
+        # Keep every S in the first comparison, including high-priority news.
+        ranked.sort(key=lambda i: i.processing.analysis.grade != "S")
+        published, attempted, pool = [], [], []
+        offset = 0
         while len(published) < limit:
-            if cursor == len(pool):
-                if offset >= len(ranked):
-                    break
+            ready, deferred = editions.defer_news(pool, news_slots)
+            if deferred and not any(not i.processing.analysis.is_news for i in ranked[offset:]):
+                ready.extend(deferred)
+                deferred = []
+            if not ready and offset < len(ranked):
                 candidates = ranked[offset:offset + window]
                 offset += len(candidates)
                 window = limit
-                # Only successful stories block a replacement on the same event.
+                # Compare against successful picks and pending fallback stories.
                 prior = previous_titles + tuple(
-                    f"{i.title[:160]} — {i.processing.analysis.summary[:120]}" for i in published
+                    f"{i.title[:160]} — {i.processing.analysis.summary[:120]}" for i in published + deferred
                 )
                 with metrics.stage("筛选与去重"):
                     checked = await self.filter_items(
                         candidates, previous_titles=prior, apply_balance=False, log=False,
                     )
                 pool.extend(checked.items)
-                if cursor == len(pool):
-                    continue
-            batch = pool[cursor:cursor + limit - len(published)]
+                continue
+            if not ready:
+                break
+            batch = ready[:limit - len(published)]
+            # Preserve reserve order if a failed news item frees another news slot.
+            chosen = {id(i) for i in batch}
+            pool = [i for i in pool if id(i) not in chosen]
             with metrics.stage("摘要与扩展"):
                 await self.enrich_items(batch)
             for item in batch:
-                item.metadata["selection_pass"] = "补位" if cursor else "首轮"
+                item.metadata["selection_pass"] = "补位" if attempted else "首轮"
                 if not item.processing.artifacts:
                     item.metadata["decision"] = "摘要：生成或校验失败"
                     continue
@@ -1263,18 +1275,20 @@ class HorizonOrchestrator:
                         artifact.sources.append(ArtifactSource(id=f"coverage-{idx}", **link))
                 item.metadata["edition_rank"] = len(published)
                 published.append(item)
-            cursor += len(batch)
-        if cursor and not published:
-            raise RuntimeError(f"Enrichment failed for all {cursor} selected items")
-        for item in pool[cursor:] + ranked[offset:]:
+                news_slots -= int(item.processing.analysis.is_news)
+            attempted.extend(batch)
+        if attempted and not published:
+            raise RuntimeError(f"Enrichment failed for all {len(attempted)} selected items")
+        for item in pool + ranked[offset:]:
             item.metadata["decision"] = "本期已满"
         tags = editions.compact_tags([
             (item.metadata["reading"], item.processing.analysis.tags) for item in published
         ])
         for item, labels in zip(published, tags):
             item.processing.analysis.tags = labels
-        self.console.print(f"   Compared {offset} candidates → {len(pool)} unique items")
-        return pool[:cursor], len(pool)
+        unique = len(attempted) + len(pool)
+        self.console.print(f"   Compared {offset} candidates → {unique} unique items")
+        return attempted, unique
 
     async def enrich_items(self, items: List[ContentItem]) -> EnrichmentBatchResult:
         """Enrich items with background knowledge (2nd AI pass).

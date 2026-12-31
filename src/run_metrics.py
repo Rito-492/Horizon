@@ -39,6 +39,7 @@ def _selection_rows(items):
         score = getattr(analysis, "grade", "—")
         decision = meta.get("decision", "未完成")
         if decision.startswith("入选：") and meta.get("section"):
+            decision += " · " + ("新闻" if getattr(analysis, "is_news", True) else "专题")
             decision += " · " + meta["section"] + " · " + meta.get("selection_pass", "首轮")
         yield f"| {_label(source, 48)} | {_label(item.title, 100)} | {section} | {score} | {decision} |"
 

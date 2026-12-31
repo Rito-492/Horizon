@@ -7,7 +7,7 @@ The CLI resolves references relative to the chosen configuration file.
 
 | File in `data/` | Purpose |
 | --- | --- |
-| `config.github.json` | Model, rolling 24-hour window, `digest.morning_limit` (25), `evening_limit` (15) and `minimum_grade` (B) |
+| `config.github.json` | Model, rolling 24-hour window, `digest.morning_limit` (20), `news_soft_percent` (60), `evening_limit` (15) and `minimum_grade` (B) |
 | `sources.json` | The source object itself, with `rss`, `github`, `hackernews`, `reddit` and `telegram` keys |
 | `preferences.md` | One shared editorial policy for all sources |
 

@@ -85,6 +85,7 @@ class EditionAnalysis(ContentAnalysis):
     section: EditionSection
     summary: str = Field(min_length=1)
     highlight: bool = False
+    is_news: bool = True
 
     @model_validator(mode="after")
     def derive_display_fields(self):
@@ -572,7 +573,8 @@ class DigestConfig(BaseModel):
 
     max_items: Optional[int] = Field(default=None, gt=0)
     twice_daily: bool = False
-    morning_limit: int = Field(default=25, gt=0, strict=True)
+    morning_limit: int = Field(default=20, gt=0, strict=True)
+    news_soft_percent: int = Field(default=60, ge=0, le=100, strict=True)
     evening_limit: int = Field(default=15, gt=0, strict=True)
     minimum_grade: Literal["S", "A", "B"] = "B"
     preferences: str = ""

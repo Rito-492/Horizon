@@ -32,7 +32,7 @@
 
 ## 这个仓库如何生成早晚报
 
-这是 [Horizon](https://github.com/Thysrael/Horizon) 的个人分支。[早晚报](https://rito-492.github.io/Horizon/) 回看最近 24 小时，早报目标 25 条，晚报目标 15 条。各来源共用一份阅读偏好，跨来源合并同一事件，按深读、重点、简讯展示。合格稿不足时允许少发。
+这是 [Horizon](https://github.com/Thysrael/Horizon) 的个人分支。[早晚报](https://rito-492.github.io/Horizon/) 回看最近 24 小时，早报目标 20 条，晚报目标 15 条。各来源共用一份阅读偏好，跨来源合并同一事件，按深读、重点、简讯展示。合格稿不足时允许少发。
 
 [编辑订阅](data/sources.json) · [阅读偏好](data/preferences.md) · [模型与篇数](data/config.github.json) · [选稿、排错与耗时分析](docs/manage-sources.md) · [博客数据接口](docs/public-api.md)
 

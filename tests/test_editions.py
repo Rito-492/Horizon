@@ -240,7 +240,7 @@ def deep_reply():
     ]})
 
 
-@pytest.mark.parametrize("slot,limit", [("am", 25), ("pm", 15)])
+@pytest.mark.parametrize("slot,limit", [("am", 20), ("pm", 15)])
 def test_fills_slot_after_dedup_and_failed_summary(tmp_path, monkeypatch, slot, limit):
     from src.storage.public_api import build
 
@@ -477,3 +477,31 @@ def test_all_s_reach_first_window_and_failed_summaries_do_not_block_reserve(tmp_
     assert not contexts[1]["published"]
     assert unique == 3
     assert [i.id for i in attempted if i.processing.artifacts] == ["5", "6"]
+
+
+@pytest.mark.parametrize("limit,features,failed,news", [
+    (20, 12, None, 12), (15, 10, None, 9), (20, 3, None, 17),
+    (15, 6, "Feature 0", 10), (15, 10, "News 0", 9), (15, 0, None, 15),
+])
+def test_news_soft_limit_uses_successful_picks_across_sources(tmp_path, limit, features, failed, news):
+    runner = HorizonOrchestrator(config(), StorageManager(str(tmp_path)))
+    runner.ai_client = AsyncMock()
+    # Even low-ranked originals from the same news outlet must reach the shortlist.
+    pool = [item(i, f"News {i}", feed_name="Outlet") for i in range(50)]
+    for i in range(features):
+        story = item(50 + i, f"Feature {i}", grade="B", feed_name="Outlet")
+        story.processing.analysis.is_news = False
+        pool.append(story)
+
+    async def complete(system, user, **kwargs):
+        if "deduplication assistant" in system:
+            return '{"duplicates":[]}'
+        if failed and f"Title: {failed}\n" in user:
+            return "{}"
+        return '{"title":"Done","summary":"Complete."}'
+
+    runner.ai_client.complete = complete
+    attempted, _ = asyncio.run(runner._fill_edition(editions.graded(pool), limit, (), RunMetrics()))
+    selected = [i for i in attempted if i.processing.artifacts]
+    assert len(selected) == limit
+    assert sum(i.processing.analysis.is_news for i in selected) == news

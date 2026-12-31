@@ -21,6 +21,7 @@ export interface SourceEntry {
 export interface DigestPolicy {
 	morningLimit: number;
 	eveningLimit: number;
+	newsSoftPercent: number;
 	timeWindowHours: number;
 	minimumGrade: string;
 	twiceDaily: boolean;
@@ -295,8 +296,9 @@ export function loadSources(editions: Digest[]): SourceEntry[] {
 
 export function readDigestPolicy(): DigestPolicy {
 	const fallback: DigestPolicy = {
-		morningLimit: 25,
+		morningLimit: 20,
 		eveningLimit: 15,
+		newsSoftPercent: 60,
 		timeWindowHours: 24,
 		minimumGrade: 'B',
 		twiceDaily: true,
@@ -310,12 +312,14 @@ export function readDigestPolicy(): DigestPolicy {
 				twice_daily?: boolean;
 				morning_limit?: number;
 				evening_limit?: number;
+				news_soft_percent?: number;
 				minimum_grade?: string;
 			};
 		};
 		return {
 			morningLimit: raw.digest?.morning_limit ?? fallback.morningLimit,
 			eveningLimit: raw.digest?.evening_limit ?? fallback.eveningLimit,
+			newsSoftPercent: raw.digest?.news_soft_percent ?? fallback.newsSoftPercent,
 			timeWindowHours: raw.collection?.time_window_hours ?? fallback.timeWindowHours,
 			minimumGrade: raw.digest?.minimum_grade ?? fallback.minimumGrade,
 			twiceDaily: raw.digest?.twice_daily ?? fallback.twiceDaily,

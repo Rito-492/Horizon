@@ -31,7 +31,7 @@
 
 ## Personal editions in this fork
 
-This fork of [Horizon](https://github.com/Thysrael/Horizon) publishes [Chinese briefings](https://rito-492.github.io/Horizon/) from a rolling 24-hour window. It targets 25 morning stories and 15 evening stories. All sources share one reading policy. Reports of the same event are merged. Readers see deep reads, focus stories and briefs. Editions can be shorter when eligible stories run out.
+This fork of [Horizon](https://github.com/Thysrael/Horizon) publishes [Chinese briefings](https://rito-492.github.io/Horizon/) from a rolling 24-hour window. It targets 20 morning stories and 15 evening stories. All sources share one reading policy. Reports of the same event are merged. Readers see deep reads, focus stories and briefs. Editions can be shorter when eligible stories run out.
 
 [Sources](data/sources.json) · [Reading preferences](data/preferences.md) · [Model and limits](data/config.github.json) · [Edition guide](docs/manage-sources.md) · [Blog API](docs/public-api.md)
 

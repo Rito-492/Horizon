@@ -32,7 +32,7 @@
 
 ## このフォークの朝刊と夕刊
 
-[Horizon](https://github.com/Thysrael/Horizon) の個人用フォークです。[中国語の朝刊と夕刊](https://rito-492.github.io/Horizon/) は直近24時間の記事を同じ基準で評価し、同じ出来事の報道をまとめます。朝刊は25件、夕刊は15件が目安です。対象記事が少ない日は件数を減らします。
+[Horizon](https://github.com/Thysrael/Horizon) の個人用フォークです。[中国語の朝刊と夕刊](https://rito-492.github.io/Horizon/) は直近24時間の記事を同じ基準で評価し、同じ出来事の報道をまとめます。朝刊は20件、夕刊は15件が目安です。対象記事が少ない日は件数を減らします。
 
 [購読先](data/sources.json) · [読書の好み](data/preferences.md) · [モデルと件数](data/config.github.json) · [選定ガイド](docs/manage-sources.md) · [ブログ用 API](docs/public-api.md)
 
