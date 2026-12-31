@@ -1,8 +1,3 @@
----
-layout: default
-title: Processing Profiles
----
-
 # Processing Profiles
 
 This guide covers standard runs. Personal morning and evening editions use

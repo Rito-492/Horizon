@@ -1,8 +1,3 @@
----
-layout: default
-title: Agent Skill
----
-
 # Horizon Agent Skill
 
 The [Horizon skill](https://github.com/Rito-492/Horizon/tree/main/skills/horizon)

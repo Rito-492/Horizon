@@ -55,7 +55,6 @@ async def check_rss(config):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--page", type=Path)
     parser.add_argument("--check-rss", action="store_true")
     args = parser.parse_args()
     config = Config.model_validate(read_config_data(ROOT / "data/config.github.json"))
@@ -66,11 +65,7 @@ def main():
     for key in [*config.processing.profile_settings, *config.digest.profile_order]:
         registry.get(key)
     table = directory(config)
-    if args.page:
-        guide = (ROOT / "docs/manage-sources.md").read_text()
-        args.page.write_text("---\nlayout: default\ntitle: 订阅源\n---\n" + guide.replace("<!-- subscriptions -->", "{% raw %}\n\n" + table +
-                                           "\n\n{% endraw %}"))
-    elif not args.check_rss:
+    if not args.check_rss:
         print(table)
     return asyncio.run(check_rss(config)) if args.check_rss else 0
 

@@ -1,8 +1,3 @@
----
-layout: default
-title: Edition selection and standard scoring
----
-
 # Edition selection and standard scoring
 
 ## Morning and evening editions

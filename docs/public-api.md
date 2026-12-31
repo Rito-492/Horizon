@@ -1,8 +1,3 @@
----
-layout: default
-title: Horizon 静态数据 API
----
-
 # Horizon 静态数据 API v1
 
 [读取最新一期](api/v1/latest.json) · [版本清单](api/v1/manifest.json) · [版次 JSON Schema](api/v1/edition.schema.json) · [TypeScript 类型](assets/horizon-api.d.ts)

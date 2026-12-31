@@ -1,8 +1,3 @@
----
-layout: default
-title: Configuration Guide
----
-
 # Configuration Guide
 
 ## Personal morning and evening editions

@@ -13,7 +13,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ['docs/**', 'src/storage/public_api.py', 'src/storage/identity.py', 'profiles/**', 'skills/horizon/**', 'LICENSE', 'data/config.github.json', 'data/sources.json', 'data/preferences.md', '.github/workflows/deploy-docs.yml']
+    paths: ['web/**', 'docs/assets/horizon-api.d.ts', 'src/storage/public_api.py', 'src/storage/identity.py', 'profiles/**', 'skills/horizon/**', 'LICENSE', 'data/config.github.json', 'data/sources.json', 'data/preferences.md', '.github/workflows/deploy-docs.yml']
 
 concurrency:
   group: horizon-pages
@@ -88,9 +88,9 @@ jobs:
           fi
           echo "key_name=$key_name" >> "$GITHUB_OUTPUT"
 
-      - name: Build subscription directory
+      - name: Validate subscription config and profiles
         if: steps.guard.outputs.skip != 'true'
-        run: uv run --no-sync python scripts/subscriptions.py --page docs/subscriptions.md
+        run: uv run --no-sync python scripts/subscriptions.py > /dev/null
 
       - name: Restore encrypted scores
         if: steps.guard.outputs.slot != '' && env.REUSE_SCORES == 'true'
@@ -149,32 +149,64 @@ jobs:
       - name: Package Horizon skill
         if: steps.guard.outputs.skip != 'true'
         run: |
-          mkdir -p docs/downloads
           git archive --format=zip --prefix=horizon/ --add-file=LICENSE \
-            --output=docs/downloads/horizon-skill.zip HEAD:skills/horizon
+            --output="$RUNNER_TEMP/horizon-skill.zip" HEAD:skills/horizon
 
       - name: Validate the archive and build the read-only JSON API
         if: steps.guard.outputs.skip != 'true'
-        run: uv run --no-sync python -m src.storage.public_api data/digests docs/api/v1
+        run: |
+          rm -rf "$RUNNER_TEMP/api-v1"
+          uv run --no-sync python -m src.storage.public_api data/digests "$RUNNER_TEMP/api-v1"
       - uses: actions/configure-pages@v6
+        id: pages
         if: steps.guard.outputs.skip != 'true'
-      - uses: actions/jekyll-build-pages@v1
+      - uses: actions/setup-node@v6
         if: steps.guard.outputs.skip != 'true'
         with:
-          source: ./docs
-          destination: ./_site
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: web/package-lock.json
+      - name: Build Astro site
+        if: steps.guard.outputs.skip != 'true'
+        working-directory: web
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+          HORIZON_SITE: ${{ vars.HORIZON_SITE || steps.pages.outputs.origin || 'https://rito-492.github.io' }}
+          HORIZON_BASE: ${{ vars.HORIZON_BASE || format('{0}/', steps.pages.outputs.base_path) }}
+          HORIZON_DIGESTS: ${{ github.workspace }}/data/digests
+          HORIZON_SOURCES: ${{ github.workspace }}/data/sources.json
+          HORIZON_CONFIG: ${{ github.workspace }}/data/config.github.json
+        run: |
+          npm ci
+          npm run build
+          mkdir -p dist/api dist/downloads dist/assets
+          cp -R "$RUNNER_TEMP/api-v1" dist/api/v1
+          cp "$RUNNER_TEMP/horizon-skill.zip" dist/downloads/horizon-skill.zip
+          cp ../docs/assets/horizon-api.d.ts dist/assets/horizon-api.d.ts
+          touch dist/.nojekyll
       - name: Check the homepage and feeds before deployment
         if: steps.guard.outputs.skip != 'true'
         run: |
-          test -s _site/index.html
-          test -s _site/api/v1/manifest.json
-          diff -qr docs/api/v1 _site/api/v1
-          test -s _site/subscriptions.html
-          test -s _site/feed-zh.xml
+          test -s web/dist/index.html
+          test -s web/dist/archive/index.html
+          test -s web/dist/sources/index.html
+          test -s web/dist/about/index.html
+          test -s web/dist/subscriptions/index.html
+          test -s web/dist/404.html
+          test -s web/dist/rss.xml
+          test -s web/dist/feed-zh.xml
+          test -s web/dist/search-index.json
+          test -s web/dist/robots.txt
+          test -s web/dist/sitemap-index.xml
+          test -s web/dist/api/v1/manifest.json
+          diff -qr "$RUNNER_TEMP/api-v1" web/dist/api/v1
+          test -s web/dist/downloads/horizon-skill.zip
+          test -s web/dist/assets/horizon-api.d.ts
+          test -f web/dist/.nojekyll
       - uses: actions/upload-pages-artifact@v5
         if: steps.guard.outputs.skip != 'true'
         with:
-          path: ./_site
+          path: ./web/dist
 
       - name: Save digest history
         if: steps.guard.outputs.slot != ''

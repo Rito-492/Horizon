@@ -1,8 +1,3 @@
----
-layout: default
-title: Horizon 与 Astro 博客
----
-
 # Horizon 日报接入个人博客
 
 Horizon 负责采集、模型调用和归档。[个人博客](https://github.com/Rito-492/Rito-492.github.io) 在构建时读取中文归档，提供[最新一期](https://rito-492.github.io/horizon/)、[历史列表](https://rito-492.github.io/horizon/archive/)和[资讯 RSS](https://rito-492.github.io/horizon/rss.xml)。博客路径为小写 `/horizon/`，[Horizon 项目站](https://rito-492.github.io/Horizon/) 使用大写 `/Horizon/`，保留 Jekyll 页面和订阅。
