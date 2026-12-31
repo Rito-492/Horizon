@@ -1,0 +1,22 @@
+---
+import { SITE, absoluteUrl, sitePath } from '../config';
+
+const target = sitePath('sources/');
+const targetAbs = absoluteUrl('sources/', Astro.site);
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8" />
+		<title>Redirecting to Sources · {SITE.name}</title>
+		<meta http-equiv="refresh" content={`0;url=${target}`} />
+		<link rel="canonical" href={targetAbs} />
+		<meta name="robots" content="noindex" />
+	</head>
+	<body>
+		<p>
+			订阅源清单已迁移至 <a href={target}>{target}</a>。
+		</p>
+	</body>
+</html>

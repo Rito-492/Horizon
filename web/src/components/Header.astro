@@ -1,21 +1,25 @@
 ---
+import Icon from './Icon.astro';
 import ThemeToggle from './ThemeToggle.astro';
+import { relativeRoute, sitePath } from '../config';
 
 export interface Props {
 	title: string;
 }
 const { title } = Astro.props;
 
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const route = relativeRoute(Astro.url.pathname);
+const isLatestRoute = route === '' || /^\d{4}-\d{2}-\d{2}(\/(am|pm))?$/.test(route);
 const navItems = [
-	{ href: 'https://rito-492.github.io/', label: 'Home' },
-	{ href: 'https://rito-492.github.io/blog', label: 'Blog' },
-	{ href: import.meta.env.BASE_URL.replace(/\/$/, ''), label: 'Horizon' },
-	{ href: 'https://rito-492.github.io/projects', label: 'Projects' },
-	{ href: 'https://rito-492.github.io/about', label: 'About' },
+	{ href: sitePath(), label: 'Latest', active: isLatestRoute },
+	{ href: sitePath('archive/'), label: 'Archive', active: route === 'archive' },
+	{
+		href: sitePath('sources/'),
+		label: 'Sources',
+		active: route === 'sources' || route === 'subscriptions',
+	},
+	{ href: sitePath('about/'), label: 'About', active: route === 'about' },
 ];
-const isActive = (href: string) =>
-	href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
 ---
 
 <header>
@@ -26,8 +30,9 @@ const isActive = (href: string) =>
 		<div class="header-tint"></div>
 	</div>
 	<nav>
-		<a href="https://rito-492.github.io/" class="logo">
-			{title}
+		<a href={sitePath()} class="logo">
+			<Icon name="horizon" size={20} strokeWidth={2} />
+			<span>{title}</span>
 		</a>
 		<div class="nav-right">
 			<ThemeToggle />
@@ -36,8 +41,8 @@ const isActive = (href: string) =>
 					<li>
 						<a
 							href={item.href}
-							class:list={{ active: isActive(item.href) }}
-							aria-current={isActive(item.href) ? 'page' : undefined}
+							class:list={{ active: item.active }}
+							aria-current={item.active ? 'page' : undefined}
 						>
 							<span>{item.label}</span>
 						</a>
@@ -158,8 +163,12 @@ const isActive = (href: string) =>
 	}
 
 	.logo {
-		font-size: 1.5rem;
-		font-weight: bold;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
+		font-size: 1.4rem;
+		font-weight: 700;
+		letter-spacing: -0.02em;
 		color: var(--color-text);
 		text-decoration: none;
 		transition: opacity var(--transition-fast);

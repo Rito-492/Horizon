@@ -8,7 +8,17 @@ import DatePicker from '../components/horizon/DatePicker.astro';
 import ReadingFilter from '../components/horizon/ReadingFilter.astro';
 import NewsCard from '../components/horizon/NewsCard.astro';
 import DigestFilters from '../components/horizon/DigestFilters.astro';
-import { archive, groupsFor, editionPath, issueKey, issueLabel } from '../lib/horizon/archive';
+import { SITE, absoluteUrl, sitePath } from '../config';
+import {
+	archive,
+	digestDescription,
+	editionPath,
+	editionSlotLabel,
+	formatBeijingTime,
+	groupsFor,
+	issueKey,
+	issueLabel,
+} from '../lib/horizon/archive';
 import type { Digest } from '../lib/horizon/schema';
 
 export async function getStaticPaths() {
@@ -36,22 +46,76 @@ const headings = groups.map((g) => ({
 }));
 const key = edition && issueKey(edition);
 const canonical = editionPath(key);
+const isLatestRoute = Astro.params.edition === undefined;
+const isLatestEdition = !next;
 
-const rss = editionPath() + 'rss.xml';
-const title = key ? 'Horizon · ' + issueLabel(key) : 'Horizon';
-const description = 'Horizon 每日资讯';
+const rss = sitePath('rss.xml');
+const title = isLatestRoute
+	? key
+		? `${SITE.name} — ${issueLabel(key)}`
+		: SITE.name
+	: key
+		? `${issueLabel(key)} · ${SITE.name}`
+		: SITE.name;
+const description = edition ? digestDescription(edition) : SITE.description;
+const updatedAt = formatBeijingTime(edition?.run?.generated_at);
+const slotLabel = edition ? editionSlotLabel(edition.edition) : '';
+
+const canonicalAbs = absoluteUrl(key ? key + '/' : '', Astro.site);
+const jsonLd = isLatestRoute
+	? {
+			'@context': 'https://schema.org',
+			'@type': 'WebSite',
+			name: SITE.name,
+			description: SITE.description,
+			url: absoluteUrl('', Astro.site),
+			inLanguage: 'zh-CN',
+		}
+	: edition
+		? {
+				'@context': 'https://schema.org',
+				'@type': 'CollectionPage',
+				name: title,
+				description,
+				url: canonicalAbs,
+				datePublished: edition.run?.generated_at ?? `${edition.date}T00:00:00+08:00`,
+				inLanguage: 'zh-CN',
+				isPartOf: {
+					'@type': 'WebSite',
+					name: SITE.name,
+					url: absoluteUrl('', Astro.site),
+				},
+			}
+		: undefined;
+
 const directions = [
-	{ date: previous, aria: '上一期' },
-	{ date: next, aria: '下一期' },
-];
+	{ date: previous, aria: '上一期', attr: 'prev' },
+	{ date: next, aria: '下一期', attr: 'next' },
+] as const;
 ---
 
-<Layout title={title + ' - Rito-492'} description={description} editionMeta={{ canonical, rss }}>
+<Layout title={title} description={description} editionMeta={{ canonical, rss }} jsonLd={jsonLd}>
 	<div data-horizon>
 		<div class="masthead">
-			<h1>Horizon</h1>
+			<div class="masthead-title">
+				{edition ? (
+					<>
+						<h1>{edition.date}</h1>
+						<span class="edition-badge">
+							{edition.edition ? `${edition.edition.toUpperCase()} · ${slotLabel}` : slotLabel}
+						</span>
+					</>
+				) : (
+					<h1>{SITE.name}</h1>
+				)}
+			</div>
 			<nav class="tools" aria-label="栏目工具">
-				<a href={editionPath() + 'archive/'}>Archive</a>
+				{edition && !isLatestEdition && (
+					<a class="latest-link" href={editionPath()}>
+						Latest <Icon name="arrow-right" size={14} />
+					</a>
+				)}
+				<a href={sitePath('archive/')}>Archive</a>
 				<a href={rss} data-astro-reload>
 					RSS
 				</a>
@@ -60,7 +124,7 @@ const directions = [
 		<div class="toolbar">
 			{edition && (
 				<nav class="dates" aria-label="按日期浏览">
-					{directions.map(({ date, aria }, i) => (
+					{directions.map(({ date, aria, attr }, i) => (
 						<>
 							{i === 1 && <DatePicker edition={edition} issues={issues} />}
 							{date ? (
@@ -69,6 +133,8 @@ const directions = [
 									href={editionPath(date)}
 									aria-label={aria}
 									title={issueLabel(date)}
+									data-edition-prev={attr === 'prev' ? '' : undefined}
+									data-edition-next={attr === 'next' ? '' : undefined}
 								>
 									<Icon name="arrow-right" />
 								</a>
@@ -102,16 +168,30 @@ const directions = [
 					)}
 				</nav>
 			)}
+			{edition && (
+				<div class="pulse-inline">
+					{updatedAt && <span>Updated {updatedAt} CST</span>}
+					{updatedAt && <span aria-hidden="true">·</span>}
+					<span>
+						{edition.total} → {edition.selected}
+					</span>
+				</div>
+			)}
 		</div>
 		{edition && (
 			<>
 				<div class="stats-sentinel" aria-hidden="true"></div>
 				<div class="stats">
-					<div aria-live="polite">
+					<div class="stats-left" aria-live="polite">
 						<span data-results>{edition.selected} stories</span>
 						<button type="button" data-horizon-clear aria-label="清除筛选" hidden>
 							Clear<span class="clear-label"> filters</span>
 						</button>
+						{groups.length > 0 && (
+							<button type="button" data-horizon-expand aria-label="展开或收起全部可见摘要" hidden>
+								Expand all
+							</button>
+						)}
 					</div>
 					{groups.length > 0 && (
 						<div class="mobile-tools">
@@ -168,6 +248,26 @@ const directions = [
 		{!groups.length && (
 			<p class="empty-state">{edition ? 'No stories selected.' : 'No digests yet.'}</p>
 		)}
+		{edition && (previous || next) && (
+			<nav class="edition-pager" aria-label="相邻期次">
+				{previous ? (
+					<a class="pager-link prev" href={editionPath(previous)}>
+						<Icon name="arrow-left" size={15} />
+						<span>{issueLabel(previous)}</span>
+					</a>
+				) : (
+					<span />
+				)}
+				{next ? (
+					<a class="pager-link next" href={editionPath(next)}>
+						<span>{issueLabel(next)}</span>
+						<Icon name="arrow-right" size={15} />
+					</a>
+				) : (
+					<span />
+				)}
+			</nav>
+		)}
 		{edition && (
 			<>
 				<p class="note">
@@ -177,7 +277,34 @@ const directions = [
 			</>
 		)}
 	</div>
-	<Fragment slot="left">{headings.length > 0 && <TocSidebar tocHeadings={headings} />}</Fragment>
+	<Fragment slot="left">
+		{(edition || headings.length > 0) && (
+			<TocSidebar tocHeadings={headings}>
+				{edition && (
+					<div slot="before" class="edition-pulse">
+						<div class="pulse-head">
+							<span class="pulse-issue">{key ? issueLabel(key) : edition.date}</span>
+							{updatedAt && <span class="pulse-time">{updatedAt} CST</span>}
+						</div>
+						<p class="pulse-funnel">
+							{edition.total} collected → {edition.selected} selected
+						</p>
+						<div class="pulse-links">
+							<a href={rss} data-astro-reload>
+								RSS
+							</a>
+							<span aria-hidden="true">·</span>
+							<a href={sitePath('feed-zh.xml')} data-astro-reload>
+								Atom
+							</a>
+							<span aria-hidden="true">·</span>
+							<a href={sitePath('about/#api')}>API</a>
+						</div>
+					</div>
+				)}
+			</TocSidebar>
+		)}
+	</Fragment>
 	<Fragment slot="right">
 		{edition && groups.length > 0 && (
 			<aside class="side-panel" aria-label="资讯筛选">
@@ -198,6 +325,24 @@ const directions = [
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
+	}
+	.masthead-title {
+		display: flex;
+		align-items: baseline;
+		gap: 0.7rem;
+		flex-wrap: wrap;
+		min-width: 0;
+	}
+	.edition-badge {
+		font-family: var(--font-mono);
+		font-size: 0.76rem;
+		font-weight: 500;
+		color: var(--color-text-muted);
+		padding: 0.12rem 0.5rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-full);
+		background: var(--color-card);
+		white-space: nowrap;
 	}
 	.slots {
 		margin-left: 0.55rem;
@@ -266,10 +411,14 @@ const directions = [
 	}
 	h1 {
 		font-size: 1.6rem;
+		letter-spacing: -0.02em;
 		margin: 0;
 	}
 	.tools {
 		color: var(--color-primary);
+	}
+	.latest-link {
+		font-weight: 500;
 	}
 	a {
 		text-decoration: none;
@@ -278,11 +427,19 @@ const directions = [
 		opacity: 0.4;
 	}
 	.toolbar {
-		margin-top: 1.25rem;
+		margin-top: 1.15rem;
 	}
 	.dates {
 		gap: 0.55rem;
 		font-weight: 600;
+	}
+	.pulse-inline {
+		display: none;
+		align-items: center;
+		gap: 0.4rem;
+		font-size: 0.76rem;
+		color: var(--color-text-muted);
+		font-variant-numeric: tabular-nums;
 	}
 	.arrow {
 		border: 1px solid var(--color-border);
@@ -296,11 +453,55 @@ const directions = [
 		transform: rotate(180deg);
 	}
 	.tools {
-		gap: 1.2rem;
-		font-size: 0.88rem;
+		gap: 1.1rem;
+		font-size: 0.86rem;
+		flex-shrink: 0;
 	}
 	.tools a {
+		gap: 0.3rem;
+	}
+	.edition-pulse {
+		padding: 0 0 1.05rem 0.25rem;
+		margin-bottom: 1.1rem;
+		border-bottom: 1px solid var(--color-border);
+		font-size: 0.78rem;
+		color: var(--color-text-muted);
+	}
+	.pulse-head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
 		gap: 0.4rem;
+		margin-bottom: 0.3rem;
+	}
+	.pulse-issue {
+		font-family: var(--font-mono);
+		font-weight: 600;
+		color: var(--color-text);
+		font-size: 0.82rem;
+	}
+	.pulse-time {
+		font-variant-numeric: tabular-nums;
+		font-size: 0.72rem;
+	}
+	.pulse-funnel {
+		margin: 0 0 0.5rem;
+		font-variant-numeric: tabular-nums;
+		line-height: 1.5;
+	}
+	.pulse-links {
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
+		font-size: 0.76rem;
+	}
+	.pulse-links a {
+		color: var(--color-primary);
+		text-decoration: none;
+	}
+	.pulse-links a:hover {
+		text-decoration: underline;
+		text-underline-offset: 3px;
 	}
 	.stats-sentinel {
 		height: 0;
@@ -311,6 +512,12 @@ const directions = [
 		font-size: 0.8rem;
 		color: var(--color-text-muted);
 	}
+	.stats-left {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 0.1rem 0.75rem;
+	}
 	.stats button,
 	[data-selected] :global(button) {
 		color: var(--color-primary);
@@ -318,11 +525,17 @@ const directions = [
 		background: none;
 		border: none;
 		cursor: pointer;
+		padding: 0;
 	}
-	.stats [data-horizon-clear] {
-		margin-left: 0.65rem;
+	.stats [data-horizon-clear],
+	.stats [data-horizon-expand] {
 		text-decoration: underline;
 		text-underline-offset: 3px;
+		text-decoration-color: rgba(var(--color-primary-rgb), 0.35);
+	}
+	.stats [data-horizon-clear]:hover,
+	.stats [data-horizon-expand]:hover {
+		text-decoration-color: var(--color-primary);
 	}
 	[data-selected] :global(button) {
 		font-size: 0.78rem;
@@ -349,8 +562,36 @@ const directions = [
 		font-size: 0.85rem;
 		color: var(--color-text-muted);
 	}
+	.edition-pager {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-top: 2.25rem;
+		padding-top: 1.25rem;
+		border-top: 1px solid var(--color-border);
+	}
+	.pager-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		padding: 0.55rem 0.85rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-md);
+		background: var(--color-card);
+		color: var(--color-text);
+		font-family: var(--font-mono);
+		font-size: 0.82rem;
+		transition:
+			border-color var(--transition-fast),
+			color var(--transition-fast);
+	}
+	.pager-link:hover {
+		border-color: var(--color-primary);
+		color: var(--color-primary);
+	}
 	.note {
-		margin: 2rem 0 1rem;
+		margin: 1.5rem 0 0.75rem;
 		font-size: 0.82rem;
 		color: var(--color-text-muted);
 		line-height: 1.7;
@@ -434,12 +675,26 @@ const directions = [
 			opacity: 1;
 		}
 	}
+	@media (max-width: 1040px) {
+		.pulse-inline {
+			display: flex;
+		}
+	}
 	@media (max-width: 600px) {
+		.masthead {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 0.5rem;
+		}
 		.clear-label {
 			display: none;
 		}
-		.stats [data-horizon-clear] {
-			padding: 0.5rem 0.1rem;
+		.stats [data-horizon-clear],
+		.stats [data-horizon-expand] {
+			padding: 0.35rem 0.1rem;
+		}
+		.stats-left {
+			gap: 0.1rem 0.5rem;
 		}
 		h1 {
 			font-size: 1.4rem;
@@ -449,8 +704,8 @@ const directions = [
 			font-size: 0.86rem;
 		}
 		.tools {
-			gap: 0.75rem;
-			font-size: 0.8rem;
+			gap: 0.9rem;
+			font-size: 0.82rem;
 		}
 		.tools a {
 			gap: 0.25rem;
@@ -461,6 +716,13 @@ const directions = [
 		h2 {
 			margin: 0.85rem 0 0.6rem;
 		}
+		.edition-pager {
+			gap: 0.5rem;
+		}
+		.pager-link {
+			font-size: 0.76rem;
+			padding: 0.5rem 0.65rem;
+		}
 	}
 	@media (max-width: 370px) {
 		.stats {
@@ -469,11 +731,11 @@ const directions = [
 		.mobile-tools {
 			gap: 0;
 		}
-		.stats [data-horizon-clear] {
-			margin-left: 0.25rem;
+		.stats-left {
+			gap: 0.1rem 0.35rem;
 		}
 		.tools {
-			gap: 0.55rem;
+			gap: 0.65rem;
 		}
 	}
 </style>

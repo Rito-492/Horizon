@@ -1,5 +1,31 @@
-// 每次页面切换都从当前 DOM 和 URL 重建状态，博客列表的委托不会匹配这些控件。
+// 每次页面切换都从当前 DOM 和 URL 重建状态，保持 ClientRouter 安全。
+let keyboardBound = false;
+
+function bindKeyboardNav() {
+	if (keyboardBound) return;
+	keyboardBound = true;
+	document.addEventListener('keydown', (e) => {
+		if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+		const active = document.activeElement;
+		if (
+			active instanceof HTMLElement &&
+			(active.tagName === 'INPUT' ||
+				active.tagName === 'TEXTAREA' ||
+				active.tagName === 'SELECT' ||
+				active.isContentEditable)
+		) {
+			return;
+		}
+		if (e.key === '[') {
+			document.querySelector<HTMLAnchorElement>('[data-edition-prev]')?.click();
+		} else if (e.key === ']') {
+			document.querySelector<HTMLAnchorElement>('[data-edition-next]')?.click();
+		}
+	});
+}
+
 function initDigest() {
+	bindKeyboardNav();
 	const shell = document
 		.querySelector('[data-horizon] .news-card')
 		?.closest<HTMLElement>('.page-shell');
@@ -58,9 +84,23 @@ function initDigest() {
 	if (!cards.some((c) => c.el.dataset.source === source)) source = '';
 	const selected = new Set(params.getAll('tag').filter((t) => tags.has(t)));
 	const clear = digest.querySelector<HTMLButtonElement>('[data-horizon-clear]')!;
+	const expandBtn = digest.querySelector<HTMLButtonElement>('[data-horizon-expand]');
 	const toggle = digest.querySelector<HTMLButtonElement>('[data-filters-toggle]')!;
 	const panel = digest.querySelector<HTMLElement>('#digest-filters')!;
 	toggle.hidden = false;
+
+	function syncExpandLabel() {
+		if (!expandBtn) return;
+		const visibleDetails = cards
+			.filter(({ el }) => !el.hidden)
+			.map(({ el }) => el.querySelector('details'))
+			.filter((d): d is HTMLDetailsElement => Boolean(d));
+		expandBtn.hidden = visibleDetails.length === 0;
+		const allOpen = visibleDetails.length > 0 && visibleDetails.every((d) => d.open);
+		expandBtn.textContent = allOpen ? 'Collapse all' : 'Expand all';
+		expandBtn.setAttribute('aria-pressed', String(allOpen));
+	}
+
 	function setFiltersOpen(open: boolean) {
 		toggle.setAttribute('aria-expanded', String(open));
 		panel.hidden = !open;
@@ -95,9 +135,11 @@ function initDigest() {
 			const details = event.target;
 			if (!(details instanceof HTMLDetailsElement)) return;
 			const card = cards.find(({ el }) => el === details.parentElement);
-			if (!card?.row) return;
-			if (details.open) card.row.replaceChildren(...card.tags.map((tag) => tagButton(tag)));
-			else card.row.replaceChildren();
+			if (card?.row) {
+				if (details.open) card.row.replaceChildren(...card.tags.map((tag) => tagButton(tag)));
+				else card.row.replaceChildren();
+			}
+			syncExpandLabel();
 		},
 		true,
 	);
@@ -190,12 +232,11 @@ function initDigest() {
 		for (const el of all('[data-horizon-source], [data-horizon-tag]')) {
 			const d = el.dataset;
 			const active =
-				d.horizonTag !== undefined
-					? selected.has(d.horizonTag)
-					: d.horizonSource === source;
+				d.horizonTag !== undefined ? selected.has(d.horizonTag) : d.horizonSource === source;
 			el.classList.toggle('active', active);
 			el.setAttribute('aria-pressed', String(active));
 		}
+		syncExpandLabel();
 		if (updateURL) {
 			const url = new URL(location.href);
 			for (const key of ['reading', 'source', 'tag']) url.searchParams.delete(key);
@@ -230,9 +271,7 @@ function initDigest() {
 		if (link && navigator.clipboard && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
 			e.preventDefault();
 			try {
-				const url = new URL(
-					document.querySelector<HTMLLinkElement>('link[rel=canonical]')!.href,
-				);
+				const url = new URL(document.querySelector<HTMLLinkElement>('link[rel=canonical]')!.href);
 				url.hash = link.hash;
 				await navigator.clipboard.writeText(url.href);
 				link.textContent = 'Copied!';
@@ -249,6 +288,17 @@ function initDigest() {
 		}
 		const button = e.target.closest('button');
 		if (!button) return;
+		if (button === expandBtn) {
+			const visibleDetails = cards
+				.filter(({ el }) => !el.hidden)
+				.map(({ el }) => el.querySelector('details'))
+				.filter((d): d is HTMLDetailsElement => Boolean(d));
+			const shouldOpen = visibleDetails.some((d) => !d.open);
+			for (const d of visibleDetails) d.open = shouldOpen;
+			syncExpandLabel();
+			document.dispatchEvent(new Event('horizon:filter'));
+			return;
+		}
 		const d = button.dataset;
 		if (button === clear) resetFilters();
 		else if (d.horizonReading !== undefined) reading = d.horizonReading;

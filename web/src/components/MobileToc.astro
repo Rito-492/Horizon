@@ -58,7 +58,9 @@ const items = tocHeadings.filter((h) => h.depth >= 2 && h.depth <= 3);
 			setPanelOpen(!panel.classList.contains('open'));
 		});
 		// 点目录跳转后收起
-		panel.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setPanelOpen(false)));
+		panel
+			.querySelectorAll('a')
+			.forEach((a) => a.addEventListener('click', () => setPanelOpen(false)));
 	};
 
 	// 点面板外 / Esc 收起（文档级，只绑一次）

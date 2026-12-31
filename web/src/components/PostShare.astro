@@ -8,13 +8,7 @@ const { title } = Astro.props;
 
 <div class="post-share" data-post-share data-post-title={title}>
 	<div class="post-share-actions">
-		<button
-			type="button"
-			class="post-share-btn"
-			data-share-copy
-			hidden
-			aria-label="复制文章链接"
-		>
+		<button type="button" class="post-share-btn" data-share-copy hidden aria-label="复制文章链接">
 			<span class="post-share-label">Copy link</span>
 		</button>
 		<button type="button" class="post-share-btn" data-share-native hidden aria-label="分享文章">
@@ -245,8 +239,7 @@ const { title } = Astro.props;
 			// SSR 默认 hidden；有 JS 才展示可用控件，无 JS 不暴露失效按钮
 			if (copyButton) copyButton.hidden = url === '';
 			if (shareButton) {
-				shareButton.hidden =
-					url === '' || !canNativeShare({ title: getShareTitle(root), url });
+				shareButton.hidden = url === '' || !canNativeShare({ title: getShareTitle(root), url });
 			}
 		});
 	}

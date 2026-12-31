@@ -1,0 +1,130 @@
+---
+import Icon from './Icon.astro';
+import { SITE, sitePath } from '../config';
+---
+
+<div class="site-card">
+	<div class="brand-tile" aria-hidden="true">
+		<Icon name="horizon" size={28} strokeWidth={1.8} />
+	</div>
+	<div class="site-card-text">
+		<h2 class="name">{SITE.name}</h2>
+		<p class="tagline">{SITE.tagline}</p>
+		<nav class="site-card-links" aria-label="站点快捷入口">
+			<a href={sitePath('rss.xml')} class="site-link" data-astro-reload>
+				<Icon name="rss" size={15} />
+				<span>RSS Feed</span>
+			</a>
+			<a href={sitePath('about/#api')} class="site-link">
+				<Icon name="code" size={15} />
+				<span>JSON API</span>
+			</a>
+			<a href={SITE.repo} class="site-link" target="_blank" rel="noopener noreferrer">
+				<Icon name="github" size={15} />
+				<span>GitHub</span>
+			</a>
+			<a href={SITE.maintainerUrl} class="site-link" target="_blank" rel="noopener noreferrer">
+				<Icon name="external-link" size={15} />
+				<span>{SITE.author}</span>
+			</a>
+		</nav>
+	</div>
+</div>
+
+<style>
+	.site-card {
+		padding: 0;
+		text-align: center;
+	}
+
+	.brand-tile {
+		width: 64px;
+		height: 64px;
+		margin: 0 auto 1rem;
+		border-radius: var(--radius-lg);
+		border: 1px solid var(--color-border);
+		background: var(--color-card);
+		color: var(--color-primary);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+	}
+
+	.name {
+		font-size: 1.2rem;
+		font-weight: 700;
+		color: var(--color-text);
+		margin: 0 0 0.3rem;
+	}
+
+	.tagline {
+		font-size: 0.78rem;
+		color: var(--color-text-muted);
+		line-height: 1.5;
+		margin: 0 0 0.85rem;
+	}
+
+	.site-card-links {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.2rem;
+	}
+
+	.site-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-size: 0.88rem;
+		line-height: 1.4;
+		padding: 0.38rem 0.6rem;
+		color: var(--color-text-muted);
+		text-decoration: none;
+		border-radius: var(--radius-md);
+		transition:
+			color var(--transition-fast),
+			background var(--transition-fast);
+	}
+
+	.site-link:hover {
+		color: var(--color-primary);
+		background: rgba(var(--color-primary-rgb), 0.06);
+	}
+
+	@media (max-width: 1040px) {
+		.site-card {
+			display: flex;
+			align-items: center;
+			text-align: left;
+			gap: 1rem;
+		}
+
+		.brand-tile {
+			width: 48px;
+			height: 48px;
+			margin: 0;
+		}
+
+		.name {
+			font-size: 1.05rem;
+			margin-bottom: 0.15rem;
+		}
+
+		.tagline {
+			margin-bottom: 0.35rem;
+		}
+
+		.site-card-links {
+			flex-direction: row;
+			flex-wrap: wrap;
+			align-items: flex-start;
+			gap: 0.15rem 0.4rem;
+		}
+
+		.site-link {
+			padding: 0.25rem 0.45rem 0.25rem 0;
+			font-size: 0.82rem;
+		}
+	}
+</style>

@@ -2,7 +2,7 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SeoHead, { type EditionMeta } from '../components/SeoHead.astro';
-import ProfileCard from '../components/ProfileCard.astro';
+import SiteCard from '../components/SiteCard.astro';
 import MobileToc from '../components/MobileToc.astro';
 import ContentShell from '../components/ContentShell.astro';
 import { SITE } from '../config';
@@ -24,7 +24,7 @@ export interface Props {
 	tags?: string[];
 	jsonLd?: Record<string, unknown>;
 	licenseUrl?: string;
-	showProfile?: boolean;
+	showSiteCard?: boolean;
 	showToc?: boolean;
 	tocHeadings?: Array<{ depth: number; text: string; id: string }>;
 }
@@ -33,15 +33,15 @@ const {
 	title,
 	editionMeta,
 	description = SITE.description,
-	image = (import.meta.env.BASE_URL + 'og-image.png'),
-	shareImage = (import.meta.env.BASE_URL + 'share-icon.png'),
+	image,
+	shareImage,
 	type = 'website',
 	publishedTime,
 	modifiedTime,
 	tags,
 	jsonLd,
 	licenseUrl,
-	showProfile = false,
+	showSiteCard = false,
 	showToc = false,
 	tocHeadings = [],
 } = Astro.props;
@@ -67,7 +67,7 @@ const is404Page = Astro.url.pathname.replace(/\/$/, '').endsWith('/404');
 		/>
 	</head>
 	<body>
-		<Header title={SITE.title} />
+		<Header title={SITE.name} />
 
 		{is404Page ? (
 			<ContentShell fullWidth={true}>
@@ -75,9 +75,9 @@ const is404Page = Astro.url.pathname.replace(/\/$/, '').endsWith('/404');
 			</ContentShell>
 		) : (
 			<div class="page-shell">
-				{showProfile && (
+				{showSiteCard && (
 					<aside class="page-left">
-						<ProfileCard />
+						<SiteCard />
 					</aside>
 				)}
 				<slot name="left" />
@@ -86,7 +86,7 @@ const is404Page = Astro.url.pathname.replace(/\/$/, '').endsWith('/404');
 					<slot />
 				</ContentShell>
 
-				<!-- 右栏：页面上下文（目录 / 筛选 / 站点信息），由页面按需提供 -->
+				<!-- 右栏：页面上下文（目录 / 筛选 / 搜索），由页面按需提供 -->
 				<slot name="right" />
 
 				{showToc && tocHeadings.length > 0 && <MobileToc tocHeadings={tocHeadings} />}
@@ -99,7 +99,6 @@ const is404Page = Astro.url.pathname.replace(/\/$/, '').endsWith('/404');
 		<div id="click-effects"></div>
 
 		<script>
-
 			// ── 全局交互（View Transitions 安全：文档级监听只绑一次，元素每次导航后重新查询） ──
 
 			// 滚动进度条 & 返回顶部
@@ -115,9 +114,14 @@ const is404Page = Astro.url.pathname.replace(/\/$/, '').endsWith('/404');
 			};
 			// 展开分析、筛选资讯也会改变页面高度。
 			document.addEventListener('horizon:filter', syncProgress);
-			document.addEventListener('toggle', (event) => {
-				if (event.target instanceof Element && event.target.closest('[data-horizon]')) syncProgress();
-			}, true);
+			document.addEventListener(
+				'toggle',
+				(event) => {
+					if (event.target instanceof Element && event.target.closest('[data-horizon]'))
+						syncProgress();
+				},
+				true,
+			);
 
 			// 返回顶部（事件委托）
 			document.addEventListener('click', (e) => {
@@ -174,8 +178,7 @@ const is404Page = Astro.url.pathname.replace(/\/$/, '').endsWith('/404');
 				container.appendChild(fragment);
 			});
 
-			// 博客 / About 目录高亮（文档级滚动监听只绑一次；导航/筛选时刷新缓存避免每帧查询）
-			// 取「已滚过顶部 120px 的最后一个标题」为当前项；触底时强制落到最后一项
+			// 目录高亮（文档级滚动监听只绑一次；导航/筛选时刷新缓存避免每帧查询）
 			let tocClickLocked = false;
 			let cachedTocNav: HTMLElement | null = null;
 			let cachedTocLinks: HTMLAnchorElement[] = [];
@@ -191,7 +194,7 @@ const is404Page = Astro.url.pathname.replace(/\/$/, '').endsWith('/404');
 				cachedTocLinks = Array.from(cachedTocNav.querySelectorAll<HTMLAnchorElement>('a'));
 				cachedHeadings = Array.from(
 					document.querySelectorAll<HTMLElement>(
-						'.post-content h2[id], .post-content h3[id], .about-content h2[id], .about-content h3[id], [data-digest-group]:not([hidden]) > h2[id]',
+						'.about-content h2[id], .about-content h3[id], [data-digest-group]:not([hidden]) > h2[id], [data-sources-group]:not([hidden]) > h2[id]',
 					),
 				);
 			};
@@ -211,8 +214,7 @@ const is404Page = Astro.url.pathname.replace(/\/$/, '').endsWith('/404');
 					else break;
 				}
 				const atBottom =
-					window.innerHeight + window.scrollY >=
-					document.documentElement.scrollHeight - 2;
+					window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
 				if (atBottom) current = cachedHeadings[cachedHeadings.length - 1];
 
 				const activeHref = `#${current.id}`;
@@ -226,13 +228,21 @@ const is404Page = Astro.url.pathname.replace(/\/$/, '').endsWith('/404');
 				const target = e.target instanceof Element ? e.target : null;
 				const link = target?.closest('#tocNav a');
 				if (!link) return;
+				refreshTocCache();
 				tocClickLocked = true;
 				cachedTocLinks.forEach((a) => a.classList.toggle('active', a === link));
 			});
 			['wheel', 'touchmove', 'mousedown'].forEach((eventName) => {
 				window.addEventListener(
 					eventName,
-					() => {
+					(e) => {
+						if (
+							eventName === 'mousedown' &&
+							e.target instanceof Element &&
+							e.target.closest('#tocNav a')
+						) {
+							return;
+						}
 						tocClickLocked = false;
 					},
 					{ passive: true },
@@ -266,10 +276,7 @@ const is404Page = Astro.url.pathname.replace(/\/$/, '').endsWith('/404');
 			// 侧栏溢出检测：竖向溢出时底部渐隐（悬停显示滚动条）
 			const markOverflowingPanels = () => {
 				document.querySelectorAll<HTMLElement>('.side-panel').forEach((panel) => {
-					panel.classList.toggle(
-						'is-overflowing',
-						panel.scrollHeight > panel.clientHeight + 2,
-					);
+					panel.classList.toggle('is-overflowing', panel.scrollHeight > panel.clientHeight + 2);
 				});
 			};
 
@@ -281,10 +288,7 @@ const is404Page = Astro.url.pathname.replace(/\/$/, '').endsWith('/404');
 					)
 					.forEach((el) => {
 						el.classList.add('scroll-text');
-						el.classList.toggle(
-							'is-truncated',
-							el.scrollWidth > el.clientWidth + 1,
-						);
+						el.classList.toggle('is-truncated', el.scrollWidth > el.clientWidth + 1);
 					});
 			};
 
@@ -329,7 +333,6 @@ const is404Page = Astro.url.pathname.replace(/\/$/, '').endsWith('/404');
 				if (e.relatedTarget instanceof Node && el.contains(e.relatedTarget)) return;
 				el.scrollTo({ left: 0, behavior: 'smooth' });
 			});
-
 		</script>
 	</body>
 </html>

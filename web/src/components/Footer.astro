@@ -1,44 +1,56 @@
 ---
 import Icon from './Icon.astro';
-import { LICENSE, SITE } from '../config';
-
-const host = import.meta.env.PUBLIC_IS_VERCEL
-	? { name: 'Vercel', url: 'https://vercel.com' }
-	: { name: 'GitHub Pages', url: 'https://pages.github.com' };
+import { LICENSE, SITE, sitePath } from '../config';
 ---
 
 <footer>
 	<p class="footer-line">
-		© {new Date().getFullYear()} {SITE.author} · Powered by
+		{SITE.name} · Maintained by{' '}
+		<a href={SITE.maintainerUrl} target="_blank" rel="noopener noreferrer">
+			{SITE.author}
+		</a>
+		{' · Powered by '}
 		<a href="https://astro.build" target="_blank" rel="noopener noreferrer">
 			Astro
 		</a>
-		{' & '}
-		<a href={host.url} target="_blank" rel="noopener noreferrer">
-			{host.name}
-		</a>
 	</p>
 	<p class="footer-links">
-		<a href={import.meta.env.BASE_URL + 'rss.xml'} title="RSS 订阅" aria-label="RSS 订阅">
+		<a href={sitePath('rss.xml')} title="RSS 2.0 订阅" aria-label="RSS 2.0 订阅" data-astro-reload>
 			<Icon name="rss" size={16} />
+			<span>RSS</span>
+		</a>
+		<a
+			href={sitePath('feed-zh.xml')}
+			title="Atom 订阅（中文）"
+			aria-label="Atom 订阅（中文）"
+			data-astro-reload
+		>
+			<Icon name="book-open" size={15} />
+			<span>Atom</span>
+		</a>
+		<a href={sitePath('about/#api')} title="静态 JSON API" aria-label="静态 JSON API">
+			<Icon name="code" size={16} />
+			<span>API</span>
 		</a>
 		<a
 			href={SITE.repo}
 			target="_blank"
 			rel="noopener noreferrer"
-			title="网站源码"
-			aria-label="网站源码"
+			title="Horizon 源码仓库"
+			aria-label="Horizon 源码仓库"
 		>
 			<Icon name="github" size={16} />
+			<span>GitHub</span>
 		</a>
 		<a
-			href={LICENSE.deedUrl}
+			href={LICENSE.url}
 			target="_blank"
 			rel="noopener noreferrer"
 			title={LICENSE.name}
 			aria-label={LICENSE.name}
 		>
-			<Icon name="copyright" size={16} />
+			<Icon name="copyright" size={15} />
+			<span>MIT</span>
 		</a>
 	</p>
 </footer>
@@ -53,7 +65,7 @@ const host = import.meta.env.PUBLIC_IS_VERCEL
 	}
 
 	.footer-line {
-		margin-bottom: 0.6rem;
+		margin: 0 0 0.7rem;
 	}
 
 	.footer-line a {
@@ -70,17 +82,19 @@ const host = import.meta.env.PUBLIC_IS_VERCEL
 		justify-content: center;
 		align-items: center;
 		flex-wrap: wrap;
-		gap: 1.25rem;
+		gap: 1.15rem;
+		margin: 0;
 	}
 
 	.footer-links a {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
+		gap: 0.35rem;
 		padding: 0.25rem;
 		color: var(--color-text-muted);
 		text-decoration: none;
-		transition: color 0.2s;
+		transition: color var(--transition-fast);
 	}
 
 	.footer-links a:hover {

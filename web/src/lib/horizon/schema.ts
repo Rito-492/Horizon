@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'astro/zod';
 
@@ -21,6 +21,25 @@ const link = z
 	.nullable();
 
 export const readings = ['deep', 'focus', 'brief'] as const;
+
+const collectorSchema = z.object({
+	name: z.string(),
+	status: z.string(),
+	fetched: z.number().int().nonnegative(),
+});
+
+const runSchema = z
+	.object({
+		generated_at: z.iso.datetime({ offset: true }).optional(),
+		candidates: z.number().int().nonnegative().optional(),
+		analysis_failures: z.number().int().nonnegative().optional(),
+		passed: z.number().int().nonnegative().optional(),
+		deduplicated: z.number().int().nonnegative().optional(),
+		attempted: z.number().int().nonnegative().optional(),
+		failed: z.number().int().nonnegative().optional(),
+		collectors: z.array(collectorSchema).optional(),
+	})
+	.nullish();
 
 const item = z.object({
 	id: z.string().regex(/^[\w-]+$/),
@@ -52,6 +71,7 @@ export const digestSchema = z
 		language,
 		total: z.number().int().nonnegative(),
 		selected: z.number().int().nonnegative(),
+		run: runSchema,
 		items: z.array(item),
 	})
 	.refine((d) => d.selected === d.items.length, 'Incorrect selected count')
@@ -64,8 +84,23 @@ const indexSchema = z.object({
 	entries: z.array(z.object({ date, edition, language, path: z.string() })).min(1),
 });
 
+function hasJsonFiles(dir: string): boolean {
+	for (const entry of readdirSync(dir, { withFileTypes: true })) {
+		if (entry.isDirectory()) {
+			if (hasJsonFiles(join(dir, entry.name))) return true;
+		} else if (entry.name.endsWith('.json')) {
+			return true;
+		}
+	}
+	return false;
+}
+
 // 只读取索引指定的版次。CI 在缓存前使用同一套校验，不能混用两次检出的数据。
 export function readArchive(root: string) {
+	if (!existsSync(join(root, 'index.json'))) {
+		if (!existsSync(root) || !hasJsonFiles(root)) return {};
+		throw new Error('Missing Horizon archive index: index.json');
+	}
 	const read = (path: string) => JSON.parse(readFileSync(join(root, path), 'utf8'));
 	const index = indexSchema.parse(read('index.json'));
 	const editions: Record<string, Digest> = {};

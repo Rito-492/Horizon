@@ -1,6 +1,15 @@
-# Horizon 本地前端
+# Horizon 独立前端（Astro）
 
-使用 Node.js >=22.23.4 和 npm。从仓库根目录执行以下命令，用本地 Git 远端跟踪分支中的归档预览。若缺少该分支，先执行 `git fetch origin digest-history:refs/remotes/origin/digest-history`。
+Horizon 独立资讯站点的纯静态 Astro 前端，与 Python 后端同仓库维护。GitHub Pages 发布工作流（`.github/workflows/deploy-docs.yml`）直接从本目录构建产物，并将 `api/v1/`、`downloads/horizon-skill.zip` 与 `assets/horizon-api.d.ts` 一并打包到 `web/dist/`；旧 Jekyll 站点文件已移除，`docs/` 仅保留项目文档与 `horizon-api.d.ts`。
+
+## 环境要求
+
+- Node.js >= 22.23.4
+- npm
+
+## 本地开发与预览
+
+从仓库根目录执行以下命令准备本地归档快照（若缺少远端跟踪分支，先执行 `git fetch origin digest-history:refs/remotes/origin/digest-history`）：
 
 ```sh
 git archive origin/digest-history digests | tar -x -C web
@@ -9,6 +18,32 @@ npm ci
 npm run dev
 ```
 
-访问 http://localhost:4321/Horizon/ 。生产构建使用 `npm run build`，再执行 `npm run preview`。可用环境变量 HORIZON_DIGESTS 指向其他包含 index.json 的归档目录。快照不随代码提交，更新后重新构建。
+访问 `http://localhost:4321/Horizon/`。
 
-页面源自 Rito-492/Rito-492.github.io，保留原许可。导航中的博客栏目指向原站。此目录独立于当前 Jekyll 发布流程。
+生产构建与预览：
+
+```sh
+npm run build
+npm run preview
+```
+
+## 环境变量
+
+| 变量              | 默认值                       | 说明                                             |
+| ----------------- | ---------------------------- | ------------------------------------------------ |
+| `HORIZON_SITE`    | `https://rito-492.github.io` | 站点 origin（自定义域名部署时修改）              |
+| `HORIZON_BASE`    | `/Horizon/`                  | 站点子路径（绑定自定义域名根路径时设为 `/`）     |
+| `HORIZON_DIGESTS` | `digests`                    | 包含 `index.json` 的历史归档目录                 |
+| `HORIZON_SOURCES` | `../data/sources.json`       | 公开订阅源配置文件路径                           |
+| `HORIZON_CONFIG`  | `../data/config.github.json` | 简报策略配置文件路径（仅读取公开数量与等级字段） |
+
+## 常用检查
+
+```sh
+npm run format
+npx prettier --check .
+HORIZON_SITE=https://horizon.example.com HORIZON_BASE=/ npm run build
+npm run build
+```
+
+本地归档快照（`web/digests/`）、依赖（`web/node_modules/`）与构建产物（`web/dist/`）均已加入 `.gitignore`，不会随代码提交。

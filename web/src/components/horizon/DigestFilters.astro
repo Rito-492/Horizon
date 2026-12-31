@@ -28,9 +28,7 @@ const frequent = [...tags]
 				<button type="button" class="side-panel-item" data-horizon-source={source}>
 					{source ? sourceLabel(source) : 'All'}
 					<span>
-						{source
-							? items.filter((i) => i.source_type === source).length
-							: items.length}
+						{source ? items.filter((i) => i.source_type === source).length : items.length}
 					</span>
 				</button>
 			))}

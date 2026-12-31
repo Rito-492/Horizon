@@ -11,6 +11,9 @@ const { edition, issues } = Astro.props;
 const current = issueKey(edition);
 const base = editionPath();
 const months = [...new Set(issues.map((key) => key.slice(0, 7)))];
+const currentDaySlots = (['am', 'pm'] as const)
+	.map((slot) => ({ slot, key: `${edition.date}/${slot}` }))
+	.filter(({ key }) => issues.includes(key));
 ---
 
 <div class="picker" data-issues={issues.join(' ')} data-base={base}>
@@ -35,6 +38,15 @@ const months = [...new Set(issues.map((key) => key.slice(0, 7)))];
 			</div>
 			<div class="days"></div>
 			<div class="editions">
+				{currentDaySlots.map(({ slot, key }) => (
+					<a
+						href={editionPath(key)}
+						aria-current={key === current ? 'page' : undefined}
+						aria-label={slot === 'am' ? '早报' : '晚报'}
+					>
+						{slot.toUpperCase()}
+					</a>
+				))}
 				<a href={editionPath(current)}>Permalink</a>
 			</div>
 		</div>
@@ -55,9 +67,11 @@ const months = [...new Set(issues.map((key) => key.slice(0, 7)))];
 		function showMonth() {
 			const month = select.value;
 			const links = new Map<string, string>();
+			const counts = new Map<string, number>();
 			for (const key of picker.dataset.issues!.split(' ')) {
 				if (!key.startsWith(month)) continue;
 				const date = key.slice(0, 10);
+				counts.set(date, (counts.get(date) ?? 0) + 1);
 				if (!links.has(date)) links.set(date, picker.dataset.base + key + '/');
 			}
 			links.set(current, fallback.href);
@@ -74,6 +88,7 @@ const months = [...new Set(issues.map((key) => key.slice(0, 7)))];
 					day.setAttribute('href', href);
 					day.setAttribute('aria-label', date);
 					if (date === current) day.setAttribute('aria-current', 'date');
+					if ((counts.get(date) ?? 0) > 1) day.dataset.double = '';
 				}
 				day.textContent = String(i);
 				days.append(day);
@@ -87,7 +102,8 @@ const months = [...new Set(issues.map((key) => key.slice(0, 7)))];
 			}
 		});
 		details.addEventListener('focusout', (e) => {
-			if (e.relatedTarget instanceof Node && !details.contains(e.relatedTarget)) details.open = false;
+			if (e.relatedTarget instanceof Node && !details.contains(e.relatedTarget))
+				details.open = false;
 		});
 		details.addEventListener('keydown', (e) => {
 			if (e.key !== 'Escape') return;
@@ -175,6 +191,7 @@ const months = [...new Set(issues.map((key) => key.slice(0, 7)))];
 	}
 	.days :global(a),
 	.days :global(span) {
+		position: relative;
 		line-height: 2.1rem;
 		border-radius: var(--radius-md);
 	}
@@ -184,6 +201,18 @@ const months = [...new Set(issues.map((key) => key.slice(0, 7)))];
 	.days :global(a),
 	.editions a {
 		color: var(--color-primary);
+	}
+	.days :global(a[data-double]::after) {
+		content: '';
+		position: absolute;
+		bottom: 3px;
+		left: 50%;
+		width: 4px;
+		height: 4px;
+		margin-left: -2px;
+		border-radius: 50%;
+		background: currentColor;
+		opacity: 0.55;
 	}
 	.days :global(a:hover),
 	.days :global([aria-current]) {
@@ -200,6 +229,11 @@ const months = [...new Set(issues.map((key) => key.slice(0, 7)))];
 		flex-wrap: wrap;
 		font-size: 0.78rem;
 		font-weight: 400;
+	}
+	.editions a[aria-current] {
+		font-weight: 700;
+		text-decoration: underline;
+		text-underline-offset: 3px;
 	}
 	.editions a:hover {
 		text-decoration: underline;

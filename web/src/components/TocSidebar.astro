@@ -8,23 +8,26 @@ const { postTitle = '', tocHeadings = [] } = Astro.props;
 ---
 
 <aside class="toc-sidebar side-panel">
-	<h3 class="side-panel-title">{postTitle || 'Contents'}</h3>
-	<nav class="toc-nav" id="tocNav">
-		<ul>
-			{tocHeadings
-				.filter((h) => h.depth >= 2 && h.depth <= 3)
-				.map((heading) => (
-					<li class={`toc-item depth-${heading.depth}`}>
-						<a href={`#${heading.id}`}>
-							{heading.text}
-							{heading.count !== undefined && (
-								<span class="toc-count">{heading.count}</span>
-							)}
-						</a>
-					</li>
-				))}
-		</ul>
-	</nav>
+	<slot name="before" />
+	{tocHeadings.length > 0 && (
+		<>
+			<h3 class="side-panel-title">{postTitle || 'Contents'}</h3>
+			<nav class="toc-nav" id="tocNav">
+				<ul>
+					{tocHeadings
+						.filter((h) => h.depth >= 2 && h.depth <= 3)
+						.map((heading) => (
+							<li class={`toc-item depth-${heading.depth}`}>
+								<a href={`#${heading.id}`}>
+									{heading.text}
+									{heading.count !== undefined && <span class="toc-count">{heading.count}</span>}
+								</a>
+							</li>
+						))}
+				</ul>
+			</nav>
+		</>
+	)}
 </aside>
 
 <style>
@@ -60,6 +63,7 @@ const { postTitle = '', tocHeadings = [] } = Astro.props;
 	}
 	.toc-count {
 		font-size: 0.75rem;
+		font-variant-numeric: tabular-nums;
 	}
 	.toc-item a:hover {
 		color: var(--color-text);

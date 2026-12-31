@@ -1,0 +1,571 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TocSidebar from '../components/TocSidebar.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, sitePath } from '../config';
+import { archive } from '../lib/horizon/archive';
+import { CHANNEL_META, loadSources, readDigestPolicy } from '../lib/horizon/sources';
+
+const editions = await archive();
+const sources = loadSources(editions);
+const policy = readDigestPolicy();
+
+const grouped = CHANNEL_META.map((ch) => ({
+	...ch,
+	items: sources.filter((s) => s.channel === ch.id),
+})).filter((g) => g.items.length > 0);
+
+const headings = grouped.map((g) => ({
+	depth: 2,
+	id: 'channel-' + g.id,
+	text: g.label,
+	count: g.items.length,
+}));
+
+const enabledCount = sources.filter((s) => s.enabled).length;
+const totalHits = sources.reduce((sum, s) => sum + s.archiveCount, 0);
+---
+
+<Layout
+	title={`Sources · ${SITE.name}`}
+	description="Horizon 公开订阅源清单、采集渠道配置与历史入选统计"
+	editionMeta={{ canonical: sitePath('sources/'), rss: sitePath('rss.xml') }}
+>
+	<div class="sources-page" data-sources-page>
+		<header class="page-head">
+			<h1>Sources</h1>
+			<p class="subtitle">
+				构建时直接读取仓库 <code>data/sources.json</code> 并汇总当前归档的入选次数。
+			</p>
+		</header>
+
+		<div class="stats-row">
+			<div class="stat">
+				<span class="stat-num">{sources.length}</span>
+				<span class="stat-label">Total Sources</span>
+			</div>
+			<div class="stat">
+				<span class="stat-num">{enabledCount}</span>
+				<span class="stat-label">Enabled</span>
+			</div>
+			<div class="stat">
+				<span class="stat-num">{grouped.length}</span>
+				<span class="stat-label">Channels</span>
+			</div>
+			<div class="stat">
+				<span class="stat-num">{totalHits}</span>
+				<span class="stat-label">Archive Hits</span>
+			</div>
+		</div>
+
+		<p class="policy-strip">
+			早报目标 {policy.morningLimit} 条 · 晚报目标 {policy.eveningLimit} 条 · 回看{' '}
+			{policy.timeWindowHours}h · 最低等级 {policy.minimumGrade}
+			<span class="policy-links">
+				<a
+					href={`${SITE.repo}/edit/main/data/sources.json`}
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					sources.json
+				</a>
+				<a
+					href={`${SITE.repo}/edit/main/data/preferences.md`}
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					preferences.md
+				</a>
+				<a
+					href={`${SITE.repo}/edit/main/data/config.github.json`}
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					config.github.json
+				</a>
+			</span>
+		</p>
+
+		<div class="inline-filters">
+			<label class="search-box">
+				<Icon name="search" size={16} />
+				<input
+					type="search"
+					data-source-search
+					placeholder="Search sources or categories..."
+					aria-label="搜索订阅源"
+					autocomplete="off"
+				/>
+			</label>
+			<div class="status-pills" role="group" aria-label="按状态筛选">
+				<button type="button" class="chip active" data-status-filter="" aria-pressed="true">
+					All
+				</button>
+				<button type="button" class="chip" data-status-filter="enabled" aria-pressed="false">
+					Enabled
+				</button>
+				<button type="button" class="chip" data-status-filter="paused" aria-pressed="false">
+					Paused
+				</button>
+			</div>
+		</div>
+
+		<p class="empty-state" data-sources-empty hidden>
+			No matching sources.
+		</p>
+
+		{grouped.length === 0 ? (
+			<p class="empty-state">No sources configured.</p>
+		) : (
+			grouped.map((group) => (
+				<section class="source-section" data-sources-group data-channel={group.id}>
+					<h2 id={'channel-' + group.id}>
+						<span>{group.label}</span>
+						<small>{group.items.length}</small>
+					</h2>
+					<p class="group-desc">{group.description}</p>
+					<div class="source-list">
+						{group.items.map((src) => (
+							<article
+								class="source-row"
+								data-source-row
+								data-channel={src.channel}
+								data-status={src.enabled ? 'enabled' : 'paused'}
+								data-search={`${src.name} ${src.category} ${src.kindLabel} ${src.detail ?? ''}`.toLowerCase()}
+							>
+								<div class="source-main">
+									<div class="source-title">
+										{src.url ? (
+											<a href={src.url} target="_blank" rel="noopener noreferrer">
+												{src.name}
+												<Icon name="external-link" size={13} />
+											</a>
+										) : (
+											<span>{src.name}</span>
+										)}
+									</div>
+									<div class="source-meta">
+										<span class="badge">{src.kindLabel}</span>
+										{src.category && <span class="cat">{src.category}</span>}
+										{src.detail && <span class="detail">{src.detail}</span>}
+									</div>
+								</div>
+								<div class="source-side">
+									<span class:list={['status', src.enabled ? 'on' : 'off']}>
+										{src.enabled ? 'Enabled' : 'Paused'}
+									</span>
+									<span class="hits">
+										{src.archiveCount > 0 ? `${src.archiveCount} stories` : '—'}
+									</span>
+								</div>
+							</article>
+						))}
+					</div>
+				</section>
+			))
+		)}
+	</div>
+
+	<Fragment slot="left">
+		{headings.length > 0 && <TocSidebar postTitle="Channels" tocHeadings={headings} />}
+	</Fragment>
+
+	<Fragment slot="right">
+		<aside class="side-panel sources-rail" aria-label="订阅源筛选">
+			<div class="side-panel-section">
+				<div class="side-panel-title">Channel</div>
+				<div class="rail-list" role="group" aria-label="按渠道筛选">
+					<button
+						type="button"
+						class="side-panel-item active"
+						data-channel-filter=""
+						aria-pressed="true"
+					>
+						<span>All</span>
+						<span class="count">{sources.length}</span>
+					</button>
+					{grouped.map((g) => (
+						<button
+							type="button"
+							class="side-panel-item"
+							data-channel-filter={g.id}
+							aria-pressed="false"
+						>
+							<span>{g.label}</span>
+							<span class="count">{g.items.length}</span>
+						</button>
+					))}
+				</div>
+			</div>
+			<div class="side-panel-section">
+				<div class="side-panel-title">Status</div>
+				<div class="rail-list" role="group" aria-label="按启用状态筛选">
+					<button
+						type="button"
+						class="side-panel-item active"
+						data-status-filter=""
+						aria-pressed="true"
+					>
+						<span>All</span>
+						<span class="count">{sources.length}</span>
+					</button>
+					<button
+						type="button"
+						class="side-panel-item"
+						data-status-filter="enabled"
+						aria-pressed="false"
+					>
+						<span>Enabled</span>
+						<span class="count">{enabledCount}</span>
+					</button>
+					<button
+						type="button"
+						class="side-panel-item"
+						data-status-filter="paused"
+						aria-pressed="false"
+					>
+						<span>Paused</span>
+						<span class="count">{sources.length - enabledCount}</span>
+					</button>
+				</div>
+			</div>
+		</aside>
+	</Fragment>
+</Layout>
+
+<script>
+	function initSourcesPage() {
+		const root = document.querySelector<HTMLElement>('[data-sources-page]');
+		if (!root || root.dataset.ready) return;
+		root.dataset.ready = 'true';
+
+		const shell = root.closest<HTMLElement>('.page-shell');
+		if (!shell) return;
+
+		const rows = Array.from(root.querySelectorAll<HTMLElement>('[data-source-row]'));
+		const groups = Array.from(root.querySelectorAll<HTMLElement>('[data-sources-group]'));
+		const empty = root.querySelector<HTMLElement>('[data-sources-empty]');
+		const search = root.querySelector<HTMLInputElement>('[data-source-search]');
+		const channelButtons = Array.from(
+			shell.querySelectorAll<HTMLButtonElement>('[data-channel-filter]'),
+		);
+		const statusButtons = Array.from(
+			shell.querySelectorAll<HTMLButtonElement>('[data-status-filter]'),
+		);
+
+		let channel = '';
+		let status = '';
+
+		function render() {
+			const query = search?.value.trim().toLowerCase() ?? '';
+			let visibleTotal = 0;
+
+			for (const row of rows) {
+				const matchChannel = !channel || row.dataset.channel === channel;
+				const matchStatus = !status || row.dataset.status === status;
+				const matchQuery = !query || (row.dataset.search ?? '').includes(query);
+				const show = matchChannel && matchStatus && matchQuery;
+				row.hidden = !show;
+				if (show) visibleTotal++;
+			}
+
+			for (const group of groups) {
+				const count = group.querySelectorAll('[data-source-row]:not([hidden])').length;
+				group.hidden = count === 0;
+				const badge = group.querySelector('h2 small');
+				if (badge) badge.textContent = String(count);
+			}
+
+			if (empty) empty.hidden = visibleTotal > 0;
+
+			for (const btn of channelButtons) {
+				const active = (btn.dataset.channelFilter ?? '') === channel;
+				btn.classList.toggle('active', active);
+				btn.setAttribute('aria-pressed', String(active));
+			}
+			for (const btn of statusButtons) {
+				const active = (btn.dataset.statusFilter ?? '') === status;
+				btn.classList.toggle('active', active);
+				btn.setAttribute('aria-pressed', String(active));
+			}
+			document.dispatchEvent(new Event('horizon:filter'));
+		}
+
+		search?.addEventListener('input', render);
+		for (const btn of channelButtons) {
+			btn.addEventListener('click', () => {
+				channel = btn.dataset.channelFilter ?? '';
+				render();
+			});
+		}
+		for (const btn of statusButtons) {
+			btn.addEventListener('click', () => {
+				status = btn.dataset.statusFilter ?? '';
+				render();
+			});
+		}
+	}
+
+	document.addEventListener('astro:page-load', initSourcesPage);
+</script>
+
+<style>
+	.page-head {
+		margin-bottom: 1.5rem;
+	}
+	h1 {
+		font-size: 1.75rem;
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		margin: 0 0 0.45rem;
+	}
+	.subtitle {
+		margin: 0;
+		font-size: 0.9rem;
+		color: var(--color-text-muted);
+		line-height: 1.6;
+	}
+	code {
+		font-family: var(--font-mono);
+		font-size: 0.84em;
+		padding: 0.1rem 0.35rem;
+		border-radius: 4px;
+		background: rgba(var(--color-primary-rgb), 0.06);
+	}
+	.policy-strip {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem 1rem;
+		margin: 1.15rem 0 1.4rem;
+		font-size: 0.8rem;
+		color: var(--color-text-muted);
+		line-height: 1.6;
+	}
+	.policy-links {
+		display: inline-flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+	}
+	.policy-links a {
+		color: var(--color-primary);
+		font-family: var(--font-mono);
+		font-size: 0.76rem;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+		text-decoration-color: rgba(var(--color-primary-rgb), 0.35);
+	}
+	.policy-links a:hover {
+		text-decoration-color: var(--color-primary);
+	}
+	.inline-filters {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		flex-wrap: wrap;
+		margin-bottom: 1rem;
+	}
+	.search-box {
+		flex: 1 1 240px;
+		display: flex;
+		align-items: center;
+		gap: 0.55rem;
+		padding: 0.55rem 0.85rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-md);
+		background: var(--color-card);
+		color: var(--color-text-muted);
+	}
+	.search-box:focus-within {
+		border-color: var(--color-primary);
+		color: var(--color-primary);
+	}
+	.search-box input {
+		flex: 1;
+		min-width: 0;
+		border: 0;
+		outline: 0;
+		background: transparent;
+		color: var(--color-text);
+		font-size: 0.88rem;
+	}
+	.status-pills {
+		display: none;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-md);
+		overflow: hidden;
+		background: var(--color-card);
+	}
+	.chip {
+		border: 0;
+		background: transparent;
+		color: var(--color-text-muted);
+		font-family: var(--font-mono);
+		font-size: 0.78rem;
+		padding: 0.55rem 0.75rem;
+		cursor: pointer;
+	}
+	.chip + .chip {
+		border-left: 1px solid var(--color-border);
+	}
+	.chip.active {
+		background: rgba(var(--color-primary-rgb), 0.1);
+		color: var(--color-primary);
+		font-weight: 600;
+	}
+	.source-section {
+		margin-top: 2rem;
+	}
+	.source-section h2 {
+		display: flex;
+		align-items: center;
+		gap: 0.55rem;
+		font-size: 1.2rem;
+		margin: 0 0 0.25rem;
+		scroll-margin-top: 6rem;
+	}
+	.source-section h2::before {
+		content: '';
+		width: 3px;
+		height: 1.05em;
+		background: var(--color-primary);
+		border-radius: 2px;
+	}
+	.source-section h2 small {
+		font-size: 0.82rem;
+		font-weight: 400;
+		color: var(--color-text-muted);
+		font-variant-numeric: tabular-nums;
+	}
+	.group-desc {
+		margin: 0 0 0.85rem;
+		font-size: 0.82rem;
+		color: var(--color-text-muted);
+	}
+	.source-list {
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-lg);
+		background: var(--color-card);
+		overflow: hidden;
+	}
+	.source-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 0.85rem 1.1rem;
+	}
+	.source-row + .source-row {
+		border-top: 1px solid var(--color-border);
+	}
+	.source-section[hidden],
+	.source-row[hidden],
+	[data-sources-empty][hidden] {
+		display: none;
+	}
+	.source-main {
+		min-width: 0;
+	}
+	.source-title {
+		font-size: 0.94rem;
+		font-weight: 600;
+		margin-bottom: 0.25rem;
+	}
+	.source-title a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		text-decoration: none;
+		color: var(--color-text);
+		overflow-wrap: anywhere;
+	}
+	.source-title a:hover {
+		color: var(--color-primary);
+	}
+	.source-title a :global(svg) {
+		flex-shrink: 0;
+		opacity: 0.55;
+	}
+	.source-meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.35rem 0.65rem;
+		font-size: 0.75rem;
+		color: var(--color-text-muted);
+	}
+	.badge {
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		padding: 0.06rem 0.4rem;
+		border: 1px solid var(--color-border);
+		border-radius: 4px;
+		background: var(--color-bg);
+	}
+	.cat {
+		font-family: var(--font-mono);
+	}
+	.source-side {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-end;
+		gap: 0.2rem;
+		flex-shrink: 0;
+		text-align: right;
+	}
+	.status {
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+	}
+	.status.on {
+		color: var(--color-primary);
+	}
+	.status.off {
+		color: var(--color-text-muted);
+		text-decoration: line-through;
+	}
+	.hits {
+		font-size: 0.74rem;
+		color: var(--color-text-muted);
+		font-variant-numeric: tabular-nums;
+	}
+	.rail-list {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+	}
+	.sources-rail button.side-panel-item {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
+		width: 100%;
+		text-align: left;
+		background: none;
+		border-width: 0 0 0 2px;
+		font-family: inherit;
+	}
+	.count {
+		font-size: 0.74rem;
+		font-variant-numeric: tabular-nums;
+	}
+	@media (max-width: 1320px) {
+		.status-pills {
+			display: inline-flex;
+		}
+	}
+	@media (max-width: 600px) {
+		.source-row {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 0.45rem;
+			padding: 0.8rem 0.9rem;
+		}
+		.source-side {
+			flex-direction: row;
+			align-items: center;
+			gap: 0.75rem;
+		}
+	}
+</style>

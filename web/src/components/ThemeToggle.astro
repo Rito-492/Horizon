@@ -82,9 +82,7 @@
 
 	function announce() {
 		// 通知需要跟随主题的组件（如 Giscus 评论区）
-		document.dispatchEvent(
-			new CustomEvent('themechange', { detail: { theme: resolvedTheme() } }),
-		);
+		document.dispatchEvent(new CustomEvent('themechange', { detail: { theme: resolvedTheme() } }));
 	}
 
 	// 从 localStorage 重放主题属性（VT 导航后 <html> 属性可能被重置）
