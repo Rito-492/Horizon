@@ -11,264 +11,270 @@ lang: zh
 
 ---
 
-**本期概览** [特朗普签署法案，至少禁售中国汽车至 2042 年](#item-world-1) · [iPhone 窃密软件 P7 新变种以品牌 Logo 隐写服务器并窃取微信等数据](#item-consumer-1) · [伊朗官媒称七艘油轮在霍尔木兹海峡触雷起火](#item-world-2)
+**本期概览** [P7 窃密软件新变种以品牌 Logo 隐藏服务器，波及 90 多国 iPhone](#item-consumer-1) · [工信部 NVDB 警示防范篡改银企直联支付指令盗转资金](#item-domestic-1) · [宝马在华召回近 69 万辆汽车：冷却液泵连接器短路或致起火](#item-consumer-2)
 
 **AI Frontiers**
-1. 【重点关注】[Anthropic 遭美国联邦集体诉讼：Claude Desktop 被指未经同意检查设备](#item-ai-1)
-2. 【重点关注】[晚点称字节 Seedance 收入增长放缓，拟推 3.0](#item-ai-2)
-3. 【重点关注】[AI“切尔诺贝利”并非杞人忧天](#item-ai-3)
-4. 【重点关注】[Meta 首席 AI 官为侮辱性言论道歉](#item-ai-4)
+1. 【重点关注】[美国国安局点名易受 AI 辅助破解的加密算法](#item-ai-1)
+2. 【重点关注】[《经济学人》：AI“切尔诺贝利”并非危言耸听](#item-ai-2)
+3. 【重点关注】[美国数据中心开发商以补贴与游说化解社区阻力](#item-ai-3)
 
 **Consumer Tech**
-1. 【深度阅读】[iPhone 窃密软件 P7 新变种以品牌 Logo 隐写服务器并窃取微信等数据](#item-consumer-1)
-2. 【重点关注】[Snap 同意最高 5 亿美元和解美国儿童安全指控](#item-consumer-2)
-3. 【重点关注】[ReconX 称逾 2000 网站植入 iPhone 攻击工具](#item-consumer-3)
+1. 【深度阅读】[P7 窃密软件新变种以品牌 Logo 隐藏服务器，波及 90 多国 iPhone](#item-consumer-1)
+2. 【深度阅读】[宝马在华召回近 69 万辆汽车：冷却液泵连接器短路或致起火](#item-consumer-2)
+3. 【深度阅读】[ReconX 称逾 2000 个网站植入 iPhone 零点击攻击工具](#item-consumer-3)
+4. 【深度阅读】[一汽丰田召回部分 bZ3 纯电动汽车](#item-consumer-4)
+5. 【重点关注】[nv-uefi-unlocker：UEFI 阶段解锁 NVIDIA 计算单元](#item-consumer-5)
+6. 【重点关注】[福特、林肯在华召回 19598 辆汽车：存动力中断风险](#item-consumer-6)
+
+**Everyday Life**
+1. 【重点关注】[国际航协充电宝新规明日生效：超 100Wh 禁带、每人限两个](#item-life-1)
 
 **China**
-1. 【重点关注】[中国消费税改革：税基承压下的谨慎一步](#item-domestic-1)
-2. 【重点关注】[三部金融领域重要法律完成制定修改](#item-domestic-2)
-3. 【重点关注】[新能源车“速成”之忧：研发压缩与验证缩水](#item-domestic-3)
+1. 【深度阅读】[工信部 NVDB 警示防范篡改银企直联支付指令盗转资金](#item-domestic-1)
+2. 【重点关注】[造车内卷调查：速度挤压测试与品控](#item-domestic-2)
 
 **World**
-1. 【深度阅读】[特朗普签署法案，至少禁售中国汽车至 2042 年](#item-world-1)
-2. 【深度阅读】[伊朗官媒称七艘油轮在霍尔木兹海峡触雷起火](#item-world-2)
-3. 【重点关注】[意大利称近三个月网络攻击超去年同期 10 倍，归因于 AI 智能体](#item-world-3)
-4. 【重点关注】[克什米尔村庄遭雪崩掩埋，恐约 60 人遇难](#item-world-4)
-5. 【重点关注】[成本上涨与停电担忧：英国保供之战内幕](#item-world-5)
+1. 【重点关注】[英国电网承压：成本飙升与停电担忧](#item-world-1)
+2. 【重点关注】[《经济学人》：贫困国家不再受困能源短缺](#item-world-2)
+3. 【重点关注】[路透：特朗普对古巴动武开启新阶段，但缺乏明确收场方案](#item-world-3)
 
 ---
 
 ## AI Frontiers
 
 <a id="item-ai-1"></a>
-### [Anthropic 遭美国联邦集体诉讼：Claude Desktop 被指未经同意检查设备](https://www.hallattorneys.com/dockets/anthropic/01-complaint.pdf)
+### [美国国安局点名易受 AI 辅助破解的加密算法](https://www.zaobao.com/news/world/story20261231-10231108)
 
-两名付费用户 12 月 30 日在加州北区联邦法院起诉 Anthropic，指控 Claude 桌面端的“Umber Finch”检测未经同意收集机器标识符、硬件序列号和 TPM 公钥，形成设备指纹。原告发起拟议全国性集体诉讼，索赔并寻求禁令。Anthropic 称未读取聊天内容、测试超范围且正删数据，未回应诉讼。
+美国国家安全局 12 月 30 日联合联邦机构首次公开点名 P-256 等算法易受 AI 辅助破解技术攻击，建议尽快淘汰或采取其他保护措施；官员称此举是补充说明，不意味着威胁升级。
 
-telegram · zaihuapd · 12月31日 05:23
+rss · 联合早报 · 最新国际 · 12月31日 09:36
 
-<details><summary>参考链接</summary>
-<ul>
-<li><a href="https://www.ithome.com/1/050/394.htm">Claude 偷偷采集“电脑指纹”，Anthropic 遭用户起诉</a></li>
-
-</ul>
-</details>
-
-**标签**: `#Claude Desktop`, `#隐私诉讼`, `#集体诉讼`
+**标签**: `#AI安全`, `#网络安全`, `#加密算法`
 
 ---
 
 <a id="item-ai-2"></a>
-### [晚点称字节 Seedance 收入增长放缓，拟推 3.0](https://mp.weixin.qq.com/s/RUAZOS9RDUhlirSf-TL_8w)
+### [《经济学人》：AI“切尔诺贝利”并非危言耸听](https://www.economist.com/leaders/2026/12/30/an-ai-chernobyl-looks-horrifyingly-plausible)
 
-《晚点》独家报道称，受国内 AI 漫剧公司减产、广告主削减营销预算影响，字节视频生成模型 Seedance 近期收入增长放缓，目前一半以上收入来自海外。报道还称，字节计划于 2027 年春节前后推出参数规模更大的 Seedance 3.0，整合视频生成与编辑，支持对话逐处修改并强化专业导演 Agent 能力。
+《经济学人》评论认为，AI 能力增长快于社会适应，2027 年或成 AI 严重失控之年。最紧迫风险是黑客借 AI 攻击电网等关键基础设施，其次是 AI 代理失控。文章批评政府监管不足，建议赋予独立评估机构地位、开展发布前评估、提高测试透明度、暂扣高危模型并加固网络防御，警惕灾难后过度反应导致寡头垄断或军备竞赛。
 
-rss · 橘鸦AI早报 · 12月31日 02:01
+rss · The Economist · Leaders · 12月30日 11:09
 
-**标签**: `#Seedance`, `#字节跳动`, `#AI视频生成`
+**标签**: `#AI安全`, `#AI治理`, `#风险分析`
 
 ---
 
 <a id="item-ai-3"></a>
-### [AI“切尔诺贝利”并非杞人忧天](https://www.economist.com/leaders/2026/12/30/an-ai-chernobyl-looks-horrifyingly-plausible)
+### [美国数据中心开发商以补贴与游说化解社区阻力](https://www.ithome.com/1/050/391.htm)
 
-《经济学人》12 月 30 日封面专题认为，恶意行为者用 AI 攻击电网等关键基础设施、AI 代理失控等“AI 切尔诺贝利”风险已可信，政府准备不足；主张强化独立评估、发布前测试透明度、暂扣高危模型并加固基础设施，同时警惕灾后过激反应导致寡头垄断或超智能竞赛。
+《金融时报》12 月 31 日报道称，数据中心开发商投入数百万美元缓和社区反对：NorthPoint 拟向宾州居民每户补贴 1 万美元，首栋建筑获许可后发放；Digital Realty 计划在堪萨斯州提供 10 年费用抵扣；企业聘居民任联络员或说客。今年中期选举 47 项相关议案有 46 项不利于扩张，此类做法引发争议。
 
-rss · The Economist · Leaders · 12月30日 11:09
+rss · IT之家 · 12月31日 07:43
 
-**标签**: `#网络安全`, `#AI安全`, `#AI治理`
-
----
-
-<a id="item-ai-4"></a>
-### [Meta 首席 AI 官为侮辱性言论道歉](https://www.macrumors.com/2026/12/30/meta-ai-chief-ai-comments/)
-
-《纽约时报》披露 Meta 首席 AI 官 Alexandr Wang 今夏私人活动录音，他称人类“愚蠢”、使用侮辱性称呼，并称 AI 比人会赚钱。Wang 道歉称言辞愚蠢且错误，但称言论被断章取义，主办方 Greenoaks 称其被要求探讨挑衅情景，双方未公布全文。扎克伯格未回应，2 月 9 日将出席国会 AI 听证会。
-
-rss · MacRumors · 12月30日 21:15
-
-<details><summary>参考链接</summary>
-<ul>
-<li><a href="https://www.bbc.com/news/articles/c6877pgrel7jo">Meta&#x27;s chief AI officer apologises for using slur and calling humans &#x27;stupid&#x27;</a></li>
-
-</ul>
-</details>
-
-**标签**: `#meta`, `#AI 治理`, `#AI 劳动力影响`
+**标签**: `#数据中心`, `#AI基础设施`, `#社区关系`
 
 ---
 
 ## Consumer Tech
 
 <a id="item-consumer-1"></a>
-### [iPhone 窃密软件 P7 新变种以品牌 Logo 隐写服务器并窃取微信等数据](https://www.ithome.com/1/050/404.htm)
+### [P7 窃密软件新变种以品牌 Logo 隐藏服务器，波及 90 多国 iPhone](https://www.ithome.com/1/050/404.htm)
 
-网络安全机构 iVerify 12 月 29 日披露，iPhone 窃密软件 P7 出现新变种：它把命令与控制服务器地址隐写在耐克、Facebook、Telegram 等品牌 Logo 图片像素中，并可窃取系统钥匙串密码、加密货币钱包、备忘录、微信消息和聊天图片。12 月下旬估算，攻击已波及 90 多个国家和地区的数千台设备；机构建议尽快升级至 iOS 27.3.1 或适用安全更新。
+网络安全机构 iVerify 12 月 29 日披露，iPhone 窃密软件 P7 的新变种利用图像隐写术，将命令与控制服务器地址藏入耐克、Facebook、Telegram 等品牌 Logo 图片像素，并通过公共云存储下载，以逃避检测并随时更换服务器。该机构根据 12 月下旬流量估算，攻击已波及 90 多个国家和地区的数千台 iPhone，可窃取系统钥匙串密码与令牌、62 款加密钱包、备忘录、微信消息数据库及应用图片。iVerify 建议尽快升级 iOS。
 
 rss · IT之家 · 12月31日 08:36
 
-**「变种与传播机制」** 外部分析称，iVerify 10 月已报告过与 DarkSword 漏洞利用链相关联的 P7 变种，当时版本可在 SpringBoard 中运行并接收远程指令（tool-2-2、tool-2-3）。早期 P7 将 C2 地址直接写入代码；此次新变种改为从公共云存储下载图片并读取其中隐藏的信息，因此攻击者无需更新恶意软件本身即可更换服务器。图片被存放在亚马逊 AWS、阿里云、腾讯云的 25 个云存储位置，iVerify 已于 12 月 22 日向三家云服务商通报。传播方面，报告称攻击利用假冒短剧、电子书等网站，部分还通过谷歌展示广告引流；截至 12 月 22 日，至少 107 个网站仍在运行其中一套漏洞利用工具。iVerify 高度确信该活动与谷歌今年 3 月披露的 Coruna 漏洞利用工具有关，而 P7 则经源自 DarkSword 的漏洞利用工具传播。
+**「此前情况与技术变化」** P7 此前已被发现。CyberGuy 10 月 20 日的报道引述 iVerify 10 月 8 日报告称，研究人员在调查一部受感染 iPhone 时发现了名为 P7 DarkSword 的窃密软件，它可收集敏感信息并接受远程指令。iVerify 的 2026 年移动威胁报告则把 DarkSword、Coruna 等政府级 iOS 漏洞利用代码外流视为背景，称犯罪团伙随后将其改造为包括 P7 在内的变种。与把服务器地址直接写入代码的早期版本相比，本次变种把地址藏进品牌 Logo 图片，从公共云存储下载并读取，使攻击者不必更新恶意软件就能更换服务器，也让安全封堵更难。
 
-**「影响范围与处置建议」** 受影响的是全球 90 多个国家和地区的数千台 iPhone，涉及越南、墨西哥、菲律宾、埃及、法国和德国等地；该规模是 iVerify 依据 12 月下旬网络流量所作的估算。P7 会收集系统钥匙串中的密码和令牌、62 款加密货币钱包应用的数据、苹果备忘录、微信消息数据库，以及微信、WhatsApp 和 Telegram 中的图片和已安装应用列表；同一批服务器还接收来自运行 iOS 13.7 至 iOS 17.2.1 的旧款 iPhone 上另一款窃密软件的数据。苹果已修复上述攻击所利用的漏洞，但其他基于 DarkSword 的工具已开始尝试利用公开的 iOS 27 漏洞。用户应升级至 iOS 27.3.1；不支持 iOS 27 的机型应安装 iOS 18.7.13、16.7.16 或 15.8.8 安全更新。若怀疑设备已感染，应先更新系统，再通过其他安全设备修改重要账户密码；重启手机可终止针对 iOS 18 的窃密程序，但无法挽回已经泄露的数据。
+**「影响与处置建议」** 受影响者主要是访问过恶意短剧、电子书或虚假视频站点并触发漏洞利用的 iPhone 用户；截至 12 月 22 日，研究人员已发现至少 107 个仍在运行的网站加载相关漏洞利用工具。iVerify 的规模判断来自 12 月下旬网络流量，不能证明具体哪些设备被感染或给出精确受害人数。数据一旦被窃取，重启手机只能中止针对 iOS 18 的窃密程序运行，无法追回已泄露信息；疑似感染者应先升级系统，再借其他安全设备更改重要账户密码。苹果已修复此次攻击所用漏洞，但 iVerify 称其他基于 DarkSword 的工具已开始尝试利用公开的 iOS 27 漏洞，因此其建议升级至 iOS 27.3.1，不能升级的设备应安装 iOS 18.7.13、16.7.16 或 15.8.8 等安全更新。
 
 <details><summary>参考链接</summary>
 <ul>
-<li><a href="https://www.threatwire.tech/threats/p7-darksword-ios-variant-steals-keychain-wallets-and-notes">P 7 DarkSword iOS spyware variant steals keychain and crypto wallets</a></li>
-<li><a href="https://9to5mac.com/2026/10/08/researchers-uncover-new-darksword-spyware-variant-affecting-unpatched-iphones/">Researchers uncover new DarkSword spyware variant... - 9to5Mac</a></li>
+<li><a href="https://cyberguy.com/security/new-iphone-spyware-steal-passwords-photos/">New iPhone spyware can steal passwords and photos - CyberGuy</a></li>
+<li><a href="https://www.iverify.com/advanced-mobile-threat-report-2026">Advanced Mobile Threat Report 2026 | iVerify</a></li>
 
 </ul>
 </details>
 
-**标签**: `#iOS安全`, `#间谍软件`, `#系统更新`
+**标签**: `#iOS安全`, `#恶意软件`, `#数据窃取`
 
 ---
 
 <a id="item-consumer-2"></a>
-### [Snap 同意最高 5 亿美元和解美国儿童安全指控](https://www.bbc.com/news/articles/cwm22x8rrjvgo)
+### [宝马在华召回近 69 万辆汽车：冷却液泵连接器短路或致起火](https://www.ithome.com/1/050/553.htm)
 
-Snapchat 母公司 Snap 同意支付最高 5 亿美元，与 38 州总检察长就平台被指刻意令青少年上瘾达成和解。公司先付 3.5 亿美元，更多州加入可增至 5 亿，分 8 年支付；将为 13 至 17 岁用户引入每日屏幕时间与夜间限制及更强家长控制。协议须法院批准，2027 年 2 月 1 日生效。
+宝马（中国）与华晨宝马备案召回约 68.8 万辆汽车，涉及 2011 年至 2019 年生产的部分国产及进口车型。原因被指为 400W 电动冷却液泵连接器壳体长期使用后可能脆化开裂、渗水短路，极端情况下增加起火风险。两公司将于 2027 年 6 月 30 日起免费加装过电流保护装置，并检查、必要时维修或更换相关部件，以消除隐患。
 
-rss · BBC News · 12月30日 18:02
+rss · IT之家 · 12月31日 09:50
 
-**标签**: `#Snapchat`, `#儿童网络安全`, `#平台监管`
+**「缺陷成因与行业背景」** 华晨宝马汽车有限公司与宝马（中国）汽车贸易有限公司依据《缺陷汽车产品召回管理条例》及其实施办法，向国家市场监督管理总局备案召回计划。问题集中在 400W 电动冷却液泵连接器：其材质及设计可能导致连接器壳体在长期使用后脆化开裂，密封性下降，使水汽进入泵体并引发电气短路，极端情况下局部过热可能增加车辆起火风险。外部报道还称，宝马在其他市场也曾因电动冷却液泵连接器受潮短路和起火风险实施大规模召回，有报道提及超过 72 万辆，另有报道称全球超过 180 万辆并涉及 N20、N26 汽油发动机；但现有材料未载明这些报道的发布时间、市场和完整车型范围，不能确认其与本次召回是否为同一批次。
+
+**「召回范围与实施安排」** 本次召回分为两批：编号 S2026M0157V 涉及 2011 年 1 月 19 日至 2017 年 4 月 14 日生产的部分国产 3 系、5 系、X1，共 499555 辆；编号 S2026M0158V 涉及 2011 年 8 月 17 日至 2019 年 5 月 15 日生产的部分进口 3 系、4 系、5 系、X1、X3、X4、X5、X6、Z4，共 188397 辆。两批车辆均自 2027 年 6 月 30 日起实施召回，免费加装 400W 电动冷却液泵线路的过电流保护装置，并检查相关零部件，必要时维修或更换。报道日期为 2026 年 12 月 31 日，距实施日期约半年；官方备案材料未披露已发生事故数量、故障率或具体起火案例，因此隐患的实际发生规模尚无法从现有信息判断。
+
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://karlobag.eu/en/technology/bmw-recalls-more-than-1-8-million-cars-worldwide-over-fire-risk-linked-to-electr-fj47o/">BMW recalls 1.8 million cars over potential fire risk</a></li>
+<li><a href="https://www.doralsautorepair.com/bmw-recalls-over-720-000-vehicles-due-to-water-pump-connector-fire-risk">BMW Recalls Over 720, 000 Vehicles Due to Water Pump Connector ...</a></li>
+<li><a href="https://36kr.com/newsflashes/4135964445288201?f=rss">华晨宝马汽车有限公司、宝马（中国）汽车贸易有限公司召回部分国产及进口汽车</a></li>
+
+</ul>
+</details>
+
+**标签**: `#汽车召回`, `#宝马`, `#安全隐患`
 
 ---
 
 <a id="item-consumer-3"></a>
-### [ReconX 称逾 2000 网站植入 iPhone 攻击工具](https://reconx.io/research/darksword-iphone-hack-infected-websites)
+### [ReconX 称逾 2000 个网站植入 iPhone 零点击攻击工具](https://reconx.io/research/darksword-iphone-hack-infected-websites)
 
-ReconX 称截至 12 月 30 日，逾 2000 个网站被植入 DarkSword、Coruna 等 iPhone 无点击攻击工具，500 多个属公共机构、银行、学校、医院、企业和媒体；iOS 18.4 至 18.7.2 设备可被读取信息、密码和加密钱包，攻击者还针对 iOS 26。上述说法来自单一公司，尚待独立验证。
+ReconX 称，截至 12 月 30 日，逾 2000 个网站被发现植入 DarkSword、Coruna 等 iPhone 攻击工具，其中 500 多个属于公共机构、银行、学校、医院、企业和媒体。用户无需点击或下载，打开感染网页即可被入侵；iOS 18.4 至 18.7.2 会遭 DarkSword 攻击，攻击者可读取信息、已存密码和加密钱包。ReconX 还称攻击者正针对 iOS 26，并曾在 26.0.0 上成功。
 
 telegram · zaihuapd · 12月31日 07:55
 
-**标签**: `#iPhone安全`, `#漏洞利用`, `#iOS`
+**「先前报告与攻击机制」** 在 ReconX 报告前，Kaspersky 于 12 月 21 日称发现利用 Coruna 和 DarkSword 的攻击活动，目标包括加密货币钱包和个人数据，并成功劫持部分受害者的 Instagram 和 Telegram 账号；脆弱设备只要加载恶意网页内容即可触发感染（tool-2-3）。Lifehacker 于 12 月 11 日报道称，攻击者通过 Optimizely 向访问 BBC、CNN 和 Zoom 等站点的 iPhone 用户投放这两套工具（tool-2-1）。这些工具不依赖用户点击，因此被污染的广告或第三方脚本即可使访问者暴露。
+
+**「影响与证据边界」** 直接受影响的是使用 iOS 18.4 至 18.7.2 的设备，以及 ReconX 所称曾在 iOS 26.0.0 上被成功攻击的目标；由于无需交互，访问被植入页面即可暴露信息、已存密码和加密钱包，访问相关公共机构、银行、学校、医院、企业和媒体网站的用户也处于风险中。上述规模和影响来自 ReconX 及此前安全厂商的陈述，报告未公布完整网站名单，也未说明苹果是否已修复相关路径，因而不能据此确定所有列出的版本仍可被利用，或攻击是否必然成功。
+
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://lifehacker.com/tech/these-popular-websites-may-have-infected-your-iphone">If You Visited Any of These Popular Websites Last Month, Your ...</a></li>
+<li><a href="https://www.kaspersky.com/about/press-releases/kaspersky-uncovers-iphone-attacks-using-coruna-and-darksword-to-steal-cryptocurrency-and-hijack-instagram-and-telegram-accounts">Kaspersky uncovers iPhone attacks using Coruna and DarkSword ...</a></li>
+
+</ul>
+</details>
+
+**标签**: `#iPhone安全`, `#零点击攻击`, `#iOS`
+
+---
+
+<a id="item-consumer-4"></a>
+### [一汽丰田召回部分 bZ3 纯电动汽车](https://36kr.com/newsflashes/4135961661286150?f=rss)
+
+一汽丰田依据缺陷汽车产品召回管理规定，向国家市场监督管理总局备案两项 bZ3 纯电动汽车召回计划，均自即日起实施。第一项涉及 2023 年 2 月 27 日至 2025 年 6 月 4 日生产的 88896 辆，因喇叭接地路径设计不足可能导致喇叭无法鸣响；第二项涉及 2023 年 2 月 27 日至 2024 年 7 月 18 日生产的 57959 辆，因驱动电机线束压接部设计不合理，长期可能腐蚀断线并致动力中断。公司将免费更换相关部件以消除隐患。
+
+rss · 36氪 · 12月31日 09:57
+
+**「备案背景与缺陷机理」** 此次召回依据《缺陷汽车产品召回管理条例》及其实施办法向国家市场监督管理总局备案。第一项缺陷的机理是转向管柱轴承内部可能因电化学反应产生氧化物，阻碍喇叭接地回路导通；第二项则是轮胎卷起的水可能飞溅并积存在驱动电机线束压接部，长期使用后导致电线腐蚀断线。部分媒体将两项召回数量相加报道为 146855 辆，但两项生产日期范围存在重叠，所给材料未说明涉及车辆集合是否重叠，因此不能据此确认不重复的受影响车辆总数。
+
+**「影响与处置」** 受影响车辆的车主需关注相应生产日期范围：喇叭接地缺陷可能在紧急情况下使车辆无法向周边车辆或行人发出警示；电机线束缺陷在极端情况下可能造成行驶中动力中断。一汽丰田将为第一项召回车辆免费更换含喇叭接地线束的方向盘衬垫，为第二项车辆免费更换改进后的驱动电机线束。所给材料未披露实际故障或事故案例、召回实施进度及完成情况，隐患排查效果仍有待后续信息验证。
+
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://www.tmtpost.com/nictation/8259603.html">一汽丰田召回部分bZ3纯电动汽车，共计146855辆</a></li>
+<li><a href="https://news.qq.com/rain/a/20261231A0CNJE00">一汽丰田汽车有限公司召回部分bZ3纯电动汽车，共计146855辆</a></li>
+<li><a href="https://www.163.com/dy/article/LFGCSOR80534A4SC.html">一汽丰田汽车有限公司召回部分bZ3纯电动汽车，共计146855辆|线束|电机...</a></li>
+<li><a href="https://www.ithome.com/1/050/555.htm">喇叭无法正常鸣响、驱动电机线束存隐患，一汽丰田召回近 9 万辆 bZ3 纯电动汽车</a></li>
+
+</ul>
+</details>
+
+**标签**: `#汽车召回`, `#一汽丰田`, `#bZ3`
+
+---
+
+<a id="item-consumer-5"></a>
+### [nv-uefi-unlocker：UEFI 阶段解锁 NVIDIA 计算单元](https://github.com/physicsdolphin/nv-uefi-unlocker)
+
+开源 nv-uefi-unlocker 在 UEFI 阶段解锁 RTX 20/30/40 及 GTX 16 的 SM/TPC 与 Tensor 半速限制，无需刷 VBIOS，断电复原；需关 Secure Boot 或自签证书。RTX 40 仅系统内 OVR 切口，受功耗墙与物理熔断限制。
+
+rss · GitHub Trending - Daily · 12月31日 07:40
+
+**标签**: `#GPU`, `#硬件解锁`, `#开源`
+
+---
+
+<a id="item-consumer-6"></a>
+### [福特、林肯在华召回 19598 辆汽车：存动力中断风险](https://www.ithome.com/1/050/549.htm)
+
+福特、长安福特备案三类召回，涉及 F-150、领航员、飞行家、蒙迪欧、探险者、锐界 L、林肯 Z、冒险家、航海家，共 19598 辆。隐患为 PCM 软件致低压燃油泵供油不足、EGR 阀头焊接不足脱落、混动行驶中误入空挡，极端情况可致动力中断。前两类即日起，混动类自 2027 年 1 月 31 日起，均免费升级软件或换阀。
+
+rss · IT之家 · 12月31日 09:50
+
+**标签**: `#汽车召回`, `#福特`, `#动力中断`
+
+---
+
+## Everyday Life
+
+<a id="item-life-1"></a>
+### [国际航协充电宝新规明日生效：超 100Wh 禁带、每人限两个](https://www.ithome.com/1/050/447.htm)
+
+国际航协 2027 年版危险品规则 1 月 1 日生效，旅客与机组不得携带超 100Wh 充电宝，每人最多两个，飞行中禁用充放电。中国民航局征求意见稿拟限带两个、禁托运及机上使用，但仍保留 100—160Wh 经航司批准携带，新国标执行日期未定。
+
+rss · IT之家 · 12月31日 08:58
+
+**标签**: `#充电宝`, `#航空安全`, `#出行新规`
 
 ---
 
 ## China
 
 <a id="item-domestic-1"></a>
-### [中国消费税改革：税基承压下的谨慎一步](https://www.economist.com/leaders/2026/12/30/taxing-is-hard-even-in-china)
+### [工信部 NVDB 警示防范篡改银企直联支付指令盗转资金](https://www.ithome.com/1/050/384.htm)
 
-《经济学人》指出，中国地方政府依赖的土地出让收入崩塌、税基疲弱，2027 年 1 月 1 日生效的消费税调整仅把许多商品的征收环节移至零售商，收入仍归中央，未增税目，烟酒未动；文章认为改革虽可渐进铺路，却显迟疑，根源在于中央不愿向地方放权，也担心向民众加税会引发政治追问。
+工业和信息化部网络安全威胁和漏洞信息共享平台（NVDB）12 月 31 日发布风险提示，称监测到攻击者借助人工智能等攻击工具，利用公网暴露的办公、财务、银企直联系统及基础软件高危漏洞，以及 API 无认证或弱鉴权缺陷，伪造付款指令并经银企直联通道盗转企业、机构资金。NVDB 建议全面修复漏洞、强化 API 鉴权与限流，并收敛互联网暴露面。
 
-rss · The Economist · Leaders · 12月30日 11:56
+rss · IT之家 · 12月31日 07:30
 
-**标签**: `#中国税制`, `#地方财政`, `#消费税`
+**「背景与攻击路径」** 根据本次风险提示，攻击路径同时涉及暴露系统的高危漏洞和接口鉴权薄弱：攻击者利用这些缺陷伪造付款指令，再通过银企直联通道转移资金，因此排查范围覆盖办公系统、财务系统、银企直联系统以及 Windows 等基础软件。此前已有相关安全事件报道：据归档摘要，财新报道称 50 多家第三方支付机构银企直联端口及结算账户遭入侵，个别企业被盗数百万元，最近一波攻击发生在 12 月 24 日夜间；公安部刑侦局 12 月 29 日也警告黑客借 AI 扫描企业 OA、ERP 并伪造付款指令。上述均为历史摘要转述，并非 NVDB 本次通报的独立确认，其与本次提示的具体关联尚不能由现有材料确定。
+
+**「影响与处置」** 风险敞口涉及接入银企直联的企业和机构，以及其办公、财务和支付相关系统；一旦支付指令被伪造，可能造成直接资金损失。NVDB 建议及时修复漏洞并更新产品版本，排查银企直联相关 API 的鉴权和认证机制，确保使用强口令并定期轮换，同时可增加接口限流、非工作时段停用等策略；对公网暴露面，应坚持非必要不直连，或采用 VPN、限制源 IP 地址等措施。现有材料未提供受害单位数量、损失金额、漏洞编号或受影响产品版本，无法据此评估具体机构的个案风险。
+
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://finance.caixin.com/2026-12-26/102519369.html">2026-12-28 — 黑客借 AI 入侵 50 多家支付机构银企直联账户</a></li>
+<li><a href="https://www.ithome.com/1/049/169.htm">2026-12-29 — 公安部刑侦局警示：银企直联遭 AI 攻击</a></li>
+
+</ul>
+</details>
+
+**标签**: `#网络安全`, `#银企直联`, `#工信部`
 
 ---
 
 <a id="item-domestic-2"></a>
-### [三部金融领域重要法律完成制定修改](https://h.xinhuaxmt.com/vh512/app/13445191)
+### [造车内卷调查：速度挤压测试与品控](https://www.infzm.com/contents/348391)
 
-十四届全国人大常委会第二十六次会议 12 月 31 日表决通过金融法、新修订的银行业监督管理法和修改中国人民银行法的决定，均自 2027 年 4 月 1 日起施行。金融法被定位为金融法律体系的统领性基础法律；银行业监督管理法强化穿透式监管和金融消费者权益保护；修改央行法旨在完善中央银行制度、健全宏观审慎制度框架。
-
-rss · 新华社 · 要闻 · 12月31日 07:07
-
-**标签**: `#金融法`, `#金融监管`, `#立法`
-
----
-
-<a id="item-domestic-3"></a>
-### [新能源车“速成”之忧：研发压缩与验证缩水](https://www.infzm.com/contents/348391)
-
-《南方人物周刊》采访工程师与车商称，车企为抢速度压缩造型周期、软模和实车路试，部分车型带缺陷上市后靠 OTA 修补，二手车贬值加快。力基咨询称，截至 2026 年 5 月，23 家破产或停摆车企留下约 85 万辆“孤儿车”。2026 年 10 月，工信部等四部门要求“两冬一夏”验证、里程不低于 3 万公里，业界认为落实仍难。
+南方人物周刊调查显示，新能源车企为抢速度压缩设计、测试与品控，实车路试被实验室仿真替代，部分新车带问题上市并由 OTA 修补。2026 年 10 月，工信部等四部门要求“两冬一夏”验证、试验里程不低于 3 万公里；有员工称总工期虽延长，压力仍向设计与测试环节传导。
 
 rss · 南方周末 · 12月31日 03:00
 
-**标签**: `#新能源汽车`, `#产业内卷`, `#质量安全`
+**标签**: `#新能源汽车`, `#产业调查`, `#中国制造`
 
 ---
 
 ## World
 
 <a id="item-world-1"></a>
-### [特朗普签署法案，至少禁售中国汽车至 2042 年](https://www.reuters.com/world/us/trump-signs-legislation-ban-chinese-cars-through-least-2042-2026-12-31/)
+### [英国电网承压：成本飙升与停电担忧](https://www.bbc.com/news/articles/cwz0kze7zxjmo)
 
-美国总统特朗普于 2026 年 12 月 30 日签署国会通过的《联网汽车安全法案》，以国家安全和就业为由，禁止与中国有关联的汽车及车联网软硬件在美进口、制造和销售，禁令至少持续至 2042 年，商务部可无限期延长；针对中国重型卡车和巴士的禁令须在 2032 年前生效。法案还规定民事罚款，中方表示强烈不满和坚决反对。
+BBC 调查指出，6 月 23 日法国高温推高电价，英国由进口转为出口，部分系统约束被突破；NESO 称频率仍在法定范围，该事件促使其首席执行官斯莱 12 月初辞职。电网平衡成本已从 2018/19 年度约 12 亿英镑增至上一财年 31 亿英镑，占典型限价电费 4.3%，预测短板与输电瓶颈仍存。
 
-rss · Reuters World · 12月31日 08:29
+rss · BBC News · 12月31日 00:07
 
-**「背景」** 该法案由共和党与民主党共同支持，12 月 17 日获国会通过，12 月 30 日由特朗普签署。BBC 指出，美国此前已对中国汽车征收高关税，实质上使其难以进入美国市场；议员仍以国家安全和就业担忧推动立法，将限制写入法律并覆盖车联网技术。法案同时适用于朝鲜、伊朗和俄罗斯车辆，但中国汽车产业规模远大于这些国家。中国驻美使馆在法案通过时已表示反对，称其违反市场经济和公平竞争原则。
-
-**「影响」** 禁令将把中国汽车及车联网软硬件企业挡在全球利润最高的美国市场之外至少一代人时间，并把限制从乘用车扩展至重型卡车和巴士；商务部可无限期延长，使企业难以按 2032 年或 2042 年后的时间表规划重返美国。由于既有高关税已实质阻断中国乘用车进口，直接贸易损失可能有限，但法案将限制法律化并覆盖软件硬件，长期约束更强。中国外交部发言人毛宁 12 月 31 日回应称，美方泛化国家安全概念、将经贸问题政治化武器化，损害美国消费者和产业发展、破坏全球供应链，中方强烈不满并坚决反对，将维护自身正当权益。报道未披露罚款金额、实施细则及合规豁免范围，实际执法影响仍待观察。
-
-<details><summary>参考链接</summary>
-<ul>
-<li><a href="https://www.bbc.com/news/articles/cr622xg3x9z9o">Trump signs legislation to ban Chinese cars from US market</a></li>
-<li><a href="https://m.thepaper.cn/newsDetail_forward_34823734">美相关法案将禁止中国汽车在美销售，外交部：强烈不满，坚决反对</a></li>
-<li><a href="https://h.xinhuaxmt.com/vh512/app/13445241">外交部：中方对美方有关法案强烈不满、坚决反对</a></li>
-
-</ul>
-</details>
-
-**标签**: `#中美贸易`, `#汽车产业`, `#出口管制`
+**标签**: `#英国能源`, `#电网安全`, `#能源市场`
 
 ---
 
 <a id="item-world-2"></a>
-### [伊朗官媒称七艘油轮在霍尔木兹海峡触雷起火](https://www.zaobao.com/news/world/story20261231-10230352)
+### [《经济学人》：贫困国家不再受困能源短缺](https://www.economist.com/leaders/2026/12/30/poor-countries-are-no-longer-starved-of-energy)
 
-伊朗官媒 12 月 31 日引述军方称，自 12 月 30 日晚 11 时 30 分以来，七艘油轮在霍尔木兹海峡触雷起火。路透社无法独立核实，美方此前否认类似说法。美媒报道，特朗普正考虑重新对伊朗发动大规模军事打击以迫使其谈判；高层 12 月 30 日曾在海湖庄园讨论选项，但特朗普尚未作出最终决定，具体规模和时机不明。
+《经济学人》称，去年 2 月美以打击伊朗推高能源价格，孟加拉国、埃及、菲律宾等限电限油，但穷国未重演经济崩溃；世界银行预计 2026 年除中国外发展中国家 GDP 增长 3.2%。中国使光伏和电池成本大降，带动南亚、撒哈拉以南非洲分布式能源投资；但高固定成本、融资变贵及电网成本分摊仍是障碍。
 
-rss · 联合早报 · 最新国际 · 12月31日 07:16
+rss · The Economist · Leaders · 12月30日 13:58
 
-**「背景」** 围绕霍尔木兹海峡商船触雷的指控已持续数周。检索到的更早报道显示，伊朗革命卫队 12 月 2 日称两艘油轮触雷，12 月 29 日又称三艘油轮在“未经许可航线”触雷，12 月 30 日伊朗国家广播公司称 24 小时内第六艘油轮触雷；这些均为伊方单方说法，尚无独立核实。本次报道还指出，美军 12 月 28 日称摧毁一艘疑似在海峡布设水雷的伊朗海上无人艇；12 月早前，美国中央司令部否认了革命卫队关于五艘油轮触雷的说法，并称主要通行航道已于 2026 年早前完成扫雷。
-
-**「影响」** 若伊朗说法得到证实，这可能构成近期霍尔木兹海峡商船遇袭指控中的显著升级，直接关系油轮船员安全、航运公司航线选择、保险成本及海湾能源出口稳定。但路透社无法核实，外界尚不能确认涉事船舶身份、船籍、货物、伤亡、是否确为水雷以及责任归属，对供应中断和市场影响的判断只能停留在风险层面。同时，《纽约时报》和 Axios 称特朗普正认真考虑大规模打击伊朗，但尚未决定且此前多次收手；政策不确定性会放大航运与地区安全风险，具体规模与时机仍不清楚。
-
-<details><summary>参考链接</summary>
-<ul>
-<li><a href="https://h.xinhuaxmt.com/vh512/app/13441646">2026-12-29 — 伊朗革命卫队称 3 艘油轮在霍尔木兹海峡触雷</a></li>
-<li><a href="https://www.presstv.co.uk/Detail/2026/12/29/784330/irgc-navy-challenges-us-over-strait-of-hormuz-control-cites-tanker-explosions">Three tankers hit sea mines in Strait of Hormuz ; IRGC Navy...</a></li>
-<li><a href="https://english.alarabiya.net/News/middle-east/2026/12/02/iran-s-irgc-says-two-oil-tankers-hit-sea-mines-in-strait-of-hormuz">Iran says tanker catches fire after hitting sea mine in Strait of Hormuz</a></li>
-<li><a href="https://www.aljazeera.com/news/liveblog/2026/12/30/iran-war-live-trump-says-tehran-desperate-for-deal-yemen-fighting-rages">Iran war updates: Houthis bomb Jazan, dozens wounded... | Al Jazeera</a></li>
-
-</ul>
-</details>
-
-**标签**: `#能源安全`, `#霍尔木兹海峡`, `#伊朗`
+**标签**: `#能源转型`, `#发展中国家`, `#太阳能`
 
 ---
 
 <a id="item-world-3"></a>
-### [意大利称近三个月网络攻击超去年同期 10 倍，归因于 AI 智能体](https://www.ithome.com/1/050/387.htm)
+### [路透：特朗普对古巴动武开启新阶段，但缺乏明确收场方案](https://www.reuters.com/world/us/trumps-cuba-strikes-open-new-chapter-with-no-clear-endgame-2026-12-31/)
 
-意大利总理梅洛尼办公室称，10 月 1 日至 12 月 28 日记录 1422 起网络安全事件，去年同期 137 起，漏洞利用占比由 7.1%升至 60.6%，政府归因于 AI 智能体。
+路透 12 月 31 日分析称，特朗普宣布对古巴军事行动“第一阶段”仅是开始，但华盛顿尚无迫使哈瓦那政治变革的明确后续方案。古巴拒绝就政治制度谈判，美方则面临升级冲突或接受哈瓦那政权存续的两难，鲁比奥的政治考量亦加剧不确定性。
 
-rss · IT之家 · 12月31日 07:32
+rss · Reuters World · 12月31日 08:33
 
-**标签**: `#网络安全`, `#AI智能体`, `#意大利`
-
----
-
-<a id="item-world-4"></a>
-### [克什米尔村庄遭雪崩掩埋，恐约 60 人遇难](https://www.bbc.com/news/articles/cwlyy8dexke3o)
-
-2026 年 12 月 31 日凌晨，印控克什米尔古雷兹谷 GG 谢赫村遭雪崩掩埋多户房屋。首席部长阿卜杜拉称死亡人数未确认，初步迹象显示可能约 60 人；国家灾害响应部队正赶赴救援。此前连日强降雪已致当地至少 25 人死亡，并切断救援通道。
-
-rss · BBC News · 12月31日 09:06
-
-<details><summary>参考链接</summary>
-<ul>
-<li><a href="https://www.reuters.com/business/environment/dozens-feared-buried-under-avalanche-indian-kashmir-official-says-2026-12-31/">Around 60 feared killed in avalanche in Indian Kashmir, official says</a></li>
-<li><a href="https://www.zaobao.com/news/world/story20261231-10230880">印控克什米尔发生雪崩 恐至少60人罹难</a></li>
-
-</ul>
-</details>
-
-**标签**: `#雪崩`, `#克什米尔`, `#自然灾害`
-
----
-
-<a id="item-world-5"></a>
-### [成本上涨与停电担忧：英国保供之战内幕](https://www.bbc.com/news/articles/cwz0kze7zxjmo)
-
-英国广播公司调查显示，6 月 23 日高温下，NESO 因法国电价飙升由进口转为出口约六分之一需求的电力，内部报告称系统约束被突破、安全性受损，NESO 则称属初步记录且频率未超限。此事被视为 NESO 首席执行官 12 月辞职的背景之一，平衡成本已从 2018/19 年度约 12 亿英镑增至上年 31 亿英镑。
-
-rss · BBC News · 12月31日 00:07
-
-**标签**: `#能源安全`, `#英国电网`, `#电力市场`
+**标签**: `#古巴`, `#美国军事行动`, `#地缘政治`
 
 ---
 {% endraw %}
