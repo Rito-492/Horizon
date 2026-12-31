@@ -1,0 +1,599 @@
+{
+  "schema_version": 1,
+  "date": "2027-01-01",
+  "edition": "am",
+  "language": "zh",
+  "run": {
+    "generated_at": "2026-12-31T21:31:49.525969+00:00",
+    "candidates": 300,
+    "analysis_failures": 0,
+    "by_section": {
+      "ai": 52,
+      "world": 48,
+      "software": 26,
+      "consumer": 53,
+      "life": 52,
+      "domestic": 69
+    },
+    "passed_by_section": {
+      "ai": 46,
+      "world": 39,
+      "software": 24,
+      "consumer": 34,
+      "domestic": 42,
+      "life": 21
+    },
+    "attempted_by_section": {
+      "world": 2,
+      "software": 3,
+      "consumer": 3,
+      "ai": 7,
+      "domestic": 2,
+      "life": 3
+    },
+    "passed": 206,
+    "deduplicated": 40,
+    "attempted": 20,
+    "failed": 0,
+    "collectors": [
+      {
+        "name": "GitHub",
+        "status": "empty",
+        "fetched": 0
+      },
+      {
+        "name": "Hacker News",
+        "status": "success",
+        "fetched": 23
+      },
+      {
+        "name": "RSS Feeds",
+        "status": "success",
+        "fetched": 268
+      },
+      {
+        "name": "Reddit",
+        "status": "failure",
+        "fetched": 0
+      },
+      {
+        "name": "Telegram",
+        "status": "success",
+        "fetched": 23
+      }
+    ]
+  },
+  "total": 314,
+  "selected": 20,
+  "items": [
+    {
+      "id": "fe426eab57b1b229c2f0767e",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-1",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "Gemini 3.8/3.6 Flash API 明日起恢复标准价",
+      "score": null,
+      "category": "tech-flash",
+      "tags": [
+        "Gemini API",
+        "AI成本",
+        "模型服务"
+      ],
+      "source_type": "rss",
+      "source": "IT之家",
+      "published_at": "2026-12-31T11:39:34+00:00",
+      "url": "https://www.ithome.com/1/050/618.htm",
+      "discussion_url": null,
+      "summary": "谷歌定价页显示，Gemini 3.8/3.6 Flash优惠将于2027年1月1日结束，标准档输入价由每百万词元0.75美元升至1.50美元，输出价由3.75美元升至7.50美元，缓存、批量及Priority档同步翻倍；Flash-Lite暂未列入调整。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "87c4d1d33e98656d1fd58138",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-2",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "华为Atlas 650E优化DeepSeek-V4.1-Flash：单卡解码超5000 tokens/s",
+      "score": null,
+      "category": "tech-flash",
+      "tags": [
+        "AI推理",
+        "升腾",
+        "vLLM-Ascend"
+      ],
+      "source_type": "rss",
+      "source": "IT之家",
+      "published_at": "2026-12-31T15:33:34+00:00",
+      "url": "https://www.ithome.com/1/050/668.htm",
+      "discussion_url": null,
+      "summary": "华为12月31日宣布Atlas 650E适配DeepInfer并优化DeepSeek-V4.1-Flash：TPOT≤20毫秒、KV Cache全命中时，双机16卡128K上下文单卡纯解码超5000 tokens/s，16K场景较上版增81.4%；测试用模拟负载和指定投机长度，实际性能或不同。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "6663a35fef52fa38e8a05e8d",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-3",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "SemiAnalysis 估算通用 DRAM 毛利率约 92%",
+      "score": null,
+      "category": "tech-flash",
+      "tags": [
+        "DRAM",
+        "HBM",
+        "AI基础设施"
+      ],
+      "source_type": "rss",
+      "source": "IT之家",
+      "published_at": "2026-12-31T14:53:10+00:00",
+      "url": "https://www.ithome.com/1/050/663.htm",
+      "discussion_url": null,
+      "summary": "IT之家报道，SemiAnalysis 在 12 月 30 日播客中估算，通用 DRAM 毛利率约 92%，服务器 DRAM 约 93%，HBM 约 80% 或以下。分析师称，即使通用 DRAM 价格腰斩，毛利率仍超 80%，并预计 2027 年底 DRAM 综合毛利率维持在 80% 以上。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "f6fc6ec2feadf84d7d8d91c3",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-4",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "改一词判定反转：Pangram文本检测被指脆弱",
+      "score": null,
+      "category": "tech-flash",
+      "tags": [
+        "AI文本检测",
+        "Pangram",
+        "AI安全"
+      ],
+      "source_type": "rss",
+      "source": "IT之家",
+      "published_at": "2026-12-31T12:59:32+00:00",
+      "url": "https://www.ithome.com/1/050/651.htm",
+      "discussion_url": null,
+      "summary": "12月31日消息，AI检测工具Pangram对一贴文仅将“Claude”改为“Chrome”，判定就从100%AI生成反转为100%人类撰写，换词或删逗号也能翻转。Anthropic员工奥斯曼尼12月29日致歉帖被误判为AI生成，CEO斯佩罗称将补充人类语料并承认其为“黑箱”；报道称其只宜作辅助。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "62d4466779c2399abdc2a31e",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-5",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "9502种语言的自复制程序实验",
+      "score": null,
+      "category": null,
+      "tags": [
+        "LLM编程",
+        "自复制",
+        "实验"
+      ],
+      "source_type": "hackernews",
+      "source": "ghuntley",
+      "published_at": "2026-12-31T13:55:13+00:00",
+      "url": "https://ghuntley.com/quine/",
+      "discussion_url": "https://news.ycombinator.com/item?id=51132740",
+      "summary": "作者报告让LLM在离线沙箱中以逐字节反馈为9502种语言生成自复制程序，并讨论能力边界。评论认可反馈闭环的作用，但质疑“覆盖所有现存语言”的说法，认为开发者身份与语言生态仍重要，且小众语法和测试依赖可能限制结果。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "e3cdf6043c59e6296788f024",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-6",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "2027年会是AI游戏元年吗？",
+      "score": null,
+      "category": "tech-report",
+      "tags": [
+        "AI编程",
+        "AI游戏开发",
+        "独立分析"
+      ],
+      "source_type": "rss",
+      "source": "36氪",
+      "published_at": "2026-12-31T09:11:49+00:00",
+      "url": "https://36kr.com/p/4135869922961152?f=rss",
+      "discussion_url": null,
+      "summary": "36氪回顾2026年多款AI游戏案例指出，AI能快速迭代并生成版本，但保留玩法乐趣仍需人做设计决策，“许愿式开发”尚不成熟，个人开发者也需权衡时间与订阅成本；文章更关注2027年是否真成AI游戏元年。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "777b29a7683e6bfafdb22027",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-7",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "AI资本这一年：从狂热到降温",
+      "score": null,
+      "category": "tech-report",
+      "tags": [
+        "AI投资",
+        "具身智能",
+        "行业周期"
+      ],
+      "source_type": "rss",
+      "source": "36氪",
+      "published_at": "2026-12-31T03:00:00+00:00",
+      "url": "https://36kr.com/p/4135521755801346?f=rss",
+      "discussion_url": null,
+      "summary": "36氪访谈投资人、FA与从业者，记录2026年AI和具身智能融资从年初狂热到年末降温：估值两月翻倍、投资决策压缩至一个月，世界模型接力融资，9月梅卡曼德上市破发及行业争议后共识消退，年底机构出手放缓，投资人更关注订单、ROI与估值回调。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "91d6009a7a60e376b570cd41",
+      "section": "software",
+      "reading": "deep",
+      "anchor": "item-software-1",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "美五部门点名四类加密算法，P-256进入弃用阶段",
+      "score": null,
+      "category": "tech-flash",
+      "tags": [
+        "后量子密码",
+        "加密算法",
+        "安全迁移"
+      ],
+      "source_type": "rss",
+      "source": "IT之家",
+      "published_at": "2026-12-31T12:19:14+00:00",
+      "url": "https://www.ithome.com/1/050/635.htm",
+      "discussion_url": null,
+      "summary": "美国NSA、ODNI、ONCD、CISA与NIST于2026年12月30日联合点名DSA、已弃用Diffie-Hellman群、配对型椭圆曲线及除P-384/P-521外的素域椭圆曲线，要求加速迁移至后量子密码。NIST同步将P-256、Ed25519等小于384位ECC列为“已弃用”，规定2027年12月31日后禁用（仅保留受限验签与密钥重算），并计划2032年底后全面禁用量子易感公钥算法。",
+      "sections": [
+        {
+          "title": "背景",
+          "content": "在12月2日的初步警告中，NSA尚未点名具体算法，只称前沿AI实验室的数学进展构成“重大威胁”；当时谷歌和Mozilla已宣布逐步弃用源自P-256的算法。外部报道指出，12月2日多部门表态仍称相关进展不构成即时、广泛威胁，且未说明攻击实用性或已有利用[tool-2-1]。此前行业已有提前迁移动向：微软把关键产品迁移至混合经典/后量子密码的目标从2029年底提前到2027年底[tool-1-2]，OpenSSH 10.7也将默认密钥类型改为ECDSA P-384[tool-1-3]。此次修订时间表取代SP 800-131A和NIST IR 8547旧指南，并按风险要求立即处理DSA、已弃用DH群与配对型ECC。"
+        },
+        {
+          "title": "影响",
+          "content": "美国国家安全系统业主需迁移至CNSA 2.0，过渡期可用CNSA 1.0；使用最高风险三类算法者应立即更新配置或采取补偿性控制。P-256支撑网站流量、在线交易、即时消息、数字身份和生物识别护照，NIST将小于384位ECC立即列为已弃用并在2027年底后禁用（仅保留受限验签和密钥重算），意味着证书、协议栈、签名与密钥管理需提前清点替换；资源有限的小机构是官方优先明确升级顺序的对象。按新时间表，RSA及P-384及以上曲线将在2028年底后列为已弃用，2032年底后计划全面禁用量子易感公钥算法。限制在于，高级官员称威胁自12月2日以来并未加剧，此次只是补充信息以排优先级；鲁汶大学教授普雷尼尔评价称，近期发现远不足以实际攻破P-256，但显示密码破译正在加速。"
+        }
+      ],
+      "references": [
+        {
+          "title": "2026-12-20 — 微软混合密码迁移目标提前至 2027 年底",
+          "url": "https://www.ithome.com/1/044/787.htm"
+        },
+        {
+          "title": "2026-12-28 — OpenSSH 10.7 发布：大量修复与默认密钥类型变更",
+          "url": "https://www.openssh.org/releasenotes.html"
+        },
+        {
+          "title": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman...",
+          "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/"
+        }
+      ]
+    },
+    {
+      "id": "c5e05b31cc7b8771d924646d",
+      "section": "software",
+      "reading": "focus",
+      "anchor": "item-software-2",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "Anchorsort：简洁的稳定原地排序算法",
+      "score": null,
+      "category": null,
+      "tags": [
+        "算法",
+        "排序",
+        "软件工程"
+      ],
+      "source_type": "hackernews",
+      "source": "frabjoused",
+      "published_at": "2026-12-31T19:20:25+00:00",
+      "url": "https://orlp.net/blog/anchorsort/",
+      "discussion_url": "https://news.ycombinator.com/item?id=51137522",
+      "summary": "博客提出 Anchorsort，一种简单、稳定、原地且 O(n log n) 的排序算法，并配有可视化说明。评论者称赞其可理解性与动画，但更关心实际性能：有人引用博客称它不追求运行速度，也有人以 Go 稳定排序为参照，担忧锚点二分搜索和远距离块交换的常数开销会使其慢于使用临时缓冲区的归并排序。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "3fc4f42d193f47fb63db848e",
+      "section": "software",
+      "reading": "focus",
+      "anchor": "item-software-3",
+      "profile": "tech-news",
+      "group": "Code & Open Source",
+      "title": "Performance Prompts：提示词驱动的AI性能分析",
+      "score": null,
+      "category": null,
+      "tags": [
+        "AI编程",
+        "性能分析",
+        "系统工程"
+      ],
+      "source_type": "hackernews",
+      "source": "mfrw",
+      "published_at": "2026-12-31T12:15:39+00:00",
+      "url": "https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html",
+      "discussion_url": "https://news.ycombinator.com/item?id=51131787",
+      "summary": "Brendan Gregg 撰文谈用提示词引导 AI 做性能分析（原文本帖未提供）。HN 评论认为泛泛让 LLM 剖析效果不佳，需提供正确数据并关注重构；批评“找 10 个优化点”会催生凑数项，也有人提到应结合 BPF/DTrace 与观测数据。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "0481aefa3df1377f5714ffb3",
+      "section": "consumer",
+      "reading": "deep",
+      "anchor": "item-consumer-1",
+      "profile": "tech-news",
+      "group": "Consumer Tech",
+      "title": "及时更新iPhone以防范“d0wnp0ur”iOS漏洞利用",
+      "score": null,
+      "category": "apple",
+      "tags": [
+        "iOS安全",
+        "漏洞利用",
+        "系统更新"
+      ],
+      "source_type": "rss",
+      "source": "MacRumors",
+      "published_at": "2026-12-31T17:16:37+00:00",
+      "url": "https://www.macrumors.com/2026/12/31/why-should-update-iphone-before-new-year/",
+      "discussion_url": null,
+      "summary": "iVerify与Report URI称，未知团伙正快速迭代整合两个iOS漏洞的“d0wnp0ur”利用代码，借由被入侵网站传播；一旦成功，可能窃取登录数据并绕过密码或两步验证。该利用仍不稳定，但未安装修复更新的设备存在风险，估计约3.5亿部iPhone可能尚未更新至iOS 27.3。",
+      "sections": [
+        {
+          "title": "背景与机制",
+          "content": "MacRumors援引路透社当日报道称，iVerify与浏览器安全公司Report URI发现，身份不明的团伙正在测试并改进由两个近期发现的iOS漏洞组成的利用包“d0wnp0ur”。攻击通过被入侵网站投递，用户无需下载或点击特定链接；若成功，可外泄登录数据，并可能让攻击者无需密码或双重验证即可登录账户。类似受侵网站曾用于11月的Optimizely事件。报道指出，公开利用代码在12月27日出现后约14小时，攻击者已将其用于实际网站，截至周三代码被修改433次，其中一小时达40次。Report URI建议至少升级至iOS 27.3或iPadOS 27.3，无法升级的旧款iPad则使用iPadOS 26.7.4。"
+        },
+        {
+          "title": "影响与应对",
+          "content": "影响集中在未更新至iOS 27.3等修复版本的iPhone，以及无法升级到iPadOS 27、需安装iPadOS 26.7.4的旧款iPad。报道称，iOS 27.3已修复核心Safari漏洞，iOS 27.3.1于12月21日发布并加入进一步安全修复；用户应在“设置→通用→软件更新”安装设备可用更新。iVerify估计多达3.5亿部、约占在用量三分之一的iPhone尚未更新至iOS 27.3，但这是估计值；报道同时称利用目前仍不可靠，所供材料无法核实实际成功率、受影响人数或是否已造成账户被盗。"
+        }
+      ],
+      "references": [
+        {
+          "title": "Hackers race to weaponise recently discovered iOS vulnerabilities...",
+          "url": "https://tribune.com.pk/story/2648321/hackers-race-to-weaponise-recently-discovered-ios-vulnerabilities-researchers-say"
+        },
+        {
+          "title": "Discovering d 0 wnp 0 ur : A New iOS 27 Exploit Kit in the Wild",
+          "url": "https://blog.report-uri.com/discovering-d0wnp0ur-a-new-ios-27-exploit-kit-in-the-wild/"
+        }
+      ]
+    },
+    {
+      "id": "c3188a82b7ca3693cf3a98d9",
+      "section": "consumer",
+      "reading": "focus",
+      "anchor": "item-consumer-2",
+      "profile": "tech-news",
+      "group": "Consumer Tech",
+      "title": "开发者发布Q-HEN，可为原版PS Portal刷入Android 15",
+      "score": null,
+      "category": "tech-flash",
+      "tags": [
+        "PS Portal",
+        "开源工具",
+        "Android"
+      ],
+      "source_type": "rss",
+      "source": "IT之家",
+      "published_at": "2026-12-31T12:00:22+00:00",
+      "url": "https://www.ithome.com/1/050/621.htm",
+      "discussion_url": null,
+      "summary": "2026年12月31日，TheFloW发布开源工具Q-HEN，解锁Bootloader可为原版PS Portal刷入Android 15 GSI，保留DualSense手柄、触控板和蓝牙音频功能。仅支持固件7.3.0及更早的CFI-Y1000等原版机型，128GB新版暂不支持；误改分区可能永久变砖。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "c1169a289311884888e4acac",
+      "section": "consumer",
+      "reading": "focus",
+      "anchor": "item-consumer-3",
+      "profile": "tech-news",
+      "group": "Consumer Tech",
+      "title": "荷兰法院裁定苹果无据将Rave标为恶意软件",
+      "score": null,
+      "category": "apple",
+      "tags": [
+        "Apple",
+        "应用商店",
+        "荷兰法院"
+      ],
+      "source_type": "rss",
+      "source": "MacRumors",
+      "published_at": "2026-12-31T13:24:42+00:00",
+      "url": "https://www.macrumors.com/2026/12/31/apple-blocked-app-malware-without-proof/",
+      "discussion_url": null,
+      "summary": "阿姆斯特丹地区法院12月4日裁定，苹果在无证据情况下告知荷兰Mac用户Rave含恶意软件属违法，责令删除通知并邮件更正，未执行将面临每日1万欧元、上限50万欧元罚款。法院称无权裁决恢复上架或替代商店公证；苹果否认指控，称因多次违规下架。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "84f9a4d55d3a91a7dd1562f4",
+      "section": "life",
+      "reading": "focus",
+      "anchor": "item-life-1",
+      "profile": "society",
+      "group": "Everyday Life",
+      "title": "英国研究称小麦、胡萝卜等关键营养素60年流失20%–50%",
+      "score": null,
+      "category": null,
+      "tags": [
+        "营养",
+        "农业",
+        "食品安全"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-31T10:00:00+00:00",
+      "url": "https://www.independent.co.uk/news/uk/home-news/vegetables-nutrition-carrots-soil-quality-decline-b3110058.html",
+      "discussion_url": null,
+      "summary": "英国Deep Science Ventures研究称，与60年前相比，谷物、面包、胡萝卜、苹果和豌豆的关键营养素减少20%–50%，需两倍果蔬才能获得同等钾、镁、铜等矿物质。研究归因于土壤退化与高产育种耕作；60年代以来谷物单产增215%，但新推面包小麦锌含量不足建议目标三分之一。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "6ba78a36d6f4c01d6e76d1bf",
+      "section": "life",
+      "reading": "focus",
+      "anchor": "item-life-2",
+      "profile": "tech-news",
+      "group": "Everyday Life",
+      "title": "3235辆国产沃尔沃EX30系列因头枕垫固定不足被召回",
+      "score": null,
+      "category": "tech-flash",
+      "tags": [
+        "汽车召回",
+        "沃尔沃EX30",
+        "行车安全"
+      ],
+      "source_type": "rss",
+      "source": "IT之家",
+      "published_at": "2026-12-31T09:56:14+00:00",
+      "url": "https://www.ithome.com/1/050/552.htm",
+      "discussion_url": null,
+      "summary": "浙江豪情汽车制造有限公司备案召回3235辆2024年4月12日至2025年12月12日生产的部分国产沃尔沃EX30和EX30CC纯电动汽车。部分车辆前排座椅头枕垫与座椅固定强度不足，高速且多方向碰撞时可能脱落，增加乘员受伤风险；沃尔沃授权经销商将为车辆头枕垫施涂双组分环氧胶，提高固定强度。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "e50930a7885a1a6360131d26",
+      "section": "life",
+      "reading": "focus",
+      "anchor": "item-life-3",
+      "profile": "tech-news",
+      "group": "Everyday Life",
+      "title": "奔驰扩大召回84331辆进口S级 前轮制动软管存隐患",
+      "score": null,
+      "category": "tech-flash",
+      "tags": [
+        "汽车召回",
+        "奔驰S级",
+        "制动安全"
+      ],
+      "source_type": "rss",
+      "source": "IT之家",
+      "published_at": "2026-12-31T09:51:14+00:00",
+      "url": "https://www.ithome.com/1/050/554.htm",
+      "discussion_url": null,
+      "summary": "国家市场监管总局信息显示，梅赛德斯-奔驰（中国）将自2027年2月24日起，扩大召回2022年3月24日至2024年11月28日生产的部分进口S级汽车，共84331辆。部分车辆前轮制动软管可能开裂并泄漏制动液，影响制动性能；经销商将免费更换改进后的软管。此次为2025年3月28日相关召回的扩大召回。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "d0b4e5072694576a924f57c5",
+      "section": "domestic",
+      "reading": "focus",
+      "anchor": "item-domestic-1",
+      "profile": "tech-news",
+      "group": "China",
+      "title": "无人机20位唯一产品识别码国标2027年1月1日实施",
+      "score": null,
+      "category": "tech-flash",
+      "tags": [
+        "无人机",
+        "国家标准",
+        "监管"
+      ],
+      "source_type": "rss",
+      "source": "IT之家",
+      "published_at": "2026-12-31T10:21:33+00:00",
+      "url": "https://www.ithome.com/1/050/589.htm",
+      "discussion_url": null,
+      "summary": "民用无人驾驶航空器唯一产品识别码强制性国标自2027年1月1日起实施。标准规定20位识别码：制造商产品由4位制造商名称码、4位产品型号码和12位序列号组成，个人组装产品为固定码“DY00”加16位自动生成序列号；境内生产、销售、使用的无人机须登记备案，并规范包装与机体标识、存储及飞行中报送广播。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "75f56150ededc1e1fc6b9346",
+      "section": "domestic",
+      "reading": "focus",
+      "anchor": "item-domestic-2",
+      "profile": "society",
+      "group": "China",
+      "title": "深圳公积金新规：装修每套最高提取25万元，物业费每月最高550元",
+      "score": null,
+      "category": "domestic",
+      "tags": [
+        "住房公积金",
+        "深圳",
+        "民生政策"
+      ],
+      "source_type": "rss",
+      "source": "澎湃新闻 · 要闻",
+      "published_at": "2026-12-31T14:47:40+00:00",
+      "url": "https://m.thepaper.cn/newsDetail_forward_34827672",
+      "discussion_url": null,
+      "summary": "深圳12月31日发布公积金提取新规，自2027年1月11日起施行5年：装修每套每次最高提取25万元，多套房仅可申请一套、再次提取须间隔10年；物业费按实际支出每套每月最高550元。无房职工租房提取自2027年11月1日起两年内仍按申请当月缴存额80%执行，二手房购房提取须间隔12个月。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "c64e3d7cc752b3400f4b569f",
+      "section": "world",
+      "reading": "deep",
+      "anchor": "item-world-1",
+      "profile": "society",
+      "group": "World",
+      "title": "特朗普签署法案禁中国关联汽车在美销售至2042年",
+      "score": null,
+      "category": null,
+      "tags": [
+        "中美贸易",
+        "汽车产业",
+        "国家安全"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-31T07:18:00+00:00",
+      "url": "https://www.reuters.com/world/us/trump-signs-legislation-ban-chinese-cars-through-least-2042-2026-12-31/",
+      "discussion_url": null,
+      "summary": "据路透社12月31日报道，美国总统特朗普于12月30日签署国会通过的法案，以国家安全和就业为由，禁止与中国有关联的汽车及车联网软件、硬件在美进口、制造和销售；禁令至少持续至2042年。美国商务部可无限期延长禁令，针对中国重型卡车和巴士的禁令则须在2032年前生效，法案还要求对违规行为处以民事罚款。",
+      "sections": [
+        {
+          "title": "立法与执行安排",
+          "content": "法案先经美国国会通过，再由总统签署生效；报道列出的立法理由是国家安全与就业。执行层面，美国商务部掌握延长禁令的权力，违规行为可被处以民事罚款。现有报道未说明“与中国有关联”的认定标准、罚款上限、过渡安排及是否涉及已在美销售的车辆，这些都是评估实际影响所需但尚未披露的信息。"
+        },
+        {
+          "title": "影响与信息边界",
+          "content": "直接受影响的是与中国有关联的汽车制造商、车联网软硬件供应商，以及在美开展相关进口、制造或销售业务的企业；针对重型卡车和巴士的禁令最迟须在2032年前生效。禁令至少延续至2042年并可被无限期延长，意味着对美市场准入限制可能长期存在，相关企业面临合规与民事罚款风险。报道未提供受影响企业数量、市场规模、罚款额度或对中国汽车产业的销售影响估计，因此无法据现有信息量化后果。"
+        }
+      ],
+      "references": []
+    },
+    {
+      "id": "5a56b7fdb225b94f18cf184f",
+      "section": "world",
+      "reading": "focus",
+      "anchor": "item-world-2",
+      "profile": "society",
+      "group": "World",
+      "title": "情报评估：特朗普施压未动摇古巴政权",
+      "score": null,
+      "category": "world",
+      "tags": [
+        "古巴",
+        "美国情报",
+        "政权更迭"
+      ],
+      "source_type": "rss",
+      "source": "联合早报 · 最新国际",
+      "published_at": "2026-12-31T09:46:10+00:00",
+      "url": "https://www.zaobao.com/news/world/story20261231-10230359",
+      "discussion_url": null,
+      "summary": "美国情报机构近期评估认为，尽管特朗普政府加大对古巴的经济与军事施压并空袭哈瓦那海军设施，古巴政权仍稳固；多方认为缺乏可替代权力结构，单靠空袭难促政权更迭。",
+      "sections": [],
+      "references": []
+    }
+  ]
+}
