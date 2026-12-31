@@ -20,8 +20,13 @@ up to two places to new topics of the same grade. The morning target is 25
 and the evening target is 15. Failed summaries leave vacancies for the next
 eligible stories. The edition can be shorter when the queue runs out.
 
-Each rating request covers up to six uncached articles, sampling up to 6,000
-characters per article or 12,000 for tech blogs. Deduplication compares up to
+Each rating request covers up to six uncached articles, sampling up to 2,000
+characters per article or 6,000 for tech blogs. DeepSeek's official endpoint
+receives `thinking.type=disabled` for grading and deduplication only.
+Grades, within-grade highlights, recency and topic variety determine a shortlist
+of twice the edition target or all S items, whichever is larger. If it runs out,
+check another target-sized group against recent history and the stories already
+selected until full or exhausted. Deduplication compares up to
 20 active candidates with earlier titles and summaries and recent published
 headlines. Reports of one incident can be combined even when they disagree.
 Independent arguments and original investigations can stand on their own. Invalid comparisons trigger smaller retries. If retries fail,

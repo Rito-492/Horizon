@@ -10,6 +10,7 @@ from scripts.subscriptions import directory
 from src.models import Config, ContentItem, EditionAnalysis, RSSSourceConfig
 from src.orchestrator import HorizonOrchestrator, _deduplication_url_key
 from src.processing import editions
+from src.run_metrics import RunMetrics
 from src.storage.manager import StorageManager, read_config_data
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -279,7 +280,7 @@ def test_fills_slot_after_dedup_and_failed_summary(tmp_path, monkeypatch, slot, 
     digest = json.loads((tmp_path / "api/latest.json").read_text())
     run = digest["run"]
     assert digest["selected"] == limit
-    assert (run["passed"], run["deduplicated"], run["attempted"], run["failed"]) == (31, 29, limit + 1, 1)
+    assert (run["passed"], run["deduplicated"], run["attempted"], run["failed"]) == (31, min(31, 2 * limit) - 2, limit + 1, 1)
     assert run["attempted_by_section"] == {"world": limit + 1}
     stories = digest["items"]
     assert [i["reading"] for i in stories[:3]] == ["deep", "focus", "brief"]
@@ -301,11 +302,11 @@ def test_remaining_pool_exhausted_before_target(tmp_path):
     pool = asyncio.run(runner.filter_items(batch)).items
     assert len(pool) == 3
     runner.ai_client.complete.side_effect = [
-        '{"tool_requests": []}', deep_reply(),
+        '{"duplicates": []}', '{"tool_requests": []}', deep_reply(),
         '{"title":"Second","summary":"News."}',
         '{}', '{}',
     ]
-    attempted = asyncio.run(runner._fill_edition(pool, 25))
+    attempted, _ = asyncio.run(runner._fill_edition(pool, 25, (), RunMetrics()))
     assert len(attempted) == 3
     assert sum(bool(i.processing.artifacts) for i in attempted) == 2
     assert all(i.metadata["decision"].startswith("评级") for i in batch[-2:])
@@ -425,5 +426,54 @@ def test_long_blog_keeps_more_evidence_in_same_rating_request(tmp_path):
     runner.ai_client.complete.assert_awaited_once()
     prompts = json.loads(runner.ai_client.complete.call_args.kwargs["user"])
     assert "start" in prompts["i0"] and "end" in prompts["i0"]
-    assert 5000 < prompts["i0"].count("文") < 6000
-    assert stories[1].content in prompts["i1"]
+    assert 1800 < prompts["i0"].count("文") < 2000
+    assert 5800 < prompts["i1"].count("文") < 6000
+    assert "end" in prompts["i1"]
+
+
+def test_shortlist_refill_checks_selected_events_and_respects_highlights(tmp_path):
+    runner = HorizonOrchestrator(config(), StorageManager(str(tmp_path)))
+    runner.ai_client = AsyncMock()
+    pool = editions.graded([item(i, title=f"Article {i}") for i in range(8)])
+    pool[-1].processing.analysis.highlight = True
+    contexts = []
+
+    async def complete(system, user, **kwargs):
+        if "deduplication assistant" in system:
+            ctx = json.loads(user.split("Input follows.\n")[1])
+            contexts.append(ctx)
+            if len(contexts) == 1:
+                return '{"duplicates":[[0,1,2,3]]}'
+            return '{"duplicates":[],"published_matches":[[0,"P1"]]}'
+        return '{"title":"News","summary":"Complete."}'
+
+    runner.ai_client.complete = complete
+    metrics = RunMetrics()
+    ranked = asyncio.run(runner.filter_items(pool, topic_dedup=False, apply_balance=False))
+    attempted, count = asyncio.run(runner._fill_edition(ranked.items, 2, ("Yesterday",), metrics))
+    assert count == 2 and [x.id for x in attempted] == ["7", "4"]
+    assert [len(c["active"]) for c in contexts] == [4, 2]
+    assert "Article 7" in contexts[1]["published"]["P1"]
+    assert len(metrics.stages) == 2
+
+
+def test_all_s_reach_first_window_and_failed_summaries_do_not_block_reserve(tmp_path):
+    runner = HorizonOrchestrator(config(), StorageManager(str(tmp_path)))
+    runner.ai_client = AsyncMock()
+    pool = editions.graded([item(i, title=f"Story {i}", grade=g) for i, g in enumerate("SSSSSAA")])
+    contexts = []
+
+    async def complete(system, user, **kwargs):
+        if "deduplication assistant" in system:
+            contexts.append(json.loads(user.split("Input follows.\n")[1]))
+            return '{"duplicates":[[0,1,2,3,4]]}' if len(contexts) == 1 else '{"duplicates":[]}'
+        if "Title: Story 0\n" in user:
+            return "{}"
+        return '{"title":"News","summary":"Done."}'
+
+    runner.ai_client.complete = complete
+    attempted, unique = asyncio.run(runner._fill_edition(pool, 2, (), RunMetrics()))
+    assert [len(c["active"]) for c in contexts] == [5, 2]
+    assert not contexts[1]["published"]
+    assert unique == 3
+    assert [i.id for i in attempted if i.processing.artifacts] == ["5", "6"]

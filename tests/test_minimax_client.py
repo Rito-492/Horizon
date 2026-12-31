@@ -377,3 +377,27 @@ class TestFactoryFunction:
 
     def test_atlascloud_provider_enum(self):
         assert AIProvider.ATLASCLOUD.value == "atlascloud"
+
+
+@pytest.mark.parametrize("host,stage,expected", [
+    ("api.deepseek.com", "分类与评分", "disabled"),
+    ("api.deepseek.com", "筛选与去重", "disabled"),
+    ("api.deepseek.com", "摘要与扩展", "enabled"),
+    ("proxy.example.org", "分类与评分", "enabled"),
+])
+def test_thinking_is_request_scoped(monkeypatch, host, stage, expected):
+    from src.run_metrics import RunMetrics
+
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "fake")
+    cfg = _make_config(provider=AIProvider.OPENAI, model="deepseek-flash",
+                       api_key_env="DEEPSEEK_API_KEY", base_url=f"https://{host}/v1",
+                       extra_body={"thinking": {"type": "enabled"}})
+    client = OpenAIClient(cfg)
+    request = AsyncMock()
+    client.client.chat.completions.create = request
+    with RunMetrics().stage(stage):
+        asyncio.run(client._do_request(system="s", user="u", max_tokens=8192,
+                                       temperature=0, include_temperature=True,
+                                       use_max_completion_tokens=False))
+    assert request.call_args.kwargs["extra_body"]["thinking"]["type"] == expected
+    assert cfg.extra_body["thinking"]["type"] == "enabled"

@@ -71,7 +71,7 @@ def _score_summary(items, run, stories):
     yield ""
     if run:
         yield (f"候选 {run['candidates']}，评分失败 {run['analysis_failures']}，"
-               f"过线 {run['passed']}，去重后 {run['deduplicated']}，"
+               f"过线 {run['passed']}，候选池去重后 {run['deduplicated']}，"
                f"尝试生成 {run['attempted']}，摘要失败 {run['failed']}")
         yield ""
         yield "| 栏目 | 分类通过 | 达到最低等级 | 发布 |"
@@ -98,9 +98,15 @@ class RunMetrics:
         finally:
             current_stage.reset(token)
             after = get_usage_snapshot()
-            self.stages.append((name, perf_counter() - start,
-                                after.total_input_tokens - before.total_input_tokens,
-                                after.total_output_tokens - before.total_output_tokens))
+            elapsed = perf_counter() - start
+            inputs = after.total_input_tokens - before.total_input_tokens
+            outputs = after.total_output_tokens - before.total_output_tokens
+            for index, (stage, seconds, sent, received) in enumerate(self.stages):
+                if stage == name:
+                    self.stages[index] = (name, seconds + elapsed, sent + inputs, received + outputs)
+                    break
+            else:
+                self.stages.append((name, elapsed, inputs, outputs))
 
     def publish(self, cache: "ScoreCache | None", report: "FetchReport | None") -> None:
         path = os.getenv("GITHUB_STEP_SUMMARY")

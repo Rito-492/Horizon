@@ -84,6 +84,7 @@ class EditionAnalysis(ContentAnalysis):
     grade: Literal["S", "A", "B", "C"]
     section: EditionSection
     summary: str = Field(min_length=1)
+    highlight: bool = False
 
     @model_validator(mode="after")
     def derive_display_fields(self):

@@ -41,7 +41,10 @@ Use the actual subject for section, regardless of publisher, language or article
 ai (AI), software (development, open source, Linux), consumer (tech and devices),
 life (practical daily life), domestic (mainland China), world (international affairs).
 Return JSON only. Each judgment must have this shape:
-{"grade":"B","section":"world","reason":"short rationale","summary":"one factual sentence in Chinese","tags":["topic"]}
+{"grade":"B","section":"world","highlight":false,"reason":"one short Chinese phrase (up to 15 characters)","summary":"one factual sentence in Chinese","tags":["topic"]}
+Mark highlight true only for standout value within the grade: original evidence,
+practical first-hand experience, necessary action or unusually significant consequences.
+Keep the Chinese summary within 60 characters where possible.
 In that sentence name the underlying event, actors, location and incident date
 when given, even for follow-ups. For analysis capture the original finding.
 Put the most specific topic first in tags.

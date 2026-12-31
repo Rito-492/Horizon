@@ -289,22 +289,18 @@ class HorizonOrchestrator:
                 if merged_items and not analyzed_items:
                     raise RuntimeError("All editorial grades failed validation")
 
-            # 5. Filter, deduplicate, and balance the digest
-            with metrics.stage("筛选与去重"):
-                if edition:
-                    filtering_result = await self.filter_items(
-                        analyzed_items, previous_titles=previous_titles, apply_balance=False,
-                    )
-                else:
+            if edition:
+                digest = self.config.digest
+                limit = digest.morning_limit if edition.slot == "am" else digest.evening_limit
+                eligible = await self.filter_items(analyzed_items, topic_dedup=False, apply_balance=False)
+                important_items, unique_count = await self._fill_edition(
+                    eligible.items, limit, previous_titles, metrics,
+                )
+            else:
+                with metrics.stage("筛选与去重"):
                     filtering_result = await self.select_digest_items(analyzed_items)
-
-            with metrics.stage("摘要与扩展"):
-                important_items = filtering_result.items
-                if edition:
-                    digest = self.config.digest
-                    limit = digest.morning_limit if edition.slot == "am" else digest.evening_limit
-                    important_items = await self._fill_edition(important_items, limit)
-                else:
+                with metrics.stage("摘要与扩展"):
+                    important_items = filtering_result.items
                     enrichment_result = await self.enrich_items(important_items)
                     if enrichment_result.status == "failure":
                         raise RuntimeError(
@@ -341,8 +337,8 @@ class HorizonOrchestrator:
                         "attempted_by_section": dict(Counter(
                             i.metadata["section"] for i in important_items
                         )),
-                        "passed": filtering_result.threshold_count,
-                        "deduplicated": filtering_result.topic_dedup_count,
+                        "passed": eligible.threshold_count,
+                        "deduplicated": unique_count,
                         "attempted": len(important_items),
                         "failed": len(important_items) - len(language_items),
                         "collectors": [
@@ -901,7 +897,9 @@ class HorizonOrchestrator:
                 item.metadata["decision"] = f"评级：低于 {self.config.digest.minimum_grade}"
         if threshold_items and threshold_items[0].metadata.get("edition_policy"):
             threshold_items.sort(key=lambda i: i.published_at, reverse=True)
-            threshold_items.sort(key=lambda i: GRADE_ORDER.index(i.processing.analysis.grade))
+            threshold_items.sort(key=lambda i: (
+                GRADE_ORDER.index(i.processing.analysis.grade), not i.processing.analysis.highlight,
+            ))
         else:
             threshold_items.sort(
                 key=lambda item: (
@@ -1224,13 +1222,36 @@ class HorizonOrchestrator:
         )
         await analyzer.analyze_batch(expanded)
 
-    async def _fill_edition(self, pool: List[ContentItem], limit: int) -> List[ContentItem]:
-        """Return every attempt for v1 metrics, generating only as many as still needed."""
-        published = []
-        cursor = 0
-        while cursor < len(pool) and len(published) < limit:
+    async def _fill_edition(
+        self, ranked: List[ContentItem], limit: int, previous_titles: tuple[str, ...], metrics: RunMetrics,
+    ) -> tuple[List[ContentItem], int]:
+        """Return summary attempts and the size of the checked, unique pool."""
+        window = max(2 * limit, sum(i.processing.analysis.grade == "S" for i in ranked))
+        if len(ranked) > window:
+            ranked = editions.spread_topics(ranked)
+        published, pool = [], []
+        cursor = offset = 0
+        while len(published) < limit:
+            if cursor == len(pool):
+                if offset >= len(ranked):
+                    break
+                candidates = ranked[offset:offset + window]
+                offset += len(candidates)
+                window = limit
+                # Only successful stories block a replacement on the same event.
+                prior = previous_titles + tuple(
+                    f"{i.title[:160]} — {i.processing.analysis.summary[:120]}" for i in published
+                )
+                with metrics.stage("筛选与去重"):
+                    checked = await self.filter_items(
+                        candidates, previous_titles=prior, apply_balance=False, log=False,
+                    )
+                pool.extend(checked.items)
+                if cursor == len(pool):
+                    continue
             batch = pool[cursor:cursor + limit - len(published)]
-            await self.enrich_items(batch)
+            with metrics.stage("摘要与扩展"):
+                await self.enrich_items(batch)
             for item in batch:
                 item.metadata["selection_pass"] = "补位" if cursor else "首轮"
                 if not item.processing.artifacts:
@@ -1245,14 +1266,15 @@ class HorizonOrchestrator:
             cursor += len(batch)
         if cursor and not published:
             raise RuntimeError(f"Enrichment failed for all {cursor} selected items")
-        for item in pool[cursor:]:
+        for item in pool[cursor:] + ranked[offset:]:
             item.metadata["decision"] = "本期已满"
         tags = editions.compact_tags([
             (item.metadata["reading"], item.processing.analysis.tags) for item in published
         ])
         for item, labels in zip(published, tags):
             item.processing.analysis.tags = labels
-        return pool[:cursor]
+        self.console.print(f"   Compared {offset} candidates → {len(pool)} unique items")
+        return pool[:cursor], len(pool)
 
     async def enrich_items(self, items: List[ContentItem]) -> EnrichmentBatchResult:
         """Enrich items with background knowledge (2nd AI pass).

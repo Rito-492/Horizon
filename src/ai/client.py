@@ -202,6 +202,7 @@ class OpenAIClient(AIClient):
         if base_url:
             kwargs["base_url"] = base_url
 
+        self._deepseek_api = bool(base_url and httpx.URL(base_url).host == "api.deepseek.com")
         self.client = AsyncOpenAI(**kwargs)
         self.model = config.model
         self.temperature = config.temperature
@@ -318,6 +319,8 @@ class OpenAIClient(AIClient):
             request_kwargs["extra_body"] = _chat_extra_body(
                 self.config.extra_body, include_temperature, use_max_completion_tokens,
             )
+        if self._deepseek_api and current_stage.get() in {"分类与评分", "筛选与去重"}:
+            request_kwargs.setdefault("extra_body", {})["thinking"] = {"type": "disabled"}
         return await self.client.chat.completions.create(**request_kwargs)
 
 
