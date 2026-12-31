@@ -1,0 +1,513 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-31",
+  "edition": "pm",
+  "language": "zh",
+  "run": {
+    "generated_at": "2026-12-31T09:32:59.385154+00:00",
+    "candidates": 303,
+    "analysis_failures": 0,
+    "by_section": {
+      "software": 18,
+      "ai": 57,
+      "world": 69,
+      "consumer": 50,
+      "life": 38,
+      "domestic": 71
+    },
+    "passed_by_section": {
+      "software": 16,
+      "ai": 52,
+      "world": 63,
+      "consumer": 30,
+      "life": 21,
+      "domestic": 46
+    },
+    "attempted_by_section": {
+      "world": 5,
+      "consumer": 3,
+      "ai": 4,
+      "domestic": 3
+    },
+    "passed": 228,
+    "deduplicated": 188,
+    "attempted": 15,
+    "failed": 0,
+    "collectors": [
+      {
+        "name": "GitHub",
+        "status": "empty",
+        "fetched": 0
+      },
+      {
+        "name": "Hacker News",
+        "status": "success",
+        "fetched": 19
+      },
+      {
+        "name": "RSS Feeds",
+        "status": "success",
+        "fetched": 284
+      },
+      {
+        "name": "Reddit",
+        "status": "failure",
+        "fetched": 0
+      },
+      {
+        "name": "Telegram",
+        "status": "success",
+        "fetched": 23
+      }
+    ]
+  },
+  "total": 326,
+  "selected": 15,
+  "items": [
+    {
+      "id": "353b753b59352fa3a9c7165b",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-1",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "Anthropic 遭美国联邦集体诉讼：Claude Desktop 被指未经同意检查设备",
+      "score": null,
+      "category": null,
+      "tags": [
+        "Claude Desktop",
+        "隐私诉讼",
+        "集体诉讼"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-31T05:23:52+00:00",
+      "url": "https://www.hallattorneys.com/dockets/anthropic/01-complaint.pdf",
+      "discussion_url": null,
+      "summary": "两名付费用户12月30日在加州北区联邦法院起诉Anthropic，指控Claude桌面端的“Umber Finch”检测未经同意收集机器标识符、硬件序列号和TPM公钥，形成设备指纹。原告发起拟议全国性集体诉讼，索赔并寻求禁令。Anthropic称未读取聊天内容、测试超范围且正删数据，未回应诉讼。",
+      "sections": [],
+      "references": [
+        {
+          "title": "Claude 偷偷采集“电脑指纹”，Anthropic 遭用户起诉",
+          "url": "https://www.ithome.com/1/050/394.htm"
+        }
+      ]
+    },
+    {
+      "id": "1305fa48549fce3e16ad1446",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-2",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "晚点称字节 Seedance 收入增长放缓，拟推 3.0",
+      "score": null,
+      "category": "ai-tools",
+      "tags": [
+        "Seedance",
+        "字节跳动",
+        "AI视频生成"
+      ],
+      "source_type": "rss",
+      "source": "橘鸦AI早报",
+      "published_at": "2026-12-31T02:01:31+00:00",
+      "url": "https://mp.weixin.qq.com/s/RUAZOS9RDUhlirSf-TL_8w",
+      "discussion_url": null,
+      "summary": "《晚点》独家报道称，受国内AI漫剧公司减产、广告主削减营销预算影响，字节视频生成模型Seedance近期收入增长放缓，目前一半以上收入来自海外。报道还称，字节计划于2027年春节前后推出参数规模更大的Seedance 3.0，整合视频生成与编辑，支持对话逐处修改并强化专业导演Agent能力。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "48044983f135b685c6567c9b",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-3",
+      "profile": "society",
+      "group": "AI Frontiers",
+      "title": "AI“切尔诺贝利”并非杞人忧天",
+      "score": null,
+      "category": "world",
+      "tags": [
+        "网络安全",
+        "AI安全",
+        "AI治理"
+      ],
+      "source_type": "rss",
+      "source": "The Economist · Leaders",
+      "published_at": "2026-12-30T11:09:37+00:00",
+      "url": "https://www.economist.com/leaders/2026/12/30/an-ai-chernobyl-looks-horrifyingly-plausible",
+      "discussion_url": null,
+      "summary": "《经济学人》12月30日封面专题认为，恶意行为者用AI攻击电网等关键基础设施、AI代理失控等“AI切尔诺贝利”风险已可信，政府准备不足；主张强化独立评估、发布前测试透明度、暂扣高危模型并加固基础设施，同时警惕灾后过激反应导致寡头垄断或超智能竞赛。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "7be90e6298ddc809ad0933ac",
+      "section": "ai",
+      "reading": "focus",
+      "anchor": "item-ai-4",
+      "profile": "tech-news",
+      "group": "AI Frontiers",
+      "title": "Meta首席AI官为侮辱性言论道歉",
+      "score": null,
+      "category": "apple",
+      "tags": [
+        "meta",
+        "AI 治理",
+        "AI 劳动力影响"
+      ],
+      "source_type": "rss",
+      "source": "MacRumors",
+      "published_at": "2026-12-30T21:15:39+00:00",
+      "url": "https://www.macrumors.com/2026/12/30/meta-ai-chief-ai-comments/",
+      "discussion_url": null,
+      "summary": "《纽约时报》披露Meta首席AI官Alexandr Wang今夏私人活动录音，他称人类“愚蠢”、使用侮辱性称呼，并称AI比人会赚钱。Wang道歉称言辞愚蠢且错误，但称言论被断章取义，主办方Greenoaks称其被要求探讨挑衅情景，双方未公布全文。扎克伯格未回应，2月9日将出席国会AI听证会。",
+      "sections": [],
+      "references": [
+        {
+          "title": "Meta's chief AI officer apologises for using slur and calling humans 'stupid'",
+          "url": "https://www.bbc.com/news/articles/c6877pgrel7jo"
+        }
+      ]
+    },
+    {
+      "id": "b0fa2c3e1d0aba0c3891a181",
+      "section": "consumer",
+      "reading": "deep",
+      "anchor": "item-consumer-1",
+      "profile": "tech-news",
+      "group": "Consumer Tech",
+      "title": "iPhone 窃密软件 P7 新变种以品牌 Logo 隐写服务器并窃取微信等数据",
+      "score": null,
+      "category": "tech-flash",
+      "tags": [
+        "iOS安全",
+        "间谍软件",
+        "系统更新"
+      ],
+      "source_type": "rss",
+      "source": "IT之家",
+      "published_at": "2026-12-31T08:36:27+00:00",
+      "url": "https://www.ithome.com/1/050/404.htm",
+      "discussion_url": null,
+      "summary": "网络安全机构 iVerify 12 月 29 日披露，iPhone 窃密软件 P7 出现新变种：它把命令与控制服务器地址隐写在耐克、Facebook、Telegram 等品牌 Logo 图片像素中，并可窃取系统钥匙串密码、加密货币钱包、备忘录、微信消息和聊天图片。12 月下旬估算，攻击已波及 90 多个国家和地区的数千台设备；机构建议尽快升级至 iOS 27.3.1 或适用安全更新。",
+      "sections": [
+        {
+          "title": "变种与传播机制",
+          "content": "外部分析称，iVerify 10 月已报告过与 DarkSword 漏洞利用链相关联的 P7 变种，当时版本可在 SpringBoard 中运行并接收远程指令（tool-2-2、tool-2-3）。早期 P7 将 C2 地址直接写入代码；此次新变种改为从公共云存储下载图片并读取其中隐藏的信息，因此攻击者无需更新恶意软件本身即可更换服务器。图片被存放在亚马逊 AWS、阿里云、腾讯云的 25 个云存储位置，iVerify 已于 12 月 22 日向三家云服务商通报。传播方面，报告称攻击利用假冒短剧、电子书等网站，部分还通过谷歌展示广告引流；截至 12 月 22 日，至少 107 个网站仍在运行其中一套漏洞利用工具。iVerify 高度确信该活动与谷歌今年 3 月披露的 Coruna 漏洞利用工具有关，而 P7 则经源自 DarkSword 的漏洞利用工具传播。"
+        },
+        {
+          "title": "影响范围与处置建议",
+          "content": "受影响的是全球 90 多个国家和地区的数千台 iPhone，涉及越南、墨西哥、菲律宾、埃及、法国和德国等地；该规模是 iVerify 依据 12 月下旬网络流量所作的估算。P7 会收集系统钥匙串中的密码和令牌、62 款加密货币钱包应用的数据、苹果备忘录、微信消息数据库，以及微信、WhatsApp 和 Telegram 中的图片和已安装应用列表；同一批服务器还接收来自运行 iOS 13.7 至 iOS 17.2.1 的旧款 iPhone 上另一款窃密软件的数据。苹果已修复上述攻击所利用的漏洞，但其他基于 DarkSword 的工具已开始尝试利用公开的 iOS 27 漏洞。用户应升级至 iOS 27.3.1；不支持 iOS 27 的机型应安装 iOS 18.7.13、16.7.16 或 15.8.8 安全更新。若怀疑设备已感染，应先更新系统，再通过其他安全设备修改重要账户密码；重启手机可终止针对 iOS 18 的窃密程序，但无法挽回已经泄露的数据。"
+        }
+      ],
+      "references": [
+        {
+          "title": "P 7 DarkSword iOS spyware variant steals keychain and crypto wallets",
+          "url": "https://www.threatwire.tech/threats/p7-darksword-ios-variant-steals-keychain-wallets-and-notes"
+        },
+        {
+          "title": "Researchers uncover new DarkSword spyware variant... - 9to5Mac",
+          "url": "https://9to5mac.com/2026/10/08/researchers-uncover-new-darksword-spyware-variant-affecting-unpatched-iphones/"
+        }
+      ]
+    },
+    {
+      "id": "472d10fbfd39608041bd8cad",
+      "section": "consumer",
+      "reading": "focus",
+      "anchor": "item-consumer-2",
+      "profile": "society",
+      "group": "Consumer Tech",
+      "title": "Snap同意最高5亿美元和解美国儿童安全指控",
+      "score": null,
+      "category": "world",
+      "tags": [
+        "Snapchat",
+        "儿童网络安全",
+        "平台监管"
+      ],
+      "source_type": "rss",
+      "source": "BBC News",
+      "published_at": "2026-12-30T18:02:06+00:00",
+      "url": "https://www.bbc.com/news/articles/cwm22x8rrjvgo",
+      "discussion_url": null,
+      "summary": "Snapchat母公司Snap同意支付最高5亿美元，与38州总检察长就平台被指刻意令青少年上瘾达成和解。公司先付3.5亿美元，更多州加入可增至5亿，分8年支付；将为13至17岁用户引入每日屏幕时间与夜间限制及更强家长控制。协议须法院批准，2027年2月1日生效。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "a521497061fa1f13df44b1a8",
+      "section": "consumer",
+      "reading": "focus",
+      "anchor": "item-consumer-3",
+      "profile": "tech-news",
+      "group": "Consumer Tech",
+      "title": "ReconX称逾2000网站植入iPhone攻击工具",
+      "score": null,
+      "category": null,
+      "tags": [
+        "iPhone安全",
+        "漏洞利用",
+        "iOS"
+      ],
+      "source_type": "telegram",
+      "source": "zaihuapd",
+      "published_at": "2026-12-31T07:55:26+00:00",
+      "url": "https://reconx.io/research/darksword-iphone-hack-infected-websites",
+      "discussion_url": null,
+      "summary": "ReconX称截至12月30日，逾2000个网站被植入DarkSword、Coruna等iPhone无点击攻击工具，500多个属公共机构、银行、学校、医院、企业和媒体；iOS 18.4至18.7.2设备可被读取信息、密码和加密钱包，攻击者还针对iOS 26。上述说法来自单一公司，尚待独立验证。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "3fc29903f98a3004ac0ca299",
+      "section": "domestic",
+      "reading": "focus",
+      "anchor": "item-domestic-1",
+      "profile": "society",
+      "group": "China",
+      "title": "中国消费税改革：税基承压下的谨慎一步",
+      "score": null,
+      "category": "world",
+      "tags": [
+        "中国税制",
+        "地方财政",
+        "消费税"
+      ],
+      "source_type": "rss",
+      "source": "The Economist · Leaders",
+      "published_at": "2026-12-30T11:56:46+00:00",
+      "url": "https://www.economist.com/leaders/2026/12/30/taxing-is-hard-even-in-china",
+      "discussion_url": null,
+      "summary": "《经济学人》指出，中国地方政府依赖的土地出让收入崩塌、税基疲弱，2027年1月1日生效的消费税调整仅把许多商品的征收环节移至零售商，收入仍归中央，未增税目，烟酒未动；文章认为改革虽可渐进铺路，却显迟疑，根源在于中央不愿向地方放权，也担心向民众加税会引发政治追问。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "93416947092178c97e862847",
+      "section": "domestic",
+      "reading": "focus",
+      "anchor": "item-domestic-2",
+      "profile": "society",
+      "group": "China",
+      "title": "三部金融领域重要法律完成制定修改",
+      "score": null,
+      "category": "domestic",
+      "tags": [
+        "金融法",
+        "金融监管",
+        "立法"
+      ],
+      "source_type": "rss",
+      "source": "新华社 · 要闻",
+      "published_at": "2026-12-31T07:07:49+00:00",
+      "url": "https://h.xinhuaxmt.com/vh512/app/13445191",
+      "discussion_url": null,
+      "summary": "十四届全国人大常委会第二十六次会议12月31日表决通过金融法、新修订的银行业监督管理法和修改中国人民银行法的决定，均自2027年4月1日起施行。金融法被定位为金融法律体系的统领性基础法律；银行业监督管理法强化穿透式监管和金融消费者权益保护；修改央行法旨在完善中央银行制度、健全宏观审慎制度框架。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "9d6f595345e185be39fb64a4",
+      "section": "domestic",
+      "reading": "focus",
+      "anchor": "item-domestic-3",
+      "profile": "society",
+      "group": "China",
+      "title": "新能源车“速成”之忧：研发压缩与验证缩水",
+      "score": null,
+      "category": "domestic",
+      "tags": [
+        "新能源汽车",
+        "产业内卷",
+        "质量安全"
+      ],
+      "source_type": "rss",
+      "source": "南方周末",
+      "published_at": "2026-12-31T03:00:00+00:00",
+      "url": "https://www.infzm.com/contents/348391",
+      "discussion_url": null,
+      "summary": "《南方人物周刊》采访工程师与车商称，车企为抢速度压缩造型周期、软模和实车路试，部分车型带缺陷上市后靠OTA修补，二手车贬值加快。力基咨询称，截至2026年5月，23家破产或停摆车企留下约85万辆“孤儿车”。2026年10月，工信部等四部门要求“两冬一夏”验证、里程不低于3万公里，业界认为落实仍难。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "6131a6277ced1dff92cfa4e5",
+      "section": "world",
+      "reading": "deep",
+      "anchor": "item-world-1",
+      "profile": "society",
+      "group": "World",
+      "title": "特朗普签署法案，至少禁售中国汽车至2042年",
+      "score": null,
+      "category": "world",
+      "tags": [
+        "中美贸易",
+        "汽车产业",
+        "出口管制"
+      ],
+      "source_type": "rss",
+      "source": "Reuters World",
+      "published_at": "2026-12-31T08:29:41+00:00",
+      "url": "https://www.reuters.com/world/us/trump-signs-legislation-ban-chinese-cars-through-least-2042-2026-12-31/",
+      "discussion_url": null,
+      "summary": "美国总统特朗普于2026年12月30日签署国会通过的《联网汽车安全法案》，以国家安全和就业为由，禁止与中国有关联的汽车及车联网软硬件在美进口、制造和销售，禁令至少持续至2042年，商务部可无限期延长；针对中国重型卡车和巴士的禁令须在2032年前生效。法案还规定民事罚款，中方表示强烈不满和坚决反对。",
+      "sections": [
+        {
+          "title": "背景",
+          "content": "该法案由共和党与民主党共同支持，12月17日获国会通过，12月30日由特朗普签署。BBC指出，美国此前已对中国汽车征收高关税，实质上使其难以进入美国市场；议员仍以国家安全和就业担忧推动立法，将限制写入法律并覆盖车联网技术。法案同时适用于朝鲜、伊朗和俄罗斯车辆，但中国汽车产业规模远大于这些国家。中国驻美使馆在法案通过时已表示反对，称其违反市场经济和公平竞争原则。"
+        },
+        {
+          "title": "影响",
+          "content": "禁令将把中国汽车及车联网软硬件企业挡在全球利润最高的美国市场之外至少一代人时间，并把限制从乘用车扩展至重型卡车和巴士；商务部可无限期延长，使企业难以按2032年或2042年后的时间表规划重返美国。由于既有高关税已实质阻断中国乘用车进口，直接贸易损失可能有限，但法案将限制法律化并覆盖软件硬件，长期约束更强。中国外交部发言人毛宁12月31日回应称，美方泛化国家安全概念、将经贸问题政治化武器化，损害美国消费者和产业发展、破坏全球供应链，中方强烈不满并坚决反对，将维护自身正当权益。报道未披露罚款金额、实施细则及合规豁免范围，实际执法影响仍待观察。"
+        }
+      ],
+      "references": [
+        {
+          "title": "Trump signs legislation to ban Chinese cars from US market",
+          "url": "https://www.bbc.com/news/articles/cr622xg3x9z9o"
+        },
+        {
+          "title": "美相关法案将禁止中国汽车在美销售，外交部：强烈不满，坚决反对",
+          "url": "https://m.thepaper.cn/newsDetail_forward_34823734"
+        },
+        {
+          "title": "外交部：中方对美方有关法案强烈不满、坚决反对",
+          "url": "https://h.xinhuaxmt.com/vh512/app/13445241"
+        }
+      ]
+    },
+    {
+      "id": "1ba4c8f177b76fe9600685dc",
+      "section": "world",
+      "reading": "deep",
+      "anchor": "item-world-2",
+      "profile": "society",
+      "group": "World",
+      "title": "伊朗官媒称七艘油轮在霍尔木兹海峡触雷起火",
+      "score": null,
+      "category": "world",
+      "tags": [
+        "能源安全",
+        "霍尔木兹海峡",
+        "伊朗"
+      ],
+      "source_type": "rss",
+      "source": "联合早报 · 最新国际",
+      "published_at": "2026-12-31T07:16:24+00:00",
+      "url": "https://www.zaobao.com/news/world/story20261231-10230352",
+      "discussion_url": null,
+      "summary": "伊朗官媒12月31日引述军方称，自12月30日晚11时30分以来，七艘油轮在霍尔木兹海峡触雷起火。路透社无法独立核实，美方此前否认类似说法。美媒报道，特朗普正考虑重新对伊朗发动大规模军事打击以迫使其谈判；高层12月30日曾在海湖庄园讨论选项，但特朗普尚未作出最终决定，具体规模和时机不明。",
+      "sections": [
+        {
+          "title": "背景",
+          "content": "围绕霍尔木兹海峡商船触雷的指控已持续数周。检索到的更早报道显示，伊朗革命卫队12月2日称两艘油轮触雷，12月29日又称三艘油轮在“未经许可航线”触雷，12月30日伊朗国家广播公司称24小时内第六艘油轮触雷；这些均为伊方单方说法，尚无独立核实。本次报道还指出，美军12月28日称摧毁一艘疑似在海峡布设水雷的伊朗海上无人艇；12月早前，美国中央司令部否认了革命卫队关于五艘油轮触雷的说法，并称主要通行航道已于2026年早前完成扫雷。"
+        },
+        {
+          "title": "影响",
+          "content": "若伊朗说法得到证实，这可能构成近期霍尔木兹海峡商船遇袭指控中的显著升级，直接关系油轮船员安全、航运公司航线选择、保险成本及海湾能源出口稳定。但路透社无法核实，外界尚不能确认涉事船舶身份、船籍、货物、伤亡、是否确为水雷以及责任归属，对供应中断和市场影响的判断只能停留在风险层面。同时，《纽约时报》和Axios称特朗普正认真考虑大规模打击伊朗，但尚未决定且此前多次收手；政策不确定性会放大航运与地区安全风险，具体规模与时机仍不清楚。"
+        }
+      ],
+      "references": [
+        {
+          "title": "2026-12-29 — 伊朗革命卫队称 3 艘油轮在霍尔木兹海峡触雷",
+          "url": "https://h.xinhuaxmt.com/vh512/app/13441646"
+        },
+        {
+          "title": "Three tankers hit sea mines in Strait of Hormuz ; IRGC Navy...",
+          "url": "https://www.presstv.co.uk/Detail/2026/12/29/784330/irgc-navy-challenges-us-over-strait-of-hormuz-control-cites-tanker-explosions"
+        },
+        {
+          "title": "Iran says tanker catches fire after hitting sea mine in Strait of Hormuz",
+          "url": "https://english.alarabiya.net/News/middle-east/2026/12/02/iran-s-irgc-says-two-oil-tankers-hit-sea-mines-in-strait-of-hormuz"
+        },
+        {
+          "title": "Iran war updates: Houthis bomb Jazan, dozens wounded... | Al Jazeera",
+          "url": "https://www.aljazeera.com/news/liveblog/2026/12/30/iran-war-live-trump-says-tehran-desperate-for-deal-yemen-fighting-rages"
+        }
+      ]
+    },
+    {
+      "id": "110e051d8ecbe02165ee589e",
+      "section": "world",
+      "reading": "focus",
+      "anchor": "item-world-3",
+      "profile": "tech-news",
+      "group": "World",
+      "title": "意大利称近三个月网络攻击超去年同期10倍，归因于AI智能体",
+      "score": null,
+      "category": "tech-flash",
+      "tags": [
+        "网络安全",
+        "AI智能体",
+        "意大利"
+      ],
+      "source_type": "rss",
+      "source": "IT之家",
+      "published_at": "2026-12-31T07:32:31+00:00",
+      "url": "https://www.ithome.com/1/050/387.htm",
+      "discussion_url": null,
+      "summary": "意大利总理梅洛尼办公室称，10月1日至12月28日记录1422起网络安全事件，去年同期137起，漏洞利用占比由7.1%升至60.6%，政府归因于AI智能体。",
+      "sections": [],
+      "references": []
+    },
+    {
+      "id": "5d0b4157ca581b0e658346e2",
+      "section": "world",
+      "reading": "focus",
+      "anchor": "item-world-4",
+      "profile": "society",
+      "group": "World",
+      "title": "克什米尔村庄遭雪崩掩埋，恐约60人遇难",
+      "score": null,
+      "category": "world",
+      "tags": [
+        "雪崩",
+        "克什米尔",
+        "自然灾害"
+      ],
+      "source_type": "rss",
+      "source": "BBC News",
+      "published_at": "2026-12-31T09:06:05+00:00",
+      "url": "https://www.bbc.com/news/articles/cwlyy8dexke3o",
+      "discussion_url": null,
+      "summary": "2026年12月31日凌晨，印控克什米尔古雷兹谷GG谢赫村遭雪崩掩埋多户房屋。首席部长阿卜杜拉称死亡人数未确认，初步迹象显示可能约60人；国家灾害响应部队正赶赴救援。此前连日强降雪已致当地至少25人死亡，并切断救援通道。",
+      "sections": [],
+      "references": [
+        {
+          "title": "Around 60 feared killed in avalanche in Indian Kashmir, official says",
+          "url": "https://www.reuters.com/business/environment/dozens-feared-buried-under-avalanche-indian-kashmir-official-says-2026-12-31/"
+        },
+        {
+          "title": "印控克什米尔发生雪崩 恐至少60人罹难",
+          "url": "https://www.zaobao.com/news/world/story20261231-10230880"
+        }
+      ]
+    },
+    {
+      "id": "2b04280d0d7a62e7250947d8",
+      "section": "world",
+      "reading": "focus",
+      "anchor": "item-world-5",
+      "profile": "society",
+      "group": "World",
+      "title": "成本上涨与停电担忧：英国保供之战内幕",
+      "score": null,
+      "category": "world",
+      "tags": [
+        "能源安全",
+        "英国电网",
+        "电力市场"
+      ],
+      "source_type": "rss",
+      "source": "BBC News",
+      "published_at": "2026-12-31T00:07:05+00:00",
+      "url": "https://www.bbc.com/news/articles/cwz0kze7zxjmo",
+      "discussion_url": null,
+      "summary": "英国广播公司调查显示，6月23日高温下，NESO因法国电价飙升由进口转为出口约六分之一需求的电力，内部报告称系统约束被突破、安全性受损，NESO则称属初步记录且频率未超限。此事被视为NESO首席执行官12月辞职的背景之一，平衡成本已从2018/19年度约12亿英镑增至上年31亿英镑。",
+      "sections": [],
+      "references": []
+    }
+  ]
+}
