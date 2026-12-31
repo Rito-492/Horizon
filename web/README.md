@@ -47,3 +47,7 @@ npm run build
 ```
 
 本地归档快照（`web/digests/`）、依赖（`web/node_modules/`）与构建产物（`web/dist/`）均已加入 `.gitignore`，不会随代码提交。
+
+## 双站发布
+
+Rito-492/Horizon 的 Pages 工作流使用同一份中文归档构建两个站点。GitHub Pages 沿用 `/Horizon/`。Vercel 使用 `https://horizon.rito-492.top/`，从 `vercel` 分支的 `public` 目录发布。该分支仅保留最新静态快照，请勿直接修改。两站共用导出的 API、类型定义和下载包。前端更新不需要重新生成简报。

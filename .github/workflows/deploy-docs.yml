@@ -228,6 +228,23 @@ jobs:
             git push origin HEAD:refs/heads/digest-history
           fi
 
+      - name: Share this edition with the standalone Vercel build
+        continue-on-error: true
+        if: steps.guard.outputs.skip != 'true' && github.repository == 'Rito-492/Horizon'
+        run: |
+          mkdir -p data/extras/assets
+          cp -R web/dist/api web/dist/downloads data/extras/
+          cp web/dist/assets/horizon-api.d.ts data/extras/assets/
+      - uses: actions/upload-artifact@v4
+        continue-on-error: true
+        if: steps.guard.outputs.skip != 'true' && github.repository == 'Rito-492/Horizon'
+        with:
+          name: horizon-static-inputs
+          retention-days: 1
+          path: |
+            data/digests
+            data/extras
+
   deploy:
     needs: build
     if: needs.build.outputs.publish == 'true'
@@ -242,3 +259,58 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  vercel:
+    needs: build
+    if: needs.build.outputs.publish == 'true' && github.repository == 'Rito-492/Horizon'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v5
+        with:
+          name: horizon-static-inputs
+          path: data
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Build the custom-domain site from the same archive
+        working-directory: web
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+          HORIZON_SITE: https://horizon.rito-492.top
+          HORIZON_BASE: /
+          HORIZON_DIGESTS: ${{ github.workspace }}/data/digests
+          HORIZON_SOURCES: ${{ github.workspace }}/data/sources.json
+          HORIZON_CONFIG: ${{ github.workspace }}/data/config.github.json
+        run: |
+          npm ci
+          npm run build
+          test -s ../data/digests/index.json
+          cp -R ../data/extras/. dist/
+          test -s dist/api/v1/manifest.json
+          test -s dist/downloads/horizon-skill.zip
+          test -s dist/assets/horizon-api.d.ts
+          grep -Fq 'href="https://horizon.rito-492.top/' dist/index.html
+          grep -Fq '<link>https://horizon.rito-492.top/</link>' dist/rss.xml
+          grep -Fq 'https://horizon.rito-492.top/sitemap-index.xml' dist/robots.txt
+      - name: Publish only the static snapshot
+        run: |
+          ref=refs/heads/vercel
+          old=$(git ls-remote origin "$ref" | cut -f1)
+          stage="$RUNNER_TEMP/vercel"
+          mkdir "$stage"
+          mv web/dist "$stage/public"
+          echo '{"trailingSlash":true,"git":{"deploymentEnabled":{"main":false,"digest-history":false,"vercel":true}}}' > "$stage/vercel.json"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/vercel-index"
+          git --work-tree="$stage" add --force --all
+          tree=$(git write-tree)
+          if [[ -n "$old" ]]; then
+            git fetch --depth=1 origin "$ref"
+            if [[ "$(git rev-parse 'FETCH_HEAD^{tree}')" == "$tree" ]]; then exit 0; fi
+          fi
+          commit=$(git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit-tree "$tree" -m "Publish Horizon from $GITHUB_SHA")
+          git push --force-with-lease="$ref:$old" origin "$commit:$ref"
