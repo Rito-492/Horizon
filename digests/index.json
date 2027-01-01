@@ -2,6 +2,12 @@
   "schema_version": 1,
   "entries": [
     {
+      "date": "2027-01-02",
+      "language": "zh",
+      "edition": "am",
+      "path": "2027/01/2027-01-02-am.zh.json"
+    },
+    {
       "date": "2027-01-01",
       "language": "zh",
       "edition": "pm",
